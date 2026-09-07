@@ -45,3 +45,133 @@ records terminal/browser/Wayland candidates and source references without admitt
 packages or changing earlier milestones. Candidate builds are NVIDIA-gated by the
 maintainer; native display readiness does not imply compositor/render/runtime/network
 or browser acceptance. Research remains separate from the current base queue.
+
+
+## OR-08 native desktop source preparation stories
+
+Added 2026-09-07 at maintainer request. This section is the authoritative backlog;
+[the source/options proposal](../docs/contracts/DESKTOP-SOURCE-OPTIONS.md) defines
+common acceptance, and the [feasibility matrix](../docs/research/DESKTOP-POC-MATRIX.md)
+supplies native gates and witnesses. Existing R1/base milestones remain independent.
+All stories below are **planned**, not owner-accepted or implemented. Research and
+inert dossiers may proceed now. Every candidate build remains **blocked** on accepted
+native NVIDIA evidence plus its other owner/source prerequisites. Later/alternative
+rows are comparison or future preparation, not additions to the first image.
+
+### Shared prerequisites and acceptance
+
+Origins owns these local preparation stories. Named sibling work is a requested
+handoff, not an assignment or a change to that owner's backlog. Stories involving
+new formats or execution need explicit affected-owner acceptance before implementation.
+
+| Story | Deliverable / dependency | Done when |
+| --- | --- | --- |
+| OR-08-D01 | Native gate and provider decisions; graphics, userland, runtime and sys-init handoff | Exact NVIDIA driver-ready evidence criterion recorded with owner; each of the 16 original gates has owner, missing semantics and witness; minimal shell/terminal/compositor/browser/editor/monitor providers selected without admitting alternatives |
+| OR-08-D02 | Creator-source intake dossiers | Per selected package: immutable upstream release, authentication route, archive hash/size, licenses/notices, update contact and full submodule/vendor inputs; donor versions/checksums never silently promoted to release pins |
+| OR-08-D03 | Patch and donor review | Per selected package: explicit no-patch result or ordered licensed patch dossier under source/options policy; FreeBSD/pkgsrc/Gentoo portability choices compared as available; accepted/rejected patches and upstream/removal path recorded; future wrong-base/hash/order rejection witnesses |
+| OR-08-D04 | Feature-definition handoff to pkg-mgr; OR-02 | Owner agrees supported option types, defaults/overrides/constraints and inspection output; unknown/conflicting choices reject; maps current recipe phases and record gaps; no imported USE/EAPI/Ports DSL or new origins resolver |
+| OR-08-D05 | Selected conditional source closure; D02/D04 | Exact host/build/runtime/test roles, feature reasons and provider identities resolved; missing sources and bootstrap cycles closed; feature OFF removes only its edge, dependencies required elsewhere remain explained; no hidden fetch or automatic library detection |
+| OR-08-D06 | Evidence and variant/update handoff; D03–D05, OR-04/07 | pkg-mgr agrees feature/patch/SDK identity binding and changed-option preflight; incompatible output reuse and forbidden overlay replacement reject; no automatic uninstall or service action; current record versions preserved until reviewed extension |
+| OR-08-D07 | Bootstrap and offline build preparation; D01/D05 | SDK and host generators/compiler/runtime closure pinned, target execution separated, no-network strategy defined; large archives get separately reviewed intake/storage policy before use; existing 16 MiB fixture unchanged |
+| OR-08-D08 | Strict initial Wayland profile; D04/D05 | Required features kept, optional X11/Xwayland/libX11/libxcb target paths forbidden; audit configuration, transitive inputs, linked objects, plugins/helpers and test/PGO paths; mandatory X requirement blocks candidate; optional desktop/media integrations explicitly dispositioned |
+| OR-08-D09 | Small session data/support closure; D01/D02/D05 | Pin licensed monospace/sans fonts and needed glyphs/locales, foot terminfo, userland shell, launch/teardown flow and native device grants; no auto-activation; fontconfig/FreeType/HarfBuzz bootstrap addressed |
+| OR-08-D10 | Online browser prerequisites; D01/D05 | Native sockets/DNS/TLS/time/entropy/root-store and update ownership, renderer/JIT/IPC containment agreed; local-page witness distinguished from HTTPS browsing; sandbox-disable build cannot pass online POC |
+| OR-08-D11 | Future option/native qualification; D01–D10 and chosen package dossiers | Only after GPU/source/consumer gates: private offline builds, package native witnesses, supported ON/OFF and constrained combination tests, forbidden X/host-autodetection/mismatched variant controls with retained evidence; required missing tools fail |
+| OR-08-D12 | Minimal image review and maintenance; D11, OR-08 admission | Owner reviews exact selected package/features/patches/licenses and integrated two-window terminal/browser/HTTPS workflow; updates/security patch tracking and independent review recorded; initial POC is not release/base admission or binary publication |
+
+Preparation order: D01 criteria and D02–D04 research can proceed together now;
+then freeze the selected features and complete D05–D10 dossiers. D11 is blocked
+until the recorded owner gates pass. D12 follows real native evidence. Package
+source research below can advance within that order without running package code.
+
+### Package stories
+
+Each row means: prepare this package's creator-source and feature/patch dossier,
+then qualify it only after its gates. Every row inherits the six-part definition of
+done in the source/options proposal, D02–D08 and D11; session/browser rows also need
+D09/D10. Its original JSON row supplies exact donor path/hash, dependency outline,
+required gates and native positive/negative witnesses. The reference ID below points
+into the [retained source index](../docs/evidence/desktop-poc/references.json).
+The upstream link is a discovery starting point, not a pinned or authenticated release.
+
+The audit topics are desired decisions, **not verified upstream build switches**.
+Dossiers must classify each as configurable, mandatory, runtime-only, separate package
+or unsupported for the selected version. Package alternatives need an explicit provider
+selection before advancing to implementation; later and deferred tracks stay out of
+the initial closure. The 58 rows do not claim complete transitive dependency coverage.
+
+| Story | Candidate / creator source | Track | Retained donor ID | Specific feature and dependency audit |
+| --- | --- | --- | --- | --- |
+| OR-08-P01 | [jq](https://jqlang.github.io/jq/) | core-tools | void-jq | Regex provider, decimal-number behavior and docs; retain required JSON/Unicode semantics |
+| OR-08-P02 | [ripgrep](https://github.com/BurntSushi/ripgrep/) | core-tools | void-ripgrep | Optional PCRE2 versus default regex; compression helpers and SIMD portability |
+| OR-08-P03 | [fd](https://github.com/sharkdp/fd) | core-tools | void-fd | Filesystem traversal/symlink behavior, completion generation and external command execution |
+| OR-08-P04 | [bat](https://github.com/sharkdp/bat) | core-tools | void-bat | Paging/less, Git integration, syntax/theme data and offline asset generation |
+| OR-08-P05 | [fzf](https://github.com/junegunn/fzf) | core-tools | void-fzf | Shell integrations, external preview commands and native terminal restoration; no preview dependency bundle |
+| OR-08-P06 | [zoxide](https://github.com/ajeetdsouza/zoxide) | convenience | void-zoxide | Shell integration and optional fzf-backed selection; native database paths and locking |
+| OR-08-P07 | [eza](https://eza.rocks) | convenience | void-eza | Git integration, icon/font assumptions and filesystem metadata; unsupported native fields explicit |
+| OR-08-P08 | [starship](https://starship.rs) | convenience | void-starship | Prompt modules, optional network/VCS integrations and native metrics; no implicit font bundle |
+| OR-08-P09 | [yq-go](https://mikefarah.gitbook.io/yq) | convenience | void-yq-go | Supported data formats, shell-completion tooling and Go module closure |
+| OR-08-P10 | [btop](https://github.com/aristocratos/btop) | core-tools | void-btop | Native CPU/memory/process metrics; optional GPU vendor libraries and sensors off until separately proven |
+| OR-08-P11 | [bottom](https://github.com/ClementTsang/bottom) | alternative | void-bottom | Native metrics, battery/sensors and GPU integrations; compare with btop before selection |
+| OR-08-P12 | [htop](https://htop.dev/) | alternative | void-htop | Native process backend, Unicode ncurses and optional sensors/affinity; no invented procfs backend |
+| OR-08-P13 | [tmux](https://tmux.github.io) | core-tools | void-tmux | UTF-8/terminfo, event backend and platform integration such as systemd; preserve PTY/job control |
+| OR-08-P14 | [neovim](https://neovim.io) | core-tools | void-neovim | LuaJIT/luv/libuv, bundled versus system libraries, tree-sitter grammars and remote providers; plugins offline and optional |
+| OR-08-P15 | [helix](https://helix-editor.com/) | alternative | void-helix | Grammar compilation/runtime assets, LSP servers and clipboard helpers; optional services not bundled silently |
+| OR-08-P16 | [yazi](https://yazi-rs.github.io) | convenience | void-yazi | Text file browsing first; image/video/PDF/archive previews, external openers and clipboard helpers separately selected |
+| OR-08-P17 | [lazygit](https://github.com/jesseduffield/lazygit) | convenience | void-lazygit | Git executable, diff/merge editors, credential helpers and network transports; no account service activation |
+| OR-08-P18 | [delta](https://github.com/dandavison/delta) | convenience | void-delta | Pager, syntax assets and Git integration; optional external tools explicit |
+| OR-08-P19 | [atuin](https://atuin.sh) | later | void-atuin | Local history versus sync/server features, TLS/SQLite and shell hooks; no sync/account activation |
+| OR-08-P20 | [git](https://git-scm.com/) | support | void-git | HTTPS/TLS and optional SSH transport; exclude GUI/gitk/Tcl-Tk, email/Perl/Python helpers unless needed |
+| OR-08-P21 | [less](https://www.greenwoodsoftware.com/less) | support | void-less | Wide-character terminal behavior, regex provider and optional lesspipe helpers |
+| OR-08-P22 | [ncurses](https://invisible-island.net/ncurses/) | support | void-ncurses | Wide-character ABI, selected terminfo entries and host tic versus target libraries; avoid executing target tic |
+| OR-08-P23 | [foot](https://codeberg.org/dnkl/foot) | core-desktop | void-foot | Wayland-only terminal, terminfo, fcft/text, optional server mode and desktop notifications; audit FreeBSD polling adaptation |
+| OR-08-P24 | [labwc](https://labwc.github.io/) | core-desktop | void-labwc | Xwayland off, exact wlroots backend, image/theme helpers and session helpers; forbid Meson fallback downloads |
+| OR-08-P25 | [firefox](https://www.mozilla.org/firefox/) | core-desktop | void-firefox | GTK Wayland/no X, native sandbox/JIT, NSS/NSPR, bundled libraries; audit printing/audio/codecs/WebRTC/sync and X-based PGO separately |
+| OR-08-P26 | [alacritty](https://github.com/alacritty/alacritty) | alternative | void-alacritty | Wayland-only upstream feature selection, EGL/render path, font handling and X backend exclusion |
+| OR-08-P27 | [kitty](https://sw.kovidgoyal.net/kitty/) | alternative | void-kitty | Wayland backend, embedded Python/helpers, renderer and optional image/remote-control integrations; no X closure |
+| OR-08-P28 | [sway](https://swaywm.org) | alternative | void-sway | Xwayland off, native wlroots/seat backend, bar/launcher helpers and screenshot tools; tiling is a provider decision |
+| OR-08-P29 | [weston](https://wayland.freedesktop.org/) | alternative | void-weston | Only selected native backend/renderer; exclude X11, RDP and unselected remoting/demo clients |
+| OR-08-P30 | [quickshell](https://quickshell.org) | later | void-quickshell | Qt private version coupling, Wayland protocols, optional DBus/PipeWire/UPower/notifications/MPRIS/tray integrations |
+| OR-08-P31 | [fuzzel](https://codeberg.org/dnkl/fuzzel) | convenience | void-fuzzel | Font/icon/SVG support, desktop-entry launching and layer-shell protocol; minimal selected image dependencies |
+| OR-08-P32 | [wl-clipboard](https://github.com/bugaevc/wl-clipboard) | convenience | void-wl-clipboard | Data-control protocol compatibility, text/MIME transfer and paste lifecycle; no X clipboard fallback |
+| OR-08-P33 | [grim](https://gitlab.freedesktop.org/emersion/grim) | convenience | void-grim | Compositor capture protocol, PNG and optional JPEG encoder; no broad image toolchain |
+| OR-08-P34 | [slurp](https://wayland.emersion.fr/slurp/) | convenience | void-slurp | Layer-shell, cursor/text rendering and selected fonts; match compositor protocol versions |
+| OR-08-P35 | [wlr-randr](https://gitlab.freedesktop.org/emersion/wlr-randr) | convenience | void-wlr-randr | Output-management protocol and authorized mode changes; no promise every compositor supports it |
+| OR-08-P36 | [wayland-utils](https://wayland.freedesktop.org/) | support | void-wayland-utils | wayland-info protocol inventory and optional EGL diagnostics; scanner host/target split |
+| OR-08-P37 | [chromium](https://www.chromium.org/) | alternative | void-chromium | Official creator source rather than donor Linux repack; native Ozone/no X, sandbox/JIT, vendoring and optional media/printing/sync |
+| OR-08-P38 | [xdg-desktop-portal](https://github.com/flatpak/xdg-desktop-portal) | later | void-xdg-desktop-portal | Required DBus and selected portal implementations; permission UI/lifecycle; no automatic service activation |
+| OR-08-P39 | [xdg-desktop-portal-wlr](https://github.com/emersion/xdg-desktop-portal-wlr) | later | void-xdg-desktop-portal-wlr | Selected capture/screen-share interfaces, PipeWire and portal protocol compatibility; no initial capture stack |
+| OR-08-P40 | [wayland](https://wayland.freedesktop.org/) | foundation | void-wayland | Host scanner versus target client/server libraries, event-loop/FD transport and docs/tests separation |
+| OR-08-P41 | [wayland-protocols](https://wayland.freedesktop.org) | foundation | void-wayland-protocols | Exact XML revision and required stable/staging protocols; host generation inputs with no runtime daemon |
+| OR-08-P42 | [wlroots0.20](https://gitlab.freedesktop.org/wlroots/wlroots) | foundation | void-wlroots0.20 | Real versioned source rather than metapackage; native backend/renderer/allocator, libseat and Xwayland/X11 off |
+| OR-08-P43 | [mesa](https://www.mesa3d.org/) | foundation | void-mesa | Graphics-owner-selected drivers/APIs/loader; EGL/GBM/Vulkan/OpenGL choices, LLVM dependency and no GLX/Xlib; NVIDIA readiness is separate |
+| OR-08-P44 | [libdrm](https://dri.freedesktop.org/) | foundation | void-libdrm | Selected device/driver interfaces and helpers only; Linux DRM ioctl compatibility not assumed |
+| OR-08-P45 | [libinput](https://www.freedesktop.org/wiki/Software/libinput) | foundation | void-libinput | Native input/device discovery versus Linux evdev/udev assumptions; debug GUI/tests off target unless selected |
+| OR-08-P46 | [seatd](https://sr.ht/~kennylevinsen/seatd/) | foundation | void-seatd | libseat provider versus daemon, builtin/logind alternatives; owner-approved device grants without implicit privileged daemon |
+| OR-08-P47 | [libxkbcommon](https://xkbcommon.org/) | foundation | void-libxkbcommon | X11/xcb integration off; required keymap/text functionality and optional tooling |
+| OR-08-P48 | [xkeyboard-config](https://www.freedesktop.org/wiki/Software/XKeyboardConfig) | foundation | void-xkeyboard-config | Selected layout/locale data and compatibility with xkbcommon; no X server implied by data origin |
+| OR-08-P49 | [fontconfig](http://www.fontconfig.org) | foundation | void-fontconfig | Native font discovery/cache paths, XML provider and host cache generation versus target runtime |
+| OR-08-P50 | [freetype](https://www.freetype.org/) | foundation | void-freetype | Required rasterizers, compression/image dependencies and optional HarfBuzz shaping interaction; resolve bootstrap cycle |
+| OR-08-P51 | [harfbuzz](https://harfbuzz.github.io/) | foundation | void-harfbuzz | FreeType/ICU/GLib and optional subset/tools choices; preserve required browser shaping and scripts |
+| OR-08-P52 | [fcft](https://codeberg.org/dnkl/fcft) | foundation | void-fcft | Selected shaping/rasterization/image support and cache behavior; align foot/fuzzel text requirements |
+| OR-08-P53 | [pixman](http://pixman.org/) | foundation | void-pixman | Target CPU/SIMD implementations, runtime dispatch and test inputs; retain CPU rendering path |
+| OR-08-P54 | [gtk+3](https://www.gtk.org/) | foundation | void-gtk+3 | GDK Wayland only, X11 off; printing/CUPS, accessibility and introspection audited; required browser text dependencies retained |
+| OR-08-P55 | [qt6-base](https://www.qt.io) | later-foundation | void-qt6-base | Wayland-compatible GUI/render backend, XCB off, TLS, DBus and optional SQL/printing; split host tools |
+| OR-08-P56 | [qt6-declarative](https://www.qt.io) | later-foundation | void-qt6-declarative | Qt Quick/QML/JIT/native memory semantics, required imports and shader tools; pin compatible private modules |
+| OR-08-P57 | [qt6-wayland](https://www.qt.io) | later-foundation | void-qt6-wayland | Client plugin and selected protocol extensions; compositor module only if needed, host generators and no XCB |
+| OR-08-P58 | [xwayland](https://wayland.freedesktop.org/xserver.html) | deferred | none; deferred research | Only after a named must-have legacy application and separately approved X profile; source/donor dossier not yet captured |
+
+
+Track meanings: core-desktop is the proposed first terminal/compositor/browser;
+core-tools is a prioritized selection pool, not a mandatory all-at-once install.
+Support/foundation follows the actually selected dependency closure. Convenience
+follows core bring-up. Alternative is comparison only until selected. Later and
+later-foundation cover optional history, portal and Quickshell/Qt preparation.
+Deferred Xwayland needs a separate user-approved scope and profile, never an exception
+that weakens the initial no-X profile. Package-specific selection can reduce this pool.
+
+Additional transitive sources (including GLib/Pango/Cairo, NSS/NSPR, ICU, image/XML
+libraries, event libraries, Lua and language dependencies) must be expanded under
+D05 and their consuming package dossiers. Add concrete child stories here when those
+sources are selected; do not treat absence from the initial 58 as permission to fetch
+or omit them. D09 also owns fonts/data not yet selected by the study.

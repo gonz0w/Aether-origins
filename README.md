@@ -20,6 +20,7 @@ Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECT
 | Prepare the first source handoff | [Candidate, owner gates and byte walkthrough](docs/contracts/FIRST-HANDOFF.md) |
 | Evaluate authenticated publication | [TUF implementation comparison](docs/contracts/TUF-EVALUATION.md) |
 | Plan the homelab | [Deployment preparation](docs/HOMELAB.md) |
+| Plan upstream sources and feature choices | [OR-08 stories](.planning/ROADMAP.md), [source/patch/options policy](docs/contracts/DESKTOP-SOURCE-OPTIONS.md) |
 | Study the native desktop POC | [NVIDIA-gated feasibility and source references](docs/research/DESKTOP-POC.md) |
 | Understand the initial packages | [Base scope](docs/BASE-PACKAGES.md) |
 | Integrate pkg-mgr | [Compatibility plan](docs/PKG-MGR.md) |

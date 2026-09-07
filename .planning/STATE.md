@@ -159,3 +159,22 @@ retained under docs/evidence/desktop-poc. No source archives or executable recip
 builds, release pins and sibling implementations remain unchanged. Next is
 owner review of the GPU gate and native ABI/input/render/network/browser requirements;
 research data itself grants no build or base-admission authority.
+
+
+2026-09-07: the accepted native desktop pool now has 12 shared preparation/handoff
+stories and 58 package stories under OR-08 in ROADMAP. Each package maps to its creator
+URL and retained donor reference, a scoped track and specific feature audit; common
+acceptance covers upstream authentication, minimal patches, complete sources, native
+witnesses and supported option ON/OFF tests. No upstream switch is asserted solely
+from the desired feature list. SOURCE-RECORDS remains the same unimplemented draft.
+
+Read-only pkg-mgr inspection confirms reusable Make/shell phases, advisory evidence,
+explicit dependency records and preflight foundations. Its current roadmap defers
+general options/resolution; resolved origins option pairs do not implement that
+feature engine. The source/options proposal routes those gaps to owner agreement.
+Validation and exact dirty inputs are recorded in docs/evidence/desktop-roadmap.
+All new stories remain planned and all candidate builds remain blocked on NVIDIA
+and their owner/source gates. No recipes/archives/builds, sibling edits, immutable
+pin/evidence changes or admission occurred. Next actionable local work is D02/D03
+upstream-release and patch dossiers for foot/labwc/Firefox and their selected closure,
+plus D04's concrete feature-contract handoff; D01 needs graphics/userland decisions.

@@ -320,6 +320,25 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-21",
+      "surface": "Upstream-first desktop source/patch/feature policy and 70 OR-08 preparation stories",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        ".planning/ROADMAP.md",
+        "docs/contracts/DESKTOP-SOURCE-OPTIONS.md"
+      ],
+      "evidence": [
+        "docs/evidence/desktop-roadmap/PLAN.md",
+        "docs/evidence/desktop-roadmap/RESULTS.md",
+        "docs/evidence/desktop-roadmap/owner-inputs.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

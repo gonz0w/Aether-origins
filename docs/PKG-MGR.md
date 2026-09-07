@@ -28,3 +28,10 @@ freeze input hashes, define positive/semantic rejection oracles and preserve old
 formats. Run origins checks plus affected pkg-mgr fixtures in its owning work.
 Unknown required features fail explicitly. Repository manifests must not duplicate
 the installed-state database or claim authenticity from descriptive hash metadata.
+
+
+The desktop [source/options proposal](contracts/DESKTOP-SOURCE-OPTIONS.md) and
+[OR-08 stories](../.planning/ROADMAP.md) separate existing recipe/state foundations
+from owner-planned generalized feature resolution. The current origins resolved
+option pairs are not a USE-style option definition or solver, and current pkg-mgr
+advisory evidence must not be described as complete feature-variant binding.

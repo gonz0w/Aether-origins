@@ -49,3 +49,16 @@ owner/source gates. This is research under OR-08, not admission into the current
 base queue or a new prerequisite for existing R1 milestones. See
 [the scope and matrix](../docs/research/DESKTOP-POC.md). No builds, installs or service
 activation are authorized by the research records.
+
+
+## Upstream-first package preparation — 2026-09-07
+
+The maintainer requested comprehensive roadmap stories for the accepted desktop
+candidate pool, creator-published vanilla sources, minimal reviewed patches and
+Portage/Ports-inspired user choices for optional functionality and dependencies.
+See [OR-08 child stories](ROADMAP.md) and the
+[source/options proposal](../docs/contracts/DESKTOP-SOURCE-OPTIONS.md).
+Reuse pkg-mgr's existing build/state/preflight foundations; general feature resolution
+and evidence extensions require its owner's review. Source research may proceed now;
+all candidate builds remain NVIDIA-gated. No sibling changes, release-pin changes,
+new base admission or automatic installation/removal are included.
