@@ -28,6 +28,8 @@ def main():
     subprocess.run(['shellcheck', 'tests/check.sh', 'tools/source-store.sh'], check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_source_store.py'],
                    check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, 'tests/check_coverage.py'],
+                   check=True, timeout=60, cwd=ROOT)
     for stem in ('standards', 'experience', 'distribution'):
         subprocess.run([sys.executable, str(ROOT / 'docs' / ('check-' + stem + '.py'))],
                        check=True, timeout=60, cwd=ROOT)

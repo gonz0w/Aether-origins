@@ -1,0 +1,195 @@
+{
+  "date": "2026-09-07T02:37:47.388168+00:00",
+  "rows": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+      "sha256": "661c298b4821edebead0c91edd2b00374d67ad7c5a1f7a91d4442633b79d6a72",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pycparser; implementation_name != \"PyPy\""
+      ],
+      "installed_files_checked": 30,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/cffi/2.1.1/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.324308+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/cffi/2.1.1/cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.335383+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.1",
+      "wheel": "cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+      "sha256": "b8f852c65863251b9e3a1b8c150ce21e59b522dbb6a7d4bc80e680d38388e986",
+      "requires_python": ">=3.9, !=3.9.0, !=3.9.1",
+      "requires_dist": [
+        "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "bcrypt>=3.1.5 ; extra == 'ssh'"
+      ],
+      "installed_files_checked": 119,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/cryptography/50.0.1/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.365012+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/cryptography/50.0.1/cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.365593+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "wheel": "pycparser-3.0-py3-none-any.whl",
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "installed_files_checked": 12,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/pycparser/3.0/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.368119+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/pycparser/3.0/pycparser-3.0-py3-none-any.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.368544+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "name": "securesystemslib",
+      "version": "1.5.1",
+      "wheel": "securesystemslib-1.5.1-py3-none-any.whl",
+      "sha256": "ada8bdf817da29ece4ba91654f6a162ce7cfbadbc3ae3f840f7313f9d22675de",
+      "requires_python": "~=3.10",
+      "requires_dist": [
+        "boto3; extra == 'awskms'",
+        "botocore; extra == 'awskms'",
+        "cryptography>=40.0.0; extra == 'awskms'",
+        "azure-identity; extra == 'azurekms'",
+        "azure-keyvault-keys; extra == 'azurekms'",
+        "cryptography>=40.0.0; extra == 'azurekms'",
+        "cryptography>=48.0.0; extra == 'crypto'",
+        "cryptography>=48.0.0; extra == 'gcpkms'",
+        "google-cloud-kms>=3.11.0; extra == 'gcpkms'",
+        "cryptography>=40.0.0; extra == 'hsm'",
+        "python-pkcs11; extra == 'hsm'",
+        "pyspx>=0.5.0; extra == 'pyspx'",
+        "sigstore<5,>=4; extra == 'sigstore'",
+        "cryptography>=48.0.0; extra == 'tkey'",
+        "keylet>=0.6.0; extra == 'tkey'",
+        "cryptography>=40.0.0; extra == 'vault'",
+        "hvac; extra == 'vault'"
+      ],
+      "installed_files_checked": 49,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/securesystemslib/1.5.1/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.377941+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/securesystemslib/1.5.1/securesystemslib-1.5.1-py3-none-any.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.378478+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "name": "tuf",
+      "version": "7.0.0",
+      "wheel": "tuf-7.0.0-py3-none-any.whl",
+      "sha256": "572bdbdc9ff4a82278a0d4773e6100863b9b33023f27575e84ca65b486dd0d79",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "securesystemslib~=1.0",
+        "urllib3<3,>=1.21.1"
+      ],
+      "installed_files_checked": 25,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/tuf/7.0.0/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.381660+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/tuf/7.0.0/tuf-7.0.0-py3-none-any.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.382069+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "2.7.0",
+      "wheel": "urllib3-2.7.0-py3-none-any.whl",
+      "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+        "brotlicffi>=1.2.0.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+        "h2<5,>=4; extra == 'h2'",
+        "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+        "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+      ],
+      "installed_files_checked": 41,
+      "installed_drift": [],
+      "remote": [
+        {
+          "url": "https://pypi.org/pypi/urllib3/2.7.0/json",
+          "kind": "release",
+          "queried_at": "2026-09-07T02:37:47.387486+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        },
+        {
+          "url": "https://pypi.org/integrity/urllib3/2.7.0/urllib3-2.7.0-py3-none-any.whl/provenance",
+          "kind": "provenance",
+          "queried_at": "2026-09-07T02:37:47.387899+00:00",
+          "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+          "http_status": null
+        }
+      ]
+    }
+  ],
+  "scope": "Artifact/installed-file identity and public channel observations only; no publisher authentication or complete advisory/build closure"
+}

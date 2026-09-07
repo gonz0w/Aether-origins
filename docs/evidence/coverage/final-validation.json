@@ -1,0 +1,34 @@
+{
+  "date": "2026-09-07T02:40:47.920833+00:00",
+  "starting_head": "c4443e3c6dfb917c716bd010b8e8a10ef9b2eacc",
+  "status": "pass",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "final-project.txt",
+      "sha256": "18bd841c312b00ccb3d91cd0fae0f0f942c017182a691903358e84e81b6893c9"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "final-diff.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "protected_files_unchanged": 511,
+  "input_manifest_sha256": "f6a6cddfce179a9cc137edeaaac22c1d8cc734df0abc209d9e019232c36404f1",
+  "behavior_run": "attempt-02/validation.json",
+  "dependency_commands": [
+    "python3 docs/evidence/coverage/audit-dependencies.py (sandbox DNS unavailable; dependencies-01)",
+    "python3 docs/evidence/coverage/audit-dependencies.py (approved public network read; dependencies-02)"
+  ],
+  "remaining": "Owner integration, unpublished standards adoption, missing runners/verifier, source/build closure and independent review remain unaccepted"
+}

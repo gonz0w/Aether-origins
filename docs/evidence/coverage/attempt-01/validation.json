@@ -1,0 +1,297 @@
+{
+  "status": "pass",
+  "starting_head": "c4443e3c6dfb917c716bd010b8e8a10ef9b2eacc",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": [
+    {
+      "name": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "path": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    {
+      "name": "/opt/homebrew/bin/python3.13",
+      "path": "/opt/homebrew/bin/python3.13",
+      "sha256": "1988a0dd685f91bbaf20b5267046e13cb78859dbb3b5f030e89b448c1fbfe8d4"
+    },
+    {
+      "name": "/bin/sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a"
+    },
+    {
+      "name": "/bin/dash",
+      "path": "/bin/dash",
+      "sha256": "60255e998fac5539ada0a80b18cbdb67f0018c4d8c3d675cb87e5579bb0fec60"
+    },
+    {
+      "name": "/bin/bash",
+      "path": "/bin/bash",
+      "sha256": "4591272ca62ef60223eb8c7dbfd6d7bc96176b34bb382f4dac1a481e4dc5c7aa"
+    },
+    {
+      "name": "/usr/bin/python3",
+      "path": "/usr/bin/python3",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  ],
+  "checks": [
+    {
+      "name": "project",
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "started": "2026-09-07T02:37:09.500362+00:00",
+      "seconds": 2.144636958022602,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "98b02924d8995bef0dfc6b04138e85f0250a03e0e91878127edec627f2d4f6e5",
+      "stderr_sha256": "f9dced973ba2bae475cdb2b59e076377e514b33503c1ced4b5b018fc3252998d"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "tests/check_coverage.py"
+      ],
+      "started": "2026-09-07T02:37:11.645165+00:00",
+      "seconds": 0.026963792042806745,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "1db24517d6c1ba8aeaf4b386d9454de7c4fff236a2fcf651cddfae020cdc7a13",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extended",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "tests/test_source_store_extended.py"
+      ],
+      "started": "2026-09-07T02:37:11.672194+00:00",
+      "seconds": 3.322507416945882,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "709b386bfc762b3111103d1f4aaaecf14f87be5516c313e30bce08fb8c4042d5"
+    },
+    {
+      "name": "tuf",
+      "command": [
+        "work/tuf-venv/bin/python",
+        "tests/test_tuf_fixture.py"
+      ],
+      "started": "2026-09-07T02:37:14.994783+00:00",
+      "seconds": 1.6144890839932486,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3ec7e3efe3910cfe4eb9372ddd5dae021bbacafa8242966258add2aaa2af1c99"
+    },
+    {
+      "name": "tuf-missing",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-S",
+        "tests/test_tuf_fixture.py"
+      ],
+      "started": "2026-09-07T02:37:16.609336+00:00",
+      "seconds": 0.0621346669504419,
+      "status": "pass",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "38807891b00cce4351a3bc205a4afa28491f8be083bb25fe643fe3d4b9e1c7ce"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "work/tuf-venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started": "2026-09-07T02:37:16.671513+00:00",
+      "seconds": 0.15029245894402266,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "stderr_sha256": "7cfba816ec9138bc1ff0fce230b922bf7ee51fc41540d9dd3f9e0c76edad4d6a"
+    },
+    {
+      "name": "inventory-controls",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-c",
+        "import copy,json,sys\nsys.path.insert(0,'tests')\nfrom check_coverage import validate\nr=json.load(open('docs/test-coverage.json'))\nvalidate(r)\nfor mode in ('missing','duplicate','path'):\n x=copy.deepcopy(r)\n if mode=='missing': x['requirements'][0]['tests'].pop()\n if mode=='duplicate': x['requirements'][1]['tests'].append(x['requirements'][0]['tests'][0])\n if mode=='path': x['requirements'][0]['contract']='missing-file'\n try: validate(x)\n except ValueError: print(mode,'rejected')\n else: raise SystemExit('negative control accepted')\n"
+      ],
+      "started": "2026-09-07T02:37:16.821854+00:00",
+      "seconds": 0.040510791004635394,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "9c1f08211c78b445927ea6757433faf406d7d9b78e45b50a39057cb01eea3dad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python3.14-sh-version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "--version"
+      ],
+      "started": "2026-09-07T02:37:16.894505+00:00",
+      "seconds": 0.009664874989539385,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "0366d77cc1f1ac88ea458231ba4f639323d5caf34de0d50b7618277fd4395f1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python3.14-sh",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-07T02:37:16.904212+00:00",
+      "seconds": 1.8666290839901194,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fd087809fe408991ceab050281d6b427edb01405d542a56d4918ab6b6377c9f0"
+    },
+    {
+      "name": "python3.13-sh-version",
+      "command": [
+        "/opt/homebrew/bin/python3.13",
+        "--version"
+      ],
+      "started": "2026-09-07T02:37:18.771396+00:00",
+      "seconds": 0.00938137504272163,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "322f765b04793d55160c8788550761630087e4847a77ed7a1090d79791f73c3b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python3.13-sh",
+      "command": [
+        "/opt/homebrew/bin/python3.13",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-07T02:37:18.780824+00:00",
+      "seconds": 3.716849624994211,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "bca43baa22bd492036912700dcadb7e8c2853e173ceadca2213de984ee9808c5"
+    },
+    {
+      "name": "python3.14-dash-version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "--version"
+      ],
+      "started": "2026-09-07T02:37:22.498669+00:00",
+      "seconds": 0.01052400004118681,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "0366d77cc1f1ac88ea458231ba4f639323d5caf34de0d50b7618277fd4395f1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python3.14-dash",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-07T02:37:22.509249+00:00",
+      "seconds": 1.8150945829693228,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9f7db11c0f49e23cddab1a76f315638ea3c8c119c5d32a63601167e9d5cd4d5c"
+    },
+    {
+      "name": "python3.14-bash-version",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "--version"
+      ],
+      "started": "2026-09-07T02:37:24.324943+00:00",
+      "seconds": 0.009984959033317864,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "0366d77cc1f1ac88ea458231ba4f639323d5caf34de0d50b7618277fd4395f1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python3.14-bash",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-07T02:37:24.334982+00:00",
+      "seconds": 1.813455041963607,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e9a5f1f4ebec2ed602b0329086a19f53cb40230e21fabe3d6385096e7eca5f50"
+    },
+    {
+      "name": "syntax",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-c",
+        "import ast,pathlib; [ast.parse(p.read_text()) for folder in ('tests','tools') for p in pathlib.Path(folder).glob('*.py')]; print('Python sources parsed')"
+      ],
+      "started": "2026-09-07T02:37:26.148777+00:00",
+      "seconds": 0.027356375008821487,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "3ef21e84b6e8bc43fe3252f363e1d9f58d8e4dc5fcd7c9f877ada12dbfbf616b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started": "2026-09-07T02:37:26.176187+00:00",
+      "seconds": 0.012346584000624716,
+      "status": "pass",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_sha256": "346cb3133147c92f77a5b0fac96f4b225bd9f2d5ff067836d31ff193f57bacfc",
+  "not_run": [
+    "Python 3.10\u20133.12 unavailable",
+    "Linux/native targets unavailable",
+    "No release performance/soak acceptance",
+    "Independent owner/reader review pending"
+  ]
+}

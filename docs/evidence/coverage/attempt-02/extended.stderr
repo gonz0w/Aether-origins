@@ -1,0 +1,8 @@
+test_malformed_identity_corpus (__main__.ExtendedStoreTests.test_malformed_identity_corpus) ... ok
+test_repeated_cooperating_writers (__main__.ExtendedStoreTests.test_repeated_cooperating_writers) ... ok
+test_seeded_payload_roundtrips (__main__.ExtendedStoreTests.test_seeded_payload_roundtrips) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.471s
+
+OK

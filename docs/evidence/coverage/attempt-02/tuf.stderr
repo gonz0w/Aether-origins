@@ -1,0 +1,43 @@
+test_authorized_root_rotation (__main__.SignatureTests.test_authorized_root_rotation) ... ok
+test_changed_download_rejects_store_admission (__main__.SignatureTests.test_changed_download_rejects_store_admission) ... ok
+test_delegated_authorized_target (__main__.SignatureTests.test_delegated_authorized_target) ... ok
+test_delegated_outside_and_case_changed_paths (__main__.SignatureTests.test_delegated_outside_and_case_changed_paths) ... ok
+test_delegation_limit_returns_no_target_observation (__main__.SignatureTests.test_delegation_limit_returns_no_target_observation) ... ok
+test_expired_timestamp (__main__.SignatureTests.test_expired_timestamp) ... ok
+test_invalid_history_fallback_loses_floor_observation (__main__.SignatureTests.test_invalid_history_fallback_loses_floor_observation) ... ok
+test_kill_after_timestamp_publish (__main__.SignatureTests.test_kill_after_timestamp_publish) ... ok
+test_kill_before_timestamp_publish (__main__.SignatureTests.test_kill_before_timestamp_publish) ... ok
+test_metadata_length_limit (__main__.SignatureTests.test_metadata_length_limit) ... ok
+test_mixed_snapshot_version (__main__.SignatureTests.test_mixed_snapshot_version) ... ok
+test_new_client_preserves_rollback_floor (__main__.SignatureTests.test_new_client_preserves_rollback_floor) ... ok
+test_profile_absence_is_distinct (__main__.SignatureTests.test_profile_absence_is_distinct) ... ok
+test_profile_delegated_repository_rejects (__main__.SignatureTests.test_profile_delegated_repository_rejects) ... ok
+test_profile_empty_delegations_rejects (__main__.SignatureTests.test_profile_empty_delegations_rejects) ... ok
+test_profile_exact_budget_rejects_and_retains_floor (__main__.SignatureTests.test_profile_exact_budget_rejects_and_retains_floor) ... ok
+test_profile_exact_size_limit_reaches_payload_verification (__main__.SignatureTests.test_profile_exact_size_limit_reaches_payload_verification) ... ok
+test_profile_invalid_budget_has_no_effect (__main__.SignatureTests.test_profile_invalid_budget_has_no_effect) ... ok
+test_profile_over_budget_rejects (__main__.SignatureTests.test_profile_over_budget_rejects) ... ok
+test_profile_oversized_signed_target_not_fetched (__main__.SignatureTests.test_profile_oversized_signed_target_not_fetched) ... ok
+test_profile_requires_store_compatible_sha256 (__main__.SignatureTests.test_profile_requires_store_compatible_sha256) ... ok
+test_profile_top_level_and_below_budget (__main__.SignatureTests.test_profile_top_level_and_below_budget) ... ok
+test_rotation_limit_partial_success_observation (__main__.SignatureTests.test_rotation_limit_partial_success_observation) ... ok
+test_same_size_target_tampering (__main__.SignatureTests.test_same_size_target_tampering) ... ok
+test_separate_process_restart_rejects_rollback (__main__.SignatureTests.test_separate_process_restart_rejects_rollback) ... ok
+test_signed_target_roundtrip_into_origins_store (__main__.SignatureTests.test_signed_target_roundtrip_into_origins_store) ... ok
+test_stale_backup_restoration_loses_floor_observation (__main__.SignatureTests.test_stale_backup_restoration_loses_floor_observation) ... ok
+test_threshold_shortfall (__main__.SignatureTests.test_threshold_shortfall) ... ok
+test_time_clock_outside_window_before_fetch (__main__.SignatureTests.test_time_clock_outside_window_before_fetch) ... ok
+test_time_escapes_after_download_retains_cache (__main__.SignatureTests.test_time_escapes_after_download_retains_cache) ... ok
+test_time_escapes_after_refresh (__main__.SignatureTests.test_time_escapes_after_refresh) ... ok
+test_time_floor_regression (__main__.SignatureTests.test_time_floor_regression) ... ok
+test_time_interval_reaches_metadata_expiry (__main__.SignatureTests.test_time_interval_reaches_metadata_expiry) ... ok
+test_time_invalid_inputs_have_no_effect (__main__.SignatureTests.test_time_invalid_inputs_have_no_effect) ... ok
+test_time_missing_inputs_have_no_effect (__main__.SignatureTests.test_time_missing_inputs_have_no_effect) ... ok
+test_unauthorized_root_rotation (__main__.SignatureTests.test_unauthorized_root_rotation) ... ok
+test_valid_real_ed25519 (__main__.SignatureTests.test_valid_real_ed25519) ... ok
+test_valid_unauthorized_signer (__main__.SignatureTests.test_valid_unauthorized_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 1.469s
+
+OK

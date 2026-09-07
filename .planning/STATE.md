@@ -136,3 +136,14 @@ isolated positive/rejection examples and explicit limits/recovery. Manual eviden
 is under docs/evidence/source-store-manual. Host lint/render/lookup and author
 inspection remain distinct from independent reader and packaged-target acceptance
 (OR-08). Runtime, immutable pins and sibling repositories remain unchanged.
+
+2026-09-06: OR-03/05/08 local coverage follow-up maps 57 discovered tests to 30
+requirements/gaps in docs/test-coverage.json. The ordinary gate checks mapping drift.
+Three bounded extended cases add seeded byte round trips, malformed identities and
+repeated cooperating writers; four available Python/shell combinations pass the
+16-case store suite. Evidence freshness, schedules (not activated), failure triage
+and host limits are documented in docs/TESTING.md. Results and dependency follow-up
+are retained under docs/evidence/coverage; no runtime/pin/sibling change occurred.
+Remaining milestone gates: central source/consumer agreement, userland source closure,
+pkg-mgr durable time/recovery authority, actual pilot operator inputs, unavailable
+host/target qualification and independent reviewer/security-contact decisions.

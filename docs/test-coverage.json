@@ -1,0 +1,709 @@
+{
+  "schema": "origins-test-coverage-v1",
+  "scope": "Existing experimental source-store and optional synthetic TUF fixtures; not whole-release completeness",
+  "exceptions": [],
+  "requirements": [
+    {
+      "id": "STORE-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Preserve complete binary, empty and exact-16-MiB inputs; retry keeps inode, get returns exact bytes; ordinary success removes owned scratch.",
+      "forbidden": "Changed bytes, overwrite on identical retry, executable payload effects or human text in get stdout.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "byte identity/workflow",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_exact_bytes_retry_verify_get"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_empty_and_exact_limit"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Reject malformed identity, over-limit size, wrong hash/size and changing input with the specific category and no admitted object.",
+      "forbidden": "Generic failure counted as identity rejection; partial publication.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "bounds/security",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_over_limit_and_invalid_identity"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_hash_and_size_mismatch"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_input_changes_during_copy"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-03",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Corrupted stored bytes cause IDENTITY-MISMATCH on retry/get; damaged object remains unchanged.",
+      "forbidden": "Silent repair or corrupt output.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "fault/recovery",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_corruption_no_overwrite_or_output"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-04",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Reject existing roots, unsafe path syntax, wrong root mode and marker with named precondition/I/O errors.",
+      "forbidden": "Adopt existing directories or use invalid store marker.",
+      "status": "partial",
+      "gap": "UID mismatch and exact path/component length boundaries are not exercised by this test; outside-owner fixtures need a dedicated runner.",
+      "family": "contract/security",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_paths_and_root_reuse"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-05",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Reject symlinks at tested boundaries, nonregular input/object and multiply-linked input; preserve input and avoid scratch outside root.",
+      "forbidden": "Follow a link or block on a FIFO.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "security",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_symlink_root_ancestor_input_and_object"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_fifo_directory_and_input_hardlink"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_object_directory_and_scratch_symlink"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-06",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Missing object is IO-ERROR; help/version succeed, wrong arity is USAGE/64, missing Python is TOOL-UNAVAILABLE/2.",
+      "forbidden": "Infrastructure failure accepted as semantic attack proof.",
+      "status": "partial",
+      "gap": "Ctrl-C, downstream broken pipe and all usage permutations are not separately covered.",
+      "family": "usability/harness",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_missing_object"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_help_version_usage_and_missing_python"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-07",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Cooperating writers preserve exact bytes; actual kill before link leaves no object, after link leaves complete object recoverable by retry.",
+      "forbidden": "Partial final object or overwrite of admitted bytes.",
+      "status": "partial",
+      "gap": "Two publication points only; no fsync, physical power-loss, hostile same-UID or selected storage backend witness.",
+      "family": "concurrency/recovery",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_concurrent_puts"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_actual_interruption_before_and_after_link"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "STORE-08",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Short writes complete; injected ENOSPC before admission returns I/O failure and preserves prior objects.",
+      "forbidden": "Prior-object loss or new publication on failed copy/link.",
+      "status": "partial",
+      "gap": "Injected host I/O does not establish actual disk exhaustion, every cleanup failure or restore qualification.",
+      "family": "fault/recovery",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/LOCAL-STORE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_short_writes_and_full_storage"
+        },
+        {
+          "path": "tests/test_source_store.py",
+          "id": "StoreTests.test_publish_failure_preserves_prior_objects"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Valid synthetic signatures return exact bytes; bad hashes, unauthorized/insufficient signatures, expired timestamp and mixed versions raise specific library exceptions.",
+      "forbidden": "Wrong signature/identity exposed as a fresh target.",
+      "status": "partial",
+      "gap": "Threshold/mixed-version tests name exceptions but do not independently assert every cache/output side effect; time is synthetic and not trusted.",
+      "family": "security",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_valid_real_ed25519"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_same_size_target_tampering"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_valid_unauthorized_signer"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_threshold_shortfall"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_expired_timestamp"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_mixed_snapshot_version"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "After v2, a new client and a separate process reject v1 while retaining accepted timestamp and target bytes.",
+      "forbidden": "Older mirror regains eligibility with intact accepted history.",
+      "status": "partial",
+      "gap": "Intact private cache only; durable anti-rollback authority is pkg-mgr-owned.",
+      "family": "recovery",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_new_client_preserves_rollback_floor"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_separate_process_restart_rejects_rollback"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-03",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Old-and-new authorized root rotation succeeds; unauthorized replacement raises signature authorization error.",
+      "forbidden": "Unapproved root replacement succeeds.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "security",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_authorized_root_rotation"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_unauthorized_root_rotation"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-04",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "General library finds signed delegated targets only within the tested case-sensitive path scope.",
+      "forbidden": "Outside-scope target admitted.",
+      "status": "covered-host",
+      "gap": "General library observation; restricted origins probe forbids delegation.",
+      "family": "security",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_delegated_authorized_target"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_delegated_outside_and_case_changed_paths"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-05",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Characterize None on exhausted delegation and target success at a partial root rotation, with adequate-budget positive controls.",
+      "forbidden": "Interpreting these observed outcomes as named origins exhaustion enforcement.",
+      "status": "characterization-gap",
+      "gap": "General upstream API semantics do not satisfy proposed strict exhaustion; owner policy decision remains.",
+      "family": "characterization",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_delegation_limit_returns_no_target_observation"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_rotation_limit_partial_success_observation"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-06",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Restricted probe accepts below-budget roots, rejects reached budgets including exact end/cached roots, retains root advances, rejects invalid budgets before effects.",
+      "forbidden": "Reached budget mistaken for complete traversal or rollback of accepted cache on denial.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "contract/security",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_top_level_and_below_budget"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_exact_budget_rejects_and_retains_floor"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_over_budget_rejects"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_invalid_budget_has_no_effect"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-07",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Restricted probe names unsupported delegations even if empty, and distinguishes absent target with no downloaded target.",
+      "forbidden": "Delegation accepted under the top-level-only profile.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "contract",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_delegated_repository_rejects"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_empty_delegations_rejects"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_absence_is_distinct"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-08",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "SIGKILL before/after timestamp replace leaves exact old/new floor respectively, no target, and allows correct restart/retry.",
+      "forbidden": "Torn timestamp or rolled-back published floor in these two scenarios.",
+      "status": "partial",
+      "gap": "Not power-loss, every metadata write boundary, concurrent client or authenticated restore.",
+      "family": "fault/recovery",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_kill_before_timestamp_publish"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_kill_after_timestamp_publish"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-09",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Characterize acceptance of v1 after restoring stale or invalid history following v2 acceptance.",
+      "forbidden": "Calling a passing lost-history observation successful rollback protection.",
+      "status": "characterization-gap",
+      "gap": "Actual recovery enforcement is absent; pkg-mgr must agree and witness durable version/time authority.",
+      "family": "characterization",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_stale_backup_restoration_loses_floor_observation"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_invalid_history_fallback_loses_floor_observation"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-10",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Missing, malformed, regressed and inconsistent UTC inputs reject with named profile errors before the tested fetch/cache effects.",
+      "forbidden": "Fresh result under absent or inconsistent time assumptions.",
+      "status": "partial",
+      "gap": "Invalid/regressed-time cases check cache but do not independently trace every fetch; no clock provenance.",
+      "family": "contract/security",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_missing_inputs_have_no_effect"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_invalid_inputs_have_no_effect"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_floor_regression"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_clock_outside_window_before_fetch"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-11",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Expiry at interval upper bound or leaving window after refresh/download rejects; verified cache/download may remain without successful return.",
+      "forbidden": "Late denial discards verified floor or exposes success.",
+      "status": "covered-host",
+      "gap": "Synthetic clock input policy only; no durable time authority.",
+      "family": "contract/recovery",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_interval_reaches_metadata_expiry"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_escapes_after_refresh"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_time_escapes_after_download_retains_cache"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-12",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Signed synthetic bytes round-trip through actual init/put/verify/get; changed downloaded bytes fail admission without publication.",
+      "forbidden": "Synthetic success treated as userland base selection or pkg-mgr acceptance.",
+      "status": "partial",
+      "gap": "No actual source closure/admission or sibling consumer witness.",
+      "family": "integration",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_signed_target_roundtrip_into_origins_store"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_changed_download_rejects_store_admission"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-13",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Oversized signed length or absent SHA256 rejects before target fetch; exact cap reaches payload verification; metadata cap raises length exception.",
+      "forbidden": "Unbounded target transfer or full-size positive TUF claim from deliberately short content.",
+      "status": "partial",
+      "gap": "Exact cap is a payload-rejection boundary control, not full-size TUF success.",
+      "family": "bounds",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_oversized_signed_target_not_fetched"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_exact_size_limit_reaches_payload_verification"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_requires_store_compatible_sha256"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_metadata_length_limit"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "EXT-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Seed 20260906 produces 32 bounded complete payload round trips with exact bytes, retry inode and successful scratch reclamation.",
+      "forbidden": "Byte corruption, overwrite or successful scratch leak.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "property/workflow",
+      "layer": "host process",
+      "stage": "extended",
+      "contract": "docs/evidence/coverage/PLAN.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store_extended.py",
+          "id": "ExtendedStoreTests.test_seeded_payload_roundtrips"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "EXT-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "17 fixed malformed/over-budget identity cases reject by exact category and preserve the previously admitted object.",
+      "forbidden": "Mutation or output on malformed identity.",
+      "status": "covered-host",
+      "gap": "Host fixture only; no native or independent acceptance.",
+      "family": "fixed corpus/security",
+      "layer": "host process",
+      "stage": "extended",
+      "contract": "docs/evidence/coverage/PLAN.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store_extended.py",
+          "id": "ExtendedStoreTests.test_malformed_identity_corpus"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "EXT-03",
+      "owner": "Aether-origins",
+      "milestone": "OR-03",
+      "requirement": "Twelve rounds of four cooperating writers admit twelve exact objects and reclaim successful scratch.",
+      "forbidden": "Partial final bytes or leaked successful attempts.",
+      "status": "covered-host",
+      "gap": "Finite host workload; not sustained soak, arbitrary schedule exploration or latency acceptance.",
+      "family": "bounded stress/concurrency",
+      "layer": "host process",
+      "stage": "extended",
+      "contract": "docs/evidence/coverage/PLAN.md",
+      "tests": [
+        {
+          "path": "tests/test_source_store_extended.py",
+          "id": "ExtendedStoreTests.test_repeated_cooperating_writers"
+        }
+      ],
+      "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "GAP-01",
+      "requirement": "Source schema, closure and base admission",
+      "owner": "Aether-standards/pkg-mgr/userland",
+      "status": "blocked",
+      "gap": "Shared ownership/consumer formats and owner-selected authentic base closure unavailable.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "GAP-02",
+      "requirement": "Trusted-time provenance and durable recovery",
+      "owner": "pkg-mgr",
+      "status": "blocked",
+      "gap": "No agreed durable authority or matching consumer witness.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "GAP-03",
+      "requirement": "Backend power-loss, restore and serving isolation",
+      "owner": "Aether-origins operator",
+      "status": "blocked",
+      "gap": "Actual guest/storage/exposure/credentials and custody inputs unavailable.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "GAP-04",
+      "requirement": "Independent reader/technical acceptance and security reporting",
+      "owner": "Aether-origins maintainer",
+      "status": "blocked",
+      "gap": "Actual reviewer and monitored reporting contact required.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "GAP-05",
+      "requirement": "Python 3.10\u20133.12, Linux and native target compatibility",
+      "owner": "Aether-origins maintainer",
+      "status": "blocked",
+      "gap": "Required interpreters/target runner not provisioned; no inferred compatibility.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "GAP-06",
+      "requirement": "Source-rebuilt crypto closure and independent publisher authentication",
+      "owner": "Aether-origins/pkg-mgr",
+      "status": "blocked",
+      "gap": "Wheel hashes/RECORD cannot establish publisher authority or source build closure.",
+      "tests": [],
+      "milestone": "OR-02/04/05/06/08",
+      "layer": "not-run",
+      "stage": "release",
+      "family": "owner integration",
+      "contract": "docs/STANDARDS-RC1-REVIEW.md",
+      "evidence": "docs/evidence/coverage/RESULTS.md",
+      "forbidden": "Promote missing evidence into acceptance."
+    }
+  ]
+}

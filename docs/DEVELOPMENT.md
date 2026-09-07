@@ -65,3 +65,12 @@ from this renderer-dependent check; run both when the manual changes.
 Host section lookup uses the checkout's man1 layout. No target package or install
 prefix is changed. Packaged Aether lookup, cross-references and independent reader
 review remain release work. See [manual evidence](evidence/source-store-manual/RESULTS.md).
+
+## Coverage and extended validation
+
+[Host testing policy](TESTING.md) defines case mapping, stages, evidence freshness,
+triage and bounded workloads. Run `python3 tests/check_coverage.py` with ordinary
+checks; after store/concurrency changes also run
+`python3 tests/test_source_store_extended.py` under a 120-second operator deadline.
+The [coverage evidence runner](evidence/coverage/run-validation.py) retains attempts
+and supplies that watchdog. No daily service or dependency installation is implied.

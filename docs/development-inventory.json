@@ -283,6 +283,24 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-19",
+      "surface": "Host requirement coverage, evidence lifecycle and bounded extended testing",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/TESTING.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "docs/evidence/coverage/PLAN.md",
+        "docs/evidence/coverage/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

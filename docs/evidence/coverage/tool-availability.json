@@ -1,0 +1,11 @@
+{
+  "scope": "current PATH; not a filesystem-wide absence proof",
+  "command": "shutil.which for each listed name",
+  "tools": {
+    "python3.10": null,
+    "python3.11": null,
+    "python3.12": null,
+    "pypi-attestations": null,
+    "sigstore": null
+  }
+}
