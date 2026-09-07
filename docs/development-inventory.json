@@ -263,6 +263,24 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-18",
+      "surface": "Coordinated standards rc1 and ADP-07 applicability review",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/STANDARDS-RC1-REVIEW.md",
+        "docs/STANDARDS.md"
+      ],
+      "evidence": [
+        "docs/evidence/standards-rc1-review/clauses.json",
+        "docs/evidence/standards-rc1-review/validation.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

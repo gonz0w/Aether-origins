@@ -122,3 +122,11 @@ publication. Signed target size >16 MiB or missing canonical SHA-256 rejects bef
 payload fetch. See signatures-07.txt/public-fixtures-store and OR-05 RESULTS.
 This is local byte-path evidence; actual base/closure admission, owner-integrated
 consumer policy and durable recovery remain pending. No pkg-mgr code was invoked.
+
+2026-09-06: ADP-07 owner-side rc1 review is recorded in docs/STANDARDS-RC1-REVIEW.md
+and its 177 clause/case dispositions. Current release pins/vendor bytes remain
+unchanged; the candidate is unpublished and not adopted as a release. No sibling
+implementation or post-R1 feature was changed. Independent review, manuals, complete
+provenance, source-profile coordination, durable trust recovery and deployment
+qualification remain routed to existing OR-02/04/05/06/08. Review validation and exact
+inputs are retained under docs/evidence/standards-rc1-review.

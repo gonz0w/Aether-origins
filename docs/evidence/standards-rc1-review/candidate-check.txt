@@ -1,0 +1,50 @@
+PASS: 324 candidate sources verified before execution
+PASS: 481 candidate local links; 230 external/fragment references are navigation only
+PASS: 93 maintainer-approved draft files match the approval receipt
+PASS: 3 pinned release inventories checked before executing their code
+Hearth dark: all text roles >= 4.5:1; minimum 5.90:1
+Hearth light: all text roles >= 4.5:1; minimum 4.73:1
+14 release files verified; implementation conformance is separate
+25 foundation release files, source snapshots and local links verified; implementation conformance is separate
+30 offline descriptor/graph/trust/measurement cases pass; no native runtime or cryptographic enforcement claim
+PASS: inherited palette, 18 contrast pairs, ASCII panel bounds/fields
+Reference artifacts only; no runtime, owner-review or release claim
+valid: PASS
+changed-file: PASS
+missing-file: PASS
+extra-file: PASS
+bad-pin: PASS
+duplicate-lock-field: PASS
+unsafe-version: PASS
+symlink: PASS
+changed-checker: PASS
+Valid offline adoption and eight rejection cases pass; no runtime conformance claim
+22 synthetic observation cases and 18 record/template checks pass; no runtime or reviewer verification
+PASS: 26 pilot command cases (outputs, errors and bounds)
+PASS: inventory template, 2 synthetic release shapes, 12 rejected records; no authentic review asserted
+PASS: 2 pilot manuals linted and rendered as HTML and 60/80-column text; visual review separate
+PASS: diagram preview source/artifact hashes and SVG title/description
+NOT RUN: mmdc rendering; tool not installed (no download attempted)
+PASS: documentation draft checks; human review, release acceptance and consumer adoption remain pending
+PASS: 70 synthetic testing/release policy checks; 10 gates and 20 illustrative cases
+PASS: pending plan template; no runtime execution, reviewer authentication or publication approval
+PASS: Python 9 range and 21 invalid-field cases
+PASS: C 9 cases and compiled arithmetic mutation rejected; Apple clang version 21.0.0 (clang-2100.3.20.102)
+PASS: C formatter configuration; Apple clang-format version 21.0.0 (clang-2100.3.20.102)
+PASS: Rust test with 9 vectors; rustc 1.98.0 (88d9e12ae 2026-08-18)
+PASS: Rust formatter configuration; rustfmt 1.9.0-stable (88d9e12ae1 2026-08-18)
+PASS: selected Rust Clippy checks with no dependencies; clippy 0.1.98 (88d9e12ae1 2026-08-18)
+PASS: Zig format and 9 vectors in Debug/ReleaseSafe; 0.16.0
+PASS: sh syntax, 8 literal arguments and empty argv
+PASS: ShellCheck profile and unquoted-argument control
+PASS: host make explicit shell syntax phase
+PASS: available coding draft host examples/checks; no native safety, full-rule conformance or adoption claim
+9 release/link checker regression cases pass
+PASS: setup, actual commit hooks, staged isolation, key/size/path rejection
+PASS: 99 dated adoption cells and captured source hashes; no current sibling or runtime verification
+PASS: 93 approved assembly source files; no new release publication
+PASS: adoption coverage, claim, evidence, state and hash rejection cases
+PASS: candidate round-trip and traversal/inventory/digest rejection
+PASS: 414 local Markdown file destinations; 227 external/sibling/fragment-only links skipped
+PASS: offline standards checks; no sibling access, runtime conformance, owner sign-off or release authorization
+PASS: isolated candidate checks; no sibling checkout required

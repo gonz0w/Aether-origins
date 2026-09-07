@@ -1,0 +1,10 @@
+{
+  "schema": "aether-review-artifact-v1",
+  "status": "unpublished",
+  "archive": "bundle.tar.gz",
+  "archive_sha256": "aceb0dc660626f013df3574f6b75d8717e3400be4c481ca77e5f6f9b5202454c",
+  "archive_bytes": 611793,
+  "manifest_sha256": "6d6f095bf2ee0c1fa3ef405f86a7cdc4fa215b25c2463e87ee425926f6a3498f",
+  "source_file_count": 324,
+  "publication_authorized": false
+}

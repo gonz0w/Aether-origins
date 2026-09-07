@@ -1,0 +1,97 @@
+{
+  "date": "2026-09-07T02:07:12.468669+00:00",
+  "status": "pass",
+  "scope": "ADP-07 documentation review only; no adoption, native or independent acceptance",
+  "starting_head": "b1a35c37b708622fbc394b93d4428413a27151ae",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7\n"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n"
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7",
+      "version": "git version 2.54.0 (Apple Git-156)\n"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a",
+      "version": null
+    }
+  ],
+  "input_manifest": "review-inputs.json",
+  "manifest_sha256": "639b04f71d905687c239fd56797df0dc6c3d9182a6c79863380bedc5b7694d14",
+  "clauses_checked": 177,
+  "pin_vendor_files_unchanged": 163,
+  "candidate_check": {
+    "command": "python3 -B <private-copy>/tools/check-candidate.py --run",
+    "exit_code": 0,
+    "log": "candidate-check.txt",
+    "sha256": "7c7fa93290554bab48ab4fdfa5b1ab5ed3244a0a7720878f5ece02a58e5d2ef6"
+  },
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "log": "check-0.txt",
+      "sha256": "e30ce072ce6e989c4c2f37a722a9e0fc9ea2fbe06edf13ebe9337e786b4ecc4f"
+    },
+    {
+      "command": [
+        "work/tuf-venv/bin/python",
+        "tests/test_tuf_fixture.py"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "log": "check-1.txt",
+      "sha256": "47daa8b10fe4cfb78516fa1b11e71b95e0a71bc4a49eb58ca7c8a0464ed4cac2"
+    },
+    {
+      "command": [
+        "shellcheck",
+        "tests/check.sh",
+        "tools/source-store.sh",
+        ".githooks/pre-commit",
+        ".githooks/commit-msg"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "log": "check-2.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "log": "check-3.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "syntax": "All current tests/tools Python files parsed",
+  "not_run": [
+    "Origins manual/diagram render: none exist; coverage remains missing/conditional",
+    "Strict all-language candidate release qualification: not an origins adoption claim",
+    "Native/post-R1 implementation workloads: no affected implementation",
+    "Independent technical/reader and publication approval: pending"
+  ]
+}

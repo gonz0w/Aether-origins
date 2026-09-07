@@ -1,0 +1,26 @@
+{
+  "private_review_root": "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-rc1-review-4rawz_nu",
+  "candidate_sources_verified": 324,
+  "inputs": [
+    {
+      "path": "/Users/cam/DEV/Aether-standards/docs/ADOPTION.md",
+      "sha256": "758e209dedf044521ec579273804a7a659b0a627246d132f7c83541b55c581aa"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-standards/release-preparation/rc1/README.md",
+      "sha256": "6e721d90ac401786e33627b14db55c5d2b7e4a5d7e793e4651ef2c779ff43af9"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-standards/release-preparation/rc1/ARTIFACT.json",
+      "sha256": "61d072a3cb8422aa95f902c9f4afa8c1e0c0ae6ec08d2c43987704216ce0489e"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-standards/release-preparation/rc1/bundle.tar.gz",
+      "sha256": "aceb0dc660626f013df3574f6b75d8717e3400be4c481ca77e5f6f9b5202454c"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-standards/tools/check-candidate.py",
+      "sha256": "ded2237743e741dc03691f95e44847271fc47977c9dbb90c2c3b2e5f45007d3c"
+    }
+  ]
+}

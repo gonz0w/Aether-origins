@@ -1,0 +1,4396 @@
+{
+  "schema": "origins-rc1-clause-review-v1",
+  "handoff": "ADP-07",
+  "status": "review-recorded-adoption-pending",
+  "claim": "documentation-only; no release pin change",
+  "clause_identity_rule": "Profile-qualified IDs: Documentation DS and Distribution DS are distinct. PFD IDs are case rows, MR IDs review routing, not allocated APIs.",
+  "entries": [
+    {
+      "id": "documentation-v0.1.0/DG-01",
+      "clause": "DG-01",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/DIAGRAMS.md",
+      "candidate_file_sha256": "d1fbc0758169e9caa58914d65f3776080c7e4f09514d721eebe0cbb6f53320c1",
+      "applicability": "conditional-no-current-diagrams",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/STANDARDS.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-08"
+      ],
+      "gap": "No first-party diagram exists. Mermaid rendering/accessibility applies if one is introduced; no renderer exclusion for future publication is approved.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DG-02",
+      "clause": "DG-02",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/DIAGRAMS.md",
+      "candidate_file_sha256": "d1fbc0758169e9caa58914d65f3776080c7e4f09514d721eebe0cbb6f53320c1",
+      "applicability": "conditional-no-current-diagrams",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/STANDARDS.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-08"
+      ],
+      "gap": "No first-party diagram exists. Mermaid rendering/accessibility applies if one is introduced; no renderer exclusion for future publication is approved.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DG-03",
+      "clause": "DG-03",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/DIAGRAMS.md",
+      "candidate_file_sha256": "d1fbc0758169e9caa58914d65f3776080c7e4f09514d721eebe0cbb6f53320c1",
+      "applicability": "conditional-no-current-diagrams",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/STANDARDS.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-08"
+      ],
+      "gap": "No first-party diagram exists. Mermaid rendering/accessibility applies if one is introduced; no renderer exclusion for future publication is approved.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DG-04",
+      "clause": "DG-04",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/DIAGRAMS.md",
+      "candidate_file_sha256": "d1fbc0758169e9caa58914d65f3776080c7e4f09514d721eebe0cbb6f53320c1",
+      "applicability": "conditional-no-current-diagrams",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/STANDARDS.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-08"
+      ],
+      "gap": "No first-party diagram exists. Mermaid rendering/accessibility applies if one is introduced; no renderer exclusion for future publication is approved.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DM-01",
+      "clause": "DM-01",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/MANUALS.md",
+      "candidate_file_sha256": "cdf9ac940aa134984f3319d196a2178495ca556513f80e0caaa45e9dc03ec31d",
+      "applicability": "applicable-at-documentation-release",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Markdown command reference exists; canonical mdoc manuals, lint, narrow/HTML render, packaging/lookup and independent walkthrough are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DM-02",
+      "clause": "DM-02",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/MANUALS.md",
+      "candidate_file_sha256": "cdf9ac940aa134984f3319d196a2178495ca556513f80e0caaa45e9dc03ec31d",
+      "applicability": "applicable-at-documentation-release",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Markdown command reference exists; canonical mdoc manuals, lint, narrow/HTML render, packaging/lookup and independent walkthrough are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DM-03",
+      "clause": "DM-03",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/MANUALS.md",
+      "candidate_file_sha256": "cdf9ac940aa134984f3319d196a2178495ca556513f80e0caaa45e9dc03ec31d",
+      "applicability": "applicable-at-documentation-release",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Markdown command reference exists; canonical mdoc manuals, lint, narrow/HTML render, packaging/lookup and independent walkthrough are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DM-04",
+      "clause": "DM-04",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/MANUALS.md",
+      "candidate_file_sha256": "cdf9ac940aa134984f3319d196a2178495ca556513f80e0caaa45e9dc03ec31d",
+      "applicability": "applicable-at-documentation-release",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Markdown command reference exists; canonical mdoc manuals, lint, narrow/HTML render, packaging/lookup and independent walkthrough are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DS-01",
+      "clause": "DS-01",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/STRUCTURE.md",
+      "candidate_file_sha256": "961801e186d0447668eab02d495138f2d264a26b188de555e1e8baaa7b049e43",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DS-02",
+      "clause": "DS-02",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/STRUCTURE.md",
+      "candidate_file_sha256": "961801e186d0447668eab02d495138f2d264a26b188de555e1e8baaa7b049e43",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DS-03",
+      "clause": "DS-03",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/STRUCTURE.md",
+      "candidate_file_sha256": "961801e186d0447668eab02d495138f2d264a26b188de555e1e8baaa7b049e43",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DS-04",
+      "clause": "DS-04",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/STRUCTURE.md",
+      "candidate_file_sha256": "961801e186d0447668eab02d495138f2d264a26b188de555e1e8baaa7b049e43",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DS-05",
+      "clause": "DS-05",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/STRUCTURE.md",
+      "candidate_file_sha256": "961801e186d0447668eab02d495138f2d264a26b188de555e1e8baaa7b049e43",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Inventory exists with draft status and null revisions/reviewers; older append-only STATE entries require chronology interpretation. Complete per-interface release binding remains open.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DP-01",
+      "clause": "DP-01",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WORKFLOW.md",
+      "candidate_file_sha256": "8528b8e9f79cb4a5cfa8ba975e1976c4dadcefa1a1cea599701e9b930d3c0c6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Inventory exists with draft status and null revisions/reviewers; older append-only STATE entries require chronology interpretation. Complete per-interface release binding remains open.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DP-02",
+      "clause": "DP-02",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WORKFLOW.md",
+      "candidate_file_sha256": "8528b8e9f79cb4a5cfa8ba975e1976c4dadcefa1a1cea599701e9b930d3c0c6b",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Author checks and earlier maintainer reviews do not satisfy independent technical/reader review or complete publication gates. No independent reviewer is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DP-03",
+      "clause": "DP-03",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WORKFLOW.md",
+      "candidate_file_sha256": "8528b8e9f79cb4a5cfa8ba975e1976c4dadcefa1a1cea599701e9b930d3c0c6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DP-04",
+      "clause": "DP-04",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WORKFLOW.md",
+      "candidate_file_sha256": "8528b8e9f79cb4a5cfa8ba975e1976c4dadcefa1a1cea599701e9b930d3c0c6b",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Author checks and earlier maintainer reviews do not satisfy independent technical/reader review or complete publication gates. No independent reviewer is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DP-05",
+      "clause": "DP-05",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WORKFLOW.md",
+      "candidate_file_sha256": "8528b8e9f79cb4a5cfa8ba975e1976c4dadcefa1a1cea599701e9b930d3c0c6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-01",
+      "clause": "DW-01",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-02",
+      "clause": "DW-02",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-03",
+      "clause": "DW-03",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-04",
+      "clause": "DW-04",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-05",
+      "clause": "DW-05",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Draft coverage and readable references exist; revision-bound complete documentation and independent reader/technical review are missing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "documentation-v0.1.0/DW-06",
+      "clause": "DW-06",
+      "profile": "documentation-v0.1.0",
+      "candidate_path": "drafts/documentation-v0.1.0/WRITING.md",
+      "candidate_file_sha256": "1666509a077fb77635d7985979c909a1b2e1620f1079e2518915450da4517df9",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/development-inventory.json"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-01",
+        "OR-08"
+      ],
+      "gap": "Author checks and earlier maintainer reviews do not satisfy independent technical/reader review or complete publication gates. No independent reviewer is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-01",
+      "clause": "RG-01",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-02",
+      "clause": "RG-02",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-03",
+      "clause": "RG-03",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-04",
+      "clause": "RG-04",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-05",
+      "clause": "RG-05",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-06",
+      "clause": "RG-06",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-07",
+      "clause": "RG-07",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-08",
+      "clause": "RG-08",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-09",
+      "clause": "RG-09",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/RG-10",
+      "clause": "RG-10",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/AETHER-DIST.md",
+      "candidate_file_sha256": "36473de609aa38aae8f93ea26a34357361663e030e6f5268a2da5b428f08cfee",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TC-01",
+      "clause": "TC-01",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/COVERAGE.md",
+      "candidate_file_sha256": "c9526c384963525307498c94859b6d27a0395f5b5a634e605c8f48396caa4bd9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TC-02",
+      "clause": "TC-02",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/COVERAGE.md",
+      "candidate_file_sha256": "c9526c384963525307498c94859b6d27a0395f5b5a634e605c8f48396caa4bd9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TC-03",
+      "clause": "TC-03",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/COVERAGE.md",
+      "candidate_file_sha256": "c9526c384963525307498c94859b6d27a0395f5b5a634e605c8f48396caa4bd9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TC-04",
+      "clause": "TC-04",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/COVERAGE.md",
+      "candidate_file_sha256": "c9526c384963525307498c94859b6d27a0395f5b5a634e605c8f48396caa4bd9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TD-01",
+      "clause": "TD-01",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+      "candidate_file_sha256": "c42286b7ff3650998440c69db47c0cb9f3292dd6bc0fec7b995762daa50a6b6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TD-02",
+      "clause": "TD-02",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+      "candidate_file_sha256": "c42286b7ff3650998440c69db47c0cb9f3292dd6bc0fec7b995762daa50a6b6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TD-03",
+      "clause": "TD-03",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+      "candidate_file_sha256": "c42286b7ff3650998440c69db47c0cb9f3292dd6bc0fec7b995762daa50a6b6b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TD-04",
+      "clause": "TD-04",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+      "candidate_file_sha256": "c42286b7ff3650998440c69db47c0cb9f3292dd6bc0fec7b995762daa50a6b6b",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "No approved fuzz/stress/soak schedule, workload/seed corpus, evidence maximum age, triage metrics or release freshness policy. Missing work is not an exception.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TD-05",
+      "clause": "TD-05",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+      "candidate_file_sha256": "c42286b7ff3650998440c69db47c0cb9f3292dd6bc0fec7b995762daa50a6b6b",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "No approved fuzz/stress/soak schedule, workload/seed corpus, evidence maximum age, triage metrics or release freshness policy. Missing work is not an exception.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-01",
+      "clause": "TE-01",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_actual_interruption_before_and_after_link",
+        "SignatureTests.test_kill_after_timestamp_publish",
+        "SignatureTests.test_changed_download_rejects_store_admission"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-02",
+      "clause": "TE-02",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_actual_interruption_before_and_after_link",
+        "SignatureTests.test_kill_after_timestamp_publish",
+        "SignatureTests.test_changed_download_rejects_store_admission"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-03",
+      "clause": "TE-03",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_actual_interruption_before_and_after_link",
+        "SignatureTests.test_kill_after_timestamp_publish",
+        "SignatureTests.test_changed_download_rejects_store_admission"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-04",
+      "clause": "TE-04",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-05",
+      "clause": "TE-05",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "planned",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "No approved fuzz/stress/soak schedule, workload/seed corpus, evidence maximum age, triage metrics or release freshness policy. Missing work is not an exception.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "testing-v0.1.0/TE-06",
+      "clause": "TE-06",
+      "profile": "testing-v0.1.0",
+      "candidate_path": "drafts/testing-v0.1.0/EVIDENCE.md",
+      "candidate_file_sha256": "0530b5902a857362668d58928dabdbd5fa0ab2f066d5323f5dc8721d34d4a957",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tests/check.py",
+        "tests/test_source_store.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host cases cover named boundaries; complete per-requirement test-family inventory, extended workloads and release freshness policy remain incomplete.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CA-01",
+      "clause": "CA-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ADOPTION.md",
+      "candidate_file_sha256": "8031568ce17ecac50b40c4270e6f7710d216b3f9ca0cf01d14960f908655ca8b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CA-02",
+      "clause": "CA-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ADOPTION.md",
+      "candidate_file_sha256": "8031568ce17ecac50b40c4270e6f7710d216b3f9ca0cf01d14960f908655ca8b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "No inline ShellCheck/noqa/type-ignore suppressions found in current tools/tests. This is not proof of no deviations: complete migration/style/lifetime audit remains open. Immutable/vendor/historical files are excluded from reformatting, not silently exempted from licensing.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CA-03",
+      "clause": "CA-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ADOPTION.md",
+      "candidate_file_sha256": "8031568ce17ecac50b40c4270e6f7710d216b3f9ca0cf01d14960f908655ca8b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CD-01",
+      "clause": "CD-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/DEPENDENCIES.md",
+      "candidate_file_sha256": "770d4a24ff51ac82a35012284cf2d1c7297ae1816acfb96548c046bbaa1b5343",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/verified-wheels.json",
+        "docs/evidence/or-05/wheel-license-review.json"
+      ],
+      "local_work_ids": [
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Six host wheels and licenses pinned; independent artifact authentication, comprehensive advisory disposition, source-rebuilt closure and measured resource baselines are missing. No dependency is installed by this review.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CD-02",
+      "clause": "CD-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/DEPENDENCIES.md",
+      "candidate_file_sha256": "770d4a24ff51ac82a35012284cf2d1c7297ae1816acfb96548c046bbaa1b5343",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/verified-wheels.json",
+        "docs/evidence/or-05/wheel-license-review.json"
+      ],
+      "local_work_ids": [
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Six host wheels and licenses pinned; independent artifact authentication, comprehensive advisory disposition, source-rebuilt closure and measured resource baselines are missing. No dependency is installed by this review.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CD-03",
+      "clause": "CD-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/DEPENDENCIES.md",
+      "candidate_file_sha256": "770d4a24ff51ac82a35012284cf2d1c7297ae1816acfb96548c046bbaa1b5343",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/verified-wheels.json",
+        "docs/evidence/or-05/wheel-license-review.json"
+      ],
+      "local_work_ids": [
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Six host wheels and licenses pinned; independent artifact authentication, comprehensive advisory disposition, source-rebuilt closure and measured resource baselines are missing. No dependency is installed by this review.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CD-04",
+      "clause": "CD-04",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/DEPENDENCIES.md",
+      "candidate_file_sha256": "770d4a24ff51ac82a35012284cf2d1c7297ae1816acfb96548c046bbaa1b5343",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/verified-wheels.json",
+        "docs/evidence/or-05/wheel-license-review.json"
+      ],
+      "local_work_ids": [
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Six host wheels and licenses pinned; independent artifact authentication, comprehensive advisory disposition, source-rebuilt closure and measured resource baselines are missing. No dependency is installed by this review.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-01",
+      "clause": "CE-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-02",
+      "clause": "CE-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-03",
+      "clause": "CE-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-04",
+      "clause": "CE-04",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-05",
+      "clause": "CE-05",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-06",
+      "clause": "CE-06",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-07",
+      "clause": "CE-07",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-08",
+      "clause": "CE-08",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CE-09",
+      "clause": "CE-09",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/ENGINEERING.md",
+      "candidate_file_sha256": "ebcc64618b97b57c969fb78ffb37425d6a55befbd61a68483489ffb6c048632f",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Scoped host implementation has bounded operations; complete code/lifetime/resource review and independent acceptance are not established.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CP-01",
+      "clause": "CP-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/PYTHON.md",
+      "candidate_file_sha256": "292c6d7508824e4bb52835342594e64f4d33a6d8cbdfb1f8c65b2f8ffe0aa5c9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_input_changes_during_copy",
+        "SignatureTests.test_profile_invalid_budget_has_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host Python 3.14.7 execution is recorded; stated Python 3.10+ floor lacks version-matrix execution. Some historical evidence runners have uneven timeout/failure/tool capture. Not a complete Python audit.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CP-02",
+      "clause": "CP-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/PYTHON.md",
+      "candidate_file_sha256": "292c6d7508824e4bb52835342594e64f4d33a6d8cbdfb1f8c65b2f8ffe0aa5c9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_input_changes_during_copy",
+        "SignatureTests.test_profile_invalid_budget_has_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host Python 3.14.7 execution is recorded; stated Python 3.10+ floor lacks version-matrix execution. Some historical evidence runners have uneven timeout/failure/tool capture. Not a complete Python audit.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CP-03",
+      "clause": "CP-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/PYTHON.md",
+      "candidate_file_sha256": "292c6d7508824e4bb52835342594e64f4d33a6d8cbdfb1f8c65b2f8ffe0aa5c9",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_input_changes_during_copy",
+        "SignatureTests.test_profile_invalid_budget_has_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "Host Python 3.14.7 execution is recorded; stated Python 3.10+ floor lacks version-matrix execution. Some historical evidence runners have uneven timeout/failure/tool capture. Not a complete Python audit.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CS-01",
+      "clause": "CS-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/SHELL-MAKE.md",
+      "candidate_file_sha256": "5e9179e79b1962d2ac6de07e5ad1fe91995b69b5f9bd00958f275207644b9c2b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_help_version_usage_and_missing_python",
+        "StoreTests.test_paths_and_root_reuse"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "POSIX shell wrapper plus host Python are tested; no origins Makefile or portable shell/OS matrix. GNU Make belongs to the future pkg-mgr adapter. No new tool/pilot formatter migration.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CS-02",
+      "clause": "CS-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/SHELL-MAKE.md",
+      "candidate_file_sha256": "5e9179e79b1962d2ac6de07e5ad1fe91995b69b5f9bd00958f275207644b9c2b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_help_version_usage_and_missing_python",
+        "StoreTests.test_paths_and_root_reuse"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "POSIX shell wrapper plus host Python are tested; no origins Makefile or portable shell/OS matrix. GNU Make belongs to the future pkg-mgr adapter. No new tool/pilot formatter migration.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CS-03",
+      "clause": "CS-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/SHELL-MAKE.md",
+      "candidate_file_sha256": "5e9179e79b1962d2ac6de07e5ad1fe91995b69b5f9bd00958f275207644b9c2b",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "tools/source-store.sh",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_help_version_usage_and_missing_python",
+        "StoreTests.test_paths_and_root_reuse"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-08"
+      ],
+      "gap": "POSIX shell wrapper plus host Python are tested; no origins Makefile or portable shell/OS matrix. GNU Make belongs to the future pkg-mgr adapter. No new tool/pilot formatter migration.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CC-01",
+      "clause": "CC-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/C.md",
+      "candidate_file_sha256": "8e3df4896b0b397efe2c4607dc53576c27ef4e867f384743bf96c62c48ae73e3",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CC-02",
+      "clause": "CC-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/C.md",
+      "candidate_file_sha256": "8e3df4896b0b397efe2c4607dc53576c27ef4e867f384743bf96c62c48ae73e3",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CC-03",
+      "clause": "CC-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/C.md",
+      "candidate_file_sha256": "8e3df4896b0b397efe2c4607dc53576c27ef4e867f384743bf96c62c48ae73e3",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CC-04",
+      "clause": "CC-04",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/C.md",
+      "candidate_file_sha256": "8e3df4896b0b397efe2c4607dc53576c27ef4e867f384743bf96c62c48ae73e3",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CR-01",
+      "clause": "CR-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/RUST.md",
+      "candidate_file_sha256": "417cb52f8ffabc5a51a6dc27e3f16023468bd20f9f561a8bbcfcf8513609ce32",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CR-02",
+      "clause": "CR-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/RUST.md",
+      "candidate_file_sha256": "417cb52f8ffabc5a51a6dc27e3f16023468bd20f9f561a8bbcfcf8513609ce32",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CR-03",
+      "clause": "CR-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/RUST.md",
+      "candidate_file_sha256": "417cb52f8ffabc5a51a6dc27e3f16023468bd20f9f561a8bbcfcf8513609ce32",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CZ-01",
+      "clause": "CZ-01",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/ZIG.md",
+      "candidate_file_sha256": "b755f6c4ddb29e343508e98f2b5c68651eb015e3829a92914e0a1298329e31d9",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CZ-02",
+      "clause": "CZ-02",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/ZIG.md",
+      "candidate_file_sha256": "b755f6c4ddb29e343508e98f2b5c68651eb015e3829a92914e0a1298329e31d9",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "coding-v0.1.0/CZ-03",
+      "clause": "CZ-03",
+      "profile": "coding-v0.1.0",
+      "candidate_path": "drafts/coding-v0.1.0/languages/ZIG.md",
+      "candidate_file_sha256": "b755f6c4ddb29e343508e98f2b5c68651eb015e3829a92914e0a1298329e31d9",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-01",
+      "clause": "CT-01",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "coordination-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04"
+      ],
+      "gap": "Preserve external native/process/lifecycle owners and exact producer/consumer identities. Origins has a source-publication ownership proposal, not authority to allocate native operations.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-02",
+      "clause": "CT-02",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-03",
+      "clause": "CT-03",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-04",
+      "clause": "CT-04",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-05",
+      "clause": "CT-05",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "applicable-host-stream-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py"
+      ],
+      "test_ids": [
+        "StoreTests.test_exact_bytes_retry_verify_get"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-06"
+      ],
+      "gap": "Raw get payload and escaped human diagnostics are separated. No native console/service/TTY acceptance follows.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-06",
+      "clause": "CT-06",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-07",
+      "clause": "CT-07",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-08",
+      "clause": "CT-08",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-09",
+      "clause": "CT-09",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-10",
+      "clause": "CT-10",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-11",
+      "clause": "CT-11",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/CT-12",
+      "clause": "CT-12",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+      "candidate_file_sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-01",
+      "clause": "PD-01",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "coordination-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04"
+      ],
+      "gap": "Preserve external native/process/lifecycle owners and exact producer/consumer identities. Origins has a source-publication ownership proposal, not authority to allocate native operations.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-02",
+      "clause": "PD-02",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "coordination-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04"
+      ],
+      "gap": "Preserve external native/process/lifecycle owners and exact producer/consumer identities. Origins has a source-publication ownership proposal, not authority to allocate native operations.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-03",
+      "clause": "PD-03",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-04",
+      "clause": "PD-04",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-05",
+      "clause": "PD-05",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-06",
+      "clause": "PD-06",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-07",
+      "clause": "PD-07",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-08",
+      "clause": "PD-08",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-09",
+      "clause": "PD-09",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-10",
+      "clause": "PD-10",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-11",
+      "clause": "PD-11",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PD-12",
+      "clause": "PD-12",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "coordination-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04"
+      ],
+      "gap": "Preserve external native/process/lifecycle owners and exact producer/consumer identities. Origins has a source-publication ownership proposal, not authority to allocate native operations.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-01",
+      "clause": "PFD-01",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-02",
+      "clause": "PFD-02",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-03",
+      "clause": "PFD-03",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-04",
+      "clause": "PFD-04",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-05",
+      "clause": "PFD-05",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-06",
+      "clause": "PFD-06",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-07",
+      "clause": "PFD-07",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/PFD-08",
+      "clause": "PFD-08",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+      "candidate_file_sha256": "deb14773d7f6547019c7be0383050ce0419ee4a43c3675fc1e41f27451d9d4e4",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-01",
+      "clause": "MR-01",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-02",
+      "clause": "MR-02",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-03",
+      "clause": "MR-03",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-04",
+      "clause": "MR-04",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-05",
+      "clause": "MR-05",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/MR-06",
+      "clause": "MR-06",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+      "candidate_file_sha256": "434cf78f22ac03fc78be800e8f66a8dc70f6f3cbc4a82e58941d7c207a04d198",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/EV-01",
+      "clause": "EV-01",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/EVIDENCE.md",
+      "candidate_file_sha256": "55a139e49781d511a81a967a2a42f551a822011403e30e5302d3e0ddfb747e18",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/STANDARDS.md",
+        "docs/development-inventory.json",
+        ".planning/STATE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-08"
+      ],
+      "gap": "Host/proposal/unsupported and actual-review distinctions are recorded. This candidate review adds clause-level applicability; central source ownership and published migration remain pending.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/EV-02",
+      "clause": "EV-02",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/EVIDENCE.md",
+      "candidate_file_sha256": "55a139e49781d511a81a967a2a42f551a822011403e30e5302d3e0ddfb747e18",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/STANDARDS.md",
+        "docs/development-inventory.json",
+        ".planning/STATE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-08"
+      ],
+      "gap": "Host/proposal/unsupported and actual-review distinctions are recorded. This candidate review adds clause-level applicability; central source ownership and published migration remain pending.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/EV-03",
+      "clause": "EV-03",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/EVIDENCE.md",
+      "candidate_file_sha256": "55a139e49781d511a81a967a2a42f551a822011403e30e5302d3e0ddfb747e18",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/STANDARDS.md",
+        "docs/development-inventory.json",
+        ".planning/STATE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-08"
+      ],
+      "gap": "Host/proposal/unsupported and actual-review distinctions are recorded. This candidate review adds clause-level applicability; central source ownership and published migration remain pending.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/EV-04",
+      "clause": "EV-04",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/EVIDENCE.md",
+      "candidate_file_sha256": "55a139e49781d511a81a967a2a42f551a822011403e30e5302d3e0ddfb747e18",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/STANDARDS.md",
+        "docs/development-inventory.json",
+        ".planning/STATE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-08"
+      ],
+      "gap": "Host/proposal/unsupported and actual-review distinctions are recorded. This candidate review adds clause-level applicability; central source ownership and published migration remain pending.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.2.0/EV-05",
+      "clause": "EV-05",
+      "profile": "distribution-v0.2.0",
+      "candidate_path": "drafts/distribution-v0.2.0/EVIDENCE.md",
+      "candidate_file_sha256": "55a139e49781d511a81a967a2a42f551a822011403e30e5302d3e0ddfb747e18",
+      "applicability": "applicable",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/STANDARDS.md",
+        "docs/development-inventory.json",
+        ".planning/STATE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-08"
+      ],
+      "gap": "Host/proposal/unsupported and actual-review distinctions are recorded. This candidate review adds clause-level applicability; central source ownership and published migration remain pending.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/B-01",
+      "clause": "B-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/BOOT.md",
+      "candidate_file_sha256": "ffb69082f66da13920d935b415d9a09b5703e6dc04bbc52ec07fff44fd734d3a",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/B-02",
+      "clause": "B-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/BOOT.md",
+      "candidate_file_sha256": "ffb69082f66da13920d935b415d9a09b5703e6dc04bbc52ec07fff44fd734d3a",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/B-03",
+      "clause": "B-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/BOOT.md",
+      "candidate_file_sha256": "ffb69082f66da13920d935b415d9a09b5703e6dc04bbc52ec07fff44fd734d3a",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/B-04",
+      "clause": "B-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/BOOT.md",
+      "candidate_file_sha256": "ffb69082f66da13920d935b415d9a09b5703e6dc04bbc52ec07fff44fd734d3a",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/NC-01",
+      "clause": "NC-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/NATIVE-C.md",
+      "candidate_file_sha256": "e281a8b966e4ff3b1caa80bf3f1cc0bc295ecf4d0d36ed4d3544d3c10575ef98",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/NC-02",
+      "clause": "NC-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/NATIVE-C.md",
+      "candidate_file_sha256": "e281a8b966e4ff3b1caa80bf3f1cc0bc295ecf4d0d36ed4d3544d3c10575ef98",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/NC-03",
+      "clause": "NC-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/NATIVE-C.md",
+      "candidate_file_sha256": "e281a8b966e4ff3b1caa80bf3f1cc0bc295ecf4d0d36ed4d3544d3c10575ef98",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/NC-04",
+      "clause": "NC-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/NATIVE-C.md",
+      "candidate_file_sha256": "e281a8b966e4ff3b1caa80bf3f1cc0bc295ecf4d0d36ed4d3544d3c10575ef98",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/NC-05",
+      "clause": "NC-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/NATIVE-C.md",
+      "candidate_file_sha256": "e281a8b966e4ff3b1caa80bf3f1cc0bc295ecf4d0d36ed4d3544d3c10575ef98",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PX-01",
+      "clause": "PX-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/POSIX.md",
+      "candidate_file_sha256": "454ab53cee61329f6b32f2ae064def6d498f2c91a0b6f78300cbaa859309927f",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PX-02",
+      "clause": "PX-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/POSIX.md",
+      "candidate_file_sha256": "454ab53cee61329f6b32f2ae064def6d498f2c91a0b6f78300cbaa859309927f",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PX-03",
+      "clause": "PX-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/POSIX.md",
+      "candidate_file_sha256": "454ab53cee61329f6b32f2ae064def6d498f2c91a0b6f78300cbaa859309927f",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PX-04",
+      "clause": "PX-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/POSIX.md",
+      "candidate_file_sha256": "454ab53cee61329f6b32f2ae064def6d498f2c91a0b6f78300cbaa859309927f",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/ID-01",
+      "clause": "ID-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/IDENTITY.md",
+      "candidate_file_sha256": "63ed36847c35c924b0a471f6acf46fd145bccaed54a87c130869f83f1dbcc0cb",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/ID-02",
+      "clause": "ID-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/IDENTITY.md",
+      "candidate_file_sha256": "63ed36847c35c924b0a471f6acf46fd145bccaed54a87c130869f83f1dbcc0cb",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/ID-03",
+      "clause": "ID-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/IDENTITY.md",
+      "candidate_file_sha256": "63ed36847c35c924b0a471f6acf46fd145bccaed54a87c130869f83f1dbcc0cb",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/ID-04",
+      "clause": "ID-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/IDENTITY.md",
+      "candidate_file_sha256": "63ed36847c35c924b0a471f6acf46fd145bccaed54a87c130869f83f1dbcc0cb",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/ID-05",
+      "clause": "ID-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/IDENTITY.md",
+      "candidate_file_sha256": "63ed36847c35c924b0a471f6acf46fd145bccaed54a87c130869f83f1dbcc0cb",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TX-01",
+      "clause": "TX-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TTY.md",
+      "candidate_file_sha256": "5da75b53bc27c1f1f025cce38a04d0de0ccac9f019f91801885f1d91c664a758",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TX-02",
+      "clause": "TX-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TTY.md",
+      "candidate_file_sha256": "5da75b53bc27c1f1f025cce38a04d0de0ccac9f019f91801885f1d91c664a758",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TX-03",
+      "clause": "TX-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TTY.md",
+      "candidate_file_sha256": "5da75b53bc27c1f1f025cce38a04d0de0ccac9f019f91801885f1d91c664a758",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TX-04",
+      "clause": "TX-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TTY.md",
+      "candidate_file_sha256": "5da75b53bc27c1f1f025cce38a04d0de0ccac9f019f91801885f1d91c664a758",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TX-05",
+      "clause": "TX-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TTY.md",
+      "candidate_file_sha256": "5da75b53bc27c1f1f025cce38a04d0de0ccac9f019f91801885f1d91c664a758",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TR-01",
+      "clause": "TR-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TRUST.md",
+      "candidate_file_sha256": "1eac7d206d828f7a8efabd7b2f6a2dc3aed1963c900141b6f4693d40bac9c3b1",
+      "applicability": "applicable-source-analogue",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TRUST-OVERLAYS.md",
+        "tests/tuf_bounded_profile.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "SignatureTests.test_valid_unauthorized_signer",
+        "SignatureTests.test_stale_backup_restoration_loses_floor_observation",
+        "SignatureTests.test_time_missing_inputs_have_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04",
+        "OR-05"
+      ],
+      "gap": "TR baseline is binary-scoped: source use is a proposed analogue, not a rewritten binary contract. Real synthetic signatures do not provide source admission, durable version/time authority or complete closure.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TR-02",
+      "clause": "TR-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TRUST.md",
+      "candidate_file_sha256": "1eac7d206d828f7a8efabd7b2f6a2dc3aed1963c900141b6f4693d40bac9c3b1",
+      "applicability": "applicable-source-analogue",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TRUST-OVERLAYS.md",
+        "tests/tuf_bounded_profile.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "SignatureTests.test_valid_unauthorized_signer",
+        "SignatureTests.test_stale_backup_restoration_loses_floor_observation",
+        "SignatureTests.test_time_missing_inputs_have_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04",
+        "OR-05"
+      ],
+      "gap": "TR baseline is binary-scoped: source use is a proposed analogue, not a rewritten binary contract. Real synthetic signatures do not provide source admission, durable version/time authority or complete closure.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TR-03",
+      "clause": "TR-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TRUST.md",
+      "candidate_file_sha256": "1eac7d206d828f7a8efabd7b2f6a2dc3aed1963c900141b6f4693d40bac9c3b1",
+      "applicability": "applicable-source-analogue",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TRUST-OVERLAYS.md",
+        "tests/tuf_bounded_profile.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [
+        "SignatureTests.test_valid_unauthorized_signer",
+        "SignatureTests.test_stale_backup_restoration_loses_floor_observation",
+        "SignatureTests.test_time_missing_inputs_have_no_effect"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04",
+        "OR-05"
+      ],
+      "gap": "TR baseline is binary-scoped: source use is a proposed analogue, not a rewritten binary contract. Real synthetic signatures do not provide source admission, durable version/time authority or complete closure.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/TR-04",
+      "clause": "TR-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/TRUST.md",
+      "candidate_file_sha256": "1eac7d206d828f7a8efabd7b2f6a2dc3aed1963c900141b6f4693d40bac9c3b1",
+      "applicability": "applicable-source-analogue",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/TRUST-OVERLAYS.md",
+        "tests/tuf_bounded_profile.py",
+        "tests/test_tuf_fixture.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-02",
+        "OR-04",
+        "OR-05"
+      ],
+      "gap": "TR baseline is binary-scoped: source use is a proposed analogue, not a rewritten binary contract. Real synthetic signatures do not provide source admission, durable version/time authority or complete closure.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/DS-01",
+      "clause": "DS-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERSISTENCE.md",
+      "candidate_file_sha256": "70e3b7878272ae788678f66c308fb218048c14c9454f56db43bd43834b26551d",
+      "applicability": "applicable-storage-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "docs/contracts/LOCAL-STORE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Private no-overwrite/retry and process interruption are covered; no flush/power-loss durability, deployed backend or recovery authority. Installed-state and native device duties remain external.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/DS-02",
+      "clause": "DS-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERSISTENCE.md",
+      "candidate_file_sha256": "70e3b7878272ae788678f66c308fb218048c14c9454f56db43bd43834b26551d",
+      "applicability": "applicable-storage-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "docs/contracts/LOCAL-STORE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Private no-overwrite/retry and process interruption are covered; no flush/power-loss durability, deployed backend or recovery authority. Installed-state and native device duties remain external.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/DS-03",
+      "clause": "DS-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERSISTENCE.md",
+      "candidate_file_sha256": "70e3b7878272ae788678f66c308fb218048c14c9454f56db43bd43834b26551d",
+      "applicability": "applicable-storage-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "docs/contracts/LOCAL-STORE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Private no-overwrite/retry and process interruption are covered; no flush/power-loss durability, deployed backend or recovery authority. Installed-state and native device duties remain external.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/DS-04",
+      "clause": "DS-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERSISTENCE.md",
+      "candidate_file_sha256": "70e3b7878272ae788678f66c308fb218048c14c9454f56db43bd43834b26551d",
+      "applicability": "external-system-owner; future-backend-subset",
+      "status": "planned",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "docs/contracts/LOCAL-STORE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06"
+      ],
+      "gap": "No running-system generation coordinator or DMA/device owner here. Preserve retained source closures now; backend writer/restart qualification remains OR-06.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/DS-05",
+      "clause": "DS-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERSISTENCE.md",
+      "candidate_file_sha256": "70e3b7878272ae788678f66c308fb218048c14c9454f56db43bd43834b26551d",
+      "applicability": "external-system-owner; future-backend-subset",
+      "status": "planned",
+      "implementation_paths": [
+        "tools/source_store.py",
+        "docs/contracts/LOCAL-STORE.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06"
+      ],
+      "gap": "No running-system generation coordinator or DMA/device owner here. Preserve retained source closures now; backend writer/restart qualification remains OR-06.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/RL-01",
+      "clause": "RL-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/RELEASE.md",
+      "candidate_file_sha256": "9f9be92f862f1ba1940ad3da8aa4807c9d6f546b9b98d9cd59a841f9e55e9249",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/RL-02",
+      "clause": "RL-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/RELEASE.md",
+      "candidate_file_sha256": "9f9be92f862f1ba1940ad3da8aa4807c9d6f546b9b98d9cd59a841f9e55e9249",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/RL-03",
+      "clause": "RL-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/RELEASE.md",
+      "candidate_file_sha256": "9f9be92f862f1ba1940ad3da8aa4807c9d6f546b9b98d9cd59a841f9e55e9249",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/RL-04",
+      "clause": "RL-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/RELEASE.md",
+      "candidate_file_sha256": "9f9be92f862f1ba1940ad3da8aa4807c9d6f546b9b98d9cd59a841f9e55e9249",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "SECURITY.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-08"
+      ],
+      "gap": "SECURITY.md explicitly lacks a configured monitored public security contact. Must resolve before publication; no invented address or SLA.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/RL-05",
+      "clause": "RL-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/RELEASE.md",
+      "candidate_file_sha256": "9f9be92f862f1ba1940ad3da8aa4807c9d6f546b9b98d9cd59a841f9e55e9249",
+      "applicability": "component-evidence-only",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/BASE-PACKAGES.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-04/attempt-01.json",
+        "docs/evidence/or-05/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-04",
+        "OR-06",
+        "OR-08"
+      ],
+      "gap": "Aether-dist owns assembled release acceptance. Origins must provide exact component provenance/review and applicable source-service evidence; no assembled image or release authorization is claimed.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/FS-01",
+      "clause": "FS-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/LAYOUT.md",
+      "candidate_file_sha256": "5d5c821e93e63335136c075b372a30a32ae675903d6a99ac2001d9af64a71fdc",
+      "applicability": "source-storage-or-handoff-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/contracts/FIRST-HANDOFF.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-04"
+      ],
+      "gap": "Private bounded paths/types/no overwrite exist. No installed-base manifest, generation layout, configuration merge or native VFS is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/FS-02",
+      "clause": "FS-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/LAYOUT.md",
+      "candidate_file_sha256": "5d5c821e93e63335136c075b372a30a32ae675903d6a99ac2001d9af64a71fdc",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/FS-03",
+      "clause": "FS-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/LAYOUT.md",
+      "candidate_file_sha256": "5d5c821e93e63335136c075b372a30a32ae675903d6a99ac2001d9af64a71fdc",
+      "applicability": "source-storage-or-handoff-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/contracts/FIRST-HANDOFF.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-04"
+      ],
+      "gap": "Private bounded paths/types/no overwrite exist. No installed-base manifest, generation layout, configuration merge or native VFS is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/FS-04",
+      "clause": "FS-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/LAYOUT.md",
+      "candidate_file_sha256": "5d5c821e93e63335136c075b372a30a32ae675903d6a99ac2001d9af64a71fdc",
+      "applicability": "source-storage-or-handoff-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/contracts/FIRST-HANDOFF.md"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-04"
+      ],
+      "gap": "Private bounded paths/types/no overwrite exist. No installed-base manifest, generation layout, configuration merge or native VFS is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/SV-01",
+      "clause": "SV-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/SERVICES.md",
+      "candidate_file_sha256": "f8a39dd37b690d275d1f3fc0960d872c59cd1bdd2a76f0bd0556e5a87073888c",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/SV-02",
+      "clause": "SV-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/SERVICES.md",
+      "candidate_file_sha256": "f8a39dd37b690d275d1f3fc0960d872c59cd1bdd2a76f0bd0556e5a87073888c",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/SV-03",
+      "clause": "SV-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/SERVICES.md",
+      "candidate_file_sha256": "f8a39dd37b690d275d1f3fc0960d872c59cd1bdd2a76f0bd0556e5a87073888c",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/SV-04",
+      "clause": "SV-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/SERVICES.md",
+      "candidate_file_sha256": "f8a39dd37b690d275d1f3fc0960d872c59cd1bdd2a76f0bd0556e5a87073888c",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/SV-05",
+      "clause": "SV-05",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/SERVICES.md",
+      "candidate_file_sha256": "f8a39dd37b690d275d1f3fc0960d872c59cd1bdd2a76f0bd0556e5a87073888c",
+      "applicability": "not-applicable-now",
+      "status": "not-applicable",
+      "implementation_paths": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-04",
+        "OR-08"
+      ],
+      "gap": "No origins-owned native kernel, libc, console, driver or target runtime implementation. Reassess exact producer/consumer scope at OR-04; native implementation remains with its owner.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/OB-01",
+      "clause": "OB-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/OBSERVABILITY.md",
+      "candidate_file_sha256": "4a8fffc207a6a3ce0622f1807e7a4929234b53325814a8715a72f5f6442f4a4c",
+      "applicability": "applicable-output-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-06"
+      ],
+      "gap": "Plain escaped status/reason rows exist; no structured event service, bounded retention, cross-component trace or emergency native sink is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/OB-02",
+      "clause": "OB-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/OBSERVABILITY.md",
+      "candidate_file_sha256": "4a8fffc207a6a3ce0622f1807e7a4929234b53325814a8715a72f5f6442f4a4c",
+      "applicability": "applicable-output-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-06"
+      ],
+      "gap": "Plain escaped status/reason rows exist; no structured event service, bounded retention, cross-component trace or emergency native sink is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/OB-03",
+      "clause": "OB-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/OBSERVABILITY.md",
+      "candidate_file_sha256": "4a8fffc207a6a3ce0622f1807e7a4929234b53325814a8715a72f5f6442f4a4c",
+      "applicability": "applicable-output-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-06"
+      ],
+      "gap": "Plain escaped status/reason rows exist; no structured event service, bounded retention, cross-component trace or emergency native sink is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/OB-04",
+      "clause": "OB-04",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/OBSERVABILITY.md",
+      "candidate_file_sha256": "4a8fffc207a6a3ce0622f1807e7a4929234b53325814a8715a72f5f6442f4a4c",
+      "applicability": "applicable-output-subset",
+      "status": "partially-adopted",
+      "implementation_paths": [
+        "tools/source_store.py"
+      ],
+      "test_ids": [],
+      "evidence": [
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "local_work_ids": [
+        "OR-03",
+        "OR-06"
+      ],
+      "gap": "Plain escaped status/reason rows exist; no structured event service, bounded retention, cross-component trace or emergency native sink is implemented.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PF-01",
+      "clause": "PF-01",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERFORMANCE.md",
+      "candidate_file_sha256": "a5e5a6d0459fc0d15fe1c18efdf80a5de9b887b45b77336953c178dfafda292b",
+      "applicability": "applicable-before-performance-claim",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Capacity caps are not performance evidence. No reviewed repeated workload, distributions, baseline or threshold policy is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PF-02",
+      "clause": "PF-02",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERFORMANCE.md",
+      "candidate_file_sha256": "a5e5a6d0459fc0d15fe1c18efdf80a5de9b887b45b77336953c178dfafda292b",
+      "applicability": "applicable-before-performance-claim",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Capacity caps are not performance evidence. No reviewed repeated workload, distributions, baseline or threshold policy is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    },
+    {
+      "id": "distribution-v0.1.0/PF-03",
+      "clause": "PF-03",
+      "profile": "distribution-v0.1.0",
+      "candidate_path": "distribution/v0.1.0/PERFORMANCE.md",
+      "candidate_file_sha256": "a5e5a6d0459fc0d15fe1c18efdf80a5de9b887b45b77336953c178dfafda292b",
+      "applicability": "applicable-before-performance-claim",
+      "status": "planned",
+      "implementation_paths": [
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "test_ids": [],
+      "evidence": [],
+      "local_work_ids": [
+        "OR-03",
+        "OR-05",
+        "OR-06"
+      ],
+      "gap": "Capacity caps are not performance evidence. No reviewed repeated workload, distributions, baseline or threshold policy is recorded.",
+      "exception": null,
+      "owner": "Aether-origins",
+      "revisit": "Before implementing this surface or OR-08 release review, whichever is first"
+    }
+  ],
+  "exceptions": []
+}

@@ -26,3 +26,10 @@ obtain independent reviews and qualify deployment. No safety exceptions are appr
 The OR-03 host CLI applies Hearth plain status rows, escaped diagnostics, help,
 version and exit categories; raw get output remains payload bytes. No renderer
 or website is adopted. Preserve upstream output and machine protocols.
+
+## Coordinated rc1 review (ADP-07)
+
+The [owner-side review](STANDARDS-RC1-REVIEW.md) records 177 clause/case dispositions,
+compatibility findings, existing host evidence, justified scope exclusions and
+remaining OR work. This is an unpublished review candidate, not a new release pin.
+All existing immutable releases and review snapshots remain unchanged.

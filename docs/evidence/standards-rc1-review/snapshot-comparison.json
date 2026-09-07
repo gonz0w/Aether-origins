@@ -1,0 +1,462 @@
+[
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/ADOPTION.md",
+    "candidate": "drafts/coding-v0.1.0/ADOPTION.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/DEPENDENCIES.md",
+    "candidate": "drafts/coding-v0.1.0/DEPENDENCIES.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/ENGINEERING.md",
+    "candidate": "drafts/coding-v0.1.0/ENGINEERING.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/README.md",
+    "candidate": "drafts/coding-v0.1.0/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/SOURCES.md",
+    "candidate": "drafts/coding-v0.1.0/SOURCES.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/VALIDATION.md",
+    "candidate": "drafts/coding-v0.1.0/VALIDATION.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/configs/README.md",
+    "candidate": "drafts/coding-v0.1.0/configs/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/configs/clang-format.yaml",
+    "candidate": "drafts/coding-v0.1.0/configs/clang-format.yaml",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/configs/editorconfig",
+    "candidate": "drafts/coding-v0.1.0/configs/editorconfig",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/configs/rustfmt.toml",
+    "candidate": "drafts/coding-v0.1.0/configs/rustfmt.toml",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/configs/shellcheckrc",
+    "candidate": "drafts/coding-v0.1.0/configs/shellcheckrc",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/conformance/check.py",
+    "candidate": "drafts/coding-v0.1.0/conformance/check.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/BAD-PATTERNS.md",
+    "candidate": "drafts/coding-v0.1.0/examples/BAD-PATTERNS.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/Makefile",
+    "candidate": "drafts/coding-v0.1.0/examples/Makefile",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/README.md",
+    "candidate": "drafts/coding-v0.1.0/examples/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/arguments.sh",
+    "candidate": "drafts/coding-v0.1.0/examples/arguments.sh",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/range.c",
+    "candidate": "drafts/coding-v0.1.0/examples/range.c",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/range.py",
+    "candidate": "drafts/coding-v0.1.0/examples/range.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/range.rs",
+    "candidate": "drafts/coding-v0.1.0/examples/range.rs",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/examples/range.zig",
+    "candidate": "drafts/coding-v0.1.0/examples/range.zig",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/C.md",
+    "candidate": "drafts/coding-v0.1.0/languages/C.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/PYTHON.md",
+    "candidate": "drafts/coding-v0.1.0/languages/PYTHON.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/README.md",
+    "candidate": "drafts/coding-v0.1.0/languages/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/RUST.md",
+    "candidate": "drafts/coding-v0.1.0/languages/RUST.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/SHELL-MAKE.md",
+    "candidate": "drafts/coding-v0.1.0/languages/SHELL-MAKE.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/languages/ZIG.md",
+    "candidate": "drafts/coding-v0.1.0/languages/ZIG.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/templates/README.md",
+    "candidate": "drafts/coding-v0.1.0/templates/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/templates/dependency.md",
+    "candidate": "drafts/coding-v0.1.0/templates/dependency.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/templates/exception.md",
+    "candidate": "drafts/coding-v0.1.0/templates/exception.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/coding-v0.1.0/templates/interface.md",
+    "candidate": "drafts/coding-v0.1.0/templates/interface.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+    "candidate": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/EVIDENCE.md",
+    "candidate": "drafts/distribution-v0.2.0/EVIDENCE.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+    "candidate": "drafts/distribution-v0.2.0/MEMORY-REVIEW.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/PROCESS-FD-REVIEW.json",
+    "candidate": "drafts/distribution-v0.2.0/PROCESS-FD-REVIEW.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/PROCESS-FD-SOURCES.json",
+    "candidate": "drafts/distribution-v0.2.0/PROCESS-FD-SOURCES.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/PROCESS-FD.md",
+    "candidate": "drafts/distribution-v0.2.0/PROCESS-FD.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/README.md",
+    "candidate": "drafts/distribution-v0.2.0/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/conformance/check.py",
+    "candidate": "drafts/distribution-v0.2.0/conformance/check.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/conformance/rules.py",
+    "candidate": "drafts/distribution-v0.2.0/conformance/rules.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/examples/cases.json",
+    "candidate": "drafts/distribution-v0.2.0/examples/cases.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/distribution-v0.2.0/examples/compatibility.json",
+    "candidate": "drafts/distribution-v0.2.0/examples/compatibility.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/DIAGRAMS.md",
+    "candidate": "drafts/documentation-v0.1.0/DIAGRAMS.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/MANUALS.md",
+    "candidate": "drafts/documentation-v0.1.0/MANUALS.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/README.md",
+    "candidate": "drafts/documentation-v0.1.0/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/SOURCES.md",
+    "candidate": "drafts/documentation-v0.1.0/SOURCES.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/STRUCTURE.md",
+    "candidate": "drafts/documentation-v0.1.0/STRUCTURE.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/TOOLING.md",
+    "candidate": "drafts/documentation-v0.1.0/TOOLING.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/VALIDATION.md",
+    "candidate": "drafts/documentation-v0.1.0/VALIDATION.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/WORKFLOW.md",
+    "candidate": "drafts/documentation-v0.1.0/WORKFLOW.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/WRITING.md",
+    "candidate": "drafts/documentation-v0.1.0/WRITING.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/conformance/check.py",
+    "candidate": "drafts/documentation-v0.1.0/conformance/check.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/README.md",
+    "candidate": "drafts/documentation-v0.1.0/examples/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/architecture.md",
+    "candidate": "drafts/documentation-v0.1.0/examples/architecture.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/configuration.md",
+    "candidate": "drafts/documentation-v0.1.0/examples/configuration.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/doc-sample.1",
+    "candidate": "drafts/documentation-v0.1.0/examples/doc-sample.1",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/doc-sample.conf.5",
+    "candidate": "drafts/documentation-v0.1.0/examples/doc-sample.conf.5",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/doc-sample.py",
+    "candidate": "drafts/documentation-v0.1.0/examples/doc-sample.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/flow-render.json",
+    "candidate": "drafts/documentation-v0.1.0/examples/flow-render.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/flow.mmd",
+    "candidate": "drafts/documentation-v0.1.0/examples/flow.mmd",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/flow.svg",
+    "candidate": "drafts/documentation-v0.1.0/examples/flow.svg",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/invalid.json",
+    "candidate": "drafts/documentation-v0.1.0/examples/invalid.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/recovery.md",
+    "candidate": "drafts/documentation-v0.1.0/examples/recovery.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/tutorial.md",
+    "candidate": "drafts/documentation-v0.1.0/examples/tutorial.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/examples/valid.json",
+    "candidate": "drafts/documentation-v0.1.0/examples/valid.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/README.md",
+    "candidate": "drafts/documentation-v0.1.0/templates/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/command.1",
+    "candidate": "drafts/documentation-v0.1.0/templates/command.1",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/coverage.json",
+    "candidate": "drafts/documentation-v0.1.0/templates/coverage.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/decision.md",
+    "candidate": "drafts/documentation-v0.1.0/templates/decision.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/explanation.md",
+    "candidate": "drafts/documentation-v0.1.0/templates/explanation.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/guide.md",
+    "candidate": "drafts/documentation-v0.1.0/templates/guide.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/templates/reference.md",
+    "candidate": "drafts/documentation-v0.1.0/templates/reference.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/tooling/.gitignore",
+    "candidate": "drafts/documentation-v0.1.0/tooling/.gitignore",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/tooling/package-lock.json",
+    "candidate": "drafts/documentation-v0.1.0/tooling/package-lock.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/documentation-v0.1.0/tooling/package.json",
+    "candidate": "drafts/documentation-v0.1.0/tooling/package.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/AETHER-DIST.md",
+    "candidate": "drafts/testing-v0.1.0/AETHER-DIST.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/COVERAGE.md",
+    "candidate": "drafts/testing-v0.1.0/COVERAGE.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/DEVELOPMENT.md",
+    "candidate": "drafts/testing-v0.1.0/DEVELOPMENT.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/EVIDENCE.md",
+    "candidate": "drafts/testing-v0.1.0/EVIDENCE.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/HANDOFF.md",
+    "candidate": "drafts/testing-v0.1.0/HANDOFF.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/README.md",
+    "candidate": "drafts/testing-v0.1.0/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/SOURCES.md",
+    "candidate": "drafts/testing-v0.1.0/SOURCES.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/VALIDATION.md",
+    "candidate": "drafts/testing-v0.1.0/VALIDATION.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/conformance/check.py",
+    "candidate": "drafts/testing-v0.1.0/conformance/check.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/conformance/evaluate.py",
+    "candidate": "drafts/testing-v0.1.0/conformance/evaluate.py",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/examples/README.md",
+    "candidate": "drafts/testing-v0.1.0/examples/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/examples/synthetic-blocked.json",
+    "candidate": "drafts/testing-v0.1.0/examples/synthetic-blocked.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/examples/synthetic-complete.json",
+    "candidate": "drafts/testing-v0.1.0/examples/synthetic-complete.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/examples/synthetic-plan.json",
+    "candidate": "drafts/testing-v0.1.0/examples/synthetic-plan.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/templates/README.md",
+    "candidate": "drafts/testing-v0.1.0/templates/README.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/templates/plan.json",
+    "candidate": "drafts/testing-v0.1.0/templates/plan.json",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/templates/release-review.md",
+    "candidate": "drafts/testing-v0.1.0/templates/release-review.md",
+    "same_bytes": true
+  },
+  {
+    "local": "docs/vendor/standards-review/drafts/testing-v0.1.0/templates/test-plan.md",
+    "candidate": "drafts/testing-v0.1.0/templates/test-plan.md",
+    "same_bytes": true
+  }
+]

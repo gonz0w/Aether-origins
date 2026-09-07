@@ -1,0 +1,141 @@
+# Ecosystem standards adoption
+
+Audit date: 2026-09-06. This is a dated, family-level triage of all nine repositories,
+not a complete source audit or current runtime certification. No sibling files,
+pins or backlogs were changed. Runtime suites were not run in this audit.
+
+**Finding: baseline integrity is consistent; full adoption is not established.**
+All 23 consumer release copies match their canonical file inventories and bytes;
+the three canonical inventories were also recorded. Newer process adoption varies.
+The public website has legitimate native/terminal scope exclusions. The most recent
+post-R1 decisions remain future architecture work, not requirements for R1.
+
+The [matrix](adoption/2026-09-06/matrix.json) records 99 repository/profile cells,
+each with status, scope, gaps and references to captured evidence. The
+[observations](adoption/2026-09-06/observations.json) bind 83 source records to exact
+hashes, repository HEADs, dirty-state observations, pins and Git configuration.
+A dirty HEAD alone does not identify the reviewed files; their captured bytes do.
+Snapshots are documentary evidence, not executable dependencies or owner sign-off.
+
+## Status definitions
+
+| State | Meaning |
+| --- | --- |
+| Not reviewed | No sufficient explicit adoption/applicability decision established by the inspected records. Does not mean the project ignored the topic. |
+| Planned | Direction or handoff exists; consumer implementation/adoption remains pending. |
+| Partially adopted | Some applicable rules are used; coverage, migration or acceptance remains incomplete. |
+| Verified | Only the exact named scope has supporting verification. No blanket compliance inference. |
+| Not applicable | The documented project scope excludes this requirement; reassess when scope changes. |
+
+Copy integrity, maintainer approval, implementation evidence and release acceptance
+are separate facts. A valid hash cannot promote adoption to verified behavior.
+A family-level partial state does not hide which clauses need work: owners must
+supply clause-level records as specified in the handoffs below.
+
+## Released baseline integrity
+
+| Repository | Experience 0.1 | Foundations 0.1 | Distribution 0.1 | Implementation conclusion |
+| --- | --- | --- | --- | --- |
+| Aether | Exact | Exact | Exact | Scoped adoption; no complete compliance claim. |
+| Aether-userland | Exact | Exact | Exact | Scoped adoption; migration remains. |
+| sys-init | Exact | Exact | Exact | Scoped model/host/native evidence remains distinct. |
+| pkg-mgr | Exact | Exact | Exact | Scoped CLI/package evidence remains distinct. |
+| Aether-dist | Exact | Exact | Exact | Composition and release gates need actual candidate evidence. |
+| Aether-installer | Exact | Exact | Exact | Host study adoption; native installation unqualified. |
+| Aether-origins | Exact | Exact | Exact | Scoped source-service adoption; trust/deployment review remains. |
+| Aethersys.org | Exact | Exact | Not applicable | Static-site scope; accessibility needs separate evidence. |
+| Aether-standards | Canonical | Canonical | Canonical | Author/reference checks do not certify consumers. |
+
+Distribution v0.1.0 is an immutable proposed profile. Having a released artifact
+identity does not allocate every proposed native API or prove its implementation.
+
+## Newer process profiles
+
+P = partially adopted; U = not reviewed sufficiently for an adoption claim;
+N/A = native scope does not apply. The four profiles are approved but unreleased.
+
+| Repository | Documentation | Testing | Coding | Distribution 0.2 |
+| --- | --- | --- | --- | --- |
+| Aether | P | P | P | P |
+| Aether-userland | P | P | P | P |
+| sys-init | P | P | P | P |
+| pkg-mgr | P | P | P | P |
+| Aether-dist | P | P | U | P |
+| Aether-installer | P | P | P | P |
+| Aether-origins | P | P | P | P |
+| Aethersys.org | U | U | U | N/A |
+| Aether-standards | P | P | P | P |
+
+Aether-dist's inspected adoption record explicitly covers documentation/testing
+processes; a complete Coding scope was not established. The site's consideration
+of drafts is not equivalent to explicit adoption. Installer review inputs are
+selected excerpts, not complete releases. Other owners retain review snapshots
+and local migration limits; none is promoted to complete adoption here.
+
+The Hearth TUI extension is planned in standards and needs an explicit installer
+adoption decision despite originating from its visual work. Other terminal owners
+need applicability review; the static website is outside terminal scope.
+
+Git configuration and hook-copy identity are **verified narrowly** for all nine.
+This does not verify every historical commit, JJ workflow, required test or forge
+protection. Licensing is partial: original-work direction is documented, but this
+audit did not establish complete dependency/firmware redistribution closure.
+Post-R1 directions are planned handoffs; owner backlog adoption is not implied.
+
+## Adoption flow and responsibility
+
+1. Standards records an approved requirement and prepares its complete release.
+   [Release readiness](RELEASE-READINESS.md) tracks the current blockers.
+2. Each owning task reviews applicability and names exact clauses, versions,
+   toolchains, exclusions, implementation gaps and local work IDs.
+3. Early process adoption may use an explicitly hash-pinned review snapshot.
+   Label it unreleased; preserve current release pins and native interfaces.
+4. After release readiness, the owner adopts the new immutable bundle and manifest
+   pin explicitly, updates local adoption notes and implements required changes.
+5. Owner checks establish exact scope: integrity, host, native target, physical
+   behavior and actual reviews. Missing evidence remains missing.
+6. Standards refreshes this dated dashboard from those records. Aether-dist binds
+   the applicable versions/evidence to the exact assembled release candidate.
+
+Normal builds never follow mutable sibling standards. There is no automatic pin
+upgrade or scheduled adoption monitor. Review this dashboard when a shared profile
+changes, a consumer adopts it, its scope changes, or a release candidate is proposed.
+Capture a new dated observation rather than rewriting historical evidence. Each
+owner maintains its authoritative implementation backlog; this dashboard routes it.
+
+Use the existing [adoption](../templates/adoption.json) and
+[owner review](../templates/owner-review.json) templates alongside a clause table:
+requirement ID, applicability/reason, implementation paths, test IDs, immutable
+result references, exception scope/owner/revisit point and adoption status. A future
+complete claim requires every applicable clause accounted for, not a percentage.
+
+## Prioritized owner handoffs
+
+These ADP IDs are local handoffs, not created sibling backlog entries or sent tasks.
+All owning-task adoption remains pending. First close inventory/review gaps, then
+perform release/pin migration, then qualify the selected product scope. Do not make
+post-R1 architecture a new bootable-shell dependency.
+
+| Handoff | Owner | Work and completion evidence |
+| --- | --- | --- |
+| ADP-01 | Aether | Reconcile workflow/standards snapshots with approved clauses; map Zig/unsafe/interrupt/resource rules, manuals and native tests. Preserve existing ABI and smoke evidence; identify current versus historical results. |
+| ADP-02 | Aether-userland | Extend UL-060–063 with exact current gaps and closure evidence for C/Rust/POSIX, manuals and toolchain scope. Distinguish source/host/native support and upstream exclusions. |
+| ADP-03 | sys-init | Reconcile quality/inventory and BG-054/056 migration status; map language/lint, lifecycle recovery, native witnesses and extended tests. Preserve real review and blocked-platform states. |
+| ADP-04 | pkg-mgr | Reconcile current lint decisions with older baseline wording; map shell/make, parser/trust/transaction rules, manuals and native evidence. Keep scoped suppressions and actual test results visible. |
+| ADP-05 | Aether-dist | Explicitly classify Coding and all RG-01–10 requirements. Bind component versions, evidence and exceptions to a real release-set identity; pending reviews must still block release. |
+| ADP-06 | Aether-installer | Replace excerpt-only ambiguity with a complete applicability record; assess shared Hearth TUI draft, host versus native installation, recovery and actual reader/visual review. |
+| ADP-07 | Aether-origins | Map approved process clauses to source/trust/storage behavior, package provenance, manuals and deployment tests. Coordinate source-profile ownership and outstanding review. |
+| ADP-08 | Aethersys.org | Decide Documentation/Testing/Coding applicability, HTML authoring exception, accessibility evidence and build gates. Record justified native/TTY exclusions. |
+| ADP-09 | Aether-standards | Own this audit and release-readiness plan; prepare complete bundles and adoption instructions after recorded prerequisites. Update mutable ownership/navigation for all nine; preserve historical four/five-project release bytes. |
+
+Every handoff must return a clause table, exact source identity, proposed/current
+pins, actual checks and gaps, local work IDs, and truthful review status. No owner
+may count this audit as independent implementation review.
+
+## Offline validation
+
+Run `python3 tools/check.py` or the focused `python3 tools/check-adoption.py` and
+`python3 tools/test-adoption.py`. These validate captured hashes, all 99 cells,
+repository/profile coverage and rejection of unsupported claims. They read only
+this repository and do not refresh or certify sibling state. The overall process
+is governed by [CONTRIBUTING](../CONTRIBUTING.md) and [approval](APPROVALS.md).
