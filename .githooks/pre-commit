@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+set -eu
+python3 .githooks/check.py index
+# Check only the proposed diff; do not reformat or stage the working tree.
+git diff --cached --check

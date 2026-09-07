@@ -31,3 +31,9 @@ distribution security or deployment.
 There is no usable package workflow tutorial yet; OR-04 supplies the first one.
 Original work is [BSD-2-Clause](LICENSE); upstream packages retain their own terms.
 See [security reporting status](SECURITY.md) before publication.
+
+## Git workflow
+
+Review [the local Git workflow](.githooks/README.md), then run
+`python3 .githooks/setup.py` after cloning. Hooks are opt-in per clone;
+run the owning quality checks before integration. No origin is configured yet.
