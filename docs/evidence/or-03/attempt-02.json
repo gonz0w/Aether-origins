@@ -1,0 +1,71 @@
+{
+  "scope": "Host private-store fixture; no production/native/independent review claim",
+  "environment": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7\n"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a",
+      "version": null
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7",
+      "version": "git version 2.54.0 (Apple Git-156)\n"
+    }
+  ],
+  "git_status": "?? .gitignore\n?? .planning/\n?? AGENTS.md\n?? CONTRIBUTING.md\n?? LICENSE\n?? README.md\n?? SECURITY.md\n?? docs/\n?? tests/\n?? tools/\n",
+  "manifest": "attempt-02-inputs.json",
+  "manifest_sha256": "c46e4ab4b5e352f4d19fd51a2f28015c38a8faffa6469988f2da7ac6a182b8a1",
+  "results": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "started": "2026-09-06T23:49:57.784004+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "log": "attempt-02-0.txt",
+      "log_sha256": "2200c22fd03d9078746f38bf61033638b4c33ab0fbdf12804096cc731366b30e"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-06T23:49:59.813494+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "log": "attempt-02-1.txt",
+      "log_sha256": "a0e68cc6d38463598d8bfca7c2cfce4d2bac868c725a77c69a16b6c308820f06"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/source_store.py",
+        "tests/test_source_store.py"
+      ],
+      "started": "2026-09-06T23:50:01.747479+00:00",
+      "status": "pass",
+      "exit_code": 0,
+      "log": "attempt-02-2.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

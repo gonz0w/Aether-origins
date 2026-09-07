@@ -1,0 +1,31 @@
+{
+  "scope": "Review receipt and state documentation update",
+  "command": "sh tests/check.sh",
+  "exit_code": 0,
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "log": "maintainer-review-check.txt",
+  "log_sha256": "afa52411f62b2c7d9c88122e7cae26237493aa20b6ce152f7aba907f3af18d78",
+  "inputs": [
+    {
+      "path": ".planning/STATE.md",
+      "sha256": "9eeabe66efb8086d8e45ff3ff2ec9428db64934323490d56af59fd5bcb1712a9"
+    },
+    {
+      "path": "docs/contracts/FIRST-HANDOFF.md",
+      "sha256": "36865ac58cd364fcbf5206201b6c22951ce650a00b1d5b5bf438f883ccd8a6f6"
+    },
+    {
+      "path": "docs/evidence/or-04/maintainer-review.json",
+      "sha256": "ba9535be565f9eb039e0bb4ac0127eff652fb7127b55ab38335c875198877599"
+    },
+    {
+      "path": "tests/check.sh",
+      "sha256": "ca325b90aad8774cc575c527fa8d6b8e8f1efc65b96ff23e4dc4af3619908e93"
+    },
+    {
+      "path": "tests/check.py",
+      "sha256": "78148821c4deba20e60f8ad03a678f377c78000a2586c2a6e264490ba933a3b0"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+format=aether-experience-pin-v1
+version=v0.1.0
+source_project=Aether-standards
+source_release=experience/v0.1.0
+manifest_sha256=bcc1dd32e02fca550c3e2f851626b99109150ec2d449b992a21d664ccf34e86b

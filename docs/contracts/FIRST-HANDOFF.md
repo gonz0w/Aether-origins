@@ -1,0 +1,86 @@
+# First source handoff preparation — OR-04
+
+2026-09-06. Draft for owner coordination, not an admitted base package or consumer
+acceptance. Original work: SPDX-License-Identifier: BSD-2-Clause.
+
+## Candidate and observed inputs
+
+Userland's BP-01 selects dash 0.5.13.5 for system-shell evaluation. Its current
+package inventory explicitly says no utility package has been admitted. The
+reference build is x86_64-linux-musl on macOS arm64, not native Aether. Origins
+therefore uses the existing archive only to exercise source preservation.
+
+The reviewed source lock identifies SHA-256
+`40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d`.
+The local archive is 261,540 bytes, within OR-03's 16 MiB cap. Its trust label is
+not-authenticated: HTTP source with matching HTTPS packaging digest; UL-016 open.
+No network verification was performed here. These are observations of the pinned
+local owner records, not current upstream release recommendations.
+
+The existing build lists no patches and uses Clang/LLD 21.1.8 and musl 1.2.6.
+Configure requests `/usr`, no libedit, disabled tee and memfd_create; target ABI
+build generators run through QEMU in a pinned container. The script also depends
+on host Python/shell/utilities, generated wrappers, SDK manifests and Podman.
+Its own report says host tools/shared libraries are not a fully hermetic closure.
+Copying just the archive or build.py would not supply a complete source package.
+
+Read-only references and exact dirty-file hashes are retained in the numbered
+input manifest under docs/evidence/or-04. No sibling build script was executed.
+
+## Concrete owner decisions before consumption
+
+| Owner | Required deliverable | Why current evidence is insufficient |
+| --- | --- | --- |
+| Userland | Select first base candidate, exact role/commands, target and license/admission receipt | BP-01 specifies evaluation only; Linux feasibility is not base or native acceptance |
+| Userland with pkg-mgr | Complete pinned SDK, generators, host tools/libraries, helper and recipe closure | Current experiment explicitly leaves host closure incomplete |
+| pkg-mgr | Agree source-record/release-map/SDK/target schemas and mapping to its existing source verifier | Origins JSON is a proposal; no accepted adapter consumes it |
+| pkg-mgr | Supply matching private-cache positive and semantic rejection witness | Its existing fetch copies LOCAL_SOURCE and verifies DISTFILE, but no origins candidate is consumed here |
+| Aether-standards and affected owners | Record shared source-profile/ownership decision | Maintainer approval of local OR-02 prose does not amend the central catalog |
+
+Preserve pkg-mgr's GNU Make 3.81+ fixture behavior. Its ROOT must already be empty,
+owned and mode 0700 for init-root; origins init instead creates a nonexistent ROOT.
+These are separate roots and markers. Do not point pkg-mgr at the origins store or
+reuse either tool's marker. The eventual adapter should export verified bytes to a
+separate private cache, then invoke only the owner-approved recipe workflow.
+
+Consumer tests must show exact-byte success and rejection of changed cache bytes,
+wrong size, missing closure, unsupported target/features, stale policy/selection
+and missing verifier. A helper's successful inspection is not authenticated
+eligibility. Actual execution remains trusted recipe code under pkg-mgr policy.
+No source build, installation or service activation is authorized by a digest.
+
+## Offline byte-preservation walkthrough
+
+This walkthrough is for the existing local evaluation archive, not package builds.
+Python, POSIX sh and the local checkout are required. Use a physical absolute path
+without symlink components for INPUT and choose a new STORE beneath a private parent.
+If the archive is absent, obtain it separately through the owner's intake workflow;
+these commands never fetch it. Substitute the two paths before executing:
+
+```sh
+input=/absolute/private-parent/dash-0.5.13.5.tar.gz
+store=/absolute/private-parent/new-origins-store
+digest=40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d
+sh tools/source-store.sh init "$store"
+sh tools/source-store.sh put "$store" "$digest" 261540 "$input"
+sh tools/source-store.sh verify "$store" "$digest" 261540
+```
+
+Stop on any failure and inspect the retained state as described in the
+[store contract](LOCAL-STORE.md). To export, redirect get into a new private output
+file and check its exit status before consuming it. Get writes raw archive bytes;
+never send it to an interactive terminal. A partial failed output is not usable.
+
+The retained preparation runner performs the exact-byte get comparison, same-size
+corruption rejection and wrong-size rejection in a fresh private root:
+
+```sh
+python3 docs/evidence/or-04/prepare.py
+```
+
+That development runner expects the reviewed sibling archive/reference paths and
+is deliberately separate from `sh tests/check.sh`, which stays offline and independent
+of sibling checkouts. It retains its root and logs without importing the archive
+into Git. Review the exact result JSON for executed outcomes; the walkthrough is
+not independent reader review. A real pkg-mgr package tutorial awaits owner selection
+and complete closure. OR-04 remains pending those gates.

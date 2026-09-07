@@ -1,0 +1,18 @@
+/work/
+/distfiles/
+/stage/
+/logs/
+/secrets/
+*.key
+*.pem
+.env
+__pycache__/
+
+# Local development files (Git workflow baseline).
+.DS_Store
+*.pyc
+/.jj/
+/.tmp/
+.env.*
+!.env.example
+!.env.sample

@@ -1,0 +1,4 @@
+standards file mismatch: README.md
+Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/aether-origins-scaffold-hkq3de6w/docs/check-standards.py']' returned non-zero exit status 1.
+
+exit=1

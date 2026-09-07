@@ -1,0 +1,7 @@
+Documentation/test update attempt, 2026-09-06: Python stdin editing script failed
+at parse time with SyntaxError: unexpected character after line continuation character.
+Cause: an apostrophe in userland's inside a single-quoted multiline replacement.
+No edits in that Python script executed. The following shell commands still wrote
+RESULTS.md and ran validation attempt-02 on the earlier implementation (14 tests).
+Corrected using triple-quoted replacement strings; this is an authoring failure,
+not a source-store runtime rejection. Original tool output remains in task history.

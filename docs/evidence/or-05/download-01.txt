@@ -1,0 +1,7 @@
+First provisioning attempt: python3 -m pip download --only-binary=:all:
+--dest work/tuf-wheelhouse tuf==7.0.0 securesystemslib[crypto]>=1,<2
+Exit 1. Sandbox DNS resolution for pypi.org failed after pip retries:
+NameResolutionError: Failed to resolve pypi.org ([Errno 8] nodename nor servname provided, or not known).
+The final no-matching-distribution error was infrastructure failure, not evidence
+that the requested release was absent. The subsequent approved network download
+is retained in download-02.txt. No package code executed during wheel download.

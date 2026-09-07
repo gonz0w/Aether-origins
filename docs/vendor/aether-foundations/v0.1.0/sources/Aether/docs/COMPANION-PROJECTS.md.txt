@@ -1,0 +1,133 @@
+# Companion projects and integration boundaries
+
+Reviewed working files on 2026-09-05. This records Aether's integration direction,
+not acceptance or implementation on behalf of the sibling repositories. Their
+working trees are changing; repository HEAD alone does not identify reviewed
+behavior. No sibling files were changed. The sys-init positive client was rebuilt
+and booted against current Aether as recorded below; full companion test suites
+were not rerun.
+
+## Ownership
+
+| Project | Owns | Does not obtain implicitly |
+| --- | --- | --- |
+| [Aether](../.planning/PROJECT.md) | Kernel objects, capability enforcement, image/launch contracts, instance lifetime, IPC, stop/quiescence/reclaim mechanisms | Service restart/ordering policy or package trust policy |
+| [sys-init](../../sys-init/.planning/PROJECT.md) | Init/bootstrap policy, supervision, dependency ordering, readiness, service definitions, diagnostics and recovery policy | Ambient root authority, POSIX process semantics, or a language choice from Aether's fixtures |
+| [pkg-mgr](../../pkg-mgr/docs/ARCHITECTURE.md) | Package build/staging, artifact and ownership evidence, package records, eventual install/update/remove and trust policy | Capability grants, service enablement, or permission to start/restart services |
+
+Package dependency graphs, service dependency graphs, and native capability
+relationships represent different facts. Installing bytes is not activation;
+a package/service name or hash is not authority. Sys-init owns descriptor syntax
+and lifecycle validation. Keep package artifacts and definitions inert until
+separately authorized operations consume them.
+
+## What exists in the companions
+
+**sys-init:** its current [STATE](../../sys-init/.planning/STATE.md) reports an
+independently authored native lifecycle v1 client and acceptance of that bounded
+subset in [decision 0001](../../sys-init/docs/decisions/0001-lifecycle-v1-experiment.md).
+Production init and its language remain undecided. Its runtime v0 draft,
+readiness, shutdown and security/event work remain research; general loading,
+readiness/deadlines, supervisor recovery, device teardown and SMP supervision
+are outside the accepted seam. Earlier blanket wait descriptions are superseded.
+
+**pkg-mgr:** its current [STATE](../../pkg-mgr/.planning/STATE.md) reports host
+zlib/zpipe builds, mode-aware package records, binary transport, explicit recovery,
+update preflight and retained replacement in private staging roots. These results
+were not rerun by Aether. Native target installation, service activation and a
+current multi-module boot handoff are not established by those host results.
+Its boot adapter still accepts the older kernel/protection pair described below.
+
+## Concrete boot-handoff mismatch
+
+pkg-mgr's [recorded handoff](../../pkg-mgr/docs/AETHER-HANDOFF.md) and
+[adapter](../../pkg-mgr/mk/aether-boot.sh) accept a pinned kernel plus one
+`protection.bin` module. Their retained two-core evidence is valid for that older
+pair. It is not evidence that the same bundle works with today's image builder.
+
+Aether now requires this ordered set from one matching build (updated after the separate SMP supervisor slice):
+
+1. x86_64 kernel ELF.
+2. Immutable `protection.bin` flat image, 1–4096 bytes.
+3. Immutable `display.bin` flat image, 1–4096 bytes.
+4. `lifecycle.bin`: the validated 32-byte v1 supervisor envelope plus 1–4096 code bytes.
+5. Immutable `smp-supervisor.bin` flat image, 1–4096 bytes.
+
+The current consumer invocation is:
+
+```sh
+python3 scripts/image.py KERNEL OUTPUT_ISO PROTECTION_BIN DISPLAY_BIN LIFECYCLE_BIN SMP_SUPERVISOR_BIN
+python3 scripts/emulator.py smoke OUTPUT_ISO --cpus 2
+```
+
+The image builder includes the four modules in that order; the kernel requires four.
+Default smoke requires `AETHER FAULT RECOVERY PASS` and actual Rust-rendered pixels.
+Protection/display/SMP-supervisor remain fixed unversioned images; the lifecycle client uses
+the explicit v1 profile. Neither is a general loader or package ABI. Artifact hashes must bind
+all five matching inputs; hashes alone do not prove compatibility or provenance.
+Do not silently source an unpinned display, lifecycle or SMP-supervisor image from a cache or accept the old
+pair as current. Updating pkg-mgr's bundle/receipt/tests belongs in that project,
+followed by a new consuming Aether smoke test. No such updated handoff is claimed.
+
+## Native lifecycle seam and remaining companion work
+
+The [implemented v1 conformance profile](../.planning/M4-LIFECYCLE-V1.md) now supplies a replaceable supervisor image, scoped bootstrap, instance identity, terminal retention/acknowledgment and bounded failure behavior. Aether's client and sys-init's actual positive client pass the fixed nine-cycle workload. Sys-init accepts this bounded subset in decision 0001; this is not acceptance of general or SMP supervision.
+
+Preserve this accepted narrow interface while the internal SMP experiment evolves.
+Align it with sys-init BG-032 (lifecycle), BG-033 (bootstrap/recovery), and BG-034
+(native integration experiment). The smallest first consumer experiment can be
+single-core and fixed-image, reusing M2 mechanisms without requiring POSIX or a
+general loader. M4's final cross-core restart/display demonstration still remains
+required; this is implementation ordering, not a reduction of that milestone.
+
+The coordination checklist remains (v1 answers a bounded subset, with explicit exclusions):
+
+| Checklist | Aether obligation for the bounded experiment |
+| --- | --- |
+| AR-01/02: bootstrap and launch | Explicit fixture ABI/version, image identity/layout, entry/configuration handoff, initial scoped grants, resource bounds, and rejection/cleanup outcomes |
+| AR-03/04: identity and observation | Instance generation distinct from service name and holder-scoped handle; inspectable terminal reason/status with a defined retention/collection lifetime |
+| AR-05/06: progress and stop | Poll/yield or notification semantics, honest watchdog/time limits, and forced-stop completion distinct from a cooperative service request |
+| AR-07/08: reclaim and grants | Stop, mapping removal, reference invalidation and zeroing before reuse; explicit initial dependency grants and replacement semantics |
+| AR-09/10/11: readiness, owner failure, quota | No queue-test readiness claim; explicit supervisor-death outcome and resource ownership; predictable quota exhaustion without partial launch |
+
+The original M2 result values and destruction ordering are reference evidence.
+V1 separates the supervisor image and retains a factory-owned terminal record
+through destruction/release until acknowledgment; the task-local inspection
+value still disappears when its task capability is invalidated. M3 static namespace
+handles are not M2 generational handles. Do not export these differences as a
+coherent lifecycle API without resolving and testing them.
+
+Aether may keep conformance fixtures to exercise its mechanisms. Actual init
+policy and its language remain sys-init-owned. A copied/renamed Rust test
+supervisor is not sys-init integration. Resume the companion's dependent native
+work only once the documented seam and target evidence exist and its own
+experiment requirements are met; do not change its pause state on milestone
+names alone. Supervisor recovery, service readiness and SMP cleanup must each
+have explicit limits rather than inferred guarantees.
+
+## Current sys-init client consumption
+
+Rebuilt the current sibling source without modifying it, then booted its supplied
+envelope on the current one-core Aether kernel:
+
+```sh
+python3 ../sys-init/scripts/build-lifecycle.py "$PWD/zig-out/sys-init-client"
+zig build smoke -Dsmp=false -Dlifecycle-image="$PWD/zig-out/sys-init-client/pass.bin" -p zig-out/sys-init-current --cache-dir .zig-cache --global-cache-dir .zig-cache/global
+```
+
+The client emits the expected completion accepted by `AETHER LIFECYCLE V1 PASS`;
+all nine cycles complete. The source SHA-256 is
+`e9c9fb8274e85cc594c8451053a95495de4fdcb164ba1434e661502bad0cbe65`;
+the 2,512-byte envelope SHA-256 is
+`cf7fbc9ab62c310428442ad419771506e1238b363a0f05a1293f7392d8120382`.
+Generated evidence is under `zig-out/sys-init-current` and may be overwritten.
+The companion's own negative-client results remain its separately retained
+[evidence](../../sys-init/docs/LIFECYCLE-V1.md); they were not rerun here.
+
+Aether's [SMP supervisor experiment](../.planning/M4-SUPERVISOR.md) now uses its
+own separate Rust image and discards a queued old-generation result after
+owner-confirmed stop, before reclaim/replacement. The [fault recovery extension](../.planning/M4-FAULT-RECOVERY.md) adds five
+generations, two #UD faults and retained reason/detail records. Its bootstrap and control
+operations are a different fixture, not an extension of lifecycle v1 or sys-init
+SMP acceptance. General rootfs installation, production init, readiness and
+POSIX execution remain later contracts.

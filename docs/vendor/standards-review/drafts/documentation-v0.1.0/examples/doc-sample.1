@@ -1,0 +1,78 @@
+.\" SPDX-License-Identifier: BSD-2-Clause
+.Dd September 5, 2026
+.Dt DOC-SAMPLE 1
+.Os Documentation pilot 0.1.0
+.Sh NAME
+.Nm doc-sample.py
+.Nd print a message from a validated fictional configuration
+.Sh SYNOPSIS
+.Nm
+.Ar config
+.Nm
+.Fl Fl help
+.Nm
+.Fl Fl version
+.Sh DESCRIPTION
+This host-side documentation example is not an installed Aether command.
+Run it with Python 3.9 or newer from the standards repository.
+The required
+.Ar config
+operand names a file described in
+.Xr doc-sample.conf 5 .
+The sample validates the complete input before printing its message followed
+by a
+newline to standard output.
+It writes no files and changes no service state.
+.Pp
+The options are:
+.Bl -tag -width "--version"
+.It Fl Fl help
+Print usage to standard output and exit with 0.
+.It Fl Fl version
+Print the pilot version to standard output and exit with 0.
+.El
+.Sh ENVIRONMENT
+No environment variable selects or overrides configuration values.
+.Sh FILES
+Only the explicitly named configuration file is read by the sample logic.
+.Sh EXIT STATUS
+.Bl -tag -width "64"
+.It 0
+The message, help or version was printed successfully.
+.It 1
+The file could not be read or its configuration was invalid.
+.It 64
+The invocation was invalid.
+.El
+.Pp
+Host interpreter termination and output I/O failures are outside this pilot
+contract.
+.Sh EXAMPLES
+From the Aether-standards repository root, without administrator privileges:
+.Bd -literal -offset indent
+cd drafts/documentation-v0.1.0/examples
+python3 doc-sample.py valid.json
+.Ed
+.Pp
+Expected output is
+.Dq Hello from the documentation pilot.
+followed by a newline, with exit status 0.
+The example writes no files.
+.Sh DIAGNOSTICS
+Unreadable input reports
+.Dq FAILED: cannot read configuration.
+to standard error.
+Invalid input reports
+.Dq FAILED: invalid configuration; see doc-sample.conf(5).
+to standard error.
+Both cases produce no standard output.
+Check the path and read permissions, or compare the input with the
+configuration
+manual and retry with the supplied valid fixture.
+.Sh SEE ALSO
+.Xr doc-sample.conf 5
+.Sh SECURITY CONSIDERATIONS
+Use the supplied regular-file fixtures.
+The sample uses the invoking user's host permissions and does not sandbox
+paths.
+Reading a special file may block.

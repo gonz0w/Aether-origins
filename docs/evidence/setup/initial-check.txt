@@ -1,0 +1,11 @@
+25 foundation release files, source snapshots and local links verified; implementation conformance is separate
+Hearth dark: all text roles >= 4.5:1; minimum 5.90:1
+Hearth light: all text roles >= 4.5:1; minimum 4.73:1
+14 release files verified; implementation conformance is separate
+30 offline descriptor/graph/trust/measurement cases pass; no native runtime or cryptographic enforcement claim
+PASS: offline pins, reference cases, approval bytes, inventory and local file links
+NOT RUN: runtime trust/storage, deployment, native integration, independent review
+/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/aether-origins-scaffold-hkq3de6w/tests/check.py:64: FutureWarning: Possible nested set at position 1
+  for target in re.findall(r'[[^]]*](([^)]+))', path.read_text()):
+
+exit=0

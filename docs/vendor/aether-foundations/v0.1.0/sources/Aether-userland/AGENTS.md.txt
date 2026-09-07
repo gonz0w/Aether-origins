@@ -1,0 +1,29 @@
+# Project guidance
+
+- Read README.md, .planning/PROJECT.md, docs/ARCHITECTURE.md,
+  .planning/ROADMAP.md, .planning/BACKLOG.md, and .planning/STATE.md before broad work.
+- Keep intent in PROJECT, contracts in ARCHITECTURE, acceptance in ROADMAP,
+  work/open questions in BACKLOG, and evidence/next action in STATE.
+- Preserve stable UL IDs. Record dependencies, acceptance evidence, and unresolved
+  follow-ons before marking a story done. Research completion is not runtime completion.
+- Clang/LLVM is preferred for C. Musl is a candidate, not an available Aether libc.
+  Zsh is the interactive destination; other package choices remain provisional.
+- Use small shell/make/plain-file experiments. Do not duplicate pkg-mgr recipes,
+  package state, or sys-init policy machinery. Coordinate required sibling changes
+  through explicit proposals; do not infer authority to implement them here.
+- Preserve native capability enforcement. POSIX identity, package metadata and
+  service names do not imply native authority. Never mask unsupported semantics
+  with successful no-op implementations.
+- Distinguish host builds, ELF object generation, linking, Linux reference runs,
+  Aether execution, and POSIX conformance. Each needs separate evidence.
+- Pin inputs before consuming dependencies. Record compiler, flags, target ABI,
+  hashes and runtime environment. Moving web sources are research leads, not pins.
+- Test meaningful failure cases. Security, speed, reproducibility and recovery
+  claims require measurements or exercised boundaries, not language/library labels.
+- Keep build outputs under build/. No real-prefix installation during experiments.
+- Use current sibling files; docs/archive is historical only. No background
+  monitoring, cross-project acceptance, or native readiness is implied by this plan.
+
+## Shared experience standard
+
+Before user-facing CLI, diagnostic, progress, TUI or boot-output changes, read `docs/EXPERIENCE.md` and the pinned offline Aether Experience v0.1.0 release. Hearth is the shared default palette. Follow its vocabulary, output-stream rules, plain/ASCII fallbacks and accessibility requirements. Preserve domain authority, existing machine contracts and boot-test markers. Adoption does not claim existing renderer conformance. Run `python3 docs/check-experience.py` when changing the pin or adopting presentation behavior; record scoped exceptions in docs/EXPERIENCE.md.

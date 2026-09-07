@@ -1,0 +1,124 @@
+# Current state
+
+2026-09-06: OR-01 setup complete. Source-only project structure, security/storage
+plans, userland candidate scope, pkg-mgr compatibility map, homelab preparation,
+offline standards releases and approved-draft review snapshot are present.
+
+Validation: sh tests/check.sh passes, including ShellCheck 0.11.0, three pinned
+release/reference checks, approval receipt hashes, inventory and local file links.
+Broken-link and modified-vendored-file controls are rejected. Python 3.14.7 was
+used on the host. Initial link-regex and shell-lint findings were corrected; their
+logs remain in docs/evidence/setup. See validation.json and check.txt there.
+No runtime security, source authenticity, deployment or independent review claimed.
+
+Setup-era next action (superseded below): no recipes imported, server deployed or
+remote configured. OR-02 was next: specify
+bounded source metadata and trust/overlay contract, coordinate ownership through
+Aether-standards, then implement OR-03 local source-store fixture. Userland remains
+base-selection owner. Homelab exposure/guest/backend inputs are pending; they do
+not block local fixture work. Website and binary publication are deferred.
+
+2026-09-06: OR-02 local draft prepared: bounded canonical source records and closure,
+trust/bootstrap/time/recovery, explicit overlays and shared ownership review packet.
+See [review gates](../docs/contracts/OR-02-REVIEW.md). Not submitted or owner-approved;
+OR-02 remains unaccepted. SDK/evidence/target/release-map and selection formats need
+consumer agreement. No runtime or TUF dependency implemented. Next local action:
+OR-03 private object-store contract/fixture; next coordination action: review this
+packet with Aether-standards, pkg-mgr and userland. Validation for the documentation
+change is recorded in docs/evidence/or-02/validation.json; existing setup evidence
+remains separate.
+
+2026-09-06: Cam reviewed the local OR-02 draft and authorized continuation; the
+exact reviewed digests and scope are retained in docs/evidence/or-02/maintainer-review.json.
+This is maintainer review, not central adoption or matching consumer acceptance.
+
+OR-03 host implementation now provides init, put, verify and get through POSIX sh
+and existing Python host tooling. Objects are bounded to 16 MiB, privately copied
+and SHA-256/size checked, atomically published without overwrite, and rechecked on
+read/retry. Failed scratch is retained; no power-loss/WORM/native claim.
+The first validation attempt passed 14 host cases, ShellCheck, offline pins and
+syntax compilation. Two additional boundary cases and final documentation updates
+are covered by the subsequent retained attempt in docs/evidence/or-03.
+See docs/contracts/LOCAL-STORE.md and docs/evidence/or-03/RESULTS.md for current results.
+Next: coordinate OR-02 owner/source-format agreement and obtain userland's selected
+first base candidate with exact closure for OR-04. No package selection, sibling
+implementation, authenticated publication or deployment was performed.
+
+Final OR-03 validation record: docs/evidence/or-03/attempt-04.json (16 host cases,
+offline checks and syntax). Attempt 03's test-setup failure and the earlier editing
+failure are preserved with their diagnoses in RESULTS; no failure was discarded.
+
+2026-09-06: OR-04 preparation refreshed userland BP-01/source-lock/build and pkg-mgr
+fixture contracts read-only. Dash 0.5.13.5 remains an evaluation candidate with
+unauthenticated source and incomplete host-tool closure; no base admission inferred.
+The first-handoff packet now records exact candidate identity, root/consumer boundary,
+missing owner deliverables and an offline byte-preservation walkthrough. Local
+round-trip and rejection results are retained in docs/evidence/or-04/attempt-01.json.
+OR-04 is pending userland selection/license/closure and matching pkg-mgr acceptance;
+central source-profile coordination also remains open. No sibling execution or edits.
+
+2026-09-06: Cam reviewed the first-handoff preparation packet; exact document
+digest and review scope are recorded in docs/evidence/or-04/maintainer-review.json.
+The owner-selection, license/closure and matching consumer gates above remain pending.
+
+2026-09-06: OR-05 prerequisite source/API evaluation compares Python-TUF 7.0.0
+with tough. Python-TUF is proposed for the first host experiment; no dependency
+selected/installed and no real-signature test claimed. See TUF-EVALUATION.md and
+docs/evidence/or-05/PLAN.md. Inspection identified the wall-clock/trusted-time gap
+and the need for exact crypto/transitive pins and isolated offline provisioning.
+Next independent local step is dependency closure/authentication review followed by
+explicit provisioning and the planned real-signature fixture. OR-04 owner gates remain.
+
+2026-09-06: OR-05 now has a pinned optional Python-TUF host environment and ten
+passing real-Ed25519 public-Updater cases. Six wheel hashes match PyPI HTTPS metadata;
+independent publisher signature/attestation verification is not claimed. Installation
+was explicit/offline into work/tuf-venv; no global/runtime auto-install. Dependency
+metadata/licenses, failed attempts, public fixture records and results are retained
+in docs/evidence/or-05/RESULTS.md. No test private keys were written to Git/disk.
+Next local coverage: delegation/exhaustion and actual process restart, before owner
+trusted-time/durable-state integration. OR-04 admission/closure and central owner
+gates remain pending; no authenticated source publication or native acceptance.
+
+2026-09-06: OR-05 host suite now passes 15 cases, including signed delegation scope,
+case-sensitive denial and actual separate-process restart rollback rejection.
+Exhaustion characterization exposes an integration gap: delegation cap returns None,
+and root-rotation cap can yield partial-update success. Neither satisfies the planned
+named exhaustion rejection. Results and child/public metadata are retained under
+docs/evidence/or-05/signatures-03.txt and public-fixtures-extension. No library internals,
+production trust adapter, dependency, sibling implementation or standard changed.
+Next: resolve strict exhaustion semantics with the consumer contract before claiming
+eligibility; trusted-time, interrupted state and backup recovery remain unimplemented.
+
+2026-09-06: OR-05 optional host suite passes 22 tests. A test-only conservative
+top-level profile rejects reached root budgets (including exact-boundary/cached
+history) and any declared delegations before target download. It uses supported
+public APIs and retains verified cache advances on failure. See
+ docs/contracts/TUF-TOP-LEVEL-PROFILE.md and signatures-04.txt under OR-05 evidence.
+This is a restricted proposal, not general consumer acceptance or fresh eligibility.
+Next owner decision is restricted-profile adoption versus richer upstream exhaustion
+reporting; trusted-time and interrupted-state/backup recovery remain separate gates.
+
+2026-09-06: optional TUF suite passes 26 host cases. Actual SIGKILL before/after
+timestamp replacement preserves the appropriate old/new floor; restart/retry checks
+compare exact retained bytes. Stale-backup and invalid-history controls demonstrate
+that upstream cache fallback can accept older metadata after history is lost. These
+are characterization passes, not origins recovery acceptance. Evidence is retained
+in signatures-05.txt/public-fixtures-recovery with child inputs and cache snapshots.
+Fresh eligibility remains unavailable pending pkg-mgr-owned durable version/time
+recovery authority; the restricted top-level probe does not close that gap.
+
+2026-09-06: optional TUF host suite passes 33 cases. The test-only top-level profile
+now requires explicit UTC interval/floor inputs, rejects absent/invalid/regressed
+time before effects, checks every authenticated top-level expiry against the upper
+bound, and rechecks clock/window consistency before returning. Late denial retains
+verified cache bytes without a successful path result. Evidence: signatures-06.txt
+and public-fixtures-time. This tests input policy, not clock provenance or durable
+anti-rollback authority. Those consumer gates and OR-04 owner admission remain open.
+
+2026-09-06: optional TUF suite passes 38 host tests. Synthetic signed targets now
+round-trip through actual origins init/put/verify/get, including identical retry.
+Changed bytes between verified download and store admission reject without object
+publication. Signed target size >16 MiB or missing canonical SHA-256 rejects before
+payload fetch. See signatures-07.txt/public-fixtures-store and OR-05 RESULTS.
+This is local byte-path evidence; actual base/closure admission, owner-integrated
+consumer policy and durable recovery remain pending. No pkg-mgr code was invoked.

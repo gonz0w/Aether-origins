@@ -1,0 +1,11 @@
+WARNING: The directory '/Users/cam/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: work/tuf-wheelhouse
+Processing ./work/tuf-wheelhouse/cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl (from -r docs/evidence/or-05/requirements-host.txt (line 1))
+Processing ./work/tuf-wheelhouse/cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl (from -r docs/evidence/or-05/requirements-host.txt (line 2))
+Processing ./work/tuf-wheelhouse/pycparser-3.0-py3-none-any.whl (from -r docs/evidence/or-05/requirements-host.txt (line 3))
+Processing ./work/tuf-wheelhouse/securesystemslib-1.5.1-py3-none-any.whl (from -r docs/evidence/or-05/requirements-host.txt (line 4))
+Processing ./work/tuf-wheelhouse/tuf-7.0.0-py3-none-any.whl (from -r docs/evidence/or-05/requirements-host.txt (line 5))
+Processing ./work/tuf-wheelhouse/urllib3-2.7.0-py3-none-any.whl (from -r docs/evidence/or-05/requirements-host.txt (line 6))
+Installing collected packages: urllib3, tuf, securesystemslib, pycparser, cryptography, cffi
+
+Successfully installed cffi-2.1.1 cryptography-50.0.1 pycparser-3.0 securesystemslib-1.5.1 tuf-7.0.0 urllib3-2.7.0

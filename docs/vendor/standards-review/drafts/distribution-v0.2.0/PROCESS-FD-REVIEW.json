@@ -1,0 +1,34 @@
+{
+  "schema": "aether-review-draft-v1",
+  "status": "pending",
+  "proposal": "Distribution v0.2.0 PROCESS-FD.md; userland UL-037",
+  "owners": [
+    "Aether",
+    "Aether-userland",
+    "sys-init",
+    "pkg-mgr"
+  ],
+  "clauses": [
+    "PD-01",
+    "PD-02",
+    "PD-03",
+    "PD-04",
+    "PD-05",
+    "PD-06",
+    "PD-07",
+    "PD-08",
+    "PD-09",
+    "PD-10",
+    "PD-11",
+    "PD-12"
+  ],
+  "reviews": [],
+  "blocking_issues": [
+    "Assign process/FD/namespace runtime implementation and service placement with affected owners.",
+    "Choose exact resource bounds and measure the admitted shell workload.",
+    "Review fork/vfork strategy and inherited authority; launch is not exec replacement.",
+    "Choose atomic flag operations or a reviewed refusal/synchronization policy.",
+    "Resolve signal-mask, close/EINTR, interrupted wait and parent/supervisor death semantics.",
+    "Define bounded namespace and package/supervisor artifact handoff; supply native consumer evidence."
+  ]
+}

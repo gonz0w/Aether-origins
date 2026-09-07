@@ -1,0 +1,291 @@
+{
+  "schema": "aether-release-gate-report-v1",
+  "purpose": "synthetic",
+  "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "plan_sha256": "cb7dfa2d578cd10d6d155d30412e76699a9fbb8f830d7bf9136120d40bb6c541",
+  "target": "fictional-vm-profile",
+  "profile": "experimental-pilot-only",
+  "results": [
+    {
+      "case_id": "RG-01-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "dcc73f70bbd7940f0501b64d193f66b9a72eaab9af4a37a0af96b8babd0b2f6f",
+          "observed": "candidate-inventory-matches",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-01-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "01942a379b44893b6f8580b10b3907bdff990eec33fc9053a3a5a939a5a37a29",
+          "observed": "altered-artifact-rejected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-02-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "eed21d097d8f93ea16beb9ddb98233fa37c54d251e6371265cc9ac6deb93bcca",
+          "observed": "clean-build-observed",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-02-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "7b326e96c97be2489d61e8cea21bbad91e315a46110dca7806fc4021fe1c9b9d",
+          "observed": "missing-build-input-rejected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-03-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "a804ace64683be028e3fcd0711fdf4b439666bf0cd44e9f6338d502991453bae",
+          "observed": "declared-ready-observed",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-03-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "a337c593d7fe7d2c0e757f2a48cb55fe63a6a698d24fe10a6dedca772e6248f8",
+          "observed": "bad-boot-input-semantically-rejected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-04-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "9e7c1bac35e631d2840ed6b6e038726861be83d622c65393cf90b6784e899ede",
+          "observed": "assembled-workflow-observed",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-04-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "04e1e0cee5e106d55b2d8d1ea5185e96fc8c67e45f089209b7b4fc1283252da6",
+          "observed": "consumer-error-propagated",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-05-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "ab5493a7c7aab8aa89a5fecc59f5c9a2f1bdeaab80eec6611ef44489ba162f58",
+          "observed": "coherent-generation-recovered",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-05-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "1d6efe2d7b657d3072151579a0ede627f3acf1e13dea93dd1573f54594fa7d81",
+          "observed": "interrupted-update-preserves-user-data",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-06-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "debef618ba530151bd70b29c8a785017f674e4d9aff102fcf58aa0df06db0584",
+          "observed": "authorized-action-observed",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-06-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "0609ee5a9f1efa14e67e9b671915c75ae555882913fbb80b2e8fffff457e4746",
+          "observed": "stale-authority-denied",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-07-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "da24f5068fa14b6ed22ca1135a77170d756af8960a8667c3255d559f1814725a",
+          "observed": "declared-soak-completed",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-07-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "40f64edb48a62c8bc7bbbb7e38f68f843ce3c4e899855aad7c12483082b62503",
+          "observed": "resource-limit-enforced",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-08-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "30bacee97861519851cc7fb57eff2400b892d2b300b8b41e1bad4e8cce948faf",
+          "observed": "declared-interface-matches",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-08-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "e8a235e6f04e6c4019dff63006fdbe67560c6cec35f244e527a065577b0d2ff7",
+          "observed": "unsupported-option-rejected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-09-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "6cd3baafc599115dbe4ef0d4ffc70eae562506d26cc9149240b3bd5cc7904393",
+          "observed": "declared-budget-met",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-09-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "target-vm",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "fef9feb0900eddeea69a6b3004f653c40d5a50e75bd293fbfffa62099a72ecff",
+          "observed": "budget-regression-detected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-10-positive",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "7146f574ff1c61a8083a6297563d89587023bc964382a7e5bc169538c37bf0c5",
+          "observed": "offline-manual-found",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    },
+    {
+      "case_id": "RG-10-negative",
+      "attempts": [
+        {
+          "status": "pass",
+          "layer": "host",
+          "candidate_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "evidence_sha256": "99b17efb385d12ab6ff99e1ef2ac23921e5667e593ef2e88cb251e7a2a74c69e",
+          "observed": "missing-manual-detected",
+          "date": "2026-09-05",
+          "cleanup": "pass"
+        }
+      ]
+    }
+  ],
+  "exceptions": []
+}

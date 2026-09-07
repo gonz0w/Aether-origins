@@ -1,0 +1,102 @@
+{
+  "captured": "2026-09-05",
+  "basis": "working files, not repository HEAD; pre-migration snapshots",
+  "files": [
+    {
+      "project": "Aether",
+      "path": "AGENTS.md",
+      "sha256": "71d70b5400c184227d638b4c7f9670b7e8ccc3a2499c9d7eaf65232103dd3fce",
+      "snapshot": "sources/Aether/AGENTS.md.txt"
+    },
+    {
+      "project": "Aether",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "346dd360912deb138ffb3bbb6ed535ab46471014534c235a01bf31389098426f",
+      "snapshot": "sources/Aether/docs/ARCHITECTURE.md.txt"
+    },
+    {
+      "project": "Aether",
+      "path": "docs/COMPANION-PROJECTS.md",
+      "sha256": "f1e87a073860e8acc873ef8a2dc0a417ccae1a256af828db9a6b6cb2f5aeeab2",
+      "snapshot": "sources/Aether/docs/COMPANION-PROJECTS.md.txt"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "AGENTS.md",
+      "sha256": "b2979b9d2bad1525f5b7fd0665d7d0da3bc0cb662d40427ada40490c5b3f0074",
+      "snapshot": "sources/Aether-userland/AGENTS.md.txt"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "e8052d80c6bf9727d30d745dcbed00ba05fcdd1bbec76a5eeef3e2739f6e2832",
+      "snapshot": "sources/Aether-userland/docs/ARCHITECTURE.md.txt"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "docs/C-RUNTIME-PROFILE.md",
+      "sha256": "3521ef74005183c77658d52598e2c0a9ef3709f779bbf77e709a568709fc03ac",
+      "snapshot": "sources/Aether-userland/docs/C-RUNTIME-PROFILE.md.txt"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "docs/NATIVE-C-HANDOFF.md",
+      "sha256": "d0feb6c1f3538eb69412839c3bede977a309cb1827229e6c5a03f8480f3e0ebc",
+      "snapshot": "sources/Aether-userland/docs/NATIVE-C-HANDOFF.md.txt"
+    },
+    {
+      "project": "sys-init",
+      "path": "AGENTS.md",
+      "sha256": "a83ad70d57a95af5cef41ce4a4207d65ca20282b3dfa44a76cc6d68235cbee09",
+      "snapshot": "sources/sys-init/AGENTS.md.txt"
+    },
+    {
+      "project": "sys-init",
+      "path": "docs/specs/RUNTIME-V0.md",
+      "sha256": "4cb2c87a6748626eba14fc616f480c3eee0948572f4c15544bc4753e6e9b280c",
+      "snapshot": "sources/sys-init/docs/specs/RUNTIME-V0.md.txt"
+    },
+    {
+      "project": "sys-init",
+      "path": "docs/specs/TEST-STRATEGY.md",
+      "sha256": "b4a9d82df457a8c2d4178213d3790cfe73d63d3983b232feeed03e444c9083c6",
+      "snapshot": "sources/sys-init/docs/specs/TEST-STRATEGY.md.txt"
+    },
+    {
+      "project": "sys-init",
+      "path": "docs/research/PACKAGE-SERVICE-CONTRACT.md",
+      "sha256": "dbba057cf81a7a678f8c15028fec9af363a6a73dc8bf18214bc876ea7dd2aaa5",
+      "snapshot": "sources/sys-init/docs/research/PACKAGE-SERVICE-CONTRACT.md.txt"
+    },
+    {
+      "project": "sys-init",
+      "path": "docs/research/BOOT-AND-LAYOUT.md",
+      "sha256": "beb3f9a68a5f1979adef0dc444308e70b105f231b9c018ccc4b6d08dca604e4e",
+      "snapshot": "sources/sys-init/docs/research/BOOT-AND-LAYOUT.md.txt"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "AGENTS.md",
+      "sha256": "d3db4b2aca7baa05f0ebc459495b2c3bc51948c7754d1036e58d0f43ad8d19f2",
+      "snapshot": "sources/pkg-mgr/AGENTS.md.txt"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "b0f6e15e8e0227621e5196331b1dd16599bbf0f30326e15d7a2049d068035155",
+      "snapshot": "sources/pkg-mgr/docs/ARCHITECTURE.md.txt"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/SERVICE-HANDOFF.md",
+      "sha256": "4650768167ce38fbfe64918f1ad0d1cd8488d415ee267fa4945ae318b81daf96",
+      "snapshot": "sources/pkg-mgr/docs/SERVICE-HANDOFF.md.txt"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/REPLACEMENT-POLICY.md",
+      "sha256": "3a79db2a526bc57cef177d73ccd08ef60a8090889fa1a763eb9dd9adce6f1b23",
+      "snapshot": "sources/pkg-mgr/docs/REPLACEMENT-POLICY.md.txt"
+    }
+  ]
+}

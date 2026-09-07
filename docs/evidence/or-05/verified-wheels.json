@@ -1,0 +1,136 @@
+[
+  {
+    "file": "cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+    "sha256": "661c298b4821edebead0c91edd2b00374d67ad7c5a1f7a91d4442633b79d6a72",
+    "size": 184962,
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "requires": [
+      "pycparser; implementation_name != \"PyPy\""
+    ],
+    "license_files": [
+      "cffi-2.1.1.dist-info/licenses/",
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+    ],
+    "index_url": "https://pypi.org/pypi/cffi/2.1.1/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/b3/a9/9db617d05d7367c1ad0ab00b3aa6e6f9281edd689b4ee9ea0e5a84e89c97/cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl",
+    "published_sha256": "661c298b4821edebead0c91edd2b00374d67ad7c5a1f7a91d4442633b79d6a72",
+    "yanked": false
+  },
+  {
+    "file": "cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+    "sha256": "b8f852c65863251b9e3a1b8c150ce21e59b522dbb6a7d4bc80e680d38388e986",
+    "size": 4010153,
+    "name": "cryptography",
+    "version": "50.0.1",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "requires": [
+      "cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+      "typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+      "bcrypt>=3.1.5 ; extra == 'ssh'"
+    ],
+    "license_files": [
+      "cryptography-50.0.1.dist-info/licenses/LICENSE",
+      "cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+      "cryptography-50.0.1.dist-info/licenses/LICENSE.BSD"
+    ],
+    "index_url": "https://pypi.org/pypi/cryptography/50.0.1/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/ba/19/797e2aaac9df6a66f1550f49979dc1b1e39ecd2077501c30efa81e8d5d67/cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl",
+    "published_sha256": "b8f852c65863251b9e3a1b8c150ce21e59b522dbb6a7d4bc80e680d38388e986",
+    "yanked": false
+  },
+  {
+    "file": "pycparser-3.0-py3-none-any.whl",
+    "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+    "size": 48172,
+    "name": "pycparser",
+    "version": "3.0",
+    "license": "BSD-3-Clause",
+    "requires": [],
+    "license_files": [
+      "pycparser-3.0.dist-info/licenses/LICENSE"
+    ],
+    "index_url": "https://pypi.org/pypi/pycparser/3.0/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl",
+    "published_sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+    "yanked": false
+  },
+  {
+    "file": "securesystemslib-1.5.1-py3-none-any.whl",
+    "sha256": "ada8bdf817da29ece4ba91654f6a162ce7cfbadbc3ae3f840f7313f9d22675de",
+    "size": 876390,
+    "name": "securesystemslib",
+    "version": "1.5.1",
+    "license": "MIT",
+    "requires": [
+      "boto3; extra == 'awskms'",
+      "botocore; extra == 'awskms'",
+      "cryptography>=40.0.0; extra == 'awskms'",
+      "azure-identity; extra == 'azurekms'",
+      "azure-keyvault-keys; extra == 'azurekms'",
+      "cryptography>=40.0.0; extra == 'azurekms'",
+      "cryptography>=48.0.0; extra == 'crypto'",
+      "cryptography>=48.0.0; extra == 'gcpkms'",
+      "google-cloud-kms>=3.11.0; extra == 'gcpkms'",
+      "cryptography>=40.0.0; extra == 'hsm'",
+      "python-pkcs11; extra == 'hsm'",
+      "pyspx>=0.5.0; extra == 'pyspx'",
+      "sigstore<5,>=4; extra == 'sigstore'",
+      "cryptography>=48.0.0; extra == 'tkey'",
+      "keylet>=0.6.0; extra == 'tkey'",
+      "cryptography>=40.0.0; extra == 'vault'",
+      "hvac; extra == 'vault'"
+    ],
+    "license_files": [
+      "securesystemslib/_vendor/ed25519/LICENSE",
+      "securesystemslib-1.5.1.dist-info/licenses/LICENSE"
+    ],
+    "index_url": "https://pypi.org/pypi/securesystemslib/1.5.1/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/38/fc/c71335a5046d46bf3b761a8c7fa092b40a7721429a5613538f0a28ae80a6/securesystemslib-1.5.1-py3-none-any.whl",
+    "published_sha256": "ada8bdf817da29ece4ba91654f6a162ce7cfbadbc3ae3f840f7313f9d22675de",
+    "yanked": false
+  },
+  {
+    "file": "tuf-7.0.0-py3-none-any.whl",
+    "sha256": "572bdbdc9ff4a82278a0d4773e6100863b9b33023f27575e84ca65b486dd0d79",
+    "size": 55277,
+    "name": "tuf",
+    "version": "7.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "requires": [
+      "securesystemslib~=1.0",
+      "urllib3<3,>=1.21.1"
+    ],
+    "license_files": [
+      "tuf-7.0.0.dist-info/licenses/LICENSE",
+      "tuf-7.0.0.dist-info/licenses/LICENSE-MIT"
+    ],
+    "index_url": "https://pypi.org/pypi/tuf/7.0.0/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/43/c7/301f699ad9427bb0e06935ed56850dd26eecb2b3e8e07b80311875eae676/tuf-7.0.0-py3-none-any.whl",
+    "published_sha256": "572bdbdc9ff4a82278a0d4773e6100863b9b33023f27575e84ca65b486dd0d79",
+    "yanked": false
+  },
+  {
+    "file": "urllib3-2.7.0-py3-none-any.whl",
+    "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
+    "size": 131087,
+    "name": "urllib3",
+    "version": "2.7.0",
+    "license": "MIT",
+    "requires": [
+      "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+      "brotlicffi>=1.2.0.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+      "h2<5,>=4; extra == 'h2'",
+      "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+      "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+    ],
+    "license_files": [
+      "urllib3-2.7.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "index_url": "https://pypi.org/pypi/urllib3/2.7.0/json",
+    "artifact_url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl",
+    "published_sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897",
+    "yanked": false
+  }
+]

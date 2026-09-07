@@ -1,0 +1,39 @@
+.\" SPDX-License-Identifier: BSD-2-Clause
+.Dd September 5, 2026
+.Dt DOC-SAMPLE.CONF 5
+.Os Documentation pilot 0.1.0
+.Sh NAME
+.Nm doc-sample.conf
+.Nd configuration format for the fictional documentation sample
+.Sh DESCRIPTION
+Input must be a UTF-8 JSON object of at most 4096 bytes with exactly one key,
+.Dq message .
+The message must be a string of 1 through 80 characters, each in the printable
+ASCII range U+0020 through U+007E.
+There is no default.
+Duplicate keys, unknown keys, invalid UTF-8, a byte order mark, nonstandard
+JSON
+constants and invalid JSON are rejected.
+The byte limit includes all whitespace.
+.Pp
+The explicit command-line file is the only configuration source.
+There is no merging, override precedence or environment-based selection.
+The file must be readable by the invoking user; no particular mode is
+enforced.
+Configuration is read once per invocation, with no reload mechanism or
+persistent state.
+Invalid configuration produces no message, a diagnostic on standard error and
+exit
+status 1.
+.Sh EXAMPLES
+A valid configuration is:
+.Bd -literal -offset indent
+{"message": "Hello from the documentation pilot."}
+.Ed
+.Pp
+An empty message is invalid:
+.Bd -literal -offset indent
+{"message": ""}
+.Ed
+.Sh SEE ALSO
+.Xr doc-sample 1

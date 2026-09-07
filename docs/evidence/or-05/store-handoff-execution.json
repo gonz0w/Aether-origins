@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-07T00:34:20.958602+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "interpreter_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+  "input_manifest": "store-handoff-inputs.json",
+  "manifest_sha256": "a6fac9cb6cf597f248283828b47f8fc61a431e5dfe2fb5bc4a9a0f7370fda242",
+  "signature_command": "ORIGINS_TUF_EVIDENCE=docs/evidence/or-05/public-fixtures-store work/tuf-venv/bin/python tests/test_tuf_fixture.py",
+  "signature_exit_code": 0,
+  "tests": 38,
+  "log": "signatures-07.txt",
+  "log_sha256": "0720f85a76d9004741a02a57199f4abec66696e7473abe629cecb9212d8ef0c1",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "store-handoff-check-0.txt",
+      "sha256": "8b7e4d03333ded197fe310c6f0c8788f9a3090b3baa5610881e204a208172eb2"
+    },
+    {
+      "command": [
+        "work/tuf-venv/bin/python",
+        "-m",
+        "py_compile",
+        "tests/test_tuf_fixture.py",
+        "tests/tuf_client_worker.py",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "exit_code": 0,
+      "log": "store-handoff-check-1.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies": "verified-wheels.json",
+  "scope": "Synthetic signed-target/store byte path; no actual source admission"
+}

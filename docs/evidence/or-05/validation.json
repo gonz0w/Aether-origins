@@ -1,0 +1,42 @@
+{
+  "scope": "Documentation/API evaluation only; no TUF runtime validation",
+  "started": "2026-09-07T00:03:14.058995+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  ],
+  "installed_distribution_probe": {
+    "tuf": "not-installed",
+    "securesystemslib": "not-installed",
+    "cryptography": "not-installed",
+    "urllib3": "not-installed"
+  },
+  "command": [
+    "sh",
+    "tests/check.sh"
+  ],
+  "exit_code": 0,
+  "inputs_sha256": "a903b588d7bd5bf49cafd65796561873ee2883d9cfde352351570f51d40b08c0",
+  "log_sha256": "8b5f65d5a42563af23ba3d58bdef645856bb6c6c7c733a722f424bec716b732f",
+  "not_run": [
+    "dependency artifact authentication and provisioning",
+    "real signatures",
+    "trusted-time/durable-client integration",
+    "independent review"
+  ]
+}

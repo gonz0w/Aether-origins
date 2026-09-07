@@ -1,0 +1,36 @@
+{
+  "schema": "aether-compatibility-draft-v1",
+  "subject": "synthetic-byte-example",
+  "revision": "fixture-1",
+  "owner": "example-only",
+  "profile": "synthetic-nonblocking",
+  "synthetic": true,
+  "interfaces": [
+    {
+      "id": "read",
+      "requirements": [
+        "CT-03"
+      ],
+      "behavior": "adapted",
+      "verification": "model-tested",
+      "evidence": [
+        "cases.json#empty-open"
+      ],
+      "limits": [
+        "Synthetic nonblocking state observation; no target execution."
+      ]
+    },
+    {
+      "id": "job-control",
+      "requirements": [
+        "CT-08"
+      ],
+      "behavior": "unsupported",
+      "verification": "not-tested",
+      "evidence": [],
+      "limits": [
+        "No process-group or signal implementation in this example."
+      ]
+    }
+  ]
+}

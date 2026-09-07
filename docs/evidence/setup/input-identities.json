@@ -1,0 +1,76 @@
+{
+  "date": "2026-09-06",
+  "scope": "Local review inputs; hashes identify inspected bytes, not approval or runtime pins.",
+  "files": [
+    {
+      "project": "pkg-mgr",
+      "path": "AGENTS.md",
+      "sha256": "d103bf402e0719a508bb7ab9cfe7b99635eadf835890d65ff4df2600f00eecbd"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": ".planning/PROJECT.md",
+      "sha256": "3f34a68856f7588da051a1e8b876338f6a9c34beedadeb53cbe74df9e7da5940"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": ".planning/ROADMAP.md",
+      "sha256": "30e00b70098572628bf55be0c5bce0b87c4a6126104f1668cfd882c3ee798ebd"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": ".planning/STATE.md",
+      "sha256": "ba82f038a99679b5a1bbc80a4fbfff6c0fc75e8da349174c3041e5251187e4de"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "f11e9ef4989dded5ad2b193f84bf2b4b91fb08b2589ddf3fc8d994c58f3ae9a4"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/CLI.md",
+      "sha256": "82020a00741b79a5d02cda416ff1e27f1762246904469da2759fcf3167c15297"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/PACKAGE-STATE.md",
+      "sha256": "b531c95ccce65d92157837a110db73e81ca5e18e52727600e79a32489bac0880"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/REPLACEMENT-POLICY.md",
+      "sha256": "e232d33e68dea2cda123dd1b2e10e131332946830856994a8558f63dee315a65"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/DISTRIBUTION.md",
+      "sha256": "eb0bd85e07659e70bdecf425470f893127c942ebf26e1afd0bbc9e53c39e71c4"
+    },
+    {
+      "project": "pkg-mgr",
+      "path": "docs/DEVELOPMENT.md",
+      "sha256": "2a98158122d094a03601ceb71a8c78f8a0d82458ce3232ac1c4c37a876f842a2"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "docs/research/PACKAGES.md",
+      "sha256": "a92576a6fc45d6a2b46743fc543d3724b45b4761dfe797fa3597b6a1b9e6d761"
+    },
+    {
+      "project": "Aether-userland",
+      "path": "docs/research/BASE-PROGRAMS.md",
+      "sha256": "930628882920d16b7d7d302db170602764830d183d575f43d6ab31352941759c"
+    },
+    {
+      "project": "Aether-standards",
+      "path": "docs/CATALOG.md",
+      "sha256": "3052cb460b7fa15eaa5a99cbdcba4c8568c364e8cbf7bf1683bcabced9beab4b"
+    },
+    {
+      "project": "Aether-standards",
+      "path": "docs/approvals/2026-09-05-drafts.json",
+      "sha256": "396ea496231db9702099550ebe7c92b7b493acea85380718735d2ec7550672ce"
+    }
+  ]
+}

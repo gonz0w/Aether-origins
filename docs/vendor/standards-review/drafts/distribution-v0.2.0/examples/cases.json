@@ -1,0 +1,286 @@
+[
+  {
+    "name": "denial",
+    "clause": "CT-02",
+    "valid": true,
+    "observation": {
+      "kind": "denied-mutation",
+      "authorized": false,
+      "before": {
+        "mode": "raw"
+      },
+      "after": {
+        "mode": "raw"
+      },
+      "accepted": false
+    }
+  },
+  {
+    "name": "denial-contradiction",
+    "clause": "CT-02",
+    "valid": false,
+    "observation": {
+      "kind": "denied-mutation",
+      "authorized": false,
+      "before": {
+        "mode": "raw"
+      },
+      "after": {
+        "mode": "canonical"
+      },
+      "accepted": false
+    }
+  },
+  {
+    "name": "partial-cancel",
+    "clause": "CT-04",
+    "valid": true,
+    "observation": {
+      "kind": "partial-transfer",
+      "requested": 16,
+      "accepted": 5,
+      "retry_offset": 5,
+      "outcome": "partial"
+    }
+  },
+  {
+    "name": "partial-cancel-contradiction",
+    "clause": "CT-04",
+    "valid": false,
+    "observation": {
+      "kind": "partial-transfer",
+      "requested": 16,
+      "accepted": 5,
+      "retry_offset": 0,
+      "outcome": "partial"
+    }
+  },
+  {
+    "name": "empty-open",
+    "clause": "CT-03",
+    "valid": true,
+    "observation": {
+      "kind": "input-end",
+      "queued": 0,
+      "producers": 1,
+      "reader_closed": false,
+      "result": "would-block"
+    }
+  },
+  {
+    "name": "empty-open-contradiction",
+    "clause": "CT-03",
+    "valid": false,
+    "observation": {
+      "kind": "input-end",
+      "queued": 0,
+      "producers": 1,
+      "reader_closed": false,
+      "result": "eof"
+    }
+  },
+  {
+    "name": "sealed-drain",
+    "clause": "CT-03",
+    "valid": true,
+    "observation": {
+      "kind": "input-end",
+      "queued": 3,
+      "producers": 0,
+      "reader_closed": false,
+      "result": "data"
+    }
+  },
+  {
+    "name": "sealed-drain-contradiction",
+    "clause": "CT-03",
+    "valid": false,
+    "observation": {
+      "kind": "input-end",
+      "queued": 3,
+      "producers": 0,
+      "reader_closed": false,
+      "result": "eof"
+    }
+  },
+  {
+    "name": "drained-eof",
+    "clause": "CT-03",
+    "valid": true,
+    "observation": {
+      "kind": "input-end",
+      "queued": 0,
+      "producers": 0,
+      "reader_closed": false,
+      "result": "eof"
+    }
+  },
+  {
+    "name": "drained-eof-contradiction",
+    "clause": "CT-03",
+    "valid": false,
+    "observation": {
+      "kind": "input-end",
+      "queued": 0,
+      "producers": true,
+      "reader_closed": false,
+      "result": "eof"
+    }
+  },
+  {
+    "name": "stale-restore",
+    "clause": "CT-10",
+    "valid": true,
+    "observation": {
+      "kind": "mode-restore",
+      "owner": 2,
+      "snapshot_owner": 1,
+      "revision": 3,
+      "snapshot_revision": 2,
+      "authorized": true,
+      "applied": false
+    }
+  },
+  {
+    "name": "stale-restore-contradiction",
+    "clause": "CT-10",
+    "valid": false,
+    "observation": {
+      "kind": "mode-restore",
+      "owner": 2,
+      "snapshot_owner": 1,
+      "revision": 3,
+      "snapshot_revision": 2,
+      "authorized": true,
+      "applied": true
+    }
+  },
+  {
+    "name": "denied-memory",
+    "clause": "MR-01",
+    "valid": true,
+    "observation": {
+      "kind": "denied-mutation",
+      "authorized": false,
+      "before": {
+        "charged": 8
+      },
+      "after": {
+        "charged": 8
+      },
+      "accepted": false
+    }
+  },
+  {
+    "name": "denied-memory-contradiction",
+    "clause": "MR-01",
+    "valid": false,
+    "observation": {
+      "kind": "denied-mutation",
+      "authorized": false,
+      "before": {
+        "charged": 8
+      },
+      "after": {
+        "charged": 9
+      },
+      "accepted": false
+    }
+  },
+  {
+    "name": "protect-none",
+    "clause": "MR-03",
+    "valid": true,
+    "observation": {
+      "kind": "permission-accounting",
+      "before": 8,
+      "after": 8,
+      "permission": "NONE",
+      "readable_by_copy": false
+    }
+  },
+  {
+    "name": "protect-none-contradiction",
+    "clause": "MR-03",
+    "valid": false,
+    "observation": {
+      "kind": "permission-accounting",
+      "before": 8,
+      "after": 0,
+      "permission": "NONE",
+      "readable_by_copy": false
+    }
+  },
+  {
+    "name": "copy-protection",
+    "clause": "MR-03",
+    "valid": true,
+    "observation": {
+      "kind": "permission-accounting",
+      "before": 8,
+      "after": 8,
+      "permission": "NONE",
+      "readable_by_copy": false
+    }
+  },
+  {
+    "name": "copy-protection-contradiction",
+    "clause": "MR-03",
+    "valid": false,
+    "observation": {
+      "kind": "permission-accounting",
+      "before": 8,
+      "after": 8,
+      "permission": "NONE",
+      "readable_by_copy": true
+    }
+  },
+  {
+    "name": "zero-before-reuse",
+    "clause": "MR-04",
+    "valid": true,
+    "observation": {
+      "kind": "reuse",
+      "detached": true,
+      "invalidated": true,
+      "zeroed": true,
+      "exposed": true
+    }
+  },
+  {
+    "name": "zero-before-reuse-contradiction",
+    "clause": "MR-04",
+    "valid": false,
+    "observation": {
+      "kind": "reuse",
+      "detached": true,
+      "invalidated": true,
+      "zeroed": false,
+      "exposed": true
+    }
+  },
+  {
+    "name": "invalidate-before-reuse",
+    "clause": "MR-04",
+    "valid": true,
+    "observation": {
+      "kind": "reuse",
+      "detached": true,
+      "invalidated": true,
+      "zeroed": true,
+      "exposed": true
+    }
+  },
+  {
+    "name": "invalidate-before-reuse-contradiction",
+    "clause": "MR-04",
+    "valid": false,
+    "observation": {
+      "kind": "reuse",
+      "detached": true,
+      "invalidated": false,
+      "zeroed": true,
+      "exposed": true
+    }
+  }
+]

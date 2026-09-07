@@ -1,0 +1,30 @@
+25 foundation release files, source snapshots and local links verified; implementation conformance is separate
+Hearth dark: all text roles >= 4.5:1; minimum 5.90:1
+Hearth light: all text roles >= 4.5:1; minimum 4.73:1
+14 release files verified; implementation conformance is separate
+30 offline descriptor/graph/trust/measurement cases pass; no native runtime or cryptographic enforcement claim
+PASS: offline pins, reference cases, approval bytes, inventory and local file links
+NOT RUN: authenticated trust, deployment, native integration, independent review
+test_actual_interruption_before_and_after_link (__main__.StoreTests.test_actual_interruption_before_and_after_link) ... ok
+test_concurrent_puts (__main__.StoreTests.test_concurrent_puts) ... ok
+test_corruption_no_overwrite_or_output (__main__.StoreTests.test_corruption_no_overwrite_or_output) ... ok
+test_empty_and_exact_limit (__main__.StoreTests.test_empty_and_exact_limit) ... ok
+test_exact_bytes_retry_verify_get (__main__.StoreTests.test_exact_bytes_retry_verify_get) ... ok
+test_fifo_directory_and_input_hardlink (__main__.StoreTests.test_fifo_directory_and_input_hardlink) ... ok
+test_hash_and_size_mismatch (__main__.StoreTests.test_hash_and_size_mismatch) ... ok
+test_help_version_usage_and_missing_python (__main__.StoreTests.test_help_version_usage_and_missing_python) ... ok
+test_input_changes_during_copy (__main__.StoreTests.test_input_changes_during_copy) ... ok
+test_missing_object (__main__.StoreTests.test_missing_object) ... ok
+test_object_directory_and_scratch_symlink (__main__.StoreTests.test_object_directory_and_scratch_symlink) ... ok
+test_over_limit_and_invalid_identity (__main__.StoreTests.test_over_limit_and_invalid_identity) ... ok
+test_paths_and_root_reuse (__main__.StoreTests.test_paths_and_root_reuse) ... ok
+test_publish_failure_preserves_prior_objects (__main__.StoreTests.test_publish_failure_preserves_prior_objects) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_short_writes_and_full_storage (__main__.StoreTests.test_short_writes_and_full_storage) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture disk full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_symlink_root_ancestor_input_and_object (__main__.StoreTests.test_symlink_root_ancestor_input_and_object) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.711s
+
+OK

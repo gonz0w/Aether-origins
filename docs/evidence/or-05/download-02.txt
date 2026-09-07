@@ -1,0 +1,27 @@
+Collecting tuf==7.0.0
+  Downloading tuf-7.0.0-py3-none-any.whl.metadata (8.1 kB)
+Collecting securesystemslib<2,>=1 (from securesystemslib[crypto]<2,>=1)
+  Downloading securesystemslib-1.5.1-py3-none-any.whl.metadata (4.9 kB)
+Collecting urllib3<3,>=1.21.1 (from tuf==7.0.0)
+  Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting cryptography>=48.0.0 (from securesystemslib[crypto]<2,>=1)
+  Downloading cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.3 kB)
+Collecting cffi>=2.0.0 (from cryptography>=48.0.0->securesystemslib[crypto]<2,>=1)
+  Downloading cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=48.0.0->securesystemslib[crypto]<2,>=1)
+  Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Downloading tuf-7.0.0-py3-none-any.whl (55 kB)
+Downloading securesystemslib-1.5.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.4/876.4 kB 12.8 MB/s  0:00:00
+Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+Downloading cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 46.8 MB/s  0:00:00
+Downloading cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl (184 kB)
+Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+Saved ./work/tuf-wheelhouse/tuf-7.0.0-py3-none-any.whl
+Saved ./work/tuf-wheelhouse/securesystemslib-1.5.1-py3-none-any.whl
+Saved ./work/tuf-wheelhouse/urllib3-2.7.0-py3-none-any.whl
+Saved ./work/tuf-wheelhouse/cryptography-50.0.1-cp311-abi3-macosx_11_0_arm64.whl
+Saved ./work/tuf-wheelhouse/cffi-2.1.1-cp314-cp314-macosx_11_0_arm64.whl
+Saved ./work/tuf-wheelhouse/pycparser-3.0-py3-none-any.whl
+Successfully downloaded tuf securesystemslib urllib3 cryptography cffi pycparser

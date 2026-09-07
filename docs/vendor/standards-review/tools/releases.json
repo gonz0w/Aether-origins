@@ -1,0 +1,17 @@
+{
+  "schema": "aether-release-inventory-v1",
+  "releases": [
+    {
+      "path": "experience/v0.1.0",
+      "manifest_sha256": "bcc1dd32e02fca550c3e2f851626b99109150ec2d449b992a21d664ccf34e86b"
+    },
+    {
+      "path": "foundations/v0.1.0",
+      "manifest_sha256": "df2d7444ac667423222af984fb17fd64c0a31e98bb40468bed1feeda7627f2e5"
+    },
+    {
+      "path": "distribution/v0.1.0",
+      "manifest_sha256": "768665a50ed3d59bfc699cbcb2f1d77b2427f2a8ad8162f50fd61edb06260330"
+    }
+  ]
+}

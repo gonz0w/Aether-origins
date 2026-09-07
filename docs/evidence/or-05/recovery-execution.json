@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-07T00:26:13.631301+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "input_manifest": "recovery-inputs.json",
+  "manifest_sha256": "e329431759fbc1683ea2159bc25222091ec1c99febfc6d85a2e982f8b0af2706",
+  "signature_command": "ORIGINS_TUF_EVIDENCE=docs/evidence/or-05/public-fixtures-recovery work/tuf-venv/bin/python tests/test_tuf_fixture.py",
+  "signature_exit_code": 0,
+  "tests": 26,
+  "signature_log": "signatures-05.txt",
+  "log_sha256": "f03952ed4a5109615ea61ade3b9f66006656b808a10a54f4c1d0f971c21ca493",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "recovery-check-0.txt",
+      "sha256": "3c4a407e5511861927b7a19d079e31ad91f1d2e146c8ba7b4023c75417d065ab"
+    },
+    {
+      "command": [
+        "work/tuf-venv/bin/python",
+        "-m",
+        "py_compile",
+        "tests/test_tuf_fixture.py",
+        "tests/tuf_client_worker.py",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "exit_code": 0,
+      "log": "recovery-check-1.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies": "verified-wheels.json",
+  "scope": "Host interruption and lost-history characterization; no durability or recovery acceptance"
+}

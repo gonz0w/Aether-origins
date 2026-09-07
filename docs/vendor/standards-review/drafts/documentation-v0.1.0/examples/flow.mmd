@@ -1,0 +1,15 @@
+%% SPDX-License-Identifier: BSD-2-Clause
+sequenceDiagram
+    accTitle: Fictional sample validates before printing
+    accDescr: The reader invokes the sample. It reads a file. Invalid configuration produces an error with exit 1. Valid configuration produces a message with exit 0.
+    actor Reader
+    participant Sample as doc-sample.py
+    participant File as Input file
+    Reader->>Sample: Invoke with a configuration path
+    Sample->>File: Read at most 4097 bytes
+    File-->>Sample: Input bytes
+    alt Input fails validation
+        Sample-->>Reader: Standard error, exit 1
+    else Input passes validation
+        Sample-->>Reader: Message on standard output, exit 0
+    end

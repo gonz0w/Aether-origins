@@ -1,0 +1,33 @@
+# Aether-origins
+
+Source packages and distribution for Aether, hosted on the maintainer's Proxmox
+homelab with Forgejo for Git. Initial membership is limited to the userland-defined
+base candidates and later explicitly selected basics. A package website is optional.
+
+**Status: local host source-store fixture and draft distribution contracts.** No source repository server,
+TUF verifier, package recipe, deployment or native package support is implemented.
+No binaries are distributed by this project in the initial scope.
+
+Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECTURE.md),
+[roadmap](.planning/ROADMAP.md) and [current state](.planning/STATE.md).
+
+| Reader need | Document |
+| --- | --- |
+| Try the private object fixture | [Commands, limits and recovery](docs/contracts/LOCAL-STORE.md) |
+| Understand trust and storage | [Security](docs/SECURITY-DESIGN.md), [storage](docs/STORAGE.md) |
+| Review OR-02 source contracts | [Source records](docs/contracts/SOURCE-RECORDS.md), [trust/overlays](docs/contracts/TRUST-OVERLAYS.md), [ownership packet](docs/contracts/OR-02-REVIEW.md) |
+| Prepare the first source handoff | [Candidate, owner gates and byte walkthrough](docs/contracts/FIRST-HANDOFF.md) |
+| Evaluate authenticated publication | [TUF implementation comparison](docs/contracts/TUF-EVALUATION.md) |
+| Plan the homelab | [Deployment preparation](docs/HOMELAB.md) |
+| Understand the initial packages | [Base scope](docs/BASE-PACKAGES.md) |
+| Integrate pkg-mgr | [Compatibility plan](docs/PKG-MGR.md) |
+| Review design choices | [Architecture decision](docs/decisions/0001-source-distribution.md), [research](docs/RESEARCH.md) |
+| Contribute and verify | [Contributing](CONTRIBUTING.md), [development](docs/DEVELOPMENT.md), [standards](docs/STANDARDS.md) |
+
+With Python 3.10+, ShellCheck and a POSIX shell, run `sh tests/check.sh` from this checkout.
+Checks use vendored standards without network or sibling checkouts. They verify
+scaffold integrity/reference cases and host object-storage behavior, not authenticated
+distribution security or deployment.
+There is no usable package workflow tutorial yet; OR-04 supplies the first one.
+Original work is [BSD-2-Clause](LICENSE); upstream packages retain their own terms.
+See [security reporting status](SECURITY.md) before publication.

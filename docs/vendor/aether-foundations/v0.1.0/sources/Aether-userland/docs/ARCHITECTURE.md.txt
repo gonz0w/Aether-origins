@@ -1,0 +1,75 @@
+# Architecture and integration requirements
+
+Proposed consumer requirements, reviewed 2026-09-05. Not accepted sibling APIs.
+
+## Layering and ownership
+
+TTY applications use libc and a POSIX runtime that must ultimately operate through
+Aether capability-controlled primitives. The selected experiment is a native transport adapter retaining musl internal
+conventions; see [decision 002](decisions/002-native-musl-experiment.md). The final
+ABI and runtime implementation remain open. Prefer keeping policy
+outside the kernel; do not freeze a single global POSIX server or distributed
+service topology before the required semantics and authority costs are understood.
+
+| Owner | Responsibility |
+| --- | --- |
+| Aether | Native objects, grants, execution context, memory, IPC, loader mechanisms |
+| sys-init | Bootstrap, lifecycle policy, readiness, supervision and recovery policy |
+| pkg-mgr | Source recipes, artifact identity, staged payloads, install/trust policy |
+| Userland | Package requirements/evaluation, SDK experiments, TTY acceptance suite |
+| Unassigned pending agreement | POSIX process/FD/VFS/TTY adapters, libc OS adaptation |
+
+Do not import ambient native root privilege through a POSIX compatibility layer.
+Path lookup is constrained by delegated namespace authority. Descriptor inheritance,
+process creation and exec must define which capabilities survive. Package hashes
+identify bytes, not grants; installation is not service enablement.
+
+## Current compatibility gap
+
+Aether's [lifecycle v1](../../aether/.planning/M4-LIFECYCLE-V1.md) now specifies a
+third boot module with a 32-byte envelope and at most 4096 code/constant bytes,
+one stack page, fixed worker selection and scoped factory operations. Its initial
+registers carry fixture information, not a C process environment. It explicitly
+excludes argv/env, console handles, filesystems, shared user memory and FP/SIMD.
+This is useful sys-init conformance progress, not a musl execution target.
+
+The older package boot-pair receipt does not prove compatibility with the current
+kernel/module set. Refresh exact producer/consumer artifacts before any handoff.
+pkg-mgr's documented host zlib linkage is static zlib with the host system runtime,
+not a fully static musl executable. No sibling tests were rerun in this review.
+
+## Companion refresh
+
+Sys-init now demonstrates an independently authored lifecycle v1 client, and
+pkg-mgr records ordinary file modes plus private-root binary transport/replacement.
+Aether reports bounded remote replacement as well as live display. These supersede
+earlier broad wait/status descriptions but do not provide a general C runtime.
+See the [native handoff](NATIVE-C-HANDOFF.md) for current consumer requirements.
+
+## Required contracts and acceptance witnesses
+
+| Area | Required behavior / witness | Work |
+| --- | --- | --- |
+| Image/startup | ELF segments, zeroed BSS, stack alignment, argv/env/auxv, bounded rejection, entry/exit | UL-003/006 |
+| CPU context | TLS/thread pointer, FP/SIMD preservation before ordinary x86-64 C, interruption correctness | UL-003/006 |
+| Memory | Allocation/mapping limits, invalid pointers, zeroing and exhaustion failures | UL-003/006 |
+| libc boundary | Error mapping, partial/interrupted I/O, required startup calls, honest unsupported results | UL-002/006 |
+| Processes | fork semantics or justified shell adaptation, exec, retained status, wait, reaping | UL-007 |
+| Descriptors/VFS | pipes, dup, close-on-exec, shared offsets, paths, cwd, modes, links, EOF | UL-007 |
+| TTY/session | canonical/raw mode, echo, controlling terminal, groups, Ctrl-C/Z, stop/continue | UL-008 |
+| Identity | UID/GID views, credential transitions, namespace/grant inheritance and denial | UL-010 |
+| Lifecycle | sys-init-owned launch/session cleanup/restart with explicit failure authority | UL-010 |
+| Packaging | target ABI and complete file metadata; inert descriptors; incompatible payload rejection | UL-005/012 |
+
+An early single-threaded program still requires auditing libc TLS initialization.
+Deferring pthread applications does not justify skipping that audit. General C
+code may use vector registers even without explicit floating-point expressions.
+The integer-only compile probe deliberately avoids claiming those facilities.
+
+## First boot profile
+
+Propose a serial console, immutable staged base, explicitly bounded writable
+scratch area and small authorized recovery payload. No general filesystem layout
+is accepted yet. Read-only media does not replace source authenticity or runtime
+confinement. Define how console possession becomes authorization before shipping
+an administrative prompt. A developer-only QEMU session must be labeled as such.

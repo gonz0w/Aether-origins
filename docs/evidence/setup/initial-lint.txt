@@ -1,0 +1,9 @@
+
+In tests/check.sh line 4:
+cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+             ^-- SC1007 (warning): Remove space after = if trying to assign a value (for empty string, use var='' ... ).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC1007 -- Remove space after = if trying to...
+
+exit=1

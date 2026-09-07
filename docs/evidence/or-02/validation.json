@@ -1,0 +1,86 @@
+{
+  "scope": "Documentation-only OR-02 local draft; no runtime or independent review",
+  "started_at": "2026-09-06T23:37:52.847148+00:00",
+  "finished_at": "2026-09-06T23:37:53.148492+00:00",
+  "command": [
+    "sh",
+    "tests/check.sh"
+  ],
+  "timeout_seconds": 300,
+  "status": "pass",
+  "exit_code": 0,
+  "environment": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7"
+    }
+  ],
+  "identity_commands": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": "?? .gitignore\n?? .planning/\n?? AGENTS.md\n?? CONTRIBUTING.md\n?? LICENSE\n?? README.md\n?? SECURITY.md\n?? docs/\n?? tests/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "HEAD"
+      ],
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Needed a single revision\n"
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "shellcheck",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n",
+      "stderr": ""
+    }
+  ],
+  "input_manifest": "inputs.json",
+  "input_manifest_sha256": "a63b80a48065451ea6042cdda53085f7803e3afa6347d37ed296835c33eb6bb0",
+  "log": "check-01.txt",
+  "log_sha256": "798ca2f24434d47ff926f67f0a3b2456f4ba0bf403cd0cc04ab0b3b63872d8c9",
+  "not_run": [
+    "runtime record parsing/storage/trust/overlay cases (planned only)",
+    "native integration",
+    "independent or owner review"
+  ]
+}

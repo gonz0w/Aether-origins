@@ -1,0 +1,20 @@
+test_authorized_root_rotation (__main__.SignatureTests.test_authorized_root_rotation) ... ok
+test_delegated_authorized_target (__main__.SignatureTests.test_delegated_authorized_target) ... ok
+test_delegated_outside_and_case_changed_paths (__main__.SignatureTests.test_delegated_outside_and_case_changed_paths) ... ok
+test_delegation_limit_returns_no_target_observation (__main__.SignatureTests.test_delegation_limit_returns_no_target_observation) ... ok
+test_expired_timestamp (__main__.SignatureTests.test_expired_timestamp) ... ok
+test_metadata_length_limit (__main__.SignatureTests.test_metadata_length_limit) ... ok
+test_mixed_snapshot_version (__main__.SignatureTests.test_mixed_snapshot_version) ... ok
+test_new_client_preserves_rollback_floor (__main__.SignatureTests.test_new_client_preserves_rollback_floor) ... ok
+test_rotation_limit_partial_success_observation (__main__.SignatureTests.test_rotation_limit_partial_success_observation) ... ok
+test_same_size_target_tampering (__main__.SignatureTests.test_same_size_target_tampering) ... ok
+test_separate_process_restart_rejects_rollback (__main__.SignatureTests.test_separate_process_restart_rejects_rollback) ... ok
+test_threshold_shortfall (__main__.SignatureTests.test_threshold_shortfall) ... ok
+test_unauthorized_root_rotation (__main__.SignatureTests.test_unauthorized_root_rotation) ... ok
+test_valid_real_ed25519 (__main__.SignatureTests.test_valid_real_ed25519) ... ok
+test_valid_unauthorized_signer (__main__.SignatureTests.test_valid_unauthorized_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.288s
+
+OK

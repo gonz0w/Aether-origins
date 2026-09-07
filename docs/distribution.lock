@@ -1,0 +1,5 @@
+format=aether-distribution-pin-v1
+version=v0.1.0
+source_project=Aether-standards
+source_release=distribution/v0.1.0
+manifest_sha256=768665a50ed3d59bfc699cbcb2f1d77b2427f2a8ad8162f50fd61edb06260330

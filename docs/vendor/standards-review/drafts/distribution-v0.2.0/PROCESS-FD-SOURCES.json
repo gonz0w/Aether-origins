@@ -1,0 +1,49 @@
+{
+  "schema": "aether-process-fd-draft-sources-v1",
+  "date": "2026-09-05",
+  "scope": "read-only source/evidence snapshot for pending review; sibling locations are navigation only, not offline build inputs or current-state verification",
+  "sources": [
+    {
+      "repository_path": "Aether-userland/docs/research/DASH-0.5.13.5.md",
+      "sha256": "731f710f1953aead84164b2a23742a4c836dfde24b16ce9b6f285b72f6fd5e06"
+    },
+    {
+      "repository_path": "Aether-userland/docs/research/MUSL-PROCESS-FD.md",
+      "sha256": "7da8cf5cb802bc8fa768393349debae04a60f676025e1f43096dca044d21e133"
+    },
+    {
+      "repository_path": "Aether-userland/experiments/descriptor-fallback/README.md",
+      "sha256": "8286a84846b57c64d880d015c866f9227283fdb63bfc94c07b5fd0f87320bcb8"
+    },
+    {
+      "repository_path": "Aether-userland/docs/evidence/dash-reference-2026-09-05/summary.json",
+      "sha256": "1e78a70a54dcefb8d9ac301611dd53cd8920c4c826952c26aa209eac68cdaf1c"
+    },
+    {
+      "repository_path": "Aether-userland/docs/evidence/process-reference-2026-09-05/summary.json",
+      "sha256": "a5ecb862a5ddc253d38da8b0f72a201e2eddfa8d662d5ebf4ec51aae69e16563"
+    },
+    {
+      "repository_path": "Aether-userland/docs/evidence/descriptor-fallback-2026-09-05/summary.json",
+      "sha256": "277e059d7233d16270732c8fb2ece8384791ccbcef981bca28d8d18b85995c8f"
+    },
+    {
+      "repository_path": "aether/docs/NATIVE-LAUNCH.md",
+      "sha256": "90814e4e2198d71971aa72ef340aba46f00db36637fd46514fac0a45450f7009"
+    },
+    {
+      "repository_path": "aether/docs/NATIVE-CHANNEL.md",
+      "sha256": "0cb83f177f61529e1acba6e3e5de5d1fc46de71894947452f61ecadddfc3ba12"
+    },
+    {
+      "repository_path": "aether/docs/NATIVE-MEMORY.md",
+      "sha256": "157d404fe5c4046337f12222c0c64ab798bbfa068ada1491335b5f667b852393"
+    },
+    {
+      "repository_path": "sys-init/docs/NATIVE-COVERAGE.md",
+      "sha256": "eb69daa70b605026c63692b04bfa2baee4fa3996e7dc28ac1dfae6eb2eba89f7"
+    }
+  ],
+  "runtime_tests_rerun": false,
+  "owner_reviews": []
+}

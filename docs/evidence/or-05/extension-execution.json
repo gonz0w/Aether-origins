@@ -1,0 +1,38 @@
+{
+  "date": "2026-09-07T00:14:45.272881+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "interpreter": "/Users/cam/DEV/Aether-origins/work/tuf-venv/bin/python",
+  "interpreter_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+  "inputs": "extension-inputs.json",
+  "inputs_sha256": "d28edb55236ab2a6a1713f60e281ca68ec11065dc4bf90876978122c0d0af842",
+  "signature_command": "ORIGINS_TUF_EVIDENCE=docs/evidence/or-05/public-fixtures-extension work/tuf-venv/bin/python tests/test_tuf_fixture.py",
+  "signature_exit_code": 0,
+  "signature_tests": 15,
+  "signature_log": "signatures-03.txt",
+  "signature_log_sha256": "e55ae39fb0f48cc5ba408861faa133cc89b324ff9a39b0a9c4a83dccf15825da",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "extension-check-0.txt",
+      "sha256": "154b196be13f87bbded68a31dc20cff21cc98502313a61ff5a3e720a563b0d45"
+    },
+    {
+      "command": [
+        "work/tuf-venv/bin/python",
+        "-m",
+        "py_compile",
+        "tests/test_tuf_fixture.py",
+        "tests/tuf_client_worker.py"
+      ],
+      "exit_code": 0,
+      "log": "extension-check-1.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": "Exhaustion characterization is not strict contract acceptance; restart is not crash durability."
+}

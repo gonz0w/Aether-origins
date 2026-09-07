@@ -1,0 +1,139 @@
+{
+  "scope": "Candidate bytes only; not base admission, authentication or consumer acceptance",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  ],
+  "source_path": "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz",
+  "sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+  "size": 261540,
+  "private_root": "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3",
+  "source_trust": "not-authenticated; HTTP source with matching HTTPS packaging digest; research only, UL-016 open",
+  "input_manifest": "attempt-01-inputs.json",
+  "results": [
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "init",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "expected_reason": null,
+      "status": "pass",
+      "stdout_sha256": "823be35bbef46c87719494b8ede2cbf8ed90399535fd117da61cac3466e9d700",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/candidate.tar.gz"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "expected_reason": null,
+      "status": "pass",
+      "stdout_sha256": "c6f0568493976921a1b703c5090602bdb3e76b7b959b8d3fdf49373adb2a30aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "get",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "expected_reason": null,
+      "status": "pass",
+      "stdout_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/changed.tar.gz"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "expected_reason": "ORIGINS-IDENTITY-MISMATCH:",
+      "status": "pass",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7f031433c3cef71f613884094f24dcde8c27f15ddf497dda6c0441d2e47db45d"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261541",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/candidate.tar.gz"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "expected_reason": "ORIGINS-IDENTITY-MISMATCH:",
+      "status": "pass",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "86f66feb3b191e0662fcc7ad2e14cb7db340178045f75e3fd11fed909f2586de"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "verify",
+        "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-dash-ludah9l3/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "expected_reason": null,
+      "status": "pass",
+      "stdout_sha256": "8ac81293ec2b619e26db931fe3d304e702ccabb2692bb2fb3818f604b2a8e51e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "expected_reason": null,
+      "status": "pass",
+      "stdout_sha256": "98b02924d8995bef0dfc6b04138e85f0250a03e0e91878127edec627f2d4f6e5",
+      "stderr_sha256": "c73e9e544c9af2ce383aac1517d79f52a2c94ee0eed43c81f96364710b64e895"
+    }
+  ]
+}

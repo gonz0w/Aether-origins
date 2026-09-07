@@ -1,0 +1,265 @@
+{
+  "schema": "aether-test-plan-v1",
+  "purpose": "candidate",
+  "owner": "REPLACE with the accountable owner",
+  "target": "REPLACE with the exact supported target",
+  "profile": "REPLACE with the reviewed feature/release profile",
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "evidence_sha256": null
+  },
+  "max_age_days": 7,
+  "gates": [
+    {
+      "id": "RG-01",
+      "cases": [
+        {
+          "id": "RG-01-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "documentation-package",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "candidate-inventory-matches",
+          "critical": true
+        },
+        {
+          "id": "RG-01-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "documentation-package",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "altered-artifact-rejected",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "RG-02",
+      "cases": [
+        {
+          "id": "RG-02-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "static-build",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "clean-build-observed",
+          "critical": false
+        },
+        {
+          "id": "RG-02-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "static-build",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "missing-build-input-rejected",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "RG-03",
+      "cases": [
+        {
+          "id": "RG-03-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "system-workflow",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "declared-ready-observed",
+          "critical": true
+        },
+        {
+          "id": "RG-03-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "system-workflow",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "bad-boot-input-semantically-rejected",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "RG-04",
+      "cases": [
+        {
+          "id": "RG-04-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "contract-integration",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "assembled-workflow-observed",
+          "critical": false
+        },
+        {
+          "id": "RG-04-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "contract-integration",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "consumer-error-propagated",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "RG-05",
+      "cases": [
+        {
+          "id": "RG-05-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "fault-recovery",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "coherent-generation-recovered",
+          "critical": true
+        },
+        {
+          "id": "RG-05-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "fault-recovery",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "interrupted-update-preserves-user-data",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "RG-06",
+      "cases": [
+        {
+          "id": "RG-06-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "security",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "authorized-action-observed",
+          "critical": true
+        },
+        {
+          "id": "RG-06-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "security",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "stale-authority-denied",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "RG-07",
+      "cases": [
+        {
+          "id": "RG-07-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "stress-soak",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "declared-soak-completed",
+          "critical": false
+        },
+        {
+          "id": "RG-07-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "stress-soak",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "resource-limit-enforced",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "RG-08",
+      "cases": [
+        {
+          "id": "RG-08-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "compatibility",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "declared-interface-matches",
+          "critical": false
+        },
+        {
+          "id": "RG-08-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "compatibility",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "unsupported-option-rejected",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "RG-09",
+      "cases": [
+        {
+          "id": "RG-09-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "performance",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "declared-budget-met",
+          "critical": false
+        },
+        {
+          "id": "RG-09-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "performance",
+          "accepted_layers": [
+            "target-vm"
+          ],
+          "expected": "budget-regression-detected",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "RG-10",
+      "cases": [
+        {
+          "id": "RG-10-positive",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "documentation-package",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "offline-manual-found",
+          "critical": false
+        },
+        {
+          "id": "RG-10-negative",
+          "requirement": "REPLACE with the real requirement and independent oracle",
+          "family": "documentation-package",
+          "accepted_layers": [
+            "host"
+          ],
+          "expected": "missing-manual-detected",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}

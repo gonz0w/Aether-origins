@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-07T00:29:59.667368+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "interpreter_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+  "input_manifest": "time-inputs.json",
+  "manifest_sha256": "70040b720b785f38cec39f0caa567447657caa1698fe1054e49092754ebeca43",
+  "signature_command": "ORIGINS_TUF_EVIDENCE=docs/evidence/or-05/public-fixtures-time work/tuf-venv/bin/python tests/test_tuf_fixture.py",
+  "signature_exit_code": 0,
+  "tests": 33,
+  "log": "signatures-06.txt",
+  "log_sha256": "8502b75544f0f96357765849a54ab632cf8e3397d8656a7c2c0a3c7a590bd8a5",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "time-check-0.txt",
+      "sha256": "1657454af5d043389c4c16bacbc27e501b0e8c1d19bcfa4986eb02f8a27194cc"
+    },
+    {
+      "command": [
+        "work/tuf-venv/bin/python",
+        "-m",
+        "py_compile",
+        "tests/test_tuf_fixture.py",
+        "tests/tuf_client_worker.py",
+        "tests/tuf_bounded_profile.py"
+      ],
+      "exit_code": 0,
+      "log": "time-check-1.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies": "verified-wheels.json",
+  "scope": "Explicit synthetic time-input policy only; no time/recovery authority"
+}

@@ -1,0 +1,268 @@
+{
+  "schema": "aether-documentation-coverage-v1",
+  "scope": "Aether-origins checkout root; scaffold and proposed surfaces, no release completeness claim",
+  "entries": [
+    {
+      "id": "DOC-01",
+      "surface": "Project entry and contributor workflow",
+      "kind": "repository",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-02",
+      "surface": "Offline checks",
+      "kind": "command",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-03",
+      "surface": "Source distribution architecture",
+      "kind": "subsystem",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-04",
+      "surface": "Source storage",
+      "kind": "subsystem",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/STORAGE.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-05",
+      "surface": "Trust and overlays",
+      "kind": "protocol",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/SECURITY-DESIGN.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-06",
+      "surface": "pkg-mgr handoff",
+      "kind": "api",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-07",
+      "surface": "Homelab deployment",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/HOMELAB.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-08",
+      "surface": "Base admission",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/BASE-PACKAGES.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-09",
+      "surface": "Standards adoption",
+      "kind": "subsystem",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/STANDARDS.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-10",
+      "surface": "Proposed inert source record and closure format",
+      "kind": "protocol",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/SOURCE-RECORDS.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-02/PLAN.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-11",
+      "surface": "Proposed trust, time, recovery and overlay contract",
+      "kind": "protocol",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/TRUST-OVERLAYS.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-02/PLAN.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-12",
+      "surface": "OR-02 shared ownership review packet",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/OR-02-REVIEW.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-02/PLAN.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-13",
+      "surface": "Private host source-store init/put/get/verify commands and recovery",
+      "kind": "command",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-03/PLAN.md",
+        "docs/evidence/or-03/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-14",
+      "surface": "First candidate handoff preparation and offline byte walkthrough",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/FIRST-HANDOFF.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-04/PLAN.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-15",
+      "surface": "TUF dependency evaluation and real-signature experiment gates",
+      "kind": "subsystem",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/TUF-EVALUATION.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/PLAN.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-16",
+      "surface": "Optional pinned TUF host signature fixture and provisioning",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/evidence/or-05/RESULTS.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/signatures-02.txt",
+        "docs/evidence/or-05/verified-wheels.json",
+        "docs/evidence/or-05/signatures-03.txt",
+        "docs/evidence/or-05/signatures-05.txt"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-17",
+      "surface": "Conservative top-level TUF consumer-profile probe",
+      "kind": "protocol",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/TUF-TOP-LEVEL-PROFILE.md"
+      ],
+      "evidence": [
+        "docs/evidence/or-05/signatures-04.txt",
+        "docs/evidence/or-05/signatures-06.txt",
+        "docs/evidence/or-05/signatures-07.txt"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    }
+  ]
+}

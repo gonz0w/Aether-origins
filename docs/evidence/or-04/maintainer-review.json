@@ -1,0 +1,12 @@
+{
+  "date": "2026-09-06",
+  "reviewer": "Cam (maintainer, current conversation)",
+  "statement": "reviewed",
+  "scope": "Maintainer review of first source-handoff preparation packet. Does not supply userland base-selection/license approval, complete build closure, matching pkg-mgr consumer acceptance or central profile adoption.",
+  "files": [
+    {
+      "path": "docs/contracts/FIRST-HANDOFF.md",
+      "sha256": "36865ac58cd364fcbf5206201b6c22951ce650a00b1d5b5bf438f883ccd8a6f6"
+    }
+  ]
+}

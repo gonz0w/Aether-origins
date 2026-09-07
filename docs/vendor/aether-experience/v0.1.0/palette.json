@@ -1,0 +1,24 @@
+{
+  "Hearth dark": {
+    "background": "#211E19",
+    "surface": "#2B261F",
+    "text": "#E5DFD3",
+    "muted": "#B8AD9A",
+    "accent": "#C79A6A",
+    "highlight": "#D9BF73",
+    "success": "#A3B879",
+    "warning": "#D9BF73",
+    "error": "#E58A7D"
+  },
+  "Hearth light": {
+    "background": "#F4EFE4",
+    "surface": "#E8DECB",
+    "text": "#30291F",
+    "muted": "#6B5D48",
+    "accent": "#80552E",
+    "highlight": "#775C13",
+    "success": "#45602D",
+    "warning": "#775C13",
+    "error": "#9C352D"
+  }
+}

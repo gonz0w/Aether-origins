@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "11.17.0"
+  },
+  "name": "aether-documentation-pilot-tools",
+  "private": true,
+  "license": "BSD-2-Clause"
+}

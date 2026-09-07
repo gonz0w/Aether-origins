@@ -1,0 +1,15 @@
+{
+  "schema": "aether-service-experiment-v1",
+  "id": "demo",
+  "package": "demo-0.1",
+  "executable_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "target": "synthetic-host",
+  "argv": ["demo"],
+  "environment": {},
+  "kind": "long-running",
+  "requires": {},
+  "after": [],
+  "readiness": "started",
+  "restart": {"mode": "never", "retries": 0, "delay_ms": 0},
+  "authority_requests": []
+}

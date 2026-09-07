@@ -1,0 +1,135 @@
+test_authorized_root_rotation (__main__.SignatureTests.test_authorized_root_rotation) ... ERROR
+test_expired_timestamp (__main__.SignatureTests.test_expired_timestamp) ... ERROR
+test_metadata_length_limit (__main__.SignatureTests.test_metadata_length_limit) ... ERROR
+test_mixed_snapshot_version (__main__.SignatureTests.test_mixed_snapshot_version) ... ERROR
+test_new_client_preserves_rollback_floor (__main__.SignatureTests.test_new_client_preserves_rollback_floor) ... ERROR
+test_same_size_target_tampering (__main__.SignatureTests.test_same_size_target_tampering) ... ERROR
+test_threshold_shortfall (__main__.SignatureTests.test_threshold_shortfall) ... ERROR
+test_unauthorized_root_rotation (__main__.SignatureTests.test_unauthorized_root_rotation) ... ERROR
+test_valid_real_ed25519 (__main__.SignatureTests.test_valid_real_ed25519) ... ERROR
+test_valid_unauthorized_signer (__main__.SignatureTests.test_valid_unauthorized_signer) ... ERROR
+
+======================================================================
+ERROR: test_authorized_root_rotation (__main__.SignatureTests.test_authorized_root_rotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_expired_timestamp (__main__.SignatureTests.test_expired_timestamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_metadata_length_limit (__main__.SignatureTests.test_metadata_length_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_mixed_snapshot_version (__main__.SignatureTests.test_mixed_snapshot_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_new_client_preserves_rollback_floor (__main__.SignatureTests.test_new_client_preserves_rollback_floor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_same_size_target_tampering (__main__.SignatureTests.test_same_size_target_tampering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_threshold_shortfall (__main__.SignatureTests.test_threshold_shortfall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_unauthorized_root_rotation (__main__.SignatureTests.test_unauthorized_root_rotation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_valid_real_ed25519 (__main__.SignatureTests.test_valid_real_ed25519)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+======================================================================
+ERROR: test_valid_unauthorized_signer (__main__.SignatureTests.test_valid_unauthorized_signer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 61, in setUp
+    self.publish()
+    ~~~~~~~~~~~~^^
+  File "/Users/cam/DEV/Aether-origins/tests/test_tuf_fixture.py", line 67, in publish
+    'targets.json':MetaFile.from_data(self.targets.signed.version, target_bytes)}))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MetaFile.from_data() missing 1 required positional argument: 'hash_algorithms'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+FAILED (errors=10)

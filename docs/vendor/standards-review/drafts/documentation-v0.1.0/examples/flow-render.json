@@ -1,0 +1,14 @@
+{
+  "schema": "aether-documentation-diagram-preview-v1",
+  "source": "flow.mmd",
+  "source_sha256": "9ba5d8e1d637848747ea2d01506e02df912b701a884f070db9f5759577643a3b",
+  "artifact": "flow.svg",
+  "artifact_sha256": "4cd369e638e9f6be6e234f77a89b52f76ef603deecd7dd416a05b052900cd446",
+  "mermaid_cli": "11.17.0",
+  "node": "26.8.1",
+  "browser": "Chrome for Testing 152.0.7977.75",
+  "platform": "macOS arm64",
+  "theme": "Mermaid default; not an accepted Aether theme",
+  "fonts": "Host fonts, not pinned; publication review pending",
+  "review": "Agent inspected PNG preview for readable labels, branches and clipping; no independent reader or release contrast approval."
+}

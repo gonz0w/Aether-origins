@@ -1,0 +1,5 @@
+format=aether-foundations-pin-v1
+version=v0.1.0
+source_project=Aether-standards
+source_release=foundations/v0.1.0
+manifest_sha256=df2d7444ac667423222af984fb17fd64c0a31e98bb40468bed1feeda7627f2e5

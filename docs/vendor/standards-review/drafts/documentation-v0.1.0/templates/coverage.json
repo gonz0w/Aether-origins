@@ -1,0 +1,21 @@
+{
+  "schema": "aether-documentation-coverage-v1",
+  "scope": "Fictional pilot; not a real project release inventory",
+  "entries": [
+    {
+      "id": "pilot-command",
+      "surface": "doc-sample.py",
+      "kind": "command",
+      "owner": "Aether-standards",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "examples/doc-sample.1",
+        "examples/tutorial.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
+    }
+  ]
+}

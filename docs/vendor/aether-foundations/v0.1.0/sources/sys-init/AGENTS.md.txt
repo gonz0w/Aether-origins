@@ -1,0 +1,32 @@
+# AGENTS.md
+
+## Scope
+
+This repository is for `sys-init`: a modern POSIX-oriented init system for the Aether operating-system effort.
+
+## Product Direction
+
+- Build a simple, powerful init system that is understandable from POSIX shell concepts but capable enough for modern systems.
+- Keep the design aligned with the Aether kernel project at `~/DEV/Aether` and the package manager project at `~/DEV/pkg-mgr`.
+- Prefer small, inspectable primitives over large opaque service-manager machinery.
+- Research first. Do not commit to implementation architecture until the captured research backlog has produced findings.
+
+## Repository Rules
+
+- Treat `docs/PRD-SEED-SYS-INIT.md` as seed intent, not complete specification. It currently summarizes a richer PRD but does not contain the detailed source research.
+- Keep planning state under `.planning/`; follow `.planning/README.md`. Backlog candidates live under `.planning/backlog/captured/` until work starts.
+- Start with README.md, `.planning/STATE.md`, and `.planning/ROADMAP.md`. Historical workflow commands and completion labels in `docs/archive/` are context, not current instructions.
+- Put new research in `docs/research/` and accepted decisions in `docs/decisions/`; create these directories when adding real artifacts. Preserve stable backlog and question IDs.
+- Distinguish the POSIX-facing distribution goal from Aether's currently demonstrated native runtime. Do not infer target APIs or the sys-init implementation language from companion-project choices.
+- When completing a research backlog story, add follow-on backlog stories for unresolved questions, newly discovered risks, or prototype work before marking the research complete.
+- Do not assume Linux-only behavior. Compare POSIX, BSD, illumos, and Linux facilities before narrowing scope.
+- Do not introduce non-POSIX dependencies without an explicit portability rationale.
+
+## Validation Expectations
+
+- Before claiming implementation work is complete, run the most relevant shell/static tests available in this repo.
+- For research-only work, cite sources in the resulting artifact and record open questions in `.planning/memory/open-questions.json` or follow-on backlog items.
+
+## Shared experience standard
+
+Before user-facing CLI, diagnostic, progress, TUI or boot-output changes, read `docs/EXPERIENCE.md` and the pinned offline Aether Experience v0.1.0 release. Hearth is the shared default palette. Follow its vocabulary, output-stream rules, plain/ASCII fallbacks and accessibility requirements. Preserve domain authority, existing machine contracts and boot-test markers. Adoption does not claim existing renderer conformance. Run `python3 docs/check-experience.py` when changing the pin or adopting presentation behavior; record scoped exceptions in docs/EXPERIENCE.md.

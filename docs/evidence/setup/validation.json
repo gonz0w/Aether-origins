@@ -1,0 +1,25 @@
+{
+  "date": "2026-09-06",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "command": [
+    "sh",
+    "tests/check.sh"
+  ],
+  "exit": 0,
+  "negative_cases": [
+    {
+      "case": "broken-link",
+      "exit": 1,
+      "oracle": "broken local file link",
+      "result": "passed"
+    },
+    {
+      "case": "changed-pin",
+      "exit": 1,
+      "oracle": "standards file mismatch",
+      "result": "passed"
+    }
+  ],
+  "limits": "Scaffold/reference checks only; independent review and runtime not run"
+}
