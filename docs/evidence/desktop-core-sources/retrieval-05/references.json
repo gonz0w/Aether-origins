@@ -1,0 +1,176 @@
+[
+  {
+    "id": "foot-options",
+    "url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/meson_options.txt",
+    "date": "2026-09-07T19:34:26.730412+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/meson_options.txt",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/foot-options.gz",
+    "sha256": "8cac8dc7f3965b4dbc9e470630d34370dc68e6a48682906fa8dc96a521c58ae2",
+    "content_sha256": "816e87055eed26d9ae17fedae916582ebe4aa202c39834345e1d75a66e2309bd",
+    "bytes": 1979
+  },
+  {
+    "id": "labwc-options",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/meson_options.txt",
+    "date": "2026-09-07T19:34:27.267131+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/meson_options.txt",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/labwc-options.gz",
+    "sha256": "e5d829b80e60d1b7262b30bf7f6201654e665b3bbbce2bf021094427b07daf83",
+    "content_sha256": "f2402694e6190d89d0d4ffd55423cc59550939abeba85323806d95f68095eccb",
+    "bytes": 963
+  },
+  {
+    "id": "foot-build",
+    "url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/meson.build",
+    "date": "2026-09-07T19:34:27.559115+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/meson.build",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/foot-build.gz",
+    "sha256": "dda334c3c89d209096f9fa17b57197b9d1650bcb98b1c5174b61702a05a75033",
+    "content_sha256": "b7dd6d7aa17c9b825f5aedba9e957d3dcfc16fbfa85a0ffc201f9ac1b9a16fd0",
+    "bytes": 14114
+  },
+  {
+    "id": "labwc-build",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/meson.build",
+    "date": "2026-09-07T19:34:28.170889+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/meson.build",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/labwc-build.gz",
+    "sha256": "f703d2ab151b8fcc2be2a54dac85734b105611e5d0690967265eba5db3cc638d",
+    "content_sha256": "a15089494f734f46d6906c18d4dccfd433ac032982148b2b9fbc3b7c35f72a17",
+    "bytes": 5950
+  },
+  {
+    "id": "foot-license",
+    "url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/LICENSE",
+    "date": "2026-09-07T19:34:28.341350+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/LICENSE",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/foot-license.gz",
+    "sha256": "340c2d819282b2972fca5bb0b807fa4a867f1b9e3af75d39bf5c7a09b299d1fb",
+    "content_sha256": "d534a23a31500a0ac958d9634b84f532bd73ff1aca1bb8f7debbcbebc16ff39a",
+    "bytes": 1070
+  },
+  {
+    "id": "labwc-license",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/LICENSE",
+    "date": "2026-09-07T19:34:29.379687+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/LICENSE",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/labwc-license.gz",
+    "sha256": "04e660e7499a70727d67681751332e0c967585efaf4a63a0870492afd150855e",
+    "content_sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "bytes": 18092
+  },
+  {
+    "id": "foot-readme",
+    "url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/README.md",
+    "date": "2026-09-07T19:34:29.552732+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/dnkl/foot/raw/commit/ab33c9a19d626f8d0ac0bd1adfdba21946ada948/README.md",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/foot-readme.gz",
+    "sha256": "3758b75c05e3c1d4428104054f05d6faabfb442b06dc1963c7e533c8e2c0fdda",
+    "content_sha256": "874e192a7f322421e6c762c18dadd47239f7a5366bc47b966d12b516fd6f626d",
+    "bytes": 24450
+  },
+  {
+    "id": "labwc-readme",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/README.md",
+    "date": "2026-09-07T19:34:30.202827+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/labwc/labwc/97f28877a343e062f3178d201f0248cd9c2610cf/README.md",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/labwc-readme.gz",
+    "sha256": "dc3fcb4a41f51c72cf4f7cf2de1d8cc327fcf9c3d9d5a45e52b055e379e522d9",
+    "content_sha256": "cbea5f1f0816ecdbe52d7cf044aedb1a3908bcd9a0b8c65be0417030158cf3f8",
+    "bytes": 11391
+  },
+  {
+    "id": "gentoo-gpl2",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/licenses/GPL-2",
+    "date": "2026-09-07T19:34:30.377758+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/licenses/GPL-2",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/gentoo-gpl2.gz",
+    "sha256": "fcb4f50e22c2f0042016640b08aa8cda7d4689e29842c26c0b6375d98313ce94",
+    "content_sha256": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b",
+    "bytes": 17986
+  },
+  {
+    "id": "freebsd-gecko",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/Mk/bsd.gecko.mk",
+    "date": "2026-09-07T19:34:30.620956+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/Mk/bsd.gecko.mk",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/freebsd-gecko.gz",
+    "sha256": "bbfcae363dac0f36cfaf730430b5c63b8cf86bd097fb31b4208f591ddeb53970",
+    "content_sha256": "8e4af796806c58dc650d59551f603362390d91791bd7d21d25e0537465d51aef",
+    "bytes": 12192,
+    "original_content_sha256": "557edcb32e090345269525f045b56c4a9c7f66e43efb94236c7d36a938148b57",
+    "original_bytes": 12228,
+    "original_compressed_sha256": "1008aa3995496f78ce02ee680e6396175e3382109bc120ee7daa795e0223e58d",
+    "redaction": "Public donor service API value lines replaced; original retained privately, not part of Git evidence",
+    "redacted_lines": [
+      195,
+      196
+    ],
+    "private_original": "/private/tmp/origins-core-original-freebsd-gecko.gz"
+  },
+  {
+    "id": "bsd-patch-bug1504834_comment5",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-bug1504834_comment5",
+    "date": "2026-09-07T19:34:30.794327+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-bug1504834_comment5",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/bsd-patch-bug1504834_comment5.gz",
+    "sha256": "fcba982b088aa8977b24aa8fd09bfc9ff4fd9aa2a3294e2881ec5c5fd0d3dc82",
+    "content_sha256": "061e17dde1f4fe0951b99fc450ffa80a771b855fdbf68e51cd775229db9e0dc5",
+    "bytes": 1877
+  },
+  {
+    "id": "bsd-patch-build_moz.configure_toolchain.configure",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-build_moz.configure_toolchain.configure",
+    "date": "2026-09-07T19:34:30.968444+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-build_moz.configure_toolchain.configure",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/bsd-patch-build_moz.configure_toolchain.configure.gz",
+    "sha256": "0ff5473487e3ef56af9eaa076ca427ff1602376542955fef5441dbd87d994b39",
+    "content_sha256": "6f2fed0dbc76832dca40d358dad60e779ce95cb99d79ee2e202c75171ebf7107",
+    "bytes": 2058
+  },
+  {
+    "id": "bsd-patch-env-api-keys",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-env-api-keys",
+    "date": "2026-09-07T19:34:31.159126+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-env-api-keys",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/bsd-patch-env-api-keys.gz",
+    "sha256": "f4a96aee957fcf65a4014e499b566bb7dadb18e7b6a74f6f1a016a48755b52a9",
+    "content_sha256": "1d9be40e3f603b0279025d2cbdf6c995a8d585eaf94aff3be2de4beb46d8f937",
+    "bytes": 914
+  },
+  {
+    "id": "bsd-patch-hal_moz.build",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-hal_moz.build",
+    "date": "2026-09-07T19:34:31.336879+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-hal_moz.build",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/bsd-patch-hal_moz.build.gz",
+    "sha256": "741f83ca831153b68bb4f8208156317feaa6e16235f730f77a56c0d7105cc235",
+    "content_sha256": "8f0fa5773ce03a4aeb156596336c6f79663160bd9ece404d8f5a14e8c6706b6f",
+    "bytes": 509
+  },
+  {
+    "id": "bsd-patch-ipc_glue_ForkServer.cpp",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-ipc_glue_ForkServer.cpp",
+    "date": "2026-09-07T19:34:31.519638+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/files/patch-ipc_glue_ForkServer.cpp",
+    "path": "docs/evidence/desktop-core-sources/retrieval-05/bsd-patch-ipc_glue_ForkServer.cpp.gz",
+    "sha256": "65d58f0d02bf3487540c7fea5f0cfff95ec4f1f200b01799a79c4d2d71e6140b",
+    "content_sha256": "ca72d423069abababadd33a1f316333d4f4b84c6fc978dd3f7092a654eba059e",
+    "bytes": 1049
+  }
+]

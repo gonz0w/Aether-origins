@@ -1,0 +1,79 @@
+[
+  {
+    "id": "labwc-tag",
+    "url": "https://api.github.com/repos/labwc/labwc/git/ref/tags/0.20.2",
+    "date": "2026-09-07T19:32:54.896464+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/labwc/labwc/git/ref/tags/0.20.2",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/labwc-tag.gz",
+    "sha256": "46e4645cd70c1736dfa91a3a9f9c86f03d342bb2e5587f62b46bff0ab57dd746",
+    "content_sha256": "615debcae8e90ae871281d3345cb1ac666d83845b58711932731b59081c40b87",
+    "bytes": 325
+  },
+  {
+    "id": "foot-tag",
+    "url": "https://codeberg.org/api/v1/repos/dnkl/foot/git/refs/tags/1.28.0",
+    "date": "2026-09-07T19:32:55.156384+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/api/v1/repos/dnkl/foot/git/refs/tags/1.28.0",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/foot-tag.gz",
+    "sha256": "8c5db5aa7f5d9e917229f39302fc6883831d11cd1a1e4d62a6759b182c3a9505",
+    "content_sha256": "b8c67c7563671f25d0ee3b58f3515506710dc980462d44b2a8f262eee93e7f82",
+    "bytes": 277
+  },
+  {
+    "id": "freebsd-head",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/commits/main",
+    "date": "2026-09-07T19:32:55.673456+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/freebsd/freebsd-ports/commits/main",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/freebsd-head.gz",
+    "sha256": "0226aeda8c1b69c932eafa9f3d352f9a85ebeb6e8f693b6bf16ff4f813ec7992",
+    "content_sha256": "5a388f00d3e6bac22d0de09aae54ce9d27054561f9f400300308e2fc14f4ff60",
+    "bytes": 4142
+  },
+  {
+    "id": "gentoo-head",
+    "url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "date": "2026-09-07T19:32:55.984443+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/gentoo-head.gz",
+    "sha256": "a208872ca8906d2c637419b91d22eb3437a52d186687fe1924c5427346bb70b4",
+    "content_sha256": "7d9c8928e1c0b5d0f256c7e4b5402de7a4049a8e6a55c4e24d630de382dfbb8a",
+    "bytes": 5627
+  },
+  {
+    "id": "firefox-tag",
+    "url": "https://api.github.com/repos/mozilla-firefox/firefox/git/ref/tags/FIREFOX_155_0_1_RELEASE",
+    "date": "2026-09-07T19:32:56.331952+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/mozilla-firefox/firefox/git/ref/tags/FIREFOX_155_0_1_RELEASE",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/firefox-tag.gz",
+    "sha256": "2bb53a0ef37f65c21c7b18ad80d6237a078cedd0d4178b0d8288bd8b6ded088a",
+    "content_sha256": "5180ae067e59e896dfb4a456ca39ae938b885f20e48dd758a42fb78a3cd677e8",
+    "bytes": 407
+  },
+  {
+    "id": "firefox-source-index",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/155.0.1/source/",
+    "date": "2026-09-07T19:32:56.585523+00:00",
+    "status": 200,
+    "resolved_url": "https://archive.mozilla.org/pub/firefox/releases/155.0.1/source/",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/firefox-source-index.gz",
+    "sha256": "e71aca62627977b24f39b254fe989cb5c315daf7096709a6ddb35fbe1fc1b500",
+    "content_sha256": "179e4c4fc74f8b8632f3a0baeb66c616114a988f123895b6fb5bf4ebf26dd15e",
+    "bytes": 1850
+  },
+  {
+    "id": "firefox-sha256",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/155.0.1/SHA256SUMS",
+    "date": "2026-09-07T19:32:56.968628+00:00",
+    "status": 200,
+    "resolved_url": "https://archive.mozilla.org/pub/firefox/releases/155.0.1/SHA256SUMS",
+    "path": "docs/evidence/desktop-core-sources/retrieval-03/firefox-sha256.gz",
+    "sha256": "b4c4f4cd7086978cce4bbf411afa16ac48d6f138aad0c0662828f6e0d927cf50",
+    "content_sha256": "db3dc80c3937115a00cc37d082811cd3e81ff80140c7ed0ff835c3aba05e096b",
+    "bytes": 551210
+  }
+]

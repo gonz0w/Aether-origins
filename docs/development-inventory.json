@@ -339,6 +339,25 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-22",
+      "surface": "Fixed-revision foot/labwc/Firefox source, option and donor patch research",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/research/DESKTOP-CORE-SOURCES.md",
+        ".planning/ROADMAP.md"
+      ],
+      "evidence": [
+        "docs/evidence/desktop-core-sources/PLAN.md",
+        "docs/evidence/desktop-core-sources/RESULTS.md",
+        "docs/evidence/desktop-core-sources/references.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

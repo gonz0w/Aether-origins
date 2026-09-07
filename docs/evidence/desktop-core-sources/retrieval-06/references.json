@@ -1,0 +1,35 @@
+[
+  {
+    "id": "firefox-full-license",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/content/license.html",
+    "date": "2026-09-07T19:35:59.570104+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/content/license.html",
+    "path": "docs/evidence/desktop-core-sources/retrieval-06/firefox-full-license.gz",
+    "sha256": "2c9359910888fd6a98ec027b4c92ccd6ebe5c4aea88cf16ec0e2bf05f1b79d61",
+    "content_sha256": "180210c9349d50ff8c1b02b58e04bbce52417f20dbf20ec212736a3685fc494f",
+    "bytes": 342126
+  },
+  {
+    "id": "firefox-gtk-config",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/moz.configure",
+    "date": "2026-09-07T19:35:59.900812+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/moz.configure",
+    "path": "docs/evidence/desktop-core-sources/retrieval-06/firefox-gtk-config.gz",
+    "sha256": "fe03f2de03564d79d0a8228a434b25006453122b99d92cb10b06f374b6781f19",
+    "content_sha256": "332fda77baba2b1bb1a749559946d62da4f14ee3b9570bdb1cb324dd27aeaf4a",
+    "bytes": 137387
+  },
+  {
+    "id": "firefox-mozgtk-build",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/mozglue/misc/moz.build",
+    "date": "2026-09-07T19:36:00.049852+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/mozglue/misc/moz.build",
+    "path": "docs/evidence/desktop-core-sources/retrieval-06/firefox-mozgtk-build.gz",
+    "sha256": "92af7aa74a4e6f6e1fa03542246d0ff25683e3fe723e41b1ee0e09c71e6a6e15",
+    "content_sha256": "cb9555c48d584a67ea45011bc8bfc91bc741e56a32f0e034e69eebbf549c72f1",
+    "bytes": 3500
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "foot-releases",
+    "url": "https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=3",
+    "date": "2026-09-07T19:32:23.848103+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=3",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/foot-releases.gz",
+    "sha256": "bea4deaf42568b712ce3945e7ab65a412edbd3cc70deaddd8d5b6d707cacf992",
+    "content_sha256": "641c7808f249bd9f23f3523ec680b49a97dde8cb1100e3936e7e274b111c8ae3",
+    "bytes": 12076
+  },
+  {
+    "id": "labwc-release",
+    "url": "https://api.github.com/repos/labwc/labwc/releases/latest",
+    "date": "2026-09-07T19:32:24.507074+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/labwc/labwc/releases/latest",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/labwc-release.gz",
+    "sha256": "b32c10a0e5053e180c7d2e8d123b0ac908183e92e44e223bf6be13106fc31fec",
+    "content_sha256": "58232e86944c8ff9f9f2c92ce4498f43521e00f9057c3eeb30e486ab5adb74ba",
+    "bytes": 2702
+  },
+  {
+    "id": "firefox-versions",
+    "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+    "date": "2026-09-07T19:32:24.718887+00:00",
+    "status": 200,
+    "resolved_url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/firefox-versions.gz",
+    "sha256": "75ad177affaca8eb904c3c5b73fdc5b757503769a96cdb196a71d0bef9cebec0",
+    "content_sha256": "5f29cad787532db44b71da621e89eafd2c9c2b3c39602f382c83b0562fd77169",
+    "bytes": 638
+  },
+  {
+    "id": "freebsd-foot-dir",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/x11/foot",
+    "date": "2026-09-07T19:32:24.825964+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/x11/foot",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/freebsd-foot-dir.gz",
+    "sha256": "91b28e3b8f00d23820c965a2588fcd14e3ad7fe0bc53bdf05686f7d9a514bb11",
+    "content_sha256": "99f38b5084f49ef1251f8c73d860cc4e67da51ddebd026ededab56f82dd95fe8",
+    "bytes": 4053
+  },
+  {
+    "id": "freebsd-firefox-dir",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/www/firefox",
+    "date": "2026-09-07T19:32:25.089697+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/www/firefox",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/freebsd-firefox-dir.gz",
+    "sha256": "99a4b8fc60d8222410c1ede26c8c73b34383a7b0842e0a5be4da4839da6040b3",
+    "content_sha256": "4d111bbc55db17e4e427834c8875026980da6c9feb5dfca119af9911623a8e0e",
+    "bytes": 4913
+  },
+  {
+    "id": "gentoo-foot-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-apps/foot",
+    "date": "2026-09-07T19:32:25.350068+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-apps/foot",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/gentoo-foot-dir.gz",
+    "sha256": "97e77c41054547416059cae73119177ba3ac30ed544d850a4738622dd1f3e215",
+    "content_sha256": "22a716dc229113ac613add83d4cb8a4ae53e436ffafef24f489820b04b1e2199",
+    "bytes": 19497
+  },
+  {
+    "id": "gentoo-labwc-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-wm/labwc",
+    "date": "2026-09-07T19:32:25.646820+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-wm/labwc",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/gentoo-labwc-dir.gz",
+    "sha256": "ab080d8a860df6ab22725511f771074bb9350280564465345a6100df6612e774",
+    "content_sha256": "6d7e28f91b61010418b14c01820eb97a282130e72486092466b067dd304c5c4f",
+    "bytes": 5006
+  },
+  {
+    "id": "gentoo-firefox-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/www-client/firefox",
+    "date": "2026-09-07T19:32:25.883458+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/contents/www-client/firefox",
+    "path": "docs/evidence/desktop-core-sources/retrieval-02/gentoo-firefox-dir.gz",
+    "sha256": "3c0e970c023860363efe9733392c2dee1a1c578b706a571e246455bf0fd76e8f",
+    "content_sha256": "935c8a1ff98034edd5497356c490cfdd3c1ccb483798b9189f0894a61163d666",
+    "bytes": 9704
+  }
+]

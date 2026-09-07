@@ -1,0 +1,78 @@
+{
+  "date": "2026-09-07T19:40:31.751213+00:00",
+  "status": "pass",
+  "starting_head": "b29bbbf0540be6f09afa3276f479e251e7219da3",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7\n"
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7",
+      "version": "git version 2.54.0 (Apple Git-156)\n"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a",
+      "version": null
+    }
+  ],
+  "input_manifest_sha256": "8c7c805e07cbca1e40d85e2d799069b9cda12b28142755083de92d334ce88625",
+  "package_story_mapping": "58 of 58 exact upstream and donor IDs matched",
+  "shared_stories": 12,
+  "protected_paths_checked": 726,
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "check-0.stdout",
+      "stderr": "check-0.stderr",
+      "stdout_sha256": "30dd90782ed021a83bca13904e746a8a3cb8d26727a77a7b73737c1aa744dc7f",
+      "stderr_sha256": "6e983a12b97efb74a4dcda42adc4ac6dbd79740521ef78d990bfb1aade41188e"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "docs/research/render-desktop-matrix.py",
+        "--check"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "check-1.stdout",
+      "stderr": "check-1.stderr",
+      "stdout_sha256": "c67a72ca4ad972aa1f26f679883d08c5e899bc25bbab0d9d3d7924a12ebe7547",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "check-2.stdout",
+      "stderr": "check-2.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "references_checked": 48,
+  "scope": "Research text and existing host checks only; native tests NOT RUN"
+}

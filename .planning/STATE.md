@@ -178,3 +178,17 @@ and their owner/source gates. No recipes/archives/builds, sibling edits, immutab
 pin/evidence changes or admission occurred. Next actionable local work is D02/D03
 upstream-release and patch dossiers for foot/labwc/Firefox and their selected closure,
 plus D04's concrete feature-contract handoff; D01 needs graphics/userland decisions.
+
+
+2026-09-07: continued D02/D03/D04 research for foot/labwc/Firefox is retained in
+DESKTOP-CORE-SOURCES.md and docs/evidence/desktop-core-sources. Fixed source revisions
+confirm labwc Xwayland disable and Firefox Wayland-only toolkit choices; foot exposes
+text/terminfo/accounting controls but auto-detects systemd metadata. FreeBSD Gecko
+still declares X dependencies; five sampled patches have research dispositions only.
+Source archive authentication, full dependency closure and native security remain open.
+Mozilla's listed ~774M source archive exceeds the unchanged 16 MiB store fixture.
+No archives were downloaded, patches applied, packages built or releases repinned.
+Network DNS failures and one missing donor-license URL are retained, with successful
+read-only retries/license resolution; public donor API value lines are explicitly
+redacted with original-response hashes. Next local research is D05 dependency-source
+expansion and D04's inert feature handoff. Every build remains NVIDIA/owner-gated.

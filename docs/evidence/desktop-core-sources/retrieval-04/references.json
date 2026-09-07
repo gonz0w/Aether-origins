@@ -1,0 +1,182 @@
+[
+  {
+    "id": "labwc-tag-object",
+    "url": "https://api.github.com/repos/labwc/labwc/git/tags/400c1d6d57bfd58d88f623d763b8812aef582469",
+    "date": "2026-09-07T19:33:36.786977+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/labwc/labwc/git/tags/400c1d6d57bfd58d88f623d763b8812aef582469",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/labwc-tag-object.gz",
+    "sha256": "65946fabd0c335c312517efe7815ccee2ead0f13a0fad031aece54975fffed3a",
+    "content_sha256": "aa14826eb705b3675b270de55255eec82ac2b29a000bc2d518de5d580cede3b5",
+    "bytes": 1402
+  },
+  {
+    "id": "foot-tag-object",
+    "url": "https://codeberg.org/api/v1/repos/dnkl/foot/git/tags/3d97bba53072ff90433ff75617f4a8e034529b57",
+    "date": "2026-09-07T19:33:37.072864+00:00",
+    "status": 200,
+    "resolved_url": "https://codeberg.org/api/v1/repos/dnkl/foot/git/tags/3d97bba53072ff90433ff75617f4a8e034529b57",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/foot-tag-object.gz",
+    "sha256": "12504c3a30d1f839f94d26e91b05ccd236c91289eb1d0729e87be2df8e0e6c50",
+    "content_sha256": "bc1ceb6e7b2bbc0a6e41c40cf64d0e0fbbd2f5c2c629b639a1cf9771f64613e7",
+    "bytes": 10242
+  },
+  {
+    "id": "freebsd-foot",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/x11/foot/Makefile",
+    "date": "2026-09-07T19:33:37.681259+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/x11/foot/Makefile",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/freebsd-foot.gz",
+    "sha256": "3e791a8bafb4e5c3a9ad50f0938783417bc90e791def4bcea964d5c534c7afba",
+    "content_sha256": "0a32ee605d57788a54390ca122fb0131140ae81a635518944c55d4e3c0768bd8",
+    "bytes": 3666
+  },
+  {
+    "id": "freebsd-firefox",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/Makefile",
+    "date": "2026-09-07T19:33:37.942398+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/Makefile",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/freebsd-firefox.gz",
+    "sha256": "eb6183e2b3bf083ce0f4ca0c5d783a9d8695a1f901b3ea6c14402671c07b7eae",
+    "content_sha256": "47e497d728ea6e5261e1a0eb83295d9be9a8d0f9216d239a25bff9168a3ed7cc",
+    "bytes": 2462
+  },
+  {
+    "id": "freebsd-firefox-options",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/Makefile.options",
+    "date": "2026-09-07T19:33:38.310269+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/www/firefox/Makefile.options",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/freebsd-firefox-options.gz",
+    "sha256": "07d7c3c8d954cec0d5c07f9adda90a758e0057711001fd3eaf11288b092470ef",
+    "content_sha256": "647592069aeb001e9129ab063d9567babadaadf3820386245449c7fb9be9cc53",
+    "bytes": 467
+  },
+  {
+    "id": "freebsd-license",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/COPYRIGHT",
+    "date": "2026-09-07T19:33:38.520381+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/48110e11e625bb262596f0a851dd1a2d1cb00c36/COPYRIGHT",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/freebsd-license.gz",
+    "sha256": "a5c2f074e7fe3d292ee4e279ad3edfe502f3df8a01b90477fbfe080559bf88c8",
+    "content_sha256": "e8cd052848926fc843d4c9c58fcab7b7d9151b3c85e804bdd1bf173f0590c281",
+    "bytes": 1412
+  },
+  {
+    "id": "freebsd-firefox-patches",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/www/firefox/files?ref=48110e11e625bb262596f0a851dd1a2d1cb00c36",
+    "date": "2026-09-07T19:33:38.693318+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/www/firefox/files?ref=48110e11e625bb262596f0a851dd1a2d1cb00c36",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/freebsd-firefox-patches.gz",
+    "sha256": "14f43516634e57fd7524fd2db3aa3f8b3e6f09c0ac3d0f0f3688435b4d032fff",
+    "content_sha256": "f3b7256aae8cbad437950e13bcffeb7edc8c540851f828b3f8c309fafd42c20f",
+    "bytes": 51494
+  },
+  {
+    "id": "gentoo-foot",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/gui-apps/foot/foot-1.27.0.ebuild",
+    "date": "2026-09-07T19:33:39.020509+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/gui-apps/foot/foot-1.27.0.ebuild",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/gentoo-foot.gz",
+    "sha256": "c260e5825a82f558e7c6f20daa865a004b7932ad91e2ee6d2cb81466d8342e00",
+    "content_sha256": "54ff3421ba1d0056dcbca9490b93863abe41a83b93cba7da0972fb447f2a05d8",
+    "bytes": 2136
+  },
+  {
+    "id": "gentoo-labwc",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/gui-wm/labwc/labwc-0.20.2.ebuild",
+    "date": "2026-09-07T19:33:39.195231+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/gui-wm/labwc/labwc-0.20.2.ebuild",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/gentoo-labwc.gz",
+    "sha256": "9507662c1f6e46b373725b0249d209f9afc57c366ec7f78414cb1479d63bfe8d",
+    "content_sha256": "d200b7031ba3d855dbe7c6202da30897260aa0e109915f41182111bb3b43504d",
+    "bytes": 1443
+  },
+  {
+    "id": "gentoo-firefox",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/www-client/firefox/firefox-155.0.1.ebuild",
+    "date": "2026-09-07T19:33:39.471634+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/www-client/firefox/firefox-155.0.1.ebuild",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/gentoo-firefox.gz",
+    "sha256": "5862a2a7f5cb94ec45ddf044aa89c1a72016923685b4548e7b26b0c4040b14a3",
+    "content_sha256": "8a9833b01702cc79d2917d7474cd3b124bc102c8e0dba12fd9753b1eacf0d8ca",
+    "bytes": 39361,
+    "original_content_sha256": "dddacd7d3cf33d6d578f7847f4a2f44b2d5b922549d7e458673f50a351dcedae",
+    "original_bytes": 39388,
+    "original_compressed_sha256": "e75f0cc30387dc2db7d5b08bd0a241495af37959ba2382c6450d3554444ac100",
+    "redaction": "Public donor service API value lines replaced; original retained privately, not part of Git evidence",
+    "redacted_lines": [
+      462,
+      466
+    ],
+    "private_original": "/private/tmp/origins-core-original-gentoo-firefox.gz"
+  },
+  {
+    "id": "gentoo-license",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/e9a7999924a7bfa8b4a7de366c447189b3eaebe0/LICENSE",
+    "date": "2026-09-07T19:33:39.664928+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "gentoo-foot-patches",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-apps/foot/files?ref=e9a7999924a7bfa8b4a7de366c447189b3eaebe0",
+    "date": "2026-09-07T19:33:39.827351+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-apps/foot/files?ref=e9a7999924a7bfa8b4a7de366c447189b3eaebe0",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/gentoo-foot-patches.gz",
+    "sha256": "708780c38aeadf7c7aa6a6c42e5ee49bec27779a669512a2e62926709f79790b",
+    "content_sha256": "bb2a4be47411e9ff4b3b6a1cca53dfe5dc3c3f3b0b3abfad811a849c6d37b480",
+    "bytes": 1008
+  },
+  {
+    "id": "firefox-config",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/moz.configure",
+    "date": "2026-09-07T19:33:40.075119+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/toolkit/moz.configure",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/firefox-config.gz",
+    "sha256": "fe03f2de03564d79d0a8228a434b25006453122b99d92cb10b06f374b6781f19",
+    "content_sha256": "332fda77baba2b1bb1a749559946d62da4f14ee3b9570bdb1cb324dd27aeaf4a",
+    "bytes": 137387
+  },
+  {
+    "id": "firefox-browser-config",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/browser/moz.configure",
+    "date": "2026-09-07T19:33:40.669557+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/browser/moz.configure",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/firefox-browser-config.gz",
+    "sha256": "36b43ac1e7643e7635cd472be80ea53cad36ddad3f7aa66d121a56ec1ed504a6",
+    "content_sha256": "db35c657b9c20470b2df543970c3357b35da0cd6d2a3729a5edaf738ab3b1c63",
+    "bytes": 1891
+  },
+  {
+    "id": "firefox-top-config",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/moz.configure",
+    "date": "2026-09-07T19:33:40.856377+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/moz.configure",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/firefox-top-config.gz",
+    "sha256": "0697b093269d06a46aab0f45c2111714ff7ba6306f1d19b3896d7a2dd79e1d91",
+    "content_sha256": "0d04efe7998107a59bffdd800fea55628080bebd8654fc9935642dff303ec841",
+    "bytes": 30536
+  },
+  {
+    "id": "firefox-license",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/LICENSE",
+    "date": "2026-09-07T19:33:41.072494+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/fb95137a04eb8fe1196cb12f26b100c1e060295c/LICENSE",
+    "path": "docs/evidence/desktop-core-sources/retrieval-04/firefox-license.gz",
+    "sha256": "85d26c6217fc3a087708a6ffe6dc4596fb2422a7d1d1ddef67bae06037a7dc4e",
+    "content_sha256": "a799adf18bfb1911f16086dc0e2a6d1cd0e31272f47e7ee6841b465b74d249de",
+    "bytes": 389
+  }
+]

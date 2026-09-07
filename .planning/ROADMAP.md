@@ -175,3 +175,14 @@ libraries, event libraries, Lua and language dependencies) must be expanded unde
 D05 and their consuming package dossiers. Add concrete child stories here when those
 sources are selected; do not treat absence from the initial 58 as permission to fetch
 or omit them. D09 also owns fonts/data not yet selected by the study.
+
+
+2026-09-07 research progress — D02/D03/D04 and P23/P24/P25:
+[core source dossiers](../docs/research/DESKTOP-CORE-SOURCES.md) now bind foot 1.28.0,
+labwc 0.20.2 and Firefox 155.0.1 research revisions, verified upstream option syntax,
+donor adaptation comparisons and five sampled Firefox patch dispositions. These are
+partial preparation only; all stories remain planned and builds blocked. No source
+release or patch is selected/admitted. Follow-up within D05/D07/D09/D10: fcft/tllist/
+utf8proc sources, wlroots/GTK no-X closure, fonts/terminfo and browser native DBus/
+JIT/IPC/containment requirements. D04 can now use concrete text, X exclusion and
+runtime-helper examples for an inert owner handoff without changing schemas.

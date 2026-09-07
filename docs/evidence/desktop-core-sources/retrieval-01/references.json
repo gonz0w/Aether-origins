@@ -1,0 +1,50 @@
+[
+  {
+    "id": "foot-releases",
+    "url": "https://codeberg.org/api/v1/repos/dnkl/foot/releases?limit=3",
+    "date": "2026-09-07T19:32:12.030374+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "labwc-release",
+    "url": "https://api.github.com/repos/labwc/labwc/releases/latest",
+    "date": "2026-09-07T19:32:12.046242+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "firefox-versions",
+    "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+    "date": "2026-09-07T19:32:12.046604+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "freebsd-foot-dir",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/x11/foot",
+    "date": "2026-09-07T19:32:12.046928+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "freebsd-firefox-dir",
+    "url": "https://api.github.com/repos/freebsd/freebsd-ports/contents/www/firefox",
+    "date": "2026-09-07T19:32:12.047203+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "gentoo-foot-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-apps/foot",
+    "date": "2026-09-07T19:32:12.047450+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "gentoo-labwc-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/gui-wm/labwc",
+    "date": "2026-09-07T19:32:12.047684+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "gentoo-firefox-dir",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/www-client/firefox",
+    "date": "2026-09-07T19:32:12.047935+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]
