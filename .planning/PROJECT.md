@@ -37,3 +37,15 @@ in its owner repo; it does not open binary distribution here.
 ROADMAP contains work and acceptance; STATE contains current results and next action.
 Cross-project standards belong in Aether-standards. Exact origins implementation
 contracts belong here and require matching pkg-mgr consumer review.
+
+## Native desktop POC research — 2026-09-07
+
+The maintainer authorized feasibility/source-reference preparation for a native
+Wayland desktop, functional terminal, browser and common modern terminal tools.
+No initial X11/Xwayland, content-creation suite or Linux-hosted substitute. Xwayland
+is only a possible later option for an identified must-have legacy application.
+All candidate package builds wait for working native NVIDIA drivers and remaining
+owner/source gates. This is research under OR-08, not admission into the current
+base queue or a new prerequisite for existing R1 milestones. See
+[the scope and matrix](../docs/research/DESKTOP-POC.md). No builds, installs or service
+activation are authorized by the research records.

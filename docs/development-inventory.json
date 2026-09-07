@@ -301,6 +301,25 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-20",
+      "surface": "Native NVIDIA-gated terminal/Wayland/browser POC feasibility and inert source-reference catalog",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/research/DESKTOP-POC.md",
+        "docs/research/DESKTOP-POC-MATRIX.md",
+        "docs/research/desktop-poc.json"
+      ],
+      "evidence": [
+        "docs/evidence/desktop-poc/PLAN.md",
+        "docs/evidence/desktop-poc/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

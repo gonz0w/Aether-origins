@@ -1,0 +1,671 @@
+{
+  "void-ripgrep": {
+    "id": "void-ripgrep",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/ripgrep/template",
+    "date": "2026-09-07T18:35:54.737646+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-ripgrep.txt",
+    "sha256": "7a4b8468b1dacea76e39ebfce0a136cf4fff5a3b554004d1d2601c99516303c7",
+    "bytes": 993
+  },
+  "void-fd": {
+    "id": "void-fd",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fd/template",
+    "date": "2026-09-07T18:35:54.738011+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-fd.txt",
+    "sha256": "96fc92051b121988170825972db14d5ec660f0b854c56c7b9ffa4a6a137eb98f",
+    "bytes": 789
+  },
+  "void-bat": {
+    "id": "void-bat",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/bat/template",
+    "date": "2026-09-07T18:35:54.738097+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-bat.txt",
+    "sha256": "da91e8b057e4762b6c7905e623786c0e5a2834de232eecf8f673bcb1c6af457e",
+    "bytes": 859
+  },
+  "void-fzf": {
+    "id": "void-fzf",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fzf/template",
+    "date": "2026-09-07T18:35:54.738157+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-fzf.txt",
+    "sha256": "93027569ae25e0045a6e1a5544f5fa06017c81e7984825278573178d1a10d43c",
+    "bytes": 1187
+  },
+  "void-zoxide": {
+    "id": "void-zoxide",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/zoxide/template",
+    "date": "2026-09-07T18:35:54.738202+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-zoxide.txt",
+    "sha256": "01ce25925779da99fe5fb4a6f86bc4ea46bc2b42da3580c66c7f9fae1d03368c",
+    "bytes": 716
+  },
+  "void-eza": {
+    "id": "void-eza",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/eza/template",
+    "date": "2026-09-07T18:35:54.738245+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-eza.txt",
+    "sha256": "90229183109a549cf50ecba7ad6d41622c7cfeb34e080074da2284e13aa33bb5",
+    "bytes": 1237
+  },
+  "void-jq": {
+    "id": "void-jq",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/jq/template",
+    "date": "2026-09-07T18:35:54.973354+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-jq.txt",
+    "sha256": "5a1df52783a0441cf35e1d76d7baff96ccd3bd5149022e9d80f77fc4ee314be2",
+    "bytes": 836
+  },
+  "void-yq-go": {
+    "id": "void-yq-go",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/yq-go/template",
+    "date": "2026-09-07T18:35:54.973478+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-yq-go.txt",
+    "sha256": "bc13cb182ca4f399b49d169a393bb2895fcb679546d9f18e498c6e99bd989063",
+    "bytes": 723
+  },
+  "void-starship": {
+    "id": "void-starship",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/starship/template",
+    "date": "2026-09-07T18:35:54.973646+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-starship.txt",
+    "sha256": "7bb21cf2e0e95a0f8f429f90d31ee1688ffa7a84ec06330cd3bab05e856fc060",
+    "bytes": 823
+  },
+  "void-btop": {
+    "id": "void-btop",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/btop/template",
+    "date": "2026-09-07T18:35:54.978148+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-btop.txt",
+    "sha256": "58fc37a102cc11b9080e1e7a63d5df3107120b4d9a927e7194e49ed60bb1c4cd",
+    "bytes": 511
+  },
+  "void-bottom": {
+    "id": "void-bottom",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/bottom/template",
+    "date": "2026-09-07T18:35:54.981419+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-bottom.txt",
+    "sha256": "6bc899799a14c91c003642ecf0520694d1e13d73159119ccb2d05a193e67d7c5",
+    "bytes": 980
+  },
+  "void-htop": {
+    "id": "void-htop",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/htop/template",
+    "date": "2026-09-07T18:35:54.981615+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-htop.txt",
+    "sha256": "aefc28a37cfc8fa70b305b6af3db19b107bee6331eb15fa74ea5e27184e23a3b",
+    "bytes": 570
+  },
+  "void-tmux": {
+    "id": "void-tmux",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/tmux/template",
+    "date": "2026-09-07T18:35:55.157899+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-tmux.txt",
+    "sha256": "dfcf0b5fb15464564a01bee613dc64458a717bf092a2784fa560c4b8ed6b9409",
+    "bytes": 940
+  },
+  "void-neovim": {
+    "id": "void-neovim",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/neovim/template",
+    "date": "2026-09-07T18:35:55.160559+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-neovim.txt",
+    "sha256": "6be5e82a7021cea68fed00881512349c2b600aa61e1a302530432c2e4dc153ea",
+    "bytes": 1542
+  },
+  "void-helix": {
+    "id": "void-helix",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/helix/template",
+    "date": "2026-09-07T18:35:55.165910+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-helix.txt",
+    "sha256": "fe2f8f2266391389558768aabdf7c539dfe3a426614726e77fe665b0c22f1504",
+    "bytes": 1418
+  },
+  "void-yazi": {
+    "id": "void-yazi",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/yazi/template",
+    "date": "2026-09-07T18:35:55.168928+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-yazi.txt",
+    "sha256": "b057047e733263e4acbd520b7a8472b6ef2cce857f6d6393ddcb4c85fd437bb1",
+    "bytes": 1062
+  },
+  "void-lazygit": {
+    "id": "void-lazygit",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/lazygit/template",
+    "date": "2026-09-07T18:35:55.170013+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-lazygit.txt",
+    "sha256": "c4092b4061fb35ff33660fca5287d564471dc549053fe5820b7157be8b3cc8ba",
+    "bytes": 755
+  },
+  "void-atuin": {
+    "id": "void-atuin",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/atuin/template",
+    "date": "2026-09-07T18:35:55.336951+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-atuin.txt",
+    "sha256": "8dc31c6483ac87765266db80a2be46d7c50503a61462da5de5a28e623b38409c",
+    "bytes": 1393
+  },
+  "void-git": {
+    "id": "void-git",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/git/template",
+    "date": "2026-09-07T18:35:55.348782+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-git.txt",
+    "sha256": "7f903b820f3a4de212e64e4ba37802d8f6e03a3f3ef534b8d9fabba80896e494",
+    "bytes": 5437
+  },
+  "void-less": {
+    "id": "void-less",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/less/template",
+    "date": "2026-09-07T18:35:55.361168+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-less.txt",
+    "sha256": "3b7193edc235abc37b2e32a2a61f5ede05373187922b1d7d7bb711acd35fa3dd",
+    "bytes": 572
+  },
+  "void-ncurses": {
+    "id": "void-ncurses",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/ncurses/template",
+    "date": "2026-09-07T18:35:55.361257+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-ncurses.txt",
+    "sha256": "756fbdd182cc975bc71e6600514a023fb7995bdfc76d14f74ce442dcef7f6805",
+    "bytes": 5439
+  },
+  "void-foot": {
+    "id": "void-foot",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/foot/template",
+    "date": "2026-09-07T18:35:55.364223+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-foot.txt",
+    "sha256": "8ac95e8d9b0babae7914d3cbdb19e4cc72806f3deefb48e88a691930c4364337",
+    "bytes": 962
+  },
+  "void-alacritty": {
+    "id": "void-alacritty",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/alacritty/template",
+    "date": "2026-09-07T18:35:55.397388+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-alacritty.txt",
+    "sha256": "e8285ba21c3dbdc0d6cb8c76e17db0ac4e9a5b6b7274205b16fed40585489518",
+    "bytes": 2111
+  },
+  "void-kitty": {
+    "id": "void-kitty",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/kitty/template",
+    "date": "2026-09-07T18:35:55.506442+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-kitty.txt",
+    "sha256": "c274585801b6c481123f497ae86ac118a87e5fcaf0fa4ce3f072a1f0adb24131",
+    "bytes": 2428
+  },
+  "void-labwc": {
+    "id": "void-labwc",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/labwc/template",
+    "date": "2026-09-07T18:35:55.527460+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-labwc.txt",
+    "sha256": "dec8a17d66123afc602ca39729d0af57352084302c623f3e2f35e39f9243ede0",
+    "bytes": 739
+  },
+  "void-sway": {
+    "id": "void-sway",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/sway/template",
+    "date": "2026-09-07T18:35:55.536048+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-sway.txt",
+    "sha256": "425e486af7e880b7d53eeea2871427986422e734f14ce90be06ae6c30bf1d762",
+    "bytes": 812
+  },
+  "void-weston": {
+    "id": "void-weston",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/weston/template",
+    "date": "2026-09-07T18:35:55.573770+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-weston.txt",
+    "sha256": "bb5ef6de2ae3d3e15fed340e4e40b6e1bdf0f5f15704000a9a03bf82e8af83cf",
+    "bytes": 1810
+  },
+  "void-quickshell": {
+    "id": "void-quickshell",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/quickshell/template",
+    "date": "2026-09-07T18:35:55.683068+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-quickshell.txt",
+    "sha256": "de0a809e2890c9a877408c7af9b3182eb29bfcd1f3c7e39a09a15b84e8551151",
+    "bytes": 883
+  },
+  "void-fuzzel": {
+    "id": "void-fuzzel",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fuzzel/template",
+    "date": "2026-09-07T18:35:55.717920+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-fuzzel.txt",
+    "sha256": "6e254aae99c0389fba1ee89e30babd30b503fb07871e8518e72d24f099fd91bc",
+    "bytes": 869
+  },
+  "void-wl-clipboard": {
+    "id": "void-wl-clipboard",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wl-clipboard/template",
+    "date": "2026-09-07T18:35:55.718009+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wl-clipboard.txt",
+    "sha256": "24e3cb9ac135e7651e7e85cc8b860a2f0efd52c46871c093e5d34b179d3c0aa1",
+    "bytes": 505
+  },
+  "void-grim": {
+    "id": "void-grim",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/grim/template",
+    "date": "2026-09-07T18:35:55.775838+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-grim.txt",
+    "sha256": "4962ab77c60a1bffa9c2e8eb21eff6d55692fd6d8f3632c580f35c6ae1596c08",
+    "bytes": 726
+  },
+  "void-slurp": {
+    "id": "void-slurp",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/slurp/template",
+    "date": "2026-09-07T18:35:55.867647+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-slurp.txt",
+    "sha256": "64922534e9bdea46a522fa6b822852c267cd1d51684ea67baae592ee01842db2",
+    "bytes": 554
+  },
+  "void-wlr-randr": {
+    "id": "void-wlr-randr",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wlr-randr/template",
+    "date": "2026-09-07T18:35:55.898647+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wlr-randr.txt",
+    "sha256": "649b5361cc172d2d16b21bad4ef6403b2b15696c4442a80fbadadb40c08955ad",
+    "bytes": 542
+  },
+  "void-wayland-utils": {
+    "id": "void-wayland-utils",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wayland-utils/template",
+    "date": "2026-09-07T18:35:55.934167+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wayland-utils.txt",
+    "sha256": "175b3690a051c144df98aed66a36450717dac28bafd8c8f42ec9b2dffa0512f1",
+    "bytes": 565
+  },
+  "void-xdg-desktop-portal-wlr": {
+    "id": "void-xdg-desktop-portal-wlr",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/xdg-desktop-portal-wlr/template",
+    "date": "2026-09-07T18:35:55.939350+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-xdg-desktop-portal-wlr.txt",
+    "sha256": "c2d4472e37ed9ffc9876ae5d43ac2d9b2e2d80efca7dfefae8300114ed01ae0b",
+    "bytes": 720
+  },
+  "void-xdg-desktop-portal": {
+    "id": "void-xdg-desktop-portal",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/xdg-desktop-portal/template",
+    "date": "2026-09-07T18:35:56.032324+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-xdg-desktop-portal.txt",
+    "sha256": "2b6476d871478206a8dc6395a46e7754cefc53e74df82860baa746a23da5bd10",
+    "bytes": 1300
+  },
+  "void-firefox": {
+    "id": "void-firefox",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/firefox/template",
+    "date": "2026-09-07T18:35:56.034274+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-firefox.txt",
+    "sha256": "ab02df22466c8807ad8f7688fc6188fd6fd0cc76e8e04d872a74f0c38095cf3b",
+    "bytes": 9262
+  },
+  "void-chromium": {
+    "id": "void-chromium",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/chromium/template",
+    "date": "2026-09-07T18:35:56.052767+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-chromium.txt",
+    "sha256": "94f62e1650e25d54aebf56c9ac14de6ad00271ed578957c7ae2a35e4497b6a16",
+    "bytes": 14512
+  },
+  "void-wayland": {
+    "id": "void-wayland",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wayland/template",
+    "date": "2026-09-07T18:35:56.079209+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wayland.txt",
+    "sha256": "eefefbe27de04e8ff10563e39f29eb5644cfbbc4cad19a847698060a054e726a",
+    "bytes": 1336
+  },
+  "void-wayland-protocols": {
+    "id": "void-wayland-protocols",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wayland-protocols/template",
+    "date": "2026-09-07T18:35:56.111330+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wayland-protocols.txt",
+    "sha256": "05dd77d400abe8ef5be3a0e93e7c5547bdfddd563a66ba991a3b5ffc96557d33",
+    "bytes": 602
+  },
+  "void-wlroots": {
+    "id": "void-wlroots",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wlroots/template",
+    "date": "2026-09-07T18:35:56.126472+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-wlroots.txt",
+    "sha256": "ad6fad337f3749499f22bbd809bb0e36a5386eb367b21ff4f41cccab27117f5a",
+    "bytes": 422
+  },
+  "void-qt6-base": {
+    "id": "void-qt6-base",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/qt6-base/template",
+    "date": "2026-09-07T18:35:56.190128+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-qt6-base.txt",
+    "sha256": "6597200646790be63d1876c128a083b537b93e225cf7ffbc7eec8dc01811437a",
+    "bytes": 10203
+  },
+  "void-qt6-declarative": {
+    "id": "void-qt6-declarative",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/qt6-declarative/template",
+    "date": "2026-09-07T18:35:56.214242+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-qt6-declarative.txt",
+    "sha256": "548fce69b027e20430fd884cf3fd34d9897eb8566d72ce4c3c3fc2d625f291b2",
+    "bytes": 4902
+  },
+  "void-qt6-wayland": {
+    "id": "void-qt6-wayland",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/qt6-wayland/template",
+    "date": "2026-09-07T18:35:56.233289+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-qt6-wayland.txt",
+    "sha256": "bf8d8216b3c4babfeb84e7f4f35a8ac1d1b996b8606334778a9a81b4578d8832",
+    "bytes": 1789
+  },
+  "void-gtk+3": {
+    "id": "void-gtk+3",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/gtk+3/template",
+    "date": "2026-09-07T18:35:56.257436+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-gtk+3.txt",
+    "sha256": "a3bf9e94f62a57726b0a0300fbf50e53c8d9d68a2a7dc93b317edf038db7319a",
+    "bytes": 3719
+  },
+  "void-libdrm": {
+    "id": "void-libdrm",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/libdrm/template",
+    "date": "2026-09-07T18:35:56.354752+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-libdrm.txt",
+    "sha256": "6ea97248b943dee6885244944751d9c7c899d5b0c7addbc48e74e5d63eb0da2a",
+    "bytes": 1159
+  },
+  "void-libinput": {
+    "id": "void-libinput",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/libinput/template",
+    "date": "2026-09-07T18:35:56.370184+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-libinput.txt",
+    "sha256": "7fd1f7fa94f26649c5f883ed2b662263714573d1e39f7f612f8b35662f13549c",
+    "bytes": 1264
+  },
+  "void-libxkbcommon": {
+    "id": "void-libxkbcommon",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/libxkbcommon/template",
+    "date": "2026-09-07T18:35:56.396958+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-libxkbcommon.txt",
+    "sha256": "997330997d62fa63deebfed5d18ad66327afe6087d2db712e5d337cc11478601",
+    "bytes": 1767
+  },
+  "void-fontconfig": {
+    "id": "void-fontconfig",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fontconfig/template",
+    "date": "2026-09-07T18:35:56.447222+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-fontconfig.txt",
+    "sha256": "c8a0ece008836bb9887185ecd67a43af347322d601b49484033f2e5dc840d33d",
+    "bytes": 1544
+  },
+  "void-freetype": {
+    "id": "void-freetype",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/freetype/template",
+    "date": "2026-09-07T18:35:56.453850+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-freetype.txt",
+    "sha256": "927e028ae1660d6a38dcceced5fe7ed80b44f49373c26f550128fb0c9ed8e41a",
+    "bytes": 1186
+  },
+  "void-harfbuzz": {
+    "id": "void-harfbuzz",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/harfbuzz/template",
+    "date": "2026-09-07T18:35:56.553903+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-harfbuzz.txt",
+    "sha256": "d002123e917fdd9598e740b41257bc7e614a1ac9fd2462c9e41b43e3ad83cb0d",
+    "bytes": 1468
+  },
+  "void-COPYING": {
+    "id": "void-COPYING",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/COPYING",
+    "date": "2026-09-07T18:35:56.558258+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-COPYING.txt",
+    "sha256": "ffa4d67c887df18f610bdb188f9576e21e4e618d7008537e1f186a3be09317e5",
+    "bytes": 1357
+  },
+  "void-commit": {
+    "id": "void-commit",
+    "url": "https://api.github.com/repos/void-linux/void-packages/commits/master",
+    "date": "2026-09-07T18:35:56.574480+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-02/void-commit.txt",
+    "sha256": "ab0343aacb301eb87d8152cbc40b663662f569c034902efd1e402712d5a81ff5",
+    "bytes": 4615
+  },
+  "void-delta": {
+    "id": "void-delta",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/delta/template",
+    "date": "2026-09-07T18:37:04.939511+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-delta.txt",
+    "sha256": "63b6571d6f739e2f0eea24288b1636156fb4c3f0a2a9b0d53c811e2834b082f4",
+    "bytes": 812
+  },
+  "void-mesa": {
+    "id": "void-mesa",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/mesa/template",
+    "date": "2026-09-07T18:37:04.939900+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-mesa.txt",
+    "sha256": "cc0e1bd1a958fe1d90666c1fc6088ee411f518b20eb9bde62f7e5c6466735faa",
+    "bytes": 18050
+  },
+  "void-seatd": {
+    "id": "void-seatd",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/seatd/template",
+    "date": "2026-09-07T18:37:04.940007+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-seatd.txt",
+    "sha256": "28e7d8b3c0a57b7429a2f2500521700e7776851e3dfc9770e6d7c32fa7ec03bf",
+    "bytes": 1057
+  },
+  "void-wlroots0.20": {
+    "id": "void-wlroots0.20",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wlroots0.20/template",
+    "date": "2026-09-07T18:37:04.940070+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-wlroots0.20.txt",
+    "sha256": "5368ac295990183ede123768e66767b3db74c4a852b29f70b60a0f9f8856bc5d",
+    "bytes": 1447
+  },
+  "void-fcft": {
+    "id": "void-fcft",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fcft/template",
+    "date": "2026-09-07T18:37:04.940120+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-fcft.txt",
+    "sha256": "aff8744e0007ea7c80c9cfe64b5374ac5019cfaaddaf181f6ca19743af5ad67d",
+    "bytes": 1268
+  },
+  "void-pixman": {
+    "id": "void-pixman",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/pixman/template",
+    "date": "2026-09-07T18:37:04.940179+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-pixman.txt",
+    "sha256": "dc2150f247f4a0df01a662bdc34ec4133af9c1f2108723fd3ed768799d2c821b",
+    "bytes": 1064
+  },
+  "void-xkeyboard-config": {
+    "id": "void-xkeyboard-config",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/xkeyboard-config/template",
+    "date": "2026-09-07T18:37:05.132791+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-xkeyboard-config.txt",
+    "sha256": "2312787be2112097df0ec4f12fc800b413a65315d7be25dc99d058df08b25fc7",
+    "bytes": 754
+  },
+  "freebsd-firefox": {
+    "id": "freebsd-firefox",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/www/firefox/Makefile",
+    "date": "2026-09-07T18:37:05.135647+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/freebsd-firefox.txt",
+    "sha256": "47e497d728ea6e5261e1a0eb83295d9be9a8d0f9216d239a25bff9168a3ed7cc",
+    "bytes": 2462
+  },
+  "freebsd-foot": {
+    "id": "freebsd-foot",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/x11/foot/Makefile",
+    "date": "2026-09-07T18:37:05.138658+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/freebsd-foot.txt",
+    "sha256": "0a32ee605d57788a54390ca122fb0131140ae81a635518944c55d4e3c0768bd8",
+    "bytes": 3666
+  },
+  "pkgsrc-ripgrep": {
+    "id": "pkgsrc-ripgrep",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/textproc/ripgrep/Makefile",
+    "date": "2026-09-07T18:37:05.138781+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-ripgrep.txt",
+    "sha256": "8c6f8884cf49062e89ca7c233a7d6896cf0d1220aa8b5df8d183d3760daa7345",
+    "bytes": 1857
+  },
+  "pkgsrc-tmux": {
+    "id": "pkgsrc-tmux",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/misc/tmux/Makefile",
+    "date": "2026-09-07T18:37:05.141060+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-tmux.txt",
+    "sha256": "62224b425fbae5c539705f9e9bb03012e4987f387694b393234b0bf33405a4c4",
+    "bytes": 1440
+  },
+  "pkgsrc-firefox": {
+    "id": "pkgsrc-firefox",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/www/firefox/Makefile",
+    "date": "2026-09-07T18:37:05.141170+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-firefox.txt",
+    "sha256": "c7ac6c1bb71fea2f1b080e0d515bd9f140ac4bc38c5301019230aba444482117",
+    "bytes": 6949
+  },
+  "upstream-labwc-readme": {
+    "id": "upstream-labwc-readme",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/master/README.md",
+    "date": "2026-09-07T18:38:22.365801+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-labwc-readme.txt",
+    "sha256": "cbea5f1f0816ecdbe52d7cf044aedb1a3908bcd9a0b8c65be0417030158cf3f8",
+    "bytes": 11391
+  },
+  "upstream-labwc-license": {
+    "id": "upstream-labwc-license",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/master/LICENSE",
+    "date": "2026-09-07T18:38:22.366141+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-labwc-license.txt",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "bytes": 18092
+  },
+  "upstream-alacritty-install": {
+    "id": "upstream-alacritty-install",
+    "url": "https://raw.githubusercontent.com/alacritty/alacritty/master/INSTALL.md",
+    "date": "2026-09-07T18:38:22.366234+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-alacritty-install.txt",
+    "sha256": "4e99bfd34da89bdcb32504ef42779753fb07e98fb837285e2ce02c6fae5ebd79",
+    "bytes": 10924
+  },
+  "upstream-alacritty-license": {
+    "id": "upstream-alacritty-license",
+    "url": "https://raw.githubusercontent.com/alacritty/alacritty/master/LICENSE-APACHE",
+    "date": "2026-09-07T18:38:22.366292+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-alacritty-license.txt",
+    "sha256": "8884289e3969c089cd556c53fa1d3f51d86b29e52a8c1d660a55ce8292986910",
+    "bytes": 10843
+  },
+  "upstream-wayland-protocol": {
+    "id": "upstream-wayland-protocol",
+    "url": "https://wayland.freedesktop.org/docs/book/Protocol.html",
+    "date": "2026-09-07T18:38:22.366339+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-wayland-protocol.txt",
+    "sha256": "86bbc22d235a1357253a8e51e91f55f8b1d69cbb3fe428ecfd0c1894ebe4c61b",
+    "bytes": 45317
+  },
+  "upstream-firefox-targets": {
+    "id": "upstream-firefox-targets",
+    "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html",
+    "date": "2026-09-07T18:38:22.366385+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-firefox-targets.txt.gz",
+    "sha256": "7218f2794330d0c10458f7f92274091a037735f1b5ec82910deea40a413700e8",
+    "bytes": 7871,
+    "content_sha256": "945a4c9811a216ca9a07ac5349a5f39a30447c8c9e4265ed2ae2237d8412d807",
+    "content_bytes": 35892,
+    "storage": "gzip; original bytes preserved"
+  },
+  "upstream-chromium-ozone": {
+    "id": "upstream-chromium-ozone",
+    "url": "https://chromium.googlesource.com/chromium/src/+/main/docs/ozone_overview.md?format=TEXT",
+    "date": "2026-09-07T18:38:22.552702+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-chromium-ozone.txt",
+    "sha256": "01a5c5dd9b5ac50520b1924309db0d2568577628b75e0adb5b03523c0f63ada7",
+    "bytes": 21044
+  },
+  "upstream-quickshell-build": {
+    "id": "upstream-quickshell-build",
+    "url": "https://git.outfoxxed.me/quickshell/quickshell/raw/branch/master/BUILD.md",
+    "date": "2026-09-07T18:38:22.552823+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-quickshell-build.txt",
+    "sha256": "0c69e87395d79647704d92535ae62b77d02275303923661c368f08d54d23fbcb",
+    "bytes": 8490
+  },
+  "upstream-quickshell-cmake": {
+    "id": "upstream-quickshell-cmake",
+    "url": "https://git.outfoxxed.me/quickshell/quickshell/raw/branch/master/CMakeLists.txt",
+    "date": "2026-09-07T18:38:22.598484+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-quickshell-cmake.txt",
+    "sha256": "440f62f7ce702f05edc45251e4087442f9db75877be7b1ec6a75b498fc507fc8",
+    "bytes": 5548
+  }
+}

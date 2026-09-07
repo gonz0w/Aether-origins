@@ -39,3 +39,9 @@ OR-05: [implementation evaluation](../docs/contracts/TUF-EVALUATION.md) and a
 real-signature host fixture now uses six pinned wheels and passes 38 cases.
 Explicit exhaustion, trusted time, durable recovery and owner-integrated consumer
 acceptance remain pending; host characterization is not milestone completion.
+
+OR-08 research extension, 2026-09-07: [native desktop POC feasibility](../docs/research/DESKTOP-POC.md)
+records terminal/browser/Wayland candidates and source references without admitting
+packages or changing earlier milestones. Candidate builds are NVIDIA-gated by the
+maintainer; native display readiness does not imply compositor/render/runtime/network
+or browser acceptance. Research remains separate from the current base queue.

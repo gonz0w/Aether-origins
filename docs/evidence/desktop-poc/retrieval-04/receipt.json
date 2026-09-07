@@ -1,0 +1,86 @@
+[
+  {
+    "id": "upstream-labwc-readme",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/master/README.md",
+    "date": "2026-09-07T18:38:22.365801+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-labwc-readme.txt",
+    "sha256": "cbea5f1f0816ecdbe52d7cf044aedb1a3908bcd9a0b8c65be0417030158cf3f8",
+    "bytes": 11391
+  },
+  {
+    "id": "upstream-labwc-license",
+    "url": "https://raw.githubusercontent.com/labwc/labwc/master/LICENSE",
+    "date": "2026-09-07T18:38:22.366141+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-labwc-license.txt",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "bytes": 18092
+  },
+  {
+    "id": "upstream-alacritty-install",
+    "url": "https://raw.githubusercontent.com/alacritty/alacritty/master/INSTALL.md",
+    "date": "2026-09-07T18:38:22.366234+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-alacritty-install.txt",
+    "sha256": "4e99bfd34da89bdcb32504ef42779753fb07e98fb837285e2ce02c6fae5ebd79",
+    "bytes": 10924
+  },
+  {
+    "id": "upstream-alacritty-license",
+    "url": "https://raw.githubusercontent.com/alacritty/alacritty/master/LICENSE-APACHE",
+    "date": "2026-09-07T18:38:22.366292+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-alacritty-license.txt",
+    "sha256": "8884289e3969c089cd556c53fa1d3f51d86b29e52a8c1d660a55ce8292986910",
+    "bytes": 10843
+  },
+  {
+    "id": "upstream-wayland-protocol",
+    "url": "https://wayland.freedesktop.org/docs/book/Protocol.html",
+    "date": "2026-09-07T18:38:22.366339+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-wayland-protocol.txt",
+    "sha256": "86bbc22d235a1357253a8e51e91f55f8b1d69cbb3fe428ecfd0c1894ebe4c61b",
+    "bytes": 45317
+  },
+  {
+    "id": "upstream-firefox-targets",
+    "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html",
+    "date": "2026-09-07T18:38:22.366385+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-firefox-targets.txt.gz",
+    "sha256": "7218f2794330d0c10458f7f92274091a037735f1b5ec82910deea40a413700e8",
+    "bytes": 7871,
+    "content_sha256": "945a4c9811a216ca9a07ac5349a5f39a30447c8c9e4265ed2ae2237d8412d807",
+    "content_bytes": 35892,
+    "storage": "gzip; original bytes preserved"
+  },
+  {
+    "id": "upstream-chromium-ozone",
+    "url": "https://chromium.googlesource.com/chromium/src/+/main/docs/ozone_overview.md?format=TEXT",
+    "date": "2026-09-07T18:38:22.552702+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-chromium-ozone.txt",
+    "sha256": "01a5c5dd9b5ac50520b1924309db0d2568577628b75e0adb5b03523c0f63ada7",
+    "bytes": 21044
+  },
+  {
+    "id": "upstream-quickshell-build",
+    "url": "https://git.outfoxxed.me/quickshell/quickshell/raw/branch/master/BUILD.md",
+    "date": "2026-09-07T18:38:22.552823+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-quickshell-build.txt",
+    "sha256": "0c69e87395d79647704d92535ae62b77d02275303923661c368f08d54d23fbcb",
+    "bytes": 8490
+  },
+  {
+    "id": "upstream-quickshell-cmake",
+    "url": "https://git.outfoxxed.me/quickshell/quickshell/raw/branch/master/CMakeLists.txt",
+    "date": "2026-09-07T18:38:22.598484+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-04/upstream-quickshell-cmake.txt",
+    "sha256": "440f62f7ce702f05edc45251e4087442f9db75877be7b1ec6a75b498fc507fc8",
+    "bytes": 5548
+  }
+]

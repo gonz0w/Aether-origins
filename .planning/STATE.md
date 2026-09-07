@@ -147,3 +147,15 @@ are retained under docs/evidence/coverage; no runtime/pin/sibling change occurre
 Remaining milestone gates: central source/consumer agreement, userland source closure,
 pkg-mgr durable time/recovery authority, actual pilot operator inputs, unavailable
 host/target qualification and independent reviewer/security-contact decisions.
+
+2026-09-07: native desktop POC feasibility prepared at the maintainer's request.
+The 58-entry research matrix covers core applications, common terminal tools,
+Wayland utilities, dependency candidates and alternatives. Proposed core is
+labwc + foot + Firefox; Quickshell follows toolkit readiness. All target witnesses
+are NOT RUN and all builds wait for native NVIDIA readiness plus owner/source gates.
+No initial X11/Xwayland; content creation and optional screen-sharing/media stacks
+are outside the first POC. Exact donor/reference text and retrieval failures are
+retained under docs/evidence/desktop-poc. No source archives or executable recipes were imported; dependencies, services,
+builds, release pins and sibling implementations remain unchanged. Next is
+owner review of the GPU gate and native ABI/input/render/network/browser requirements;
+research data itself grants no build or base-admission authority.

@@ -74,3 +74,8 @@ checks; after store/concurrency changes also run
 `python3 tests/test_source_store_extended.py` under a 120-second operator deadline.
 The [coverage evidence runner](evidence/coverage/run-validation.py) retains attempts
 and supplies that watchdog. No daily service or dependency installation is implied.
+
+Research-only desktop catalog: edit `docs/research/desktop-poc.json`, regenerate
+with `python3 docs/research/render-desktop-matrix.py`, then run the same command
+with `--check` and `sh tests/check.sh`. This processes inert JSON and reference
+hashes only. It does not invoke donor recipes, fetch archives or authorize builds.

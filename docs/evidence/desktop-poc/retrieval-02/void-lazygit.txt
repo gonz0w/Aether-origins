@@ -1,0 +1,21 @@
+# Template file for 'lazygit'
+pkgname=lazygit
+version=0.65.0
+revision=1
+build_style=go
+go_import_path=github.com/jesseduffield/lazygit
+go_ldflags="-X main.version=${version} -X main.buildSource=voidlinux"
+make_check_args="-skip=TestIntegration|TestFailingFixture"
+depends="git"
+short_desc="Simple terminal UI for git commands"
+maintainer="icp <pangolin@vivaldi.net>"
+license="MIT"
+homepage="https://github.com/jesseduffield/lazygit"
+changelog="https://github.com/jesseduffield/lazygit/releases"
+distfiles="https://github.com/jesseduffield/lazygit/archive/refs/tags/v${version}.tar.gz"
+checksum=972151d83d8fdfa5c7c881c34349ba4a38c37b7085667696b85c443d2fca97ed
+make_check_pre="env PATH=/usr/libexec/chroot-git:${PATH}"
+
+post_install() {
+	vlicense LICENSE
+}

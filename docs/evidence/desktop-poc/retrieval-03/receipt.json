@@ -1,0 +1,110 @@
+[
+  {
+    "id": "void-delta",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/delta/template",
+    "date": "2026-09-07T18:37:04.939511+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-delta.txt",
+    "sha256": "63b6571d6f739e2f0eea24288b1636156fb4c3f0a2a9b0d53c811e2834b082f4",
+    "bytes": 812
+  },
+  {
+    "id": "void-mesa",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/mesa/template",
+    "date": "2026-09-07T18:37:04.939900+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-mesa.txt",
+    "sha256": "cc0e1bd1a958fe1d90666c1fc6088ee411f518b20eb9bde62f7e5c6466735faa",
+    "bytes": 18050
+  },
+  {
+    "id": "void-seatd",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/seatd/template",
+    "date": "2026-09-07T18:37:04.940007+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-seatd.txt",
+    "sha256": "28e7d8b3c0a57b7429a2f2500521700e7776851e3dfc9770e6d7c32fa7ec03bf",
+    "bytes": 1057
+  },
+  {
+    "id": "void-wlroots0.20",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/wlroots0.20/template",
+    "date": "2026-09-07T18:37:04.940070+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-wlroots0.20.txt",
+    "sha256": "5368ac295990183ede123768e66767b3db74c4a852b29f70b60a0f9f8856bc5d",
+    "bytes": 1447
+  },
+  {
+    "id": "void-fcft",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/fcft/template",
+    "date": "2026-09-07T18:37:04.940120+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-fcft.txt",
+    "sha256": "aff8744e0007ea7c80c9cfe64b5374ac5019cfaaddaf181f6ca19743af5ad67d",
+    "bytes": 1268
+  },
+  {
+    "id": "void-pixman",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/pixman/template",
+    "date": "2026-09-07T18:37:04.940179+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-pixman.txt",
+    "sha256": "dc2150f247f4a0df01a662bdc34ec4133af9c1f2108723fd3ed768799d2c821b",
+    "bytes": 1064
+  },
+  {
+    "id": "void-xkeyboard-config",
+    "url": "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/xkeyboard-config/template",
+    "date": "2026-09-07T18:37:05.132791+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/void-xkeyboard-config.txt",
+    "sha256": "2312787be2112097df0ec4f12fc800b413a65315d7be25dc99d058df08b25fc7",
+    "bytes": 754
+  },
+  {
+    "id": "freebsd-firefox",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/www/firefox/Makefile",
+    "date": "2026-09-07T18:37:05.135647+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/freebsd-firefox.txt",
+    "sha256": "47e497d728ea6e5261e1a0eb83295d9be9a8d0f9216d239a25bff9168a3ed7cc",
+    "bytes": 2462
+  },
+  {
+    "id": "freebsd-foot",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/x11/foot/Makefile",
+    "date": "2026-09-07T18:37:05.138658+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/freebsd-foot.txt",
+    "sha256": "0a32ee605d57788a54390ca122fb0131140ae81a635518944c55d4e3c0768bd8",
+    "bytes": 3666
+  },
+  {
+    "id": "pkgsrc-ripgrep",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/textproc/ripgrep/Makefile",
+    "date": "2026-09-07T18:37:05.138781+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-ripgrep.txt",
+    "sha256": "8c6f8884cf49062e89ca7c233a7d6896cf0d1220aa8b5df8d183d3760daa7345",
+    "bytes": 1857
+  },
+  {
+    "id": "pkgsrc-tmux",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/misc/tmux/Makefile",
+    "date": "2026-09-07T18:37:05.141060+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-tmux.txt",
+    "sha256": "62224b425fbae5c539705f9e9bb03012e4987f387694b393234b0bf33405a4c4",
+    "bytes": 1440
+  },
+  {
+    "id": "pkgsrc-firefox",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/www/firefox/Makefile",
+    "date": "2026-09-07T18:37:05.141170+00:00",
+    "status": 200,
+    "path": "docs/evidence/desktop-poc/retrieval-03/pkgsrc-firefox.txt",
+    "sha256": "c7ac6c1bb71fea2f1b080e0d515bd9f140ac4bc38c5301019230aba444482117",
+    "bytes": 6949
+  }
+]
