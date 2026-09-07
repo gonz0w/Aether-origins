@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "log": "final-project-check.txt",
+      "sha256": "dd84d9781272e353b45b12c6385a16f0f272a033f7f6bdfe808d354c291b224b"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "final-diff-check.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "input_manifest_sha256": "7c04cbb404e00f8930946f2f648c29aaec898d44658be7e48acfeb204e7db57a",
+  "tracked_changes": [
+    ".planning/STATE.md",
+    "README.md",
+    "docs/DEVELOPMENT.md",
+    "docs/contracts/LOCAL-STORE.md",
+    "docs/development-inventory.json"
+  ],
+  "runtime_pins_prior_evidence_unchanged": true,
+  "render_attempt": "attempt-03/validation.json",
+  "review": "Author technical/render inspection only; independent reader and packaged-target review pending"
+}

@@ -1,6 +1,8 @@
 # Local source store — host fixture v1
 
 OR-03 implements byte storage only. Original work: SPDX-License-Identifier: BSD-2-Clause.
+The canonical command manual is [source-store(1)](../man/man1/source-store.1);
+this document retains implementation boundaries and recovery rationale.
 Use `sh tools/source-store.sh --help`. This uses POSIX sh and the existing Python
 host-tooling dependency (standard library only), because descriptor-relative opens,
 no-follow checks and atomic no-replace publication are not safely expressible in

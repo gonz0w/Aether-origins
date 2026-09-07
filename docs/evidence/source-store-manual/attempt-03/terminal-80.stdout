@@ -1,0 +1,194 @@
+SOURCE-STORE(1)              General Commands Manual             SOURCE-STORE(1)
+
+NNAAMMEE
+     ssoouurrccee--ssttoorree - preserve and verify exact bytes in a private host fixture
+
+SSYYNNOOPPSSIISS
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh iinniitt _R_O_O_T
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh ppuutt _R_O_O_T _S_H_A_2_5_6 _S_I_Z_E _I_N_P_U_T
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh vveerriiffyy _R_O_O_T _S_H_A_2_5_6 _S_I_Z_E
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh ggeett _R_O_O_T _S_H_A_2_5_6 _S_I_Z_E
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh ----hheellpp
+     sshh ttoooollss//ssoouurrccee--ssttoorree..sshh ----vveerrssiioonn
+
+DDEESSCCRRIIPPTTIIOONN
+     This page describes host fixture 0.1.0 for developers using a POSIX shell
+     and Python 3.10 or later from the repository checkout.  Run the synopsis
+     commands from that checkout.  The fixture stores exact bytes without
+     executing recipes or extracting archives.  It does not authenticate
+     sources, install packages or implement a service.
+
+     The commands are:
+
+     iinniitt    Create a previously nonexistent _R_O_O_T with mode 0700, a format
+             marker, and private object and temporary directories.  The parent
+             must already exist.  An existing directory is never adopted.
+
+     ppuutt     Copy _I_N_P_U_T to private temporary storage and verify its SHA-256
+             digest and byte count.  Publish the complete object by same-
+             filesystem hard link without replacement.  An identical retry
+             rechecks both input and existing object.  A changed existing object
+             is rejected, never repaired or overwritten.
+
+     vveerriiffyy  Rehash the complete stored object and check its byte count without
+             mutation.
+
+     ggeett     Verify the object into a private temporary snapshot, then write
+             that snapshot's raw bytes to standard output.  Remove the
+             successful attempt's temporary name.
+
+     The two standalone options are:
+
+     ----hheellpp     Print usage, commands and limits; exit 0.
+
+     ----vveerrssiioonn  Print "origins-source-store 0.1.0 (host fixture)" and exit 0.
+
+   OOppeerraannddss aanndd lliimmiittss
+     _R_O_O_T, _I_N_P_U_T
+             Absolute printable ASCII paths, at most 4096 bytes, with components
+             of 1 to 255 bytes and no empty, dot or dot-dot components.
+             Symbolic link traversal is rejected.  On macOS use the physical
+             _/_p_r_i_v_a_t_e_/_t_m_p path instead of the _/_t_m_p symbolic link.  Ancestors
+             must exist and remain stable and trusted.  Store directories must
+             belong to the effective user ID and have mode 0700.  Input must be
+             a regular file with exactly one hard link.
+
+     _S_H_A_2_5_6  Exactly 64 lowercase hexadecimal characters specifying the expected
+             digest.
+
+     _S_I_Z_E    Expected byte count as canonical unsigned decimal, from 0 through
+             16777216 inclusive (16 MiB); no sign or leading zeros except the
+             value 0.
+
+     Reads use chunks of at most 64 KiB.  Before size rejection, at most the
+     expected size plus one byte is read.  Stored objects must be regular files;
+     multiple links are allowed because an interrupted publication can retain a
+     temporary link.
+
+   OOuuttppuutt
+     Successful iinniitt, ppuutt and vveerriiffyy print a human-readable "[OK] COMMAND:
+     ESCAPED_ROOT" row to standard output.  ggeett writes payload bytes only;
+     redirect them to a private file instead of a terminal.  Diagnostics are
+     escaped plain ASCII rows on standard error.  There are no prompts or color
+     modes.
+
+EENNVVIIRROONNMMEENNTT
+     There is no environment-based store configuration.  The shell resolves
+     ppyytthhoonn33 through PATH; use trusted host tools and the standard Python
+     environment.  The implementation sets a private umask of 077 for byte
+     operations.
+
+FFIILLEESS
+     Paths below are relative to _R_O_O_T.
+
+     _._o_r_i_g_i_n_s_-_s_t_o_r_e  The exact text "origins-private-store-v1" followed by a
+                     newline; a format marker, not a credential.
+
+     _o_b_j_e_c_t_s_/_S_H_A_2_5_6  Published object with mode 0400.  Permissions do not
+                     provide administrator-resistant immutability.
+
+     _t_m_p_/_a_t_t_e_m_p_t_-_*   Exclusive temporary files, initially mode 0600.
+                     Publication may change a retained temporary file's mode to
+                     0400.  Failed attempts are retained; no quota, prune or
+                     garbage collector is provided.
+
+EEXXIITT SSTTAATTUUSS
+     0    The requested byte operation, help or version command succeeded.
+
+     1    Input/output failure, including missing paths, symbolic-link open
+          errors and unsupported filesystem operations.
+
+     2    Format, identity, limit or policy rejection; also missing Python
+          (ORIGINS-TOOL-UNAVAILABLE).
+
+     64   Unknown command or incorrect argument count.
+
+     130  An operation caught a keyboard interrupt.  Other signal termination
+          follows the host operating system.
+
+     No exit status grants authenticity or permission to execute stored bytes.
+
+EEXXAAMMPPLLEESS
+     From the repository checkout, use a POSIX shell with Python 3, mmkktteemmpp and
+     ccmmpp available.  This example creates and retains a private directory under
+     _/_p_r_i_v_a_t_e_/_t_m_p; that physical directory must exist with trusted ancestors.
+     No root access is needed.  The input is the three bytes "abc" with its
+     known SHA-256 digest.  Run each command only if the preceding command
+     succeeds:
+
+     umask 077
+     pattern=/private/tmp/origins-man.XXXXXX
+     scratch=$(mktemp -d "$pattern")
+     store="$scratch/store"
+     sha=ba7816bf8f01cfea414140de5dae2223
+     sha="${sha}b00361a396177a9cb410ff61f20015ad"
+     printf %s abc > "$scratch/input"
+     sh tools/source-store.sh init "$store"
+     sh tools/source-store.sh put "$store" \
+         "$sha" 3 "$scratch/input"
+     sh tools/source-store.sh verify "$store" "$sha" 3
+     sh tools/source-store.sh get "$store" "$sha" 3 \
+         > "$scratch/output"
+     cmp "$scratch/input" "$scratch/output"
+
+     The first three store operations print OK rows.  Get writes exactly three
+     bytes to the output file; cmp exits 0 with no output.  The example retains
+     its root for inspection.
+
+     To observe rejection, keep that root and try a different expected digest:
+
+     wrong="0${sha#?}"
+     sh tools/source-store.sh put "$store" \
+         "$wrong" 3 "$scratch/input"
+
+     Expect exit 2 with ORIGINS-IDENTITY-MISMATCH, no object at the wrong
+     digest, and a retained temporary attempt.  The earlier correctly admitted
+     object remains usable.
+
+DDIIAAGGNNOOSSTTIICCSS
+     Diagnostic identifiers have the "ORIGINS-" prefix.  PATH-INVALID, ROOT-
+     INVALID, TYPE-INVALID, IDENTITY-INVALID, IDENTITY-MISMATCH and LIMIT-
+     EXCEEDED identify policy rejection.  A nonregular file opened successfully
+     is TYPE-INVALID; an open failure is IO-ERROR.  USAGE identifies an
+     invocation error and INTERRUPTED a caught keyboard interrupt.  Generic I/O
+     failure is not evidence of an identity rejection.
+
+SSEEEE AALLSSOO
+     man(1), sh(1)
+
+     The checkout document _d_o_c_s_/_c_o_n_t_r_a_c_t_s_/_L_O_C_A_L_-_S_T_O_R_E_._m_d records implementation
+     boundaries and recovery evidence.  _d_o_c_s_/_D_E_V_E_L_O_P_M_E_N_T_._m_d records host
+     validation and manual rendering instructions.
+
+CCAAVVEEAATTSS
+   RReeccoovveerryy
+     Before publication, a failed put leaves no new object.  After publication,
+     interruption can leave a complete object without a success response.
+     Concurrent identical writers can both succeed.  Retry with the same
+     expected identity after inspecting retained evidence; existing bytes are
+     always reverified.  There is no fsync or power-loss durability guarantee
+     and no filesystem fallback.
+
+     Preserve errors, expected identities and directory evidence after failure.
+     An init failure can leave a partial root: use a new private root for
+     another try.  Never resume or treat temporary names as admitted objects.
+     Corruption requires a separate inspected recovery decision or a new store.
+     There is no overwrite or delete command.  Only remove explicitly owned
+     abandoned scratch after preserving needed evidence and ensuring no
+     operation is using it.
+
+     An interrupted get can leave partial standard output after verification.
+     Check its exit status and publish the caller's output only on success.
+     Full storage or publication failure preserves prior objects but may retain
+     scratch bytes.  Bound the disposable filesystem and invocation count
+     yourself.
+
+   SSeeccuurriittyy ccoonnssiiddeerraattiioonnss
+     This private fixture assumes owner-controlled storage and stable ancestors.
+     Malicious same-user or root writers, externally created hard links,
+     ancestor renaming and compromised storage are outside its protection
+     boundary.  A matching hash establishes byte identity only; source
+     authority, TUF policy, package admission and consumer acceptance require
+     separate work.
+
+Aether-origins 0.1.0            September 6, 2026                SOURCE-STORE(1)

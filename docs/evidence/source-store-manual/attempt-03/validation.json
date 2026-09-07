@@ -1,0 +1,211 @@
+{
+  "status": "pass",
+  "starting_head": "d60c3b8e586d1683c5ecf39126074a1d9b897aa9",
+  "mandoc_version": "Not exposed by Apple mandoc; exact binary SHA-256 and host-build log retained",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": [
+    {
+      "name": "mandoc",
+      "path": "/usr/bin/mandoc",
+      "sha256": "b7b2b4f5ef9c634b652fcaf0067cd687eed916deb4ce452fd86f307a4e4cac22"
+    },
+    {
+      "name": "man",
+      "path": "/usr/bin/man",
+      "sha256": "68620fe5df0d69a5fbba7b906f94fe7b8f2c0bdfd274826e34d2928b172cfff3"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a"
+    },
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    },
+    {
+      "name": "cmp",
+      "path": "/usr/bin/cmp",
+      "sha256": "96b2087968156ebb585bcee158004cae5e6201bbdc65acde9b4be9940b37a052"
+    },
+    {
+      "name": "mktemp",
+      "path": "/usr/bin/mktemp",
+      "sha256": "f7575e39035154ce81edb897985c802f7f91d81bddb5bc3a740d4759a61ec87b"
+    }
+  ],
+  "inputs_sha256": "d4a2f546a623efa4cdcabc78e2da71db9feaee6bf9fb31d6d2928f43dd5abd1f",
+  "checks": [
+    {
+      "name": "host-build",
+      "command": [
+        "sw_vers"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e26a9e3904144edfd38c8174dd8f8dfa41cf21344f13a530608064f53be88870",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "python-version",
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "0366d77cc1f1ac88ea458231ba4f639323d5caf34de0d50b7618277fd4395f1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shellcheck-version",
+      "command": [
+        "shellcheck",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fc9eec16b4191d058a295813ca9afbe9d2b37b59975da860170726be162a3924",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "mandoc",
+        "-T",
+        "lint",
+        "-W",
+        "warning",
+        "docs/man/man1/source-store.1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "terminal-80",
+      "command": [
+        "mandoc",
+        "-T",
+        "ascii",
+        "-O",
+        "width=80",
+        "docs/man/man1/source-store.1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "61242f69b7cb28a76e9198cb7b51f0fd81216fb36d5fbb5bd2145e772e362d8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "terminal-60",
+      "command": [
+        "mandoc",
+        "-T",
+        "ascii",
+        "-O",
+        "width=60",
+        "docs/man/man1/source-store.1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a54b5f7e1ee675bfc0dbbda944f0fb714b7a0149ed5a3760278750859b533620",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "html",
+      "command": [
+        "mandoc",
+        "-T",
+        "html",
+        "docs/man/man1/source-store.1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2e87ea833eba54a77ad2c18fa3bc47be6abe38255d656e68d17221b92b615953",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "host-lookup",
+      "command": [
+        "man",
+        "-M",
+        "/Users/cam/DEV/Aether-origins/docs/man",
+        "1",
+        "source-store"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "73a61901ca7f40d5d83285bd74db4254abbbc295941a8e9f41c41a51b34c0507",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "reference-man",
+      "command": [
+        "man",
+        "-w",
+        "1",
+        "man"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f6930111616bae8cf17efd16dec569c8b30b1a7ff988ed26ba7a01c13a3ca095",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "reference-sh",
+      "command": [
+        "man",
+        "-w",
+        "1",
+        "sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b4749d71803b61369a6fea2b415de50b382bf0d35fc3272f8b76cab4d14630fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "example-lint",
+      "command": [
+        "shellcheck",
+        "-s",
+        "sh",
+        "/Users/cam/DEV/Aether-origins/docs/evidence/source-store-manual/attempt-03/selected-example.sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "sh",
+        "/Users/cam/DEV/Aether-origins/docs/evidence/source-store-manual/attempt-03/selected-example.sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dfe65c2f5be89c7bc96233226d502536f4c89296ff0474cfb3d5c6e135f502ab",
+      "stderr_sha256": "7f031433c3cef71f613884094f24dcde8c27f15ddf497dda6c0441d2e47db45d"
+    },
+    {
+      "name": "project-check",
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "98b02924d8995bef0dfc6b04138e85f0250a03e0e91878127edec627f2d4f6e5",
+      "stderr_sha256": "b90bf3015cfb57a08de1c6d5f0e0fb1cbffbdafa3b537af0cd94570293a8d557"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "host author checks; independent reader and packaged-target review pending"
+}

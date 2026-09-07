@@ -130,3 +130,9 @@ implementation or post-R1 feature was changed. Independent review, manuals, comp
 provenance, source-profile coordination, durable trust recovery and deployment
 qualification remain routed to existing OR-02/04/05/06/08. Review validation and exact
 inputs are retained under docs/evidence/standards-rc1-review.
+
+2026-09-06: source-store(1) mdoc reference added for the existing host fixture, with
+isolated positive/rejection examples and explicit limits/recovery. Manual evidence
+is under docs/evidence/source-store-manual. Host lint/render/lookup and author
+inspection remain distinct from independent reader and packaged-target acceptance
+(OR-08). Runtime, immutable pins and sibling repositories remain unchanged.

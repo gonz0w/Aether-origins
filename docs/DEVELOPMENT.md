@@ -8,8 +8,7 @@ The checker runs pinned reference checks with per-process 60-second timeouts,
 runs `python3 tests/test_source_store.py` (host object admission/read, fault and
 interruption cases), validates source-review snapshot hashes, approval receipt contents and local first-party
 Markdown file destinations, and checks coverage document references. It does not
-validate remote links, anchors, prose, deployed CI or runtime security. No manual or
-Mermaid artifact exists yet, so renderers are not needed for this scaffold.
+validate remote links, anchors, prose, deployed CI or runtime security. The separate manual gate below requires mandoc. No Mermaid artifact exists.
 
 Before behavior changes record oracle, forbidden outcomes, affected consumer and
 positive/negative tests. Runtime work must add actual fixtures, not a test mirroring
@@ -42,3 +41,27 @@ after explicit offline provisioning from the [pinned wheel closure](evidence/or-
 The ordinary project gate has no TUF dependency and does not silently skip/install it.
 Run this affected suite explicitly on TUF fixture or dependency changes. Missing or
 mismatched dependencies fail. No native or production trust behavior is advertised.
+
+## Host manual checks
+
+The canonical [source-store(1)](man/man1/source-store.1) source uses mdoc and describes
+host fixture 0.1.0. From the checkout, with mandoc available, run:
+
+```sh
+mandoc -T lint -W warning docs/man/man1/source-store.1
+mandoc -T ascii -O width=80 docs/man/man1/source-store.1
+mandoc -T ascii -O width=60 docs/man/man1/source-store.1
+mandoc -T html docs/man/man1/source-store.1
+man -M "$PWD/docs/man" 1 source-store
+```
+
+Inspect ordinary/narrow output, synopsis, escaping, examples and HTML headings.
+For retained evidence and the explicitly selected example, run
+`python3 docs/evidence/source-store-manual/run-validation.py`.
+This requires mandoc, man, cmp and mktemp in addition to ordinary check tools;
+missing tools fail and nothing is installed automatically. Each run retains its
+own evidence and private example root. The ordinary project gate stays separate
+from this renderer-dependent check; run both when the manual changes.
+Host section lookup uses the checkout's man1 layout. No target package or install
+prefix is changed. Packaged Aether lookup, cross-references and independent reader
+review remain release work. See [manual evidence](evidence/source-store-manual/RESULTS.md).

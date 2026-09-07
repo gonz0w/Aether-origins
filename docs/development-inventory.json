@@ -185,11 +185,13 @@
       "revision": null,
       "documents": [
         "docs/contracts/LOCAL-STORE.md",
-        "docs/DEVELOPMENT.md"
+        "docs/DEVELOPMENT.md",
+        "docs/man/man1/source-store.1"
       ],
       "evidence": [
         "docs/evidence/or-03/PLAN.md",
-        "docs/evidence/or-03/RESULTS.md"
+        "docs/evidence/or-03/RESULTS.md",
+        "docs/evidence/source-store-manual/RESULTS.md"
       ],
       "reviewer": null,
       "exclusion": null

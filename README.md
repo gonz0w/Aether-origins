@@ -14,6 +14,7 @@ Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECT
 | Reader need | Document |
 | --- | --- |
 | Try the private object fixture | [Commands, limits and recovery](docs/contracts/LOCAL-STORE.md) |
+| Read the host command manual | [source-store(1)](docs/man/man1/source-store.1) |
 | Understand trust and storage | [Security](docs/SECURITY-DESIGN.md), [storage](docs/STORAGE.md) |
 | Review OR-02 source contracts | [Source records](docs/contracts/SOURCE-RECORDS.md), [trust/overlays](docs/contracts/TRUST-OVERLAYS.md), [ownership packet](docs/contracts/OR-02-REVIEW.md) |
 | Prepare the first source handoff | [Candidate, owner gates and byte walkthrough](docs/contracts/FIRST-HANDOFF.md) |

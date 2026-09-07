@@ -1,0 +1,4 @@
+Command: mandoc -T lint -W warning docs/man/man1/source-store.1
+Exit: 2
+mandoc: docs/man/man1/source-store.1:174:2: WARNING: sections out of conventional order: Sh EXAMPLES
+mandoc: docs/man/man1/source-store.1:224:2: WARNING: sections out of conventional order: Sh SEE ALSO
