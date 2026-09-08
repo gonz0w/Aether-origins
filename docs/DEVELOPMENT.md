@@ -79,3 +79,16 @@ Research-only desktop catalog: edit `docs/research/desktop-poc.json`, regenerate
 with `python3 docs/research/render-desktop-matrix.py`, then run the same command
 with `--check` and `sh tests/check.sh`. This processes inert JSON and reference
 hashes only. It does not invoke donor recipes, fetch archives or authorize builds.
+
+
+## Proportionate design review
+
+The [locally pinned simplicity extension](STANDARDS.md) applies to first-party
+code, tooling and process changes. Use the three questions in
+[CONTRIBUTING](../CONTRIBUTING.md) within the existing change description; the
+[upstream outline](vendor/standards-review/drafts/coding-v0.2.0/templates/design-review.md)
+is a prompt, not another required artifact. Reuse existing checks and evidence when
+they answer the question. Preserve failed attempts and required input/authority
+checks; do not add a runner per documentation change or replace vetted dependencies
+with homemade crypto/parsers to lower a dependency count. Record exceptions to SHOULD
+requirements with scoped reasons. Existing small-fix and test commands remain unchanged.

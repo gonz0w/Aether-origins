@@ -24,6 +24,16 @@ new VCS, mandatory daemon/database, website or binary publishing in initial scop
 Only base candidates enter the current queue; experimental success does not admit
 a package to the base. All recipes remain trusted executable code.
 
+Build the smallest understandable system that satisfies the current requirement
+securely and correctly. Borrow proven ideas deliberately, justify whole-system
+complexity and remove obsolete paths only through scoped compatibility-aware work.
+Apply the locally adopted SE-01–SE-05 snapshot linked from docs/STANDARDS.md to
+new/changed first-party design, code, tooling and process. Substantial changes answer
+the three simplicity questions in the existing change description (CONTRIBUTING.md);
+routine fixes need no extra form. Simplicity never removes authority checks, bounds,
+required failure evidence or vetted cryptography. Backlog ideas alone do not justify
+new frameworks, options, services or compatibility paths in the current milestone.
+
 Keep private scratch roots, no secrets in Git, no unrequested deployment, remote
 push, service activation, real-prefix mutation or deletion. Scope overlays explicitly;
 adding a repository must not implicitly replace a base/toolchain package. Never

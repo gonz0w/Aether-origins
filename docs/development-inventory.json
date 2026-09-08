@@ -358,6 +358,27 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-23",
+      "surface": "Prospective simplicity extension adoption and integrated substantial-change review",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/STANDARDS.md",
+        "docs/DEVELOPMENT.md",
+        ".planning/ROADMAP.md"
+      ],
+      "evidence": [
+        "docs/evidence/simplicity-adoption/PLAN.md",
+        "docs/evidence/simplicity-adoption/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

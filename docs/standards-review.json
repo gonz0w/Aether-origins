@@ -152,6 +152,26 @@
       "sha256": "531bf5ed43f6aaf4f70f0e873b0d7f8780ff148b958e3304c8364a6979c8c5b5"
     },
     {
+      "path": "drafts/coding-v0.2.0/HANDOFF.md",
+      "sha256": "7d1214de818bd5b369a31a3800362afe4779cdf6f01e4242eae6c341487cda9b"
+    },
+    {
+      "path": "drafts/coding-v0.2.0/README.md",
+      "sha256": "d8ccd85d8c9c99eccb48d17f2fa5198aaf47448f8134943ee95478d358838a9c"
+    },
+    {
+      "path": "drafts/coding-v0.2.0/SHA256SUMS",
+      "sha256": "8c3d8095acc9b6283a5f6970bc4ce6e7e4646a04fb759f8cf2940ed494cbeff8"
+    },
+    {
+      "path": "drafts/coding-v0.2.0/SIMPLICITY.md",
+      "sha256": "aa51dda3f3ec186ed8503b15b0994769fcc4af482f97aca3fba88c3c0591d876"
+    },
+    {
+      "path": "drafts/coding-v0.2.0/templates/design-review.md",
+      "sha256": "5d3b50e696234969d287c37a9ab8d68d0bcee98870057a966031305c47666f3f"
+    },
+    {
       "path": "drafts/distribution-v0.2.0/CONSOLE-TTY.md",
       "sha256": "96834924cc5dcd16a0745f9184c08627510b6df349db036b3fbbcf871fa50f89"
     },
@@ -402,6 +422,19 @@
     {
       "path": "tools/releases.json",
       "sha256": "77823649913bbb9b563cb741a173198c65c52a3acfbba1a9fd686b9d5fb56925"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Coding v0.2.0 simplicity extension",
+      "source_revision": "049fa158c1b9e799c799a0713a418601d4885c2e",
+      "source_path": "drafts/coding-v0.2.0",
+      "date": "2026-09-07",
+      "status": "unreleased; locally adopted prospective process snapshot",
+      "manifest_path": "drafts/coding-v0.2.0/SHA256SUMS",
+      "manifest_sha256": "8c3d8095acc9b6283a5f6970bc4ce6e7e4646a04fb759f8cf2940ed494cbeff8",
+      "scope": "First-party new/changed design, code, tooling and process; not implementation conformance or independent review",
+      "baseline": "Existing Coding v0.1.0 reviewed snapshot retained; extension outside frozen rc1 and 2026-09-05 approval receipt"
     }
   ]
 }

@@ -1,0 +1,4 @@
+HANDOFF.md: OK
+README.md: OK
+SIMPLICITY.md: OK
+templates/design-review.md: OK

@@ -1,0 +1,98 @@
+{
+  "date": "2026-09-08T00:37:25.972319+00:00",
+  "status": "pass",
+  "starting_head": "4980d90c1e3f38ecb9b4c84e486adcf7f6e61d3f",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7\n"
+    },
+    {
+      "name": "shasum",
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3",
+      "version": "6.02\n"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a",
+      "version": null
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n"
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7",
+      "version": "git version 2.54.0 (Apple Git-156)\n"
+    }
+  ],
+  "input_manifest_sha256": "92b052b3ada242bdaef8696358f381b17c80309cd29d6a0b8ce7981c2a08b3ec",
+  "protected_historical_files_unchanged": 788,
+  "existing_snapshot_entries_unchanged": 100,
+  "new_snapshot_files": 5,
+  "source_revision": "049fa158c1b9e799c799a0713a418601d4885c2e",
+  "manifest_sha256": "8c3d8095acc9b6283a5f6970bc4ce6e7e4646a04fb759f8cf2940ed494cbeff8",
+  "checks": [
+    {
+      "command": [
+        "shasum",
+        "-a",
+        "256",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/Users/cam/DEV/Aether-standards/drafts/coding-v0.2.0",
+      "exit_code": 0,
+      "status": "pass",
+      "log": "check-0.txt",
+      "log_sha256": "a9d251c449c1b0f4bcbc30d0518c4c72e22754f7fafae512e7710b2c65ea7cba"
+    },
+    {
+      "command": [
+        "shasum",
+        "-a",
+        "256",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/Users/cam/DEV/Aether-origins/docs/vendor/standards-review/drafts/coding-v0.2.0",
+      "exit_code": 0,
+      "status": "pass",
+      "log": "check-1.txt",
+      "log_sha256": "a9d251c449c1b0f4bcbc30d0518c4c72e22754f7fafae512e7710b2c65ea7cba"
+    },
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "cwd": "/Users/cam/DEV/Aether-origins",
+      "exit_code": 0,
+      "status": "pass",
+      "log": "check-2.txt",
+      "log_sha256": "1de7a49a0111e4a5a0497f90998f6612768ca66ce8395ee73ea2f599dd63a4f1"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/Users/cam/DEV/Aether-origins",
+      "exit_code": 0,
+      "status": "pass",
+      "log": "check-3.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Prospective process adoption only; no runtime, release, native or independent conformance claim"
+}

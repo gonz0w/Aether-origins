@@ -186,3 +186,21 @@ release or patch is selected/admitted. Follow-up within D05/D07/D09/D10: fcft/tl
 utf8proc sources, wlroots/GTK no-X closure, fonts/terminfo and browser native DBus/
 JIT/IPC/containment requirements. D04 can now use concrete text, X exclusion and
 runtime-helper examples for an inert owner handoff without changing schemas.
+
+
+## Simplicity adoption follow-up — 2026-09-07
+
+SE-01–SE-05 is adopted prospectively as an unreleased local process snapshot; see
+[scope and evidence](../docs/evidence/simplicity-adoption/RESULTS.md). These findings
+use this existing backlog. They are author triage, not implementation defects proved
+by a full audit or authorization for a cleanup campaign.
+
+| Existing work / finding | Delivery impact and risk | Next action / acceptance |
+| --- | --- | --- |
+| OR-08-D04/D05/D06: option proposal includes constraints, roles, variants and update identity before a consumer schema exists | High risk before implementation: origins could duplicate pkg-mgr's solver/state authority and delay the first handoff | At the next real D04 design change, compare one explicitly resolved inert package case with general resolution; answer all three questions and assess responsibility/control flow/state/failure/cost in that same description. Keep only needed producer fields; defer machinery until an actual accepted case needs it |
+| OR-03/08 evidence maintenance: six separate validation runners, including three similar desktop runners, repeat command/tool/input/log handling | Medium maintenance risk: fixes can drift; no current failing outcome established. Does not block package-source research or R1 | When the next runner change is required, compare reuse of an existing runner with a narrow common helper. Preserve old receipts, failure classification and exact input hashes; prove affected invocation/output compatibility before any consolidation. Do not rewrite retained historical evidence now |
+| OR-05/06 and OR-08-D07: trust/storage proposals must serve the first exact source closure; browser archives exceed the current fixture cap | High scope risk before storage expansion: size pressure could prematurely justify general backends, daemon/database or homemade trust code | Use the already planned intake decision to compare a bounded direct filesystem path with a maintained component; justify dependency/operation/recovery costs and actual object limits. Preserve TUF evaluation, trust boundaries and current limits until separately reviewed implementation |
+
+The prospective substantial-change assessment remains pending until actual design
+work occurs. This process update neither implements those follow-ups nor certifies
+the repository as simple/conformant. Existing desktop NVIDIA and R1 owner gates remain.

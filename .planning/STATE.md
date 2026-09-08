@@ -192,3 +192,16 @@ Network DNS failures and one missing donor-license URL are retained, with succes
 read-only retries/license resolution; public donor API value lines are explicitly
 redacted with original-response hashes. Next local research is D05 dependency-source
 expansion and D04's inert feature handoff. Every build remains NVIDIA/owner-gated.
+
+
+2026-09-07: Coding v0.2.0 simplicity extension SE-01–SE-05 adopted prospectively
+for first-party new/changed design, code, tooling and process. Four documents plus
+SHA256SUMS copied to docs/vendor/standards-review/drafts/coding-v0.2.0 after verifying
+source hashes and canonical commit 049fa158c1b9e799c799a0713a418601d4885c2e.
+Manifest: 8c3d8095acc9b6283a5f6970bc4ce6e7e4646a04fb759f8cf2940ed494cbeff8.
+AGENTS, CONTRIBUTING's substantial-change questions and DEVELOPMENT now reference
+the local snapshot; existing snapshot checking is reused. No released pin, prior
+vendor/approval byte, sibling implementation or runtime changed. Initial complexity
+triage is in ROADMAP under existing OR work. Evidence: docs/evidence/simplicity-adoption.
+Next real D04 design change must record the scoped SE assessment; independent review
+and implementation-wide conformance remain unclaimed. No new small-fix ceremony.
