@@ -379,6 +379,27 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-24",
+      "surface": "Vanilla base preparation, payload/performance controls and explicit patch derivations",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/BASE-PACKAGES.md",
+        "docs/contracts/FIRST-HANDOFF.md",
+        "docs/contracts/TRUST-OVERLAYS.md",
+        ".planning/ROADMAP.md"
+      ],
+      "evidence": [
+        "docs/evidence/base-preparation/PLAN.md",
+        "docs/evidence/base-preparation/RESULTS.md",
+        "docs/evidence/base-preparation/owner-inputs.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

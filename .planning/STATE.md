@@ -205,3 +205,13 @@ vendor/approval byte, sibling implementation or runtime changed. Initial complex
 triage is in ROADMAP under existing OR work. Evidence: docs/evidence/simplicity-adoption.
 Next real D04 design change must record the scoped SE assessment; independent review
 and implementation-wide conformance remain unclaimed. No new small-fix ceremony.
+
+2026-10-04: maintainer clarified vanilla upstream Origins plus explicit user-maintained
+patch overlays, embedded payload choices and separate performance/cache controls.
+Recorded in BASE-PACKAGES, TRUST-OVERLAYS, FIRST-HANDOFF and OR-04-B01/B02/B03,
+OR-07-B01. Dash's current owner lock still names the same unpatched 0.5.13.5 reference
+and not-authenticated source status. Userland native session work has progressed;
+this is separate from base/source admission. Evidence: docs/evidence/base-preparation.
+Next: OR-04-B01 upstream authentication/license and source/SDK/generator dossier,
+then real option mappings for selected Toybox applets. No runtime, source pin,
+sibling, package build, cache service or implicit base replacement changed.

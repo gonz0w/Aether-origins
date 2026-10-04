@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-04",
+  "scope": "Read-only source/owner inspection; no owner acceptance or sibling execution",
+  "inputs": [
+    {
+      "project": "Aether-userland",
+      "head": "e85180dd670c4ab50d528686bfd1429e75f7dd7b",
+      "files": [
+        {
+          "path": "/Users/cam/DEV/Aether-userland/.planning/STATE.md",
+          "sha256": "e290fcc39630a2daf2f98248165f8033ab46b6bb31b8ef87b766519438446ecd"
+        },
+        {
+          "path": "/Users/cam/DEV/Aether-userland/docs/research/PACKAGES.md",
+          "sha256": "a92576a6fc45d6a2b46743fc543d3724b45b4761dfe797fa3597b6a1b9e6d761"
+        },
+        {
+          "path": "/Users/cam/DEV/Aether-userland/docs/research/BASE-PROGRAMS.md",
+          "sha256": "d213de7950be5106ff4fa7a7ae7d57e9085557a1c97d0c745f06455aaed468f0"
+        },
+        {
+          "path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/source.lock.json",
+          "sha256": "b62e8653cf26f380bd486df655cb3a11c026315790605319fd573b0defbbb785"
+        },
+        {
+          "path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/README.md",
+          "sha256": "d0ec340271a8f38d6419506d884f326b09e895c1f3b154e4f8bba2b8f43ec97b"
+        }
+      ]
+    },
+    {
+      "project": "pkg-mgr",
+      "head": "65d9741a5380115391bb04e5ab279c0081e08220",
+      "files": [
+        {
+          "path": "/Users/cam/DEV/pkg-mgr/.planning/STATE.md",
+          "sha256": "b33421016f1a7f91c4174d50acb31532c9404367b8e47b8dd46a6b0f74d1bc08"
+        },
+        {
+          "path": "/Users/cam/DEV/pkg-mgr/.planning/ROADMAP.md",
+          "sha256": "000d9467affda6da5859d9f1ab43c6e22397aaf8f5665ff37b37d5fff8d18f6c"
+        }
+      ]
+    }
+  ]
+}

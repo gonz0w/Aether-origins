@@ -84,3 +84,28 @@ of sibling checkouts. It retains its root and logs without importing the archive
 into Git. Review the exact result JSON for executed outcomes; the walkthrough is
 not independent reader review. A real pkg-mgr package tutorial awaits owner selection
 and complete closure. OR-04 remains pending those gates.
+
+## Preparation refresh — 2026-10-04
+
+Read-only inspection still finds dash 0.5.13.5 and the same SHA-256 in userland's
+source.lock.json, with `patches: []` and explicit not-authenticated status. Its
+reference README still describes a Linux/musl comparison, not native package
+admission. Current userland STATE separately reports independently qualified native
+sys-init/session work; those results do not authenticate this archive or complete
+its source/SDK closure. The older evidence above is preserved, not re-run or promoted.
+Owner input identities are retained under docs/evidence/base-preparation.
+
+| First dash dossier item | Current usable input | Work that can proceed without building |
+| --- | --- | --- |
+| Upstream identity | Existing exact archive digest/version and empty patch list | Resolve independent source authentication/UL-016; inspect licenses and maintenance route before intake eligibility |
+| Vanilla baseline | Owner reference says no upstream patch; generated configure/parser sources supplied | Keep original archive unchanged; justify any future native patch separately or record explicit zero-patch disposition |
+| Small configuration | Reference reports SMALL/no libedit, LINENO, internal glob/fnmatch, tee/memfd_create disabled | Map each observation to exact upstream version's supported switch or generated config; distinguish required semantics from optional feature; do not invent flags |
+| Payload variants | No origins embedded/development configuration accepted | Prepare explicit docs/data/debug choices and preserve shell/runtime/license requirements; record desired versus supported settings |
+| Performance policy | Reference compiler/SDK observations exist, no performance acceptance | Specify conservative target CPU/compiler settings and cache-off baseline; measurements and optional optimization/cache evaluation follow owner-qualified execution |
+| Generators/tool closure | Four target build generators in owner reference, executed through QEMU there | Pin generator inputs and actual host/target SDK tools; agree execution strategy rather than copy Linux reference machinery into a native recipe |
+| Patch overlay example | Current origins overlay proposal only | Describe one exact-base derivation with placeholder-free source/patch identities only when real user patch exists; until then use a labelled conceptual case, no fabricated digest |
+| Handoff | Current source record remains a local proposal | Obtain consumer schema/target/profile/closure agreement, then exact-byte success and semantic rejection witnesses; no new engine in origins |
+
+Prioritize the unpatched dash dossier first. Toybox applet/payload choices then
+supply the first real feature-rich comparison. A full USE-style solver, target cache
+service or option DSL is not needed to prepare either source dossier.

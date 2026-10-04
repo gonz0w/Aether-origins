@@ -100,3 +100,29 @@ signer thresholds, sandbox requirements or freshness policy.
 The selection/allowlist wire format and provider map remain owner-reviewed handoff
 decisions. Until those exist, the implementation must reject overlay replacement;
 OR-03 has no overlay feature. Acceptance requires OR-07's matching pkg-mgr witness.
+
+## User patch overlays — maintainer direction, 2026-10-04
+
+A patch overlay should describe a derived package against one exact Origins base
+record, while the original source object and base recipe remain unchanged. Proposed
+inputs are the base release/record digest, ordered patch hashes and provenance,
+any explicit option/recipe changes, and the resulting complete dependency/SDK closure.
+A patch set may use the base recipe where unchanged; avoid copying it merely to add
+patches. The resolved derived record must nevertheless bind every effective input.
+This describes semantics only; no inheritance DSL, resolver or new wire format is
+adopted. Work stays within OR-02/07 and pkg-mgr's consumer ownership.
+
+Keep the overlay maintainer/repository identity separate from Origins. Display the
+base source and modifications; do not label the derived output unmodified upstream.
+Selection must explicitly authorize replacing the exact base member as required
+above, even if the user informally calls the overlay “just patches.” A new base
+version/digest makes the old derivation ineligible until rebase and review; no blind
+patch fuzz, automatic priority override or silent transitive toolchain replacement.
+Multiple overlays touching a package need one explicit ordered composition decision
+and resulting identity; no unspecified merge order. Preserve all upstream licenses.
+
+Future witnesses: unchanged base bytes after derivation; successful explicit exact
+replacement; rejection of stale base, wrong/missing/reordered patches, conflicting
+providers, missing replacement allowance and incompatible cached output. Turning
+an overlay off is a new planned selection/rebuild/update, not a promise of automatic
+rollback or undoing external effects. Existing trust/authority limits still apply.

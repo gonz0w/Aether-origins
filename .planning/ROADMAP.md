@@ -204,3 +204,20 @@ by a full audit or authorization for a cleanup campaign.
 The prospective substantial-change assessment remains pending until actual design
 work occurs. This process update neither implements those follow-ups nor certifies
 the repository as simple/conformant. Existing desktop NVIDIA and R1 owner gates remain.
+
+## Base-first source preparation — 2026-10-04
+
+Maintainer direction and acceptance are detailed in [base scope](../docs/BASE-PACKAGES.md).
+These extend existing milestones; they do not add another backlog or implement a
+build engine. Preparation is actionable now; builds/admission await owner contracts.
+
+| Story | Work and order | Acceptance |
+| --- | --- | --- |
+| OR-04-B01 | First: complete vanilla dash dossier | Resolve source authentication/license/update ownership, pin exact source/SDK/generator closure, record zero or justified patch set; consumer agreement precedes build and native admission |
+| OR-04-B02 | Next: concrete feature and payload selections | Use dash and userland-selected Toybox applets; map real upstream controls into explicit minimal/development selections, required docs/licenses/locale/terminfo behavior, conditional dependencies and unsupported-choice rejections; no generic option DSL |
+| OR-04-B03 | SDK/performance/cache handoff | Separate compiler/CPU/optimization/debug flags from features; define target measurements and correctness oracle, effective identity and cache-off baseline; evaluate optional maintained caches before owner implementation, never infer performance or trust from a cache hit |
+| OR-07-B01 | User-maintained exact-base patch derivation | Retain unchanged upstream/base inputs, ordered licensed patches, derived identity and explicit replacement approval; stale base/patch conflicts/transitive overrides/cache mismatch reject in matching pkg-mgr witness; no priority-based replacement |
+
+Musl/SDK and ncurses/terminfo are prerequisite dossiers as the selected closure
+requires; Zsh and unresolved external utility providers remain userland decisions.
+No source was fetched, package built or overlay applied by this preparation update.

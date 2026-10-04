@@ -62,3 +62,14 @@ Reuse pkg-mgr's existing build/state/preflight foundations; general feature reso
 and evidence extensions require its owner's review. Source research may proceed now;
 all candidate builds remain NVIDIA-gated. No sibling changes, release-pin changes,
 new base admission or automatic installation/removal are included.
+
+## Vanilla base and explicit customization — 2026-10-04
+
+Origins defaults to upstream source with minimal justified native/correctness/security
+patches. User feature patches belong in explicitly selected, maintained overlays
+bound to the exact base; Origins may accept necessary exceptions with evidence.
+Prepare embedded payload choices (docs/i18n/data), compiler/performance settings and
+optional caches as separate controls, using actual upstream capabilities. pkg-mgr
+owns their execution/state/cache enforcement. Start with a complete dash dossier,
+then selected Toybox applets and runtime/terminal closure, without new base admission
+or lifting existing package-build gates. See docs/BASE-PACKAGES.md and OR-04/07.
