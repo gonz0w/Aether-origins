@@ -1,0 +1,128 @@
+[
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/research/BASE-PROGRAMS.md",
+    "source_sha256": "d213de7950be5106ff4fa7a7ae7d57e9085557a1c97d0c745f06455aaed468f0",
+    "path": "docs/evidence/base-closure/owner--docs--research--BASE-PROGRAMS.md.gz",
+    "sha256": "5179ff81b2d1ccbbd7d1f899a77776d50f4a3867bae245b9528e49197fbc611a",
+    "bytes": 12655
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/research/PACKAGES.md",
+    "source_sha256": "a92576a6fc45d6a2b46743fc543d3724b45b4761dfe797fa3597b6a1b9e6d761",
+    "path": "docs/evidence/base-closure/owner--docs--research--PACKAGES.md.gz",
+    "sha256": "ce33094067b753f277abcf2d3459c3389ce2b1c226b1f595dc413229f2578580",
+    "bytes": 4361
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/quality/PROVIDER-REVIEW.md",
+    "source_sha256": "7f8a05028cfb8a15a58d22e5a3486f4c88edde9269fc6f9102be0e11dd326fa6",
+    "path": "docs/evidence/base-closure/owner--docs--quality--PROVIDER-REVIEW.md.gz",
+    "sha256": "6b4bf746b3952ee5e5f4fa84b900e85a3ab1057091ab0bfa67875e043be6d397",
+    "bytes": 6100
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/toybox-reference/README.md",
+    "source_sha256": "63e23371ea0ab5851b676cbbd357f964fcb26183dc2dc76afc24f3bc1f401342",
+    "path": "docs/evidence/base-closure/owner--experiments--toybox-reference--README.md.gz",
+    "sha256": "6c5e1069bcdf89c5bd77a01d5651ce5515b15539ae0fa3a7f396d4449d1f8f87",
+    "bytes": 12798
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/toybox-reference/miniconfig",
+    "source_sha256": "cfcfdef81b4d6f88f0bfb506c181a9bea77389330e3a765b5ca8ef5c3699f974",
+    "path": "docs/evidence/base-closure/owner--experiments--toybox-reference--miniconfig.gz",
+    "sha256": "2866b3f3ad632ba2de28ef52ee365032d3bfb78903f948a7b434c8c9b3af1ed3",
+    "bytes": 237
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/toybox-reference/source.lock.json",
+    "source_sha256": "4b2758129bad37a538fc4d57d5afe4bbdb2feffcb85d45f86a5cf2cb849c468c",
+    "path": "docs/evidence/base-closure/owner--experiments--toybox-reference--source.lock.json.gz",
+    "sha256": "2b4e069615a5ebf5b861cdc7cf8f5bedfb8ed6ee9b34936da229828f8fd62dd2",
+    "bytes": 362
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/source.lock.json",
+    "source_sha256": "b62e8653cf26f380bd486df655cb3a11c026315790605319fd573b0defbbb785",
+    "path": "docs/evidence/base-closure/owner--experiments--dash-reference--source.lock.json.gz",
+    "sha256": "64a9ba778156cef9775516a6f8b1d39d9434ba68a9a87512048d609d853a8dd3",
+    "bytes": 567
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/sdk-consumer/sdk-08-closure.json",
+    "source_sha256": "943fd07258a4ca75e2a7ea88adfd705d530ae1df2251aff6ec0f93b6fba10e97",
+    "path": "docs/evidence/base-closure/owner--experiments--sdk-consumer--sdk-08-closure.json.gz",
+    "sha256": "9009c1d880ca1ffe22e5d6fdeaca37e98fc3423012c216d634942adcb1912b20",
+    "bytes": 1902
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/SDK-TARGET-DECISION.md",
+    "source_sha256": "52ad5fd544398ebe2a5410e788a52d3460f4f8f1e86856516cd490b27997e706",
+    "path": "docs/evidence/base-closure/owner--docs--SDK-TARGET-DECISION.md.gz",
+    "sha256": "4f153e238fba48c8d0bb60fa559bb86dd6181e729022358aa0434f62edcead16",
+    "bytes": 3243
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/awk-reference/source.lock.json",
+    "source_sha256": "5a2a007dd8ec749009940563f6cbfc87c7c28d492b72efc723704fc41580b365",
+    "path": "docs/evidence/base-closure/owner--experiments--awk-reference--source.lock.json.gz",
+    "sha256": "3f371e99f31c6e57a9b1a814cf0198cfb948c62bc42288189bed8ae8d40fb582",
+    "bytes": 1015
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/tr-stty-reference/source.lock.json",
+    "source_sha256": "c8033ddab4f1721cdd39fb6d9f65f7667a1a91a0a36915845e90ead5099f514a",
+    "path": "docs/evidence/base-closure/owner--experiments--tr-stty-reference--source.lock.json.gz",
+    "sha256": "48cc83bad4f8c62ab3a790c45f46c0e99b2ed69135197f9d1dc62e110642b275",
+    "bytes": 701
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/SESSION-SDK-BOUNDARY.md",
+    "source_sha256": "22b29d66b51e30075872c5f5e83392690f9852cbe81ab638310f6b8e300e3e4c",
+    "path": "docs/evidence/base-closure/owner--Aether-userland--docs--SESSION-SDK-BOUNDARY.md.gz",
+    "sha256": "af743dc0bab24d6d72ba5bc38f3b1eac657b76455e5921a2a7510bbd80ff1bec",
+    "bytes": 9990
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/SDK-PACKAGE-HANDOFF.md",
+    "source_sha256": "dab1458d80c58eea810b7ff3e31aa90af09fc809e9e0076e92f22c2133d84649",
+    "path": "docs/evidence/base-closure/owner--Aether-userland--docs--SDK-PACKAGE-HANDOFF.md.gz",
+    "sha256": "a0698e2a7f078dea2a35a614691005a1b35a622f321f5eff4a2378e92d02fac5",
+    "bytes": 7070
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/docs/SDK-08-CLOSURE.md",
+    "source_sha256": "f985f8982d9b4fe5b3163d661167eafe59c1aee692d6eae37b1a95c3151ab02e",
+    "path": "docs/evidence/base-closure/owner--Aether-userland--docs--SDK-08-CLOSURE.md.gz",
+    "sha256": "ddef37736819ffa0cf40bde3858f1070ec1a0fd1d6515a024dc6790b82209bbc",
+    "bytes": 2182
+  },
+  {
+    "source_path": "/Users/cam/DEV/Aether-userland/experiments/lab-image/README.md",
+    "source_sha256": "5ece78a769e74f4dce9f6de618dc03cc71766d8c8f2122088a40ee4b6ccb8cd9",
+    "path": "docs/evidence/base-closure/owner--Aether-userland--experiments--lab-image--README.md.gz",
+    "sha256": "f4b54193a692e86f56671d30d9f4c84a0f1be5d1762181e3d774619e93e1001b",
+    "bytes": 6252
+  },
+  {
+    "source_path": "/Users/cam/DEV/pkg-mgr/docs/ORIGINS-CONSUMER.md",
+    "source_sha256": "91f2b15b9e6199ca327a74805af0504f0866833a0df3927e7b6cff35c3c719ee",
+    "path": "docs/evidence/base-closure/owner--pkg-mgr--docs--ORIGINS-CONSUMER.md.gz",
+    "sha256": "e0f3372a43583541714c9ff50710a440603eade2520d8cb8f3a9e895956f1162",
+    "bytes": 14234
+  },
+  {
+    "source_path": "/Users/cam/DEV/pkg-mgr/docs/ORIGINS-SOURCE-INSPECTION.md",
+    "source_sha256": "d110c71de2485758b2ae559f07027b81aaec31e915efa8fc326fecb9069f6f55",
+    "path": "docs/evidence/base-closure/owner--pkg-mgr--docs--ORIGINS-SOURCE-INSPECTION.md.gz",
+    "sha256": "102129ad0ff705791103f2d0a6fd7ec15344ada1c58523d5e5697c8ad8e4109c",
+    "bytes": 8771
+  },
+  {
+    "source_path": "/Users/cam/DEV/pkg-mgr/docs/ORIGINS-CLOSURE.md",
+    "source_sha256": "6188c02a3029e76ff1ce93ad58d786ed17793c818907700206c30403726faca3",
+    "path": "docs/evidence/base-closure/owner--pkg-mgr--docs--ORIGINS-CLOSURE.md.gz",
+    "sha256": "53f68b5cf805b85f90d9ff39bf30dbf9116967eec3f92b7363937ed5f12a3322",
+    "bytes": 10573
+  }
+]

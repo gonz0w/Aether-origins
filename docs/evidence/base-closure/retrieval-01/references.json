@@ -1,0 +1,68 @@
+[
+  {
+    "id": "debian-signer-key",
+    "url": "https://keyring.debian.org/pks/lookup?op=get&search=0x83DCD17F44B22CC83656EDA1E8446B4AC8C77261",
+    "date": "2026-10-04T14:58:53.197670+00:00",
+    "status": 200,
+    "resolved_url": "https://keyring.debian.org/pks/lookup?op=get&search=0x83DCD17F44B22CC83656EDA1E8446B4AC8C77261",
+    "path": "docs/evidence/base-closure/retrieval-01/debian-signer-key.gz",
+    "sha256": "d913f0d578897197a92b50beb235e9bb8627d7cbeb26d7ddffb4a6b8c0673a50",
+    "content_sha256": "92dd0ad7d2788a82c1139c7b8fac717c23dce94c05841eceebb73f45d4047744",
+    "bytes": 91766
+  },
+  {
+    "id": "toybox-download-index",
+    "url": "https://landley.net/toybox/downloads/",
+    "date": "2026-10-04T14:58:54.672854+00:00",
+    "status": 200,
+    "resolved_url": "https://landley.net/toybox/downloads/",
+    "path": "docs/evidence/base-closure/retrieval-01/toybox-download-index.gz",
+    "sha256": "0e85ea81db1831089b919fa66f26ddd0d9e2e3063e150066cb1a0d9334ee598a",
+    "content_sha256": "ce29e6ac31aff0bd1db7bf5e8babe6814ed506bc35e512d29dc2b276d7cf650c",
+    "bytes": 4441
+  },
+  {
+    "id": "toybox-tag",
+    "url": "https://api.github.com/repos/landley/toybox/git/ref/tags/0.8.14",
+    "date": "2026-10-04T14:58:55.199937+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/landley/toybox/git/ref/tags/0.8.14",
+    "path": "docs/evidence/base-closure/retrieval-01/toybox-tag.gz",
+    "sha256": "37d421be42631b907791c84a70f3a645f05c568dadea0429d5a40a0242e93d95",
+    "content_sha256": "51159c61e6eb32055d7cc525e8015237200e50c3c31956e1f91e52d01bf78313",
+    "bytes": 333
+  },
+  {
+    "id": "pkgsrc-head",
+    "url": "https://api.github.com/repos/NetBSD/pkgsrc/commits/trunk",
+    "date": "2026-10-04T14:58:55.451909+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/NetBSD/pkgsrc/commits/trunk",
+    "path": "docs/evidence/base-closure/retrieval-01/pkgsrc-head.gz",
+    "sha256": "b4e739150f526d1b5525a88c82d71c7c8c4f0e84981d7ef23b95efba63e913e8",
+    "content_sha256": "fe951b3670c1901a78a41ad05ee3d0345d471ab844169203877a492c1d5cad66",
+    "bytes": 2420
+  },
+  {
+    "id": "gentoo-head",
+    "url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "date": "2026-10-04T14:58:55.719393+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "path": "docs/evidence/base-closure/retrieval-01/gentoo-head.gz",
+    "sha256": "7ec4497a4412d58482c4e3f3f1a44d5ab048175f25d200a0e138ccb4a73a90d8",
+    "content_sha256": "718894c1017f1c7d01f618208888d58e0736c08471e520c1a0f60f46a35edc23",
+    "bytes": 6524
+  },
+  {
+    "id": "dash-upstream-index",
+    "url": "http://gondor.apana.org.au/~herbert/dash/files/",
+    "date": "2026-10-04T14:58:56.244791+00:00",
+    "status": 200,
+    "resolved_url": "http://gondor.apana.org.au/~herbert/dash/files/",
+    "path": "docs/evidence/base-closure/retrieval-01/dash-upstream-index.gz",
+    "sha256": "b38093c371cda2bda699f6b052ba400bbcd146ccb533e64bd99c57242fe94c94",
+    "content_sha256": "2996a865b60dcea66a663213637edc9f7b47ad8e2f62fe540a9f7086f732a4c6",
+    "bytes": 13637
+  }
+]

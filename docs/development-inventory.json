@@ -442,6 +442,29 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-27",
+      "surface": "Dash observed signature controls, vanilla Toybox options/bootstrap closure and real handoff blockers",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/FIRST-HANDOFF.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md"
+      ],
+      "evidence": [
+        "docs/evidence/base-closure/PLAN.md",
+        "docs/evidence/base-closure/RESULTS.md",
+        "docs/evidence/base-closure/archives.json",
+        "docs/evidence/base-closure/signature-upstream.json",
+        "docs/evidence/base-closure/toybox-command-map.json",
+        "docs/evidence/base-closure/owner-inputs.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

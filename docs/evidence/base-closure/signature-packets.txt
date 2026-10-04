@@ -1,0 +1,6 @@
+gpg: keybox '/private/tmp/origins-signature-tjdh0x1u/pubring.kbx' created
+# off=0 ctb=ff tag=63 hlen=2 plen=19 new-ctb
+:packet 63: length 19 - gpg control packet# off=21 ctb=cb tag=11 hlen=2 plen=0 partial new-ctb
+:literal data packet:
+	mode t (74), created 0, name="",
+	raw data: unknown length

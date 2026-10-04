@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gpg",
+    "--no-options",
+    "--homedir",
+    "/private/tmp/origins-signature-tjdh0x1u",
+    "--batch",
+    "--no-auto-key-retrieve",
+    "--status-fd",
+    "1",
+    "--verify",
+    "/private/tmp/origins-signature-tjdh0x1u/dash.sha512sum"
+  ],
+  "exit_code": 2,
+  "log_sha256": "638c7adf34e591637905ba7b57c0a09a366c842c7a0b748ec0f5f87761730270"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "upstream-key-debian",
+    "url": "https://keyring.debian.org/pks/lookup?op=get&search=0x9F9D45FE50AE361530983792C7271D0A49B18BA7",
+    "date": "2026-10-04T15:01:18.078702+00:00",
+    "status": 200,
+    "resolved_url": "https://keyring.debian.org/pks/lookup?op=get&search=0x9F9D45FE50AE361530983792C7271D0A49B18BA7",
+    "path": "docs/evidence/base-closure/retrieval-03/upstream-key-debian.gz",
+    "sha256": "d71a8428c0eb1def6617971d1e9d844e4b3f8530304d44974afd12ec874aaceb",
+    "content_sha256": "0e7552aa353d778a1cc6110f13156276b7e7232562cba8111d150b7a7840eade",
+    "bytes": 425
+  },
+  {
+    "id": "gentoo-toybox-ebuild",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/5395dfe13dffefc011f386f7e787b197c66166da/sys-apps/toybox/toybox-0.8.14.ebuild",
+    "date": "2026-10-04T15:01:18.848543+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/5395dfe13dffefc011f386f7e787b197c66166da/sys-apps/toybox/toybox-0.8.14.ebuild",
+    "path": "docs/evidence/base-closure/retrieval-03/gentoo-toybox-ebuild.gz",
+    "sha256": "f2365dc7920df26bfdce6774da1fdabd11c6b4e5a16c6caa54ea33673aef73ea",
+    "content_sha256": "51f23247a0f15bd80d84f591affc09b92912a9d2ea4cc5c78851a8ed12dd283f",
+    "bytes": 1100
+  },
+  {
+    "id": "gentoo-toybox-manifest",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/5395dfe13dffefc011f386f7e787b197c66166da/sys-apps/toybox/Manifest",
+    "date": "2026-10-04T15:01:19.042614+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/5395dfe13dffefc011f386f7e787b197c66166da/sys-apps/toybox/Manifest",
+    "path": "docs/evidence/base-closure/retrieval-03/gentoo-toybox-manifest.gz",
+    "sha256": "0221de9a6cbd4828f496ad39aff2c1f59557eac1690873f306173833e57d845f",
+    "content_sha256": "9df49675d8e1d3c9687533dae77f26447a06c0c391bbc65e39773c8d318d8bef",
+    "bytes": 921
+  }
+]

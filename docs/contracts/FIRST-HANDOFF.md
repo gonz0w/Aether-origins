@@ -211,3 +211,124 @@ and donor-conflict evidence. Define shell positive/rejection witnesses for inten
 job control, signals, pipelines/FD lifetime, expansion, diagnostics and recovery;
 changing libedit or static selection must update actual dependency/variant evidence.
 Existing role/admission/root distinctions and negative cases above still apply.
+
+## Base closure follow-up — 2026-10-04
+
+[Research results](../evidence/base-closure/RESULTS.md) retain the next source and
+owner-boundary slice without importing recipes or changing pins. This supersedes
+only the earlier *not yet verified* signature observation: historical evidence
+remains unchanged. Archive and package admission are still separate outcomes.
+
+### Upstream dash signature and authority boundary
+
+The upstream HTTP directory lists `dash-0.5.13.5.tar.gz.sha512sum`. Its clear-signed
+message contains the exact existing archive's SHA-512, size and filename. Installed
+GnuPG verifies it against the Herbert Xu public key observed in the separately
+hosted kernel developer keyring, at commit
+`d29ca784f24b91593929eaf88a19c50eb94e6496`. The signing **primary** fingerprint is
+`9F9D45FE50AE361530983792C7271D0A49B18BA7`. Altering the signed checksum produces
+BADSIG/nonzero status; the unchanged message produces VALIDSIG/exit 0. Empty-keyring
+verification first failed with NO_PUBKEY as expected. Commands, exact key/response
+hashes and all control logs are retained; no user keyring was read or changed.
+
+The Debian descriptor also verifies with its observed public key, fingerprint
+`83DCD17F44B22CC83656EDA1E8446B4AC8C77261`. Neither downloaded key is automatically
+an independently trusted local anchor. Do not convert a gpgv success into source
+eligibility: agree an upstream fingerprint/bootstrap/revocation/update policy, or
+explicitly accept a downstream authority and its bootstrap, before intake admission.
+The kernel keyring supplies a concrete upstream route, so Debian authority is not
+required just to avoid the earlier refused upstream HTTPS connection. HTTP bytes
+can be checked against an already trusted signing key; HTTP does not grant that key
+trust. The separately linked historical upstream pubkey does not by itself close
+this current-key selection. No trust enrollment or released pin changed here.
+
+The new license evidence inventories every regular-file identity in both archives
+and selected raw headers, with unresolved marker-free and exceptional cases visible.
+Marker matching is a review aid, not license classification. Dash's BSD main-source,
+GPL-2-or-later generator, generated output and Autotools exceptions must be reviewed
+in their actual contexts. A GPL generator does not, by itself, decide the license of
+all generated output or the entire linked program. Preserve COPYING and per-file
+notices; final combined redistribution disposition remains an admission gate.
+
+### Toybox vanilla source and concrete selections
+
+The existing unpatched owner 0.8.14 archive is 3,618,474 bytes, SHA-256
+`827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0`.
+Gentoo's fixed Manifest SHA-512/BLAKE2b and size agree. The creator tag points to
+commit `b7ec52ac35e075caffca5d330995d44e8dbfc8c3`; its Config.in equals the archive's
+file. The tag reference is a commit reference, not an observed signed tag. The
+sampled download listing provides no signature link; this is not proof no other
+upstream authentication mechanism exists. Trusted source authentication and security-
+fix/update ownership remain open. No replacement archive was fetched.
+
+The top-level LICENSE is the upstream 0BSD grant. Legacy `kconfig/` files separately
+carry GPL v2 / v2-or-later notices; that is distinct from the runtime applet license
+and from the new `scripts/kconfig.c` helper used by genconfig.sh. Include those terms
+in source/build-tool redistribution review even when menuconfig is not used. The
+minimal noninteractive path does not require building the legacy curses menu.
+
+[Toybox command mapping](../evidence/base-closure/toybox-command-map.json) identifies
+33 required/evaluation command names and exact source declarations, including `[`
+via TEST_GLUE, mv sharing cp.c and sha256sum sharing md5sum.c. The existing reference
+selects cat/wc/printf/test/true/false plus `[`, not all 33 commands. These mappings
+neither enable additional applets nor establish native behavior. Do not copy
+`defconfig` to fill the base silently; keep pending, init/login/shell, setuid and
+network applets outside this first utility slice.
+
+| Control / boundary | Actual upstream behavior | Initial handoff disposition |
+| --- | --- | --- |
+| Applet allowlist | `allnoconfig` and KCONFIG_ALLCONFIG drive genconfig.sh; source config dependencies/defaults can add effective symbols | Keep the selected six-app reference distinct from the broader BP matrix; compare effective config and command inventory, reject unknown/unintended requests in the eventual owner path |
+| Dispatch and bracket alias | TOYBOX selects multiplexer; TEST_GLUE depends on TEST or SH; single.sh builds standalone commands with its own dependency expansion | Multicall versus standalone remains owner/profile choice; shared executable/argv[0] is not an authority grant |
+| Help | TOYBOX_HELP; HELP_DASHDASH depends on HELP; ZHELP compresses help using host gzip/od and a helper | Keep usable normal/rescue help; compression and custom embedded omission require payload/resource evidence, not automatic stripping of notices |
+| Floating point | TOYBOX_FLOAT is a global infrastructure setting; printf.c separately uses strtold and long-double formatting | Preserve selected printf behavior; FLOAT=n alone is not proof all floating-point code/dependencies disappear |
+| Privilege and Linux security modules | TOYBOX_SUID defaults y; LSM_NONE/SELINUX/SMACK choice exists | Explicitly disable SUID and Linux LSM integrations in this unprivileged native utility proposal; native launch grants remain owner-controlled |
+| Fork/no-MMU | Hidden TOYBOX_FORK depends on detected FDPIC and FORCE_NOMMU; it is not an ordinary applet | A disable request is not proof fork is absent; don't invent NO-MMU/ELF support or bypass required native semantics |
+| Optional target libraries | LIBCRYPTO/LIBZ exist, while make.sh independently link-probes util/crypt/m/resolv/selinux/smack/attr/crypto/z/log/iconv/tls/ssl | Isolate and pin allowed target SDK libraries and record effective LIBRARIES; feature OFF alone cannot guarantee an edge is absent. No ambient host fallback |
+| Build shell/tools | Make targets invoke Bash scripts using Bash-specific syntax and sed/text utilities; portability.sh selects gsed when present | Bash is a real build dependency to hand off through the approved missing-tool path, not a replacement for dash/Zsh. Pin GNU-compatible sed where required; don't rewrite scripts to POSIX shell speculatively |
+| Host generators | HOSTCC builds scripts/kconfig.c/mkflags.c; install.c also builds for install/help compression | Pin host compiler/SDK/helpers separately from CC/CROSS_COMPILE target inputs; no target-generator execution claim |
+| Optimization/parallel/strip | CFLAGS, OPTIMIZE, LDOPTIMIZE, LDFLAGS, CPUS, NOSTRIP and STRIP are distinct; defaults inspect host platform and CPU availability | Record final target/host flags and explicit parallel budget; strip/debug and help/data controls are separate. No optimization/cache benchmark claim |
+| Installation | install.sh can overwrite/delete destinations and create links; --airlock adds host-tool fallbacks | Only future private staging under pkg-mgr policy. No --airlock, real-prefix mutation, implicit tool import or link support inferred from the store |
+
+The pinned Gentoo recipe uses savedconfig/oldconfig, default defconfig fallback,
+virtual/libcrypt and donor toolchain helpers. These are donor policies, not our
+minimal dependency closure. No Gentoo framework/patch is imported. The sampled
+pkgsrc sysutils/toybox paths returned 404; no pkgsrc recipe or patch disposition is
+invented from that failure. No donor patch is selected in this slice.
+
+### Build closure and the stopping boundary
+
+The source build has a bootstrap dependency on functioning Bash and text tools,
+including external tr/sed/grep/sort/readlink/xargs and selected archive utilities.
+The initial six Toybox commands cannot bootstrap its whole own build. Use a pinned
+host/bootstrap tool closure first, with separate target tools for local builds;
+never call a host executable a native base provider. Existing provisional mawk
+1.3.4-20260302 and GNU coreutils 9.11 tr/stty recommendations have bounded consumer
+coverage, retained locale/difference/recovery limits and pending owner admission.
+BusyBox is a comparison, not an interchangeable tr implementation. These are
+existing comparison pins, not new Origins release selections.
+
+Current userland evidence has advanced beyond the historical SDK-08 not-run JSON:
+SDK-08-CLOSURE records a matched bounded positive/denial/reclaim run; SESSION-SDK-
+BOUNDARY and the lab-image README record sealed bounded ABI23/24 runtime/lab-kit
+work. Do not report all native work blocked or use the old JSON as current status.
+Those experiments have explicit adaptations, fixed profile/grant/component inputs
+and unsupported general filesystem/TTY behavior. They are not an unmodified,
+general-purpose dash/Toybox SDK or accepted Origins source-package closure.
+
+The next real OR-04 handoff cannot be constructed honestly yet:
+
+| Required input | Known concrete input | Missing decision/evidence before a real package record/build |
+| --- | --- | --- |
+| Source authority | Exact dash signed checksum and observed upstream key; exact Toybox archive and donor agreement | Trusted key bootstrap/revocation policy, Toybox authority route and source/update admission |
+| Licenses/patches | Full archive identities, raw notices, proposed zero source patches | Combined redistribution disposition; any necessary native adaptation must be explicit, licensed and separately identified |
+| Recipe/materialization | Upstream build scripts and real control mappings | Consumer-selected trusted recipe/helper entry points, preserved uppercase paths versus logical labels, modes and local package-name mapping |
+| SDK/host/target | Bounded owner runtime/SDK/lab evidence with separate host generators | Exact accepted package target/component/host-tool closure for the intended vanilla variant; no silent reuse of a fixed shell fixture as a general target |
+| Consumer schemas | pkg-mgr OC-H1 byte transfer, OC-H2 inert record inspector and OC-H3 synthetic declared-closure implementation exist | Real release-map/SDK/target/review semantics and owner agreement, dual build/target dependency roles and strict source eligibility |
+| Native qualification | Existing owner-limited witnesses retained in that project | Shell/utility configuration, command grants, denied/stale inputs, unsupported interfaces and cleanup for the exact selected package; no independent review fabricated |
+
+No placeholder recipe/SDK/reviewer digest, speculative source record or new parser
+has been added to hide these gaps. OR-04's package-execution/admission path is now
+blocked on these named authority/owner inputs. Further inert source/provider research
+is possible, but cannot clear this handoff or authorize builds. Continue the existing
+B01/B02/B04/B05 stories when their matching decisions are supplied; do not widen
+implementation or modify siblings merely to keep moving.

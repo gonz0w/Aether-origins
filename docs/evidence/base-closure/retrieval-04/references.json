@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dash-upstream-public-key",
+    "url": "http://gondor.apana.org.au/~herbert/pubkey.txt",
+    "date": "2026-10-04T15:01:51.956367+00:00",
+    "status": 200,
+    "resolved_url": "http://gondor.apana.org.au/~herbert/pubkey.txt",
+    "path": "docs/evidence/base-closure/retrieval-04/dash-upstream-public-key.gz",
+    "sha256": "57da81494fd4d64167bb9028fe2a23311c5b09df1f088d0649870fdee4916842",
+    "content_sha256": "0b58cc1e8a9e03cc2aeec90000cf99e51e44fc2415d8d82ae9214a709a1c3742",
+    "bytes": 8973
+  },
+  {
+    "id": "kernel-public-key-tree",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+/refs/heads/master/keys/?format=JSON",
+    "date": "2026-10-04T15:01:52.102655+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+/refs/heads/master/keys/?format=JSON",
+    "path": "docs/evidence/base-closure/retrieval-04/kernel-public-key-tree.gz",
+    "sha256": "21d572384f28a67bb3f66b6a517fd2e4f1f22c4179789c6892dc5ec9853f02ba",
+    "content_sha256": "09b2de7d28502d791859e48ad735e69970265e3d514b4e14e2a8bfea78ce6466",
+    "bytes": 98121
+  }
+]

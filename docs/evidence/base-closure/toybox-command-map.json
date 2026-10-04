@@ -1,0 +1,403 @@
+{
+  "version": "0.8.14",
+  "archive_sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+  "method": "Inert declaration matching, not execution or configuration resolution",
+  "commands": [
+    {
+      "command": "printf",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/printf.c",
+          "source_sha256": "31fbbe0a847b08190ef74a8fa21e7b4b6b1cd8445f40cfcb050d89726eeeeb87",
+          "declaration": "USE_PRINTF(NEWTOY(printf, \"<1?^\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_MAYFORK))",
+          "config_symbol": "PRINTF"
+        }
+      ]
+    },
+    {
+      "command": "test",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/test.c",
+          "source_sha256": "b488e799a4f997dc807c9065c0ae0aad09647a77acd941d6101adbc26c417538",
+          "declaration": "USE_TEST(NEWTOY(test, 0, TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_NOHELP|TOYFLAG_MAYFORK))",
+          "config_symbol": "TEST"
+        }
+      ]
+    },
+    {
+      "command": "[",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/test.c",
+          "source_sha256": "b488e799a4f997dc807c9065c0ae0aad09647a77acd941d6101adbc26c417538",
+          "declaration": "USE_TEST_GLUE(OLDTOY([, test, TOYFLAG_BIN|TOYFLAG_MAYFORK|TOYFLAG_NOHELP))",
+          "config_symbol": "TEST_GLUE"
+        }
+      ]
+    },
+    {
+      "command": "true",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/true.c",
+          "source_sha256": "f7d4ea5bdc22a472f4336d3a6a7f288efc476fd06bddc4f9c250952f6a5734b8",
+          "declaration": "USE_TRUE(NEWTOY(true, NULL, TOYFLAG_BIN|TOYFLAG_NOHELP|TOYFLAG_MAYFORK))",
+          "config_symbol": "TRUE"
+        }
+      ]
+    },
+    {
+      "command": "false",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/false.c",
+          "source_sha256": "692b8666cad02b2343c7a87d769d4b91cfd3e6685d1a347e909c1de7d18884fd",
+          "declaration": "USE_FALSE(NEWTOY(false, NULL, TOYFLAG_BIN|TOYFLAG_NOHELP|TOYFLAG_MAYFORK))",
+          "config_symbol": "FALSE"
+        }
+      ]
+    },
+    {
+      "command": "echo",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/echo.c",
+          "source_sha256": "e350d895761247d4f05f8599a74cd0eb469f7470426a50cc3935be4006bc9ec2",
+          "declaration": "USE_ECHO(NEWTOY(echo, \"^?Een[-eE]\", TOYFLAG_BIN|TOYFLAG_MAYFORK|TOYFLAG_LINEBUF))",
+          "config_symbol": "ECHO"
+        }
+      ]
+    },
+    {
+      "command": "pwd",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/pwd.c",
+          "source_sha256": "0d94c3d10ee5483687b3d8a4ea914be59b45abb8b7c9ff0238bbf604f362502d",
+          "declaration": "USE_PWD(NEWTOY(pwd, \">0LP[-LP]\", TOYFLAG_BIN|TOYFLAG_MAYFORK))",
+          "config_symbol": "PWD"
+        }
+      ]
+    },
+    {
+      "command": "cat",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/cat.c",
+          "source_sha256": "989b0911387146522962dafe74e963bc527ff86259d4413782db4ec27521ec2d",
+          "declaration": "USE_CAT(NEWTOY(cat, \"uvte\", TOYFLAG_BIN))",
+          "config_symbol": "CAT"
+        }
+      ]
+    },
+    {
+      "command": "wc",
+      "scope": "existing six-applet reference",
+      "matches": [
+        {
+          "source": "toys/posix/wc.c",
+          "source_sha256": "7a29091f52c07f9cbd8cfbb2e836c611558f87783f5dea73ccd1a59ac0bdec9a",
+          "declaration": "USE_WC(NEWTOY(wc, \"Lcmwl\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "WC"
+        }
+      ]
+    },
+    {
+      "command": "head",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/head.c",
+          "source_sha256": "dfa3a260e532baa6977f2c50eefadd0f5e4f2af92cd133bb3ee12cc75bd75673",
+          "declaration": "USE_HEAD(NEWTOY(head, \"?n(lines)#<0=10c(bytes)#<0qv[-nc]\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_LINEBUF))",
+          "config_symbol": "HEAD"
+        }
+      ]
+    },
+    {
+      "command": "tail",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/tail.c",
+          "source_sha256": "4156267368af589b0d0e05a6b6ddafd6e0763e65edce23e89cc9abdeb92dbc7c",
+          "declaration": "USE_TAIL(NEWTOY(tail, \"?fFs:c(bytes)-n(lines)-[-cn][-fF]\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_LINEBUF))",
+          "config_symbol": "TAIL"
+        }
+      ]
+    },
+    {
+      "command": "grep",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/grep.c",
+          "source_sha256": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6",
+          "declaration": "USE_GREP(NEWTOY(grep, \"(line-buffered)(color):;(exclude-dir)*S(exclude)*M(include)*ZzEFHIab(byte-offset)h(no-filename)ino(only-matching)rRsvwc(count)L(files-without-match)l(files-with-matches)q(quiet)(silent)e*f*C#B#A#m#x[!wx][!EF]\", TOYFLAG_BIN|TOYFLAG_ARGFAIL(2)|TOYFLAG_LINEBUF|TOYFLAG_AUTOCONF))",
+          "config_symbol": "GREP"
+        }
+      ]
+    },
+    {
+      "command": "sed",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/sed.c",
+          "source_sha256": "4c0c88181a9df675174942fd0a39f61c777230fd65c3c3b8a4ecc9772e10b1d1",
+          "declaration": "USE_SED(NEWTOY(sed, \"(help)(version)(tarxform)e*f*i:;nErz(null-data)s[+Er]\", TOYFLAG_BIN|TOYFLAG_AUTOCONF))",
+          "config_symbol": "SED"
+        }
+      ]
+    },
+    {
+      "command": "sort",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/sort.c",
+          "source_sha256": "68fad13718b54b89489d03193732da62a5ded9b79ad56614e1bc804837fcc66c",
+          "declaration": "USE_SORT(NEWTOY(sort, USE_TOYBOX_FLOAT(\"g\")\"S:T:m\" \"o:k*t:\" \"xVbMCcszdfirun\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_ARGFAIL(2)|TOYFLAG_MOREHELP(CFG_TOYBOX_FLOAT)))",
+          "config_symbol": "SORT"
+        }
+      ]
+    },
+    {
+      "command": "ls",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/ls.c",
+          "source_sha256": "4826982bccc01556ae1fb1e68b4ca98a5591ba038e09c16525259464443a0de8",
+          "declaration": "USE_LS(NEWTOY(ls, \"(sort):(color):;(full-time)(show-control-chars)\\377(block-size)#=1024<1\\241(group-directories-first)\\376ZgoACFHLNRSUXabcdfhikl@mnpqrstuw#=80<0x1[-Cxm1][-Cxml][-Cxmo][-Cxmg][-cu][-ftS][-HL][-Nqb][-k\\377]\", TOYFLAG_BIN))",
+          "config_symbol": "LS"
+        }
+      ]
+    },
+    {
+      "command": "cp",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/cp.c",
+          "source_sha256": "ff377ae1b51377b0307e1b94cec2ab27f20c89970073da376d86acd4a9042803",
+          "declaration": "USE_CP(NEWTOY(cp, \"<1(preserve):;D(parents)RHLPprudaslv(verbose)nF(remove-destination)fit:T[-HLPd][-niu][+Rr]\", TOYFLAG_BIN))",
+          "config_symbol": "CP"
+        }
+      ]
+    },
+    {
+      "command": "mv",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/cp.c",
+          "source_sha256": "ff377ae1b51377b0307e1b94cec2ab27f20c89970073da376d86acd4a9042803",
+          "declaration": "USE_MV(NEWTOY(mv, \"<1x(swap)v(verbose)nF(remove-destination)fit:T[-ni]\", TOYFLAG_BIN))",
+          "config_symbol": "MV"
+        }
+      ]
+    },
+    {
+      "command": "rm",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/rm.c",
+          "source_sha256": "4ea745757ce1625dd244e37ff766dc0e4f36618e4294e5533b37402163a9d605",
+          "declaration": "USE_RM(NEWTOY(rm, \"f(force)iRrv[-fi]\", TOYFLAG_BIN))",
+          "config_symbol": "RM"
+        }
+      ]
+    },
+    {
+      "command": "mkdir",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/mkdir.c",
+          "source_sha256": "a74f204215f69125317ad113d277bcb70e4cb0a7725690988568920764c13642",
+          "declaration": "USE_MKDIR(NEWTOY(mkdir, \"<1\"SKIP_TOYBOX_LSM_NONE(\"Z:\")\"vp(parent)(parents)m:\", TOYFLAG_BIN|TOYFLAG_UMASK|TOYFLAG_MOREHELP(!CFG_TOYBOX_LSM_NONE)))",
+          "config_symbol": "MKDIR"
+        }
+      ]
+    },
+    {
+      "command": "rmdir",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/rmdir.c",
+          "source_sha256": "b0f400d0b7eb4c875fe375a14b1cde2c92b3429cb722430acec31a71a54156c7",
+          "declaration": "USE_RMDIR(NEWTOY(rmdir, \"<1(ignore-fail-on-non-empty)p(parents)\", TOYFLAG_BIN))",
+          "config_symbol": "RMDIR"
+        }
+      ]
+    },
+    {
+      "command": "chmod",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/chmod.c",
+          "source_sha256": "a2dc0d04e9877b078e1452508b69873c982b7ee1146b01cbfea78b6d0b215e0b",
+          "declaration": "USE_CHMOD(NEWTOY(chmod, \"<2?cvfR[-cvf]\", TOYFLAG_BIN))",
+          "config_symbol": "CHMOD"
+        }
+      ]
+    },
+    {
+      "command": "ln",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/ln.c",
+          "source_sha256": "53e4185865db04d3a35a1ab7657d202fab1f56e4b036bfaa847e1a5ab3891bd0",
+          "declaration": "USE_LN(NEWTOY(ln, \"<1rt:Tvnfs\", TOYFLAG_BIN))",
+          "config_symbol": "LN"
+        }
+      ]
+    },
+    {
+      "command": "env",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/env.c",
+          "source_sha256": "58d78764ffcfe5163746aa476e32650f31144b9709b410fa0bff25bf45913609",
+          "declaration": "USE_ENV(NEWTOY(env, \"^e:i0u*\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_ARGFAIL(125)))",
+          "config_symbol": "ENV"
+        }
+      ]
+    },
+    {
+      "command": "find",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/find.c",
+          "source_sha256": "a97c303509976975a13552881db920fff1b890bf883f2e91174f8ec0c4c982a0",
+          "declaration": "USE_FIND(NEWTOY(find, \"?^HL[-HL]\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "FIND"
+        }
+      ]
+    },
+    {
+      "command": "basename",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/basename.c",
+          "source_sha256": "d68b007f698db5d154d9d6891dd28b23fb0b4f781df8fc7913c4cb7cabc27b36",
+          "declaration": "USE_BASENAME(NEWTOY(basename, \"^<1as:\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "BASENAME"
+        }
+      ]
+    },
+    {
+      "command": "dirname",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/dirname.c",
+          "source_sha256": "3333f189ad84839a962552f08951a393464b23a91b3197b3bdb0ca864d6bef60",
+          "declaration": "USE_DIRNAME(NEWTOY(dirname, \"<1\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "DIRNAME"
+        }
+      ]
+    },
+    {
+      "command": "cmp",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/cmp.c",
+          "source_sha256": "3f2a580a31e0b7573d3e71518696c8f8fb141af499d741003c2f9b7f4ef1aaf1",
+          "declaration": "USE_CMP(NEWTOY(cmp, \"<1>4ls(silent)(quiet)n#<1[!ls]\", TOYFLAG_USR|TOYFLAG_BIN|TOYFLAG_ARGFAIL(2)))",
+          "config_symbol": "CMP"
+        }
+      ]
+    },
+    {
+      "command": "cut",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/cut.c",
+          "source_sha256": "b1923482477932533586ff61f3e6485f30f3415a1ab74c98ed21a41b81f2f0c0",
+          "declaration": "USE_CUT(NEWTOY(cut, \"b*|c*|f*|F(regex-fields)*|C*|O(output-delimiter):d:sD(allow-duplicates)n[!cbfF]\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "CUT"
+        }
+      ]
+    },
+    {
+      "command": "uniq",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/uniq.c",
+          "source_sha256": "d36eeae12acc759f03a1d78740a9c568198b59d3599be96c94eae0381e872cd8",
+          "declaration": "USE_UNIQ(NEWTOY(uniq, \"f#s#w#zicdu\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "UNIQ"
+        }
+      ]
+    },
+    {
+      "command": "tee",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/tee.c",
+          "source_sha256": "ec2d096f20e63d39b21530cf2afdb6c3540b5f859d59af802ed6697e85b8f241",
+          "declaration": "USE_TEE(NEWTOY(tee, \"ia\", TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "TEE"
+        }
+      ]
+    },
+    {
+      "command": "touch",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/posix/touch.c",
+          "source_sha256": "1d86bd9b3929c71006bb8628fa9d738f6fd294cc324aea54d69533414513d1a3",
+          "declaration": "USE_TOUCH(NEWTOY(touch, \"<1acd:fmr:t:h[!dtr]\", TOYFLAG_BIN))",
+          "config_symbol": "TOUCH"
+        }
+      ]
+    },
+    {
+      "command": "mktemp",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/lsb/mktemp.c",
+          "source_sha256": "b44b8fae691f87efe261571ec8b71ab9d939030c19c7de41b2e5a4ee254dfea4",
+          "declaration": "USE_MKTEMP(NEWTOY(mktemp, \">1(tmpdir);:uqd(directory)p:t\", TOYFLAG_BIN))",
+          "config_symbol": "MKTEMP"
+        }
+      ]
+    },
+    {
+      "command": "sha256sum",
+      "scope": "base-program evaluation requirement; not enabled/admitted by Origins",
+      "matches": [
+        {
+          "source": "toys/lsb/md5sum.c",
+          "source_sha256": "6959b7c4539b217341a823aea1337a13fc797f867501bc8533b736aec5c11718",
+          "declaration": "USE_SHA256SUM(OLDTOY(sha256sum, md5sum, TOYFLAG_USR|TOYFLAG_BIN))",
+          "config_symbol": "SHA256SUM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import hashlib,json,re,tarfile
+from pathlib import Path
+p=Path('docs/evidence/base-closure');a=json.loads((p/'archives.json').read_text())[1]
+commands='printf test [ true false echo pwd cat wc head tail grep sed sort ls cp mv rm mkdir rmdir chmod ln env find basename dirname cmp cut uniq tee touch mktemp sha256sum'.split();rows=[]
+with tarfile.open(a['source_path'],'r:gz') as t:
+ texts={m.name.split('/',1)[1]:t.extractfile(m).read().decode('utf-8',errors='replace') for m in t if m.isfile() and m.name.startswith('toybox-0.8.14/toys/') and m.name.endswith('.c') and m.size<=1024**2}
+ for command in commands:
+  matches=[]
+  for path,text in texts.items():
+   for line in text.splitlines():
+    if re.search(r'(?:NEW|OLD)TOY\(\s*'+re.escape(command)+r'\s*,',line):
+     symbol=re.search(r'USE_([A-Z0-9_]+)\(',line);matches.append({'source':path,'source_sha256':hashlib.sha256(text.encode()).hexdigest(),'declaration':line,'config_symbol':symbol.group(1) if symbol else None})
+  rows.append({'command':command,'scope':'existing six-applet reference' if command in ['cat','wc','printf','test','[','true','false'] else 'base-program evaluation requirement; not enabled/admitted by Origins','matches':matches})
+ assert all(r['matches'] for r in rows)
+(p/'toybox-command-map.json').write_text(json.dumps({'version':a['version'],'archive_sha256':a['archive_sha256'],'method':'Inert declaration matching, not execution or configuration resolution','commands':rows},indent=2)+'\n')
+(p/'command-map-script.txt').write_bytes(Path(__file__).read_bytes());print([(r['command'],[(m['source'],m['config_symbol']) for m in r['matches']]) for r in rows])

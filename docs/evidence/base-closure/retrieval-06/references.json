@@ -1,0 +1,13 @@
+[
+  {
+    "id": "kernel-keyring-master",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+refs/heads/master?format=JSON",
+    "date": "2026-10-04T15:03:27.463971+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+refs/heads/master?format=JSON",
+    "path": "docs/evidence/base-closure/retrieval-06/kernel-keyring-master.gz",
+    "sha256": "b1a68b1bd1229658f02de8ce4a6091ea19895f4c5c6db83d5eb6b28cfa513591",
+    "content_sha256": "fa143066b95da8551a010c8f5fd712ae04d7e207ef3ab743097b5b539ed64b5a",
+    "bytes": 94
+  }
+]

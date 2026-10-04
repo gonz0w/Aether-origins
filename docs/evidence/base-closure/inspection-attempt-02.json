@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "/private/tmp/origins-base-inspect.py"
+  ],
+  "exit_code": 1,
+  "error": "AssertionError at per-file content-read bound",
+  "oversized_members": [
+    {
+      "path": "toybox-0.8.14/www/toycans.png",
+      "bytes": 1273196
+    }
+  ],
+  "script_sha256": "6dea6b87193b0dc8a90156d1c44509f1494790939dcf1790c10122569321d7ee",
+  "resolution": "Skip hashing/reading oversized regular member content; whole archive hash still binds it; retained text remains <=1 MiB"
+}

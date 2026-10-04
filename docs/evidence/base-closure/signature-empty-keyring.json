@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gpg",
+    "--no-options",
+    "--homedir",
+    "/private/tmp/origins-signature-tjdh0x1u",
+    "--batch",
+    "--no-auto-key-retrieve",
+    "--status-fd",
+    "1",
+    "--verify",
+    "/private/tmp/origins-signature-tjdh0x1u/dash.dsc"
+  ],
+  "exit_code": 2,
+  "log_sha256": "0bfecd06ce8b55c434be213c6bec3218ef60bd7e688728a84e21abbf38d17f47",
+  "scope": "Expected missing-key verification failure; no signer keys provisioned or trust created"
+}

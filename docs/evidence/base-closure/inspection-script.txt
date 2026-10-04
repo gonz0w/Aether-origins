@@ -1,0 +1,41 @@
+import gzip,hashlib,io,json,tarfile
+from pathlib import Path,PurePosixPath
+root=Path('/Users/cam/DEV/Aether-origins');out=root/'docs/evidence/base-closure';(out/'archive-text').mkdir(exist_ok=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+selected={'toybox':{'LICENSE','README','Config.in','Makefile','configure','scripts/make.sh','scripts/genconfig.sh','scripts/config2help.c','scripts/mkflags.c','scripts/single.sh','scripts/install.sh','scripts/portability.sh','scripts/genconfig.sh','lib/portability.h','toys/posix/cat.c','toys/posix/wc.c','toys/posix/printf.c','toys/posix/test.c','toys/posix/true.c','toys/posix/false.c','scripts/kconfig/README','scripts/kconfig/COPYING','scripts/kconfig.c','scripts/install.c','kconfig/Makefile','scripts/macos_miniconfig','tests/cat.test','tests/wc.test','tests/printf.test','tests/test.test'},'dash':{'COPYING','src/Makefile.am','src/mksignames.c','src/mksyntax.c','src/mknodes.c','src/mkinit.c','src/mktokens','src/mkbuiltins','src/nodetypes','src/builtins.def.in'}}
+rows=[]
+for package,version,digest in [('dash','0.5.13.5','40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d'),('toybox','0.8.14','827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0')]:
+ src=Path('/Users/cam/DEV/Aether-userland/build')/f'{package}-{version}.tar.gz';assert src.stat().st_size<=16*1024**2
+ compressed=src.read_bytes();assert sha(compressed)==digest
+ with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as g: expanded=g.read(64*1024**2+1)
+ assert len(expanded)<=64*1024**2
+ members=[];retained=[];headers=[]
+ with tarfile.open(fileobj=io.BytesIO(expanded),mode='r:') as t:
+  for m in t:
+   assert len(members)<4096
+   parts=PurePosixPath(m.name).parts;assert not m.name.startswith('/') and '..' not in parts and parts[0]==f'{package}-{version}'
+   assert m.isfile() or m.isdir() or m.issym() or m.islnk(),m.name
+   r={'path':m.name,'bytes':m.size,'type':'regular' if m.isfile() else 'directory' if m.isdir() else 'symbolic-link' if m.issym() else 'hard-link','linkname':m.linkname}
+   if m.isfile():
+    if m.size>1024**2:
+     r['content_read']='NOT READ: exceeds per-file bound';members.append(r);continue
+    b=t.extractfile(m).read();r['sha256']=sha(b)
+    local='/'.join(parts[1:]);text=b.decode('utf-8',errors='replace')
+    # Raw header excerpts for human license review, not license classification.
+    if local.endswith(('.c','.h','.sh','.in','.ac')) or local in {'configure','Makefile','COPYING','LICENSE','missing','depcomp','install-sh'}:
+     headers.append({'path':local,'sha256':sha(b),'header': '\n'.join(text.splitlines()[:45])})
+    if local in selected[package]:
+     path=out/'archive-text'/f'{package}--{local.replace("/","--")}.gz';stored=gzip.compress(b,mtime=0);path.write_bytes(stored)
+     retained.append({'archive_member':m.name,'path':str(path.relative_to(root)),'bytes':len(b),'content_sha256':sha(b),'sha256':sha(stored)})
+   members.append(r)
+ row={'package':package,'version':version,'source_path':str(src),'archive_bytes':len(compressed),'archive_sha256':sha(compressed),'expanded_bytes':len(expanded),'members':members,'retained_text':retained,'selected_paths_absent':sorted(selected[package]-{r['archive_member'].split('/',1)[1] for r in retained})}
+ (out/f'{package}-license-headers.json').write_text(json.dumps(headers,indent=2)+'\n');rows.append(row)
+(out/'archives.json').write_text(json.dumps(rows,indent=2)+'\n')
+inputs=['docs/research/BASE-PROGRAMS.md','docs/research/PACKAGES.md','docs/quality/PROVIDER-REVIEW.md','experiments/toybox-reference/README.md','experiments/toybox-reference/miniconfig','experiments/toybox-reference/source.lock.json','experiments/dash-reference/source.lock.json','experiments/sdk-consumer/sdk-08-closure.json','docs/SDK-TARGET-DECISION.md','experiments/awk-reference/source.lock.json','experiments/tr-stty-reference/source.lock.json']
+owner=[]
+for f in inputs:
+ path=Path('/Users/cam/DEV/Aether-userland')/f;b=path.read_bytes();dest=out/('owner--'+f.replace('/','--')+'.gz');stored=gzip.compress(b,mtime=0);dest.write_bytes(stored)
+ owner.append({'source_path':str(path),'source_sha256':sha(b),'path':str(dest.relative_to(root)),'sha256':sha(stored),'bytes':len(b)})
+(out/'owner-inputs.json').write_text(json.dumps(owner,indent=2)+'\n')
+(out/'inspection-script.txt').write_bytes(Path(__file__).read_bytes())
+print([(r['package'],r['archive_bytes'],r['expanded_bytes'],len(r['members']),len(r['retained_text']),r['selected_paths_absent']) for r in rows])

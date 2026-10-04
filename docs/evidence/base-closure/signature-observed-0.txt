@@ -1,0 +1,7 @@
+gpg: key E8446B4AC8C77261: 128 signatures not checked due to missing keys
+gpg: /private/tmp/origins-signature-tjdh0x1u/trustdb.gpg: trustdb created
+gpg: key E8446B4AC8C77261: public key "Andrej Shadura <andrew@shadura.me>" imported
+gpg: can't connect to the gpg-agent: IPC connect call failed
+gpg: Total number processed: 1
+gpg:               imported: 1
+gpg: no ultimately trusted keys found

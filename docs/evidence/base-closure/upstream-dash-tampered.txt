@@ -1,0 +1,6 @@
+[GNUPG:] NEWSIG
+gpgv: Signature made Fri Jul 17 16:26:21 2026 MDT
+gpgv:                using RSA key 9F9D45FE50AE361530983792C7271D0A49B18BA7
+[GNUPG:] KEY_CONSIDERED 9F9D45FE50AE361530983792C7271D0A49B18BA7 0
+[GNUPG:] BADSIG C7271D0A49B18BA7 Herbert Xu <herbert@gondor.apana.org.au>
+gpgv: BAD signature from "Herbert Xu <herbert@gondor.apana.org.au>"

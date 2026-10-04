@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gpg",
+    "--no-options",
+    "--homedir",
+    "/private/tmp/origins-upstream-signature-p9c9i710",
+    "--batch",
+    "--with-colons",
+    "--show-keys",
+    "/private/tmp/origins-upstream-signature-p9c9i710/upstream-site.asc"
+  ],
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Observed upstream public-key primary fingerprints only; no trust bootstrap",
+  "observation": "No colon key/fingerprint output despite exit 0; not usable as current-key identity evidence"
+}

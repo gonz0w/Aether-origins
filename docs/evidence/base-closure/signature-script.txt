@@ -1,0 +1,22 @@
+from pathlib import Path
+import base64,gzip,hashlib,json,shutil,subprocess,tempfile
+p=Path('docs/evidence/base-closure');refs={}
+for f in sorted(p.glob('retrieval-*/references.json')):
+ for r in json.loads(f.read_text()):
+  if 'path' in r:refs[r['id']]=r
+(p/'references.json').write_text(json.dumps(refs,indent=2)+'\n')
+home=Path(tempfile.mkdtemp(prefix='origins-upstream-signature-',dir='/private/tmp'));key=home/'upstream.asc';key.write_bytes(base64.b64decode(gzip.decompress(Path(refs['kernel-herbert-public-key']['path']).read_bytes())))
+signed=gzip.decompress(Path(refs['dash-upstream-sha512']['path']).read_bytes());(home/'dash.sha512sum').write_bytes(signed)
+sha512=hashlib.sha512(Path('/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz').read_bytes()).hexdigest();assert (sha512+' 261540 dash-0.5.13.5.tar.gz').encode() in signed
+bad=signed.replace(sha512.encode(),(('0' if sha512[0]!='0' else '1')+sha512[1:]).encode(),1);(home/'dash-tampered.sha512sum').write_bytes(bad)
+commands=[('key-packets',[shutil.which('gpg'),'--no-options','--homedir',str(home),'--batch','--with-colons','--show-keys',str(key)]),('key-dearmor',[shutil.which('gpg'),'--no-options','--homedir',str(home),'--batch','--dearmor','--output',str(home/'upstream.gpg'),str(key)])]
+for name in ['dash','dash-tampered']: commands.append((name,[shutil.which('gpgv'),'--homedir',str(home),'--keyring',str(home/'upstream.gpg'),'--status-fd','1',str(home/(name+'.sha512sum'))]))
+records=[]
+for name,cmd in commands:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);log='upstream-'+name+'.txt';(p/log).write_bytes(r.stdout);records.append({'command':cmd,'exit_code':r.returncode,'log':log,'log_sha256':hashlib.sha256(r.stdout).hexdigest(),'tool_sha256':hashlib.sha256(Path(cmd[0]).read_bytes()).hexdigest()});print(name,r.returncode,r.stdout.decode())
+assert records[2]['exit_code']==0 and b'VALIDSIG 9F9D45FE50AE361530983792C7271D0A49B18BA7' in (p/records[2]['log']).read_bytes()
+assert records[3]['exit_code']!=0 and b'BADSIG' in (p/records[3]['log']).read_bytes()
+manifest=gzip.decompress(Path(refs['gentoo-toybox-manifest']['path']).read_bytes()).decode();toybox=Path('/Users/cam/DEV/Aether-userland/build/toybox-0.8.14.tar.gz').read_bytes();assert hashlib.sha512(toybox).hexdigest() in manifest and hashlib.blake2b(toybox).hexdigest() in manifest
+arc=json.loads((p/'archives.json').read_text())[1];config=base64.b64decode(b'') if False else gzip.decompress(Path(refs['toybox-upstream-config']['path']).read_bytes());assert hashlib.sha256(config).hexdigest()==next(x['content_sha256'] for x in arc['retained_text'] if x['archive_member'].endswith('/Config.in'))
+(p/'signature-upstream.json').write_text(json.dumps({'date':'2026-10-04','status':'observed signature and tamper rejection pass','signing_subkey':'9F9D45FE50AE361530983792C7271D0A49B18BA7','accepted_authority':False,'scope':'Key bytes from separately hosted kernel developer keyring at d29ca784f24b91593929eaf88a19c50eb94e6496; independent trusted anchor/owner admission still absent','decoded_key_sha256':hashlib.sha256(key.read_bytes()).hexdigest(),'private_root':str(home),'commands':records,'toybox_gentoo_sha512_blake2b':'match','toybox_upstream_config_comparison':'equal'},indent=2)+'\n')
+(p/'signature-script.txt').write_bytes(Path(__file__).read_bytes())

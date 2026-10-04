@@ -1,0 +1,37 @@
+{
+  "status": "observed cryptographic verification only",
+  "authority": "NOT ACCEPTED: public key fetched from Debian HTTPS key server, no independent trust bootstrap or downstream authority choice",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/bin/gpg",
+        "--no-options",
+        "--homedir",
+        "/private/tmp/origins-signature-tjdh0x1u",
+        "--batch",
+        "--import",
+        "/private/tmp/origins-signature-tjdh0x1u/debian-signer.asc"
+      ],
+      "exit_code": 2,
+      "log": "signature-observed-0.txt",
+      "log_sha256": "e55ae0cb1132d6ab9441f649c04cf0d2753a4468a7a7d19c4310c26c755425a9",
+      "tool_sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gpgv",
+        "--homedir",
+        "/private/tmp/origins-signature-tjdh0x1u",
+        "--keyring",
+        "/private/tmp/origins-signature-tjdh0x1u/pubring.kbx",
+        "--status-fd",
+        "1",
+        "/private/tmp/origins-signature-tjdh0x1u/dash.dsc"
+      ],
+      "exit_code": 0,
+      "log": "signature-observed-1.txt",
+      "log_sha256": "fbb9219d1e99c24d7efd852aa3815a1aa2fec3b26473f7596e39bf143d0d6d8f",
+      "tool_sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+    }
+  ]
+}

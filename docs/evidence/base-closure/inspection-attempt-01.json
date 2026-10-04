@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "/private/tmp/origins-base-inspect.py"
+  ],
+  "exit_code": 1,
+  "error": "AssertionError: toybox-0.8.14/tests/sha224sum.test",
+  "reason": "Original conservative member policy rejected an inert symbolic-link test alias; no extraction or following occurred",
+  "script_sha256": "9d7f62b8eb0b0d1ef0aba58cb5be6191288b1dc6dfe83ee604156aa14096ae88"
+}

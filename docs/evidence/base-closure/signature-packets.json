@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gpg",
+    "--no-options",
+    "--homedir",
+    "/private/tmp/origins-signature-tjdh0x1u",
+    "--batch",
+    "--no-auto-key-retrieve",
+    "--list-packets",
+    "/private/tmp/origins-signature-tjdh0x1u/dash.dsc"
+  ],
+  "exit_code": 0,
+  "log_sha256": "13e039a7859572d4c62747177d3c71598523abe3601bd8711039511bcb8e3b8f",
+  "tool_sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac",
+  "version": "gpg (GnuPG) 2.5.21\nlibgcrypt 1.12.3\nCopyright (C) 2026 g10 Code GmbH\nLicense GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nHome: /Users/cam/.gnupg\nSupported algorithms:\nPubkey: RSA, Kyber, ELG, DSA, ECDH, ECDSA, EDDSA\nCipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,\n        CAMELLIA128, CAMELLIA192, CAMELLIA256\nHash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224\nCompression: Uncompressed, ZIP, ZLIB, BZIP2\n",
+  "private_home": "/private/tmp/origins-signature-tjdh0x1u",
+  "scope": "Issuer observation with empty private keyring; no trust claim"
+}

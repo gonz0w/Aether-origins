@@ -1,0 +1,5285 @@
+[
+  {
+    "package": "dash",
+    "version": "0.5.13.5",
+    "source_path": "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz",
+    "archive_bytes": 261540,
+    "archive_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+    "expanded_bytes": 1034240,
+    "members": [
+      {
+        "path": "dash-0.5.13.5",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "dash-0.5.13.5/missing",
+        "bytes": 6878,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7b3b653a3b256dec2d25ffaa12ce557dcade2b8fe57c969b3e53f025a5a806a4"
+      },
+      {
+        "path": "dash-0.5.13.5/depcomp",
+        "bytes": 23568,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b31b449b11f40156b18d2e2a989d78ca3f89be0b96ca0a160455b3299b82d2e6"
+      },
+      {
+        "path": "dash-0.5.13.5/ChangeLog",
+        "bytes": 22386,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "04776f76862bc13bc70bcb705b97f6ef22b085bd842852b35e81aa069cc380ff"
+      },
+      {
+        "path": "dash-0.5.13.5/Makefile.am",
+        "bytes": 14,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8655866ff7e637abebe43db3095456ddce68f85cd8f62f10b3928b5ca04141eb"
+      },
+      {
+        "path": "dash-0.5.13.5/aclocal.m4",
+        "bytes": 48645,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9746a25beb7e5e20677ceeb2443111df8d7b174fcc8f00c530b25573a775b9c0"
+      },
+      {
+        "path": "dash-0.5.13.5/Makefile.in",
+        "bytes": 24961,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "743e9a67ea3f746088948104259dff45944ece239d652d18e917ed6d22bd4580"
+      },
+      {
+        "path": "dash-0.5.13.5/install-sh",
+        "bytes": 15358,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3d7488bebd0cfc9b5c440c55d5b44f1c6e2e3d3e19894821bae4a27f9307f1d2"
+      },
+      {
+        "path": "dash-0.5.13.5/compile",
+        "bytes": 7400,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1b643a22784ba0da62eb09bccb5f4da476f7e5aa2250b2fa488538564539b11e"
+      },
+      {
+        "path": "dash-0.5.13.5/configure.ac",
+        "bytes": 7282,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "69998b79cfce3028fb52a05c9eeeed648433c4b868980473a8380b3927bb90b1"
+      },
+      {
+        "path": "dash-0.5.13.5/config.h.in",
+        "bytes": 8205,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "89faef331d934ccc87d82581ec84918b601685538655de35764a530dec04ef3e"
+      },
+      {
+        "path": "dash-0.5.13.5/src",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "dash-0.5.13.5/src/eval.h",
+        "bytes": 2801,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b06fbd940ff0b26ccfd29661be95b030d03ecdf9fad53d9d55e34876476fc1a7"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mksignames.c",
+        "bytes": 10497,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fa0238dfe9ed2147635e123a66fd39e789dcc7eaa044f43c56da9c40e198cf98"
+      },
+      {
+        "path": "dash-0.5.13.5/src/redir.h",
+        "bytes": 2378,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "35597633d778b0fc180d3f906e5e671eb87f8f796626fde147c20878c7eefd23"
+      },
+      {
+        "path": "dash-0.5.13.5/src/cd.h",
+        "bytes": 1770,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0287d20622d7cdb46d60f8828282056a67b5701551a7d91206b015f74929cbb3"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mksyntax.c",
+        "bytes": 8127,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cc03d8dd43edf1268315282fd2e5326f87580cef620ef4f8023f8e5f342b57b5"
+      },
+      {
+        "path": "dash-0.5.13.5/src/output.h",
+        "bytes": 3775,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "77a0b1786a2ab147cc872cc47b5efaf1ac4a78c58ac8eed58700564beb108b3c"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mail.h",
+        "bytes": 1869,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "189221bb566f6f0c407fa2a2eceabff0e7ef30b079eda1abe19b8f48ce9287c2"
+      },
+      {
+        "path": "dash-0.5.13.5/src/bltin",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "dash-0.5.13.5/src/bltin/bltin.h",
+        "bytes": 3001,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "015d21bc0cf19901c062b0faa136301d4593742a6b0cfd25f55e9226b1ce38b1"
+      },
+      {
+        "path": "dash-0.5.13.5/src/bltin/test.c",
+        "bytes": 16709,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9185367fa96e783dc61798383a22f6523b81b3d18a47a9c17b2b0f6733e202f9"
+      },
+      {
+        "path": "dash-0.5.13.5/src/bltin/printf.c",
+        "bytes": 11473,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e06c223b6cb4361c082b739cf73aaa1b8723a481680e13844f773415205554ba"
+      },
+      {
+        "path": "dash-0.5.13.5/src/bltin/times.c",
+        "bytes": 950,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "471ce56b8473f00555f46c88d1c7b738692d877746b8d6268380f5a329f3a74d"
+      },
+      {
+        "path": "dash-0.5.13.5/src/Makefile.am",
+        "bytes": 1926,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "93b83ce6667807138536188c84a509727b257ae60deb40c00fc8339f57ee5f33"
+      },
+      {
+        "path": "dash-0.5.13.5/src/machdep.h",
+        "bytes": 2256,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "08309dffb6a6d03efc14a07c714b82862d7f087bebdb3b46d54058c593100bbb"
+      },
+      {
+        "path": "dash-0.5.13.5/src/exec.c",
+        "bytes": 18543,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "74455eeb6bfde58ffa0e27ef29e5f66c36ef62ffce41b88f2947f77b708e2b9e"
+      },
+      {
+        "path": "dash-0.5.13.5/src/expand.c",
+        "bytes": 42215,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9e51ba3ad94381dbf18fba7c799c0ee32cff2e6968b14ff664532ce04afa98e3"
+      },
+      {
+        "path": "dash-0.5.13.5/src/nodetypes",
+        "bytes": 5260,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "76c1ae1cd13798c9992da86c8fb942bf9a5f71fd190f7056be24785af6812c0c"
+      },
+      {
+        "path": "dash-0.5.13.5/src/Makefile.in",
+        "bytes": 28463,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cd43208e65eb5176051dbef3e2a5ddb6734eb5af037c64ba6c22f3da34364aa6"
+      },
+      {
+        "path": "dash-0.5.13.5/src/histedit.c",
+        "bytes": 10796,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "18a979b30c03fa3f11516f8a4be54d93fe6ffe8b56f7fb4b2067e349dedf474b"
+      },
+      {
+        "path": "dash-0.5.13.5/src/jobs.h",
+        "bytes": 4079,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "336f0c7227f7d0297097978b45171ec91963c25805a9b19dbae0e94c787c8c2f"
+      },
+      {
+        "path": "dash-0.5.13.5/src/system.h",
+        "bytes": 5458,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "42a5045329a132c756513537787a16961b32751864cbef6458174081eaaa5c0a"
+      },
+      {
+        "path": "dash-0.5.13.5/src/builtins.def.in",
+        "bytes": 3043,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e8d01dda150290c7460718a18b8758568646df5a50e8d759b64244e8a01dec8f"
+      },
+      {
+        "path": "dash-0.5.13.5/src/show.c",
+        "bytes": 8054,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b3c4eb5b54db766625611e8aa69cdae492e94132d9c9b8d84182384730f701fb"
+      },
+      {
+        "path": "dash-0.5.13.5/src/main.h",
+        "bytes": 2231,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9291fc0a7290e27ce9279143af658628d1cd6e184b9791440368a2aa7bbd5b75"
+      },
+      {
+        "path": "dash-0.5.13.5/src/output.c",
+        "bytes": 8211,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3568bdc7f1901761574baae18cc19a5b5ccd496bf5c0cc47ba04b2ca49db9a6a"
+      },
+      {
+        "path": "dash-0.5.13.5/src/alias.c",
+        "bytes": 4854,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a9678107909347d18dad42b0a48167f10f8568f9c44121c04cd0c1afe3330faa"
+      },
+      {
+        "path": "dash-0.5.13.5/src/show.h",
+        "bytes": 1966,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0aca8cf4ab81daa5fac8aaa49b090673fda9a7e45d4eeceb505e430c8359da9a"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mail.c",
+        "bytes": 3223,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1365a40b97d3ec7f298abab69222d98d725bf6d00178999b38154b81d0147a06"
+      },
+      {
+        "path": "dash-0.5.13.5/src/parser.c",
+        "bytes": 37323,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e2152469948872dd78041ec3976a51cd6f195530a2c4f6d3ddbf1086f5cb9075"
+      },
+      {
+        "path": "dash-0.5.13.5/src/redir.c",
+        "bytes": 10211,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "75fbf41b75b6c507fc6e82560de755966e1778b150487a44318246aac9379375"
+      },
+      {
+        "path": "dash-0.5.13.5/src/error.h",
+        "bytes": 4137,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f1ce7bd61782d56a2d85baf469fb7d7acff38d51e1d6f243f3ba2d786d219b7d"
+      },
+      {
+        "path": "dash-0.5.13.5/src/system.c",
+        "bytes": 4033,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "53aa1536e9970eb49f4bef9e50c99bb24296fcea9dda54c20a2568ce3fbff57b"
+      },
+      {
+        "path": "dash-0.5.13.5/src/shell.h",
+        "bytes": 3489,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9bee68f1f80fc5f6fb7e3b3aecad0a5e0f4e266a9768b91ba2339afb90dc37d2"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mkbuiltins",
+        "bytes": 3683,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2adb8ac5bab164157f50f8a5d1ef54c1561b8900d73b98d75c2362049ab6d8f7"
+      },
+      {
+        "path": "dash-0.5.13.5/src/jobs.c",
+        "bytes": 29446,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "18bb28644d5265e787b06f3022ca4e55ab5d5554d3c4865b46e2013bd400727e"
+      },
+      {
+        "path": "dash-0.5.13.5/src/miscbltin.c",
+        "bytes": 10632,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0f0214129c57afc876f3fef5a11849583c6eb69aed73336ee661d318347fbfbc"
+      },
+      {
+        "path": "dash-0.5.13.5/src/cd.c",
+        "bytes": 6793,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "586c2db7171496f86b2594c38a91d922dfed5b682d9cde7d3245c327b1201fa9"
+      },
+      {
+        "path": "dash-0.5.13.5/src/input.c",
+        "bytes": 13622,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fcf725398e999f01698351e0ab4f503fc03e07369ccf28eb2ce9622af59d5e94"
+      },
+      {
+        "path": "dash-0.5.13.5/src/arith_yylex.c",
+        "bytes": 4953,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2764ae08713b850664d8d9e2a2e81adacddf92a2ff717685698feb7d62d49eb0"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mystring.c",
+        "bytes": 5392,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e158c93eaee2b425c8fef85f66c1380485676ef3dbfcdd9efebb072009afced1"
+      },
+      {
+        "path": "dash-0.5.13.5/src/memalloc.h",
+        "bytes": 3389,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "66c0a06c290cdc98d5ca4ea1c3fc30bdb2a4ffb125fbcba3424882032375a4b9"
+      },
+      {
+        "path": "dash-0.5.13.5/src/arith_yacc.c",
+        "bytes": 7185,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "34234f79c0a9b379286489779a667307f48d02af4ccfa51edc65ffa3614a0c98"
+      },
+      {
+        "path": "dash-0.5.13.5/src/trap.h",
+        "bytes": 2281,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5caddbe628e9447a8907d1da678c2f5ff06794f714d6888b218a5e0cb62e7e94"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mystring.h",
+        "bytes": 2859,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d398f347b265f8c8976038aad67d006a0a171c0aeb7de88de53fc6efef6431ef"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mktokens",
+        "bytes": 3111,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6c302d134a72db842d69f561e870baed9f804872962c3d27ff2e7d3a02a1213f"
+      },
+      {
+        "path": "dash-0.5.13.5/src/miscbltin.h",
+        "bytes": 1649,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "757d9c417ca4d082aecfaf6cc9b833c859fbe93831a20cc9cc067c567ed23917"
+      },
+      {
+        "path": "dash-0.5.13.5/src/arith_yacc.h",
+        "bytes": 2810,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5750ea7b50434793a639da7ae1d443e8cb82134ddc0b4223ed3f107458bc13ff"
+      },
+      {
+        "path": "dash-0.5.13.5/src/myhistedit.h",
+        "bytes": 2218,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0536bbfceae9efbdd760a189085d5f18a9daf5042318c7a13f25aedf5504f244"
+      },
+      {
+        "path": "dash-0.5.13.5/src/error.c",
+        "bytes": 5267,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3541541fb86dbb909e8cafd2260628d318d7a85e4b0ad87d4ef25b7e3014311d"
+      },
+      {
+        "path": "dash-0.5.13.5/src/eval.c",
+        "bytes": 23544,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4b2edcebe5586730e242b58827940dd67ad70da986f278b4be448c542ae92dda"
+      },
+      {
+        "path": "dash-0.5.13.5/src/nodes.c.pat",
+        "bytes": 3785,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5c979a0bf432f00d8e55f31b021ea69182550d9fc78ccb288a08ed9e7f6c36e9"
+      },
+      {
+        "path": "dash-0.5.13.5/src/options.c",
+        "bytes": 11284,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d910a02132d375bbca43c65714c7b0ee87d3177b4fe946c63993fe047ecf7bb4"
+      },
+      {
+        "path": "dash-0.5.13.5/src/expand.h",
+        "bytes": 3280,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "04d5b0686240e2a5f6cb84319158a25319d3dd72781162b09891e3aa70ea0d89"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mkinit.c",
+        "bytes": 11013,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3ef0a63fe4762bce897fa0938967727881cd1edce217380e6b5263b2f4b9e7e0"
+      },
+      {
+        "path": "dash-0.5.13.5/src/trap.c",
+        "bytes": 9078,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "41f871f8d496c96227687ca3c715e177c91d513366eb5514ff69c6337b2b783c"
+      },
+      {
+        "path": "dash-0.5.13.5/src/options.h",
+        "bytes": 3187,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8c8174963ffb65d0379275338cdb442ea5c104fce1b2d67224e16c530c0f8f65"
+      },
+      {
+        "path": "dash-0.5.13.5/src/main.c",
+        "bytes": 7262,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "057362c9929713548fb437504f4d2762d303bf80a548ea4d1b1a6524e35dedfd"
+      },
+      {
+        "path": "dash-0.5.13.5/src/exec.h",
+        "bytes": 3318,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6c4408cff1bd760340c4efd1e7d36a34743e51260d08a84fc5d721faa72b55d8"
+      },
+      {
+        "path": "dash-0.5.13.5/src/dash.1",
+        "bytes": 68686,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "eec955ac61e22199d20c2acb6a197cbe1ab58da29fcb05c39a199b2ddee6bc96"
+      },
+      {
+        "path": "dash-0.5.13.5/src/init.h",
+        "bytes": 1944,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8ed686e21fc394d0bcecd4a6701c7bf85aff62360e77426a1bb1bb4c4648d2d7"
+      },
+      {
+        "path": "dash-0.5.13.5/src/parser.h",
+        "bytes": 3955,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "37c5879bc91445728fa0442b666bd2ab23c95b064b9d1f88427fbc13d9272447"
+      },
+      {
+        "path": "dash-0.5.13.5/src/memalloc.c",
+        "bytes": 7575,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "496f47b43bc0539628d9f66bdd8d233963fb27bf564dde2348b0d95a6d0ed71e"
+      },
+      {
+        "path": "dash-0.5.13.5/src/input.h",
+        "bytes": 4199,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0da461e42a98171c254286d537d6a1173aad51c8ecb6a2f0f71258d2ae6db1c7"
+      },
+      {
+        "path": "dash-0.5.13.5/src/mknodes.c",
+        "bytes": 10887,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "46fb57a3687283813eadd7ad55a1e29bdbc31221250685b7a3ae271da1b221cd"
+      },
+      {
+        "path": "dash-0.5.13.5/src/alias.h",
+        "bytes": 2123,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "13f3bfe45466eb4bd2f217ddbb93af70ad9b5c3fd9aa7faef20e34986c0e7693"
+      },
+      {
+        "path": "dash-0.5.13.5/src/var.h",
+        "bytes": 5458,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "632cc5cfc2c18fd792e7befd58a64dd23ed8103bee6d6f3638cd1f2a33f7416f"
+      },
+      {
+        "path": "dash-0.5.13.5/src/var.c",
+        "bytes": 14322,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d428911970c12ca559d14924728dc24fb0381a747172cf2701bcceb0326ab2b"
+      },
+      {
+        "path": "dash-0.5.13.5/COPYING",
+        "bytes": 2689,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72"
+      },
+      {
+        "path": "dash-0.5.13.5/configure",
+        "bytes": 205299,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8a9b69eb4053655ebde4186157e3ff3851abcab58729815804a086d1b44df5e1"
+      },
+      {
+        "path": "dash-0.5.13.5/INSTALL",
+        "bytes": 15756,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "54be5efe708bd5a7b433ab227130c5548221151698d17eb7eb142f640cf291ec"
+      }
+    ],
+    "retained_text": [
+      {
+        "archive_member": "dash-0.5.13.5/src/mksignames.c",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mksignames.c.gz",
+        "bytes": 10497,
+        "content_sha256": "fa0238dfe9ed2147635e123a66fd39e789dcc7eaa044f43c56da9c40e198cf98",
+        "sha256": "61f78ddae1e93c2618d041a0a478ed9e40cb6c8948934919646ec44ca33d07e6"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/mksyntax.c",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mksyntax.c.gz",
+        "bytes": 8127,
+        "content_sha256": "cc03d8dd43edf1268315282fd2e5326f87580cef620ef4f8023f8e5f342b57b5",
+        "sha256": "8ff0f83e063cfe5edb984d48fd0b23ce52ac98b58af447ea6c25735048fcff99"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/Makefile.am",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--Makefile.am.gz",
+        "bytes": 1926,
+        "content_sha256": "93b83ce6667807138536188c84a509727b257ae60deb40c00fc8339f57ee5f33",
+        "sha256": "960e8870f27782fa77e11b0b5579b5cdb9dd639353b1a1a828b5744e83757c73"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/nodetypes",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--nodetypes.gz",
+        "bytes": 5260,
+        "content_sha256": "76c1ae1cd13798c9992da86c8fb942bf9a5f71fd190f7056be24785af6812c0c",
+        "sha256": "7834171f021a0be8fd3b642465063e44dfbfa0f0d1bc32bf17528fbd44705656"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/builtins.def.in",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--builtins.def.in.gz",
+        "bytes": 3043,
+        "content_sha256": "e8d01dda150290c7460718a18b8758568646df5a50e8d759b64244e8a01dec8f",
+        "sha256": "460714447877a59254f186f3e7982a2d24fafc0a9ccfede93a39fda6db34f095"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/mkbuiltins",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mkbuiltins.gz",
+        "bytes": 3683,
+        "content_sha256": "2adb8ac5bab164157f50f8a5d1ef54c1561b8900d73b98d75c2362049ab6d8f7",
+        "sha256": "b6e82d9dfdf992ea3f073aeeb1086c2a3180ad7229d0a828ceef85d27fc54e1a"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/mktokens",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mktokens.gz",
+        "bytes": 3111,
+        "content_sha256": "6c302d134a72db842d69f561e870baed9f804872962c3d27ff2e7d3a02a1213f",
+        "sha256": "4696af22936f80d5050af9aa3fcb3e3fa2b06157ac2887849d5b874fab92a5f7"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/mkinit.c",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mkinit.c.gz",
+        "bytes": 11013,
+        "content_sha256": "3ef0a63fe4762bce897fa0938967727881cd1edce217380e6b5263b2f4b9e7e0",
+        "sha256": "e17c67dca9dd73e6092962fdc5b6f0f1510d70f1c3c0a2f95e12aa90605014c8"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/src/mknodes.c",
+        "path": "docs/evidence/base-closure/archive-text/dash--src--mknodes.c.gz",
+        "bytes": 10887,
+        "content_sha256": "46fb57a3687283813eadd7ad55a1e29bdbc31221250685b7a3ae271da1b221cd",
+        "sha256": "8e00a676f99fc5be172ca3fa14711c588101ecc8a83c3209b81c2f41127a81fd"
+      },
+      {
+        "archive_member": "dash-0.5.13.5/COPYING",
+        "path": "docs/evidence/base-closure/archive-text/dash--COPYING.gz",
+        "bytes": 2689,
+        "content_sha256": "254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72",
+        "sha256": "782d9ad9a49a318ea7592ef3d2a039133b50f239582288a3490b9f45f3323031"
+      }
+    ],
+    "selected_paths_absent": []
+  },
+  {
+    "package": "toybox",
+    "version": "0.8.14",
+    "source_path": "/Users/cam/DEV/Aether-userland/build/toybox-0.8.14.tar.gz",
+    "archive_bytes": 3618474,
+    "archive_sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+    "expanded_bytes": 6973440,
+    "members": [
+      {
+        "path": "toybox-0.8.14",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/.github",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/.github/workflows",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/.github/workflows/toybox.yml",
+        "bytes": 608,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "efcad1aad8dca1b125d9908e94341d6d481aebcfc67c5963d96dbcc0a04c48bf"
+      },
+      {
+        "path": "toybox-0.8.14/.gitignore",
+        "bytes": 123,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3e68cde765b30e0bcedab3d95649c333bd7db633d42b2703aa00af5451dea50e"
+      },
+      {
+        "path": "toybox-0.8.14/Config.in",
+        "bytes": 6240,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "950f7aa4c5910f5dc602ce491829d1845f3234f8f067a77c4505bf2323d40862"
+      },
+      {
+        "path": "toybox-0.8.14/LICENSE",
+        "bytes": 666,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d"
+      },
+      {
+        "path": "toybox-0.8.14/Makefile",
+        "bytes": 2997,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3da9d5e718a0be530db571f3b77336d1f9617cc53bf32144c0bc4a9774b6e7d0"
+      },
+      {
+        "path": "toybox-0.8.14/README",
+        "bytes": 6350,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0ea881c4a3c60b1c1782473b9d5934684f7635d0051be9e8946ea7b77dd92bac"
+      },
+      {
+        "path": "toybox-0.8.14/configure",
+        "bytes": 905,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6dc3e7d48be3f7ce2973257e02080a0c0793a8ac60fbd1cfe41767f8bebc8c74"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/Makefile",
+        "bytes": 1348,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "261c66e48a5b069f7770f696e6b57168adfee6fac4d7cb6664375918ef2beb1c"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/README",
+        "bytes": 1604,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "790b6d49f0ae3ff0c7064c2f25aea0958315d65cf4c4ca1fae85e53ccfa33b83"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/conf.c",
+        "bytes": 11887,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ef54cc0e8b3e88a849d8ebc3fd1c3698b24fb6dbe76ced8ccf8fb407bee62efc"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/confdata.c",
+        "bytes": 17570,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da1868d2d9571a6585a28b3f6441916491e4abba1ce120a18275db5cfcc7211d"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/expr.c",
+        "bytes": 25759,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "68dca3ac06c4a380b43f47a82ec8510c4c6de6d9575b2acae54c7410d071ac56"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/expr.h",
+        "bytes": 5051,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "dc667db017a0684c471f0860efe36b2c730d562111c89b30d3b3285ed7db5899"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/kconfig-language.txt",
+        "bytes": 9678,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a4704acfb03fda83a6a5ad67dd57a61b1268d86c7bc658843a99f93666f070e"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lex.zconf.c_shipped",
+        "bytes": 55966,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b6fa1b558c8af4bb9665f335f9059681cd5e4cdd90528e0c0f217bac5a05887b"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lkc.h",
+        "bytes": 3712,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1a7e3d0bab532135186d6db50122542f9e1dc1a72157cae705520f775973509d"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lkc_proto.h",
+        "bytes": 1777,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3cee8f7ceba7b6e73b07c37a231e691fd0847f5da455520ea6c12a15e523f070"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/BIG.FAT.WARNING",
+        "bytes": 234,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fafb1692d3d4f88b12fc38a4ddfd818927b0c094f34eb5fdf05000694306de75"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/check-lxdialog.sh",
+        "bytes": 1607,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8e02cf8863d948c1b131cdacdf71cd86286c4148a9dfe68036b84d698db37c9b"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/checklist.c",
+        "bytes": 8168,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7cddb74285fefe8ae0add5c41a02329b48eabba0f744894c27e42c465f938cb2"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/dialog.h",
+        "bytes": 6557,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ed8b68cad1637016e96d9fd2c2150dbc42103f7c7fc8ad1638f5f3895fb8d958"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/inputbox.c",
+        "bytes": 6040,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "665ac970b2dabd5a4805f7beb6fbac73015f0231e0ecb27452800e2707be78b8"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/menubox.c",
+        "bytes": 11084,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b217ca2eb0d2706449b6648a07a8de034a1462e88311a5f6dab0884c18b1ef69"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/textbox.c",
+        "bytes": 9141,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a3d9004b5dc52a4c4c2b025fcbfd2332bdc2b58251034f647e1ae7fdb9d14e0b"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/util.c",
+        "bytes": 16803,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d30746e34e2f822b339f471f8fb65e4011933b02ffb1c155ba9ea3fba0005ab6"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/lxdialog/yesno.c",
+        "bytes": 2886,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2175afa980555297d1f9c75d19540c3bd699f1b9efde2fcbd9c0338f927e1ba0"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/mconf.c",
+        "bytes": 25054,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "88b3a88acc603a769976d2b910be425a9ceb94005ceec379efe5a47d80e0ec05"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/menu.c",
+        "bytes": 10631,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2f6e2afb07394e237c466fc1ad662154cac1d9a5d0a2e7f10dd1c4d9843fe831"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/symbol.c",
+        "bytes": 17884,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a8983174a01b8e0699bcf9a9f2e9661696c13e6f01d47fc3957447323b7eb844"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/util.c",
+        "bytes": 2220,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4bb2b873c77a150940021bbecedc18e50255aa3f3e05b18a57d38f8b57a51204"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/zconf.hash.c_shipped",
+        "bytes": 10317,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9ed413caa8f76ee5e5c3ec7dd6bf4018f98fccbff7ce936754c69c05b29fe3f0"
+      },
+      {
+        "path": "toybox-0.8.14/kconfig/zconf.tab.c_shipped",
+        "bytes": 65470,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9bc860c1178453e2bd728fa6da142ed42da108e026241792225aa299b5391f93"
+      },
+      {
+        "path": "toybox-0.8.14/lib",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/lib/args.c",
+        "bytes": 18265,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "176c0f8a63528085ac3a23d26f4e5bed01abd96fc92d8953943cc74458db3f17"
+      },
+      {
+        "path": "toybox-0.8.14/lib/commas.c",
+        "bytes": 2884,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4cceb3f28bcd8e1cecab649a97863a977f75d625302e4a46945d9d25e1aa1792"
+      },
+      {
+        "path": "toybox-0.8.14/lib/deflate.c",
+        "bytes": 14393,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "03cea326a34b498228d0d08dd3bed8265cf87b8c6c21caeda33090b1a6f9c797"
+      },
+      {
+        "path": "toybox-0.8.14/lib/dirtree.c",
+        "bytes": 7131,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b07f0367f385c19c3355ae627585bd9368df7c844d559838ef826755e7aeb2e"
+      },
+      {
+        "path": "toybox-0.8.14/lib/elf.c",
+        "bytes": 1831,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "14620e1faf7e0e4f2ab67b716c74b74e01cd3490195c7c11540d8c6f8db745ef"
+      },
+      {
+        "path": "toybox-0.8.14/lib/env.c",
+        "bytes": 3996,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9997e299a94f6442c3df6151efb0741387d72bc132dbec3a4937383e4d90199a"
+      },
+      {
+        "path": "toybox-0.8.14/lib/hash.c",
+        "bytes": 14335,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "38dac9744df94223f789998eb103873d3831cd4d759381cf00895ebf7e90ff95"
+      },
+      {
+        "path": "toybox-0.8.14/lib/lib.c",
+        "bytes": 37495,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b01c3ff78efe2b7d3e9501949229e8088bbdf9d5fade3c2abaa7fc25fc316579"
+      },
+      {
+        "path": "toybox-0.8.14/lib/lib.h",
+        "bytes": 15749,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4098c2301851a8c6eda817facfea48767fd2e219711671559b687e7feeb8a104"
+      },
+      {
+        "path": "toybox-0.8.14/lib/llist.c",
+        "bytes": 2448,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c09a79c9ae34f1d1873d8f5c09a603c25187d4b3ba7b09d9539dca43e110a228"
+      },
+      {
+        "path": "toybox-0.8.14/lib/lsm.h",
+        "bytes": 3194,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "04651270c50374ae66ca55dea12897bab13e6170b83ffdd9051f166f361b441d"
+      },
+      {
+        "path": "toybox-0.8.14/lib/net.c",
+        "bytes": 5669,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bc175795475883dd3f692a6b5644fc57eb9a0242d751c1db4888483eadde1774"
+      },
+      {
+        "path": "toybox-0.8.14/lib/password.c",
+        "bytes": 5616,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3c3aa35aab05b67ee9d1a5b946352e10eb0bfeed91b2ed4dc6c0d186ea30eb35"
+      },
+      {
+        "path": "toybox-0.8.14/lib/portability.c",
+        "bytes": 20796,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "aa266e98470c5be9e37471d78db0a9a537f2075c73a17dbd02053daa07242a62"
+      },
+      {
+        "path": "toybox-0.8.14/lib/portability.h",
+        "bytes": 11693,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7b6d8869260090a5a4e9dbcc3abf881ccb3b4cbd73344692e159929d2819a78b"
+      },
+      {
+        "path": "toybox-0.8.14/lib/toyflags.h",
+        "bytes": 1433,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bda01cab378883850cf6cf030aee43a3f46096643bca406cb102c2489c25610e"
+      },
+      {
+        "path": "toybox-0.8.14/lib/tty.c",
+        "bytes": 8662,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e06e5695c3b6319a90258f5a947abdff8e78d6ae99f00bb55a9e5157fb303ab1"
+      },
+      {
+        "path": "toybox-0.8.14/lib/utf8.c",
+        "bytes": 2881,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "014e00ab7c0dcc9c7b1f8a7f68cf3a848b830d67dce093dc95693b54152bd389"
+      },
+      {
+        "path": "toybox-0.8.14/lib/xwrap.c",
+        "bytes": 27401,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1bf10aed306c548ac732c79cb3ece1c71b6dc575b1eec621f946746bed147a7d"
+      },
+      {
+        "path": "toybox-0.8.14/main.c",
+        "bytes": 10732,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fadb39573d30456b66639e9d374e604dd27e34665af98560114c1850b1b2d725"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/README",
+        "bytes": 9116,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f6b698d756d9a6cef9dccf609500544a41be59bfcba1d64482240f401ea53c93"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/README.root",
+        "bytes": 587,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "efa25fbffdb6027a5a32579445b11db34f856bed6b572b1226a4e194091f2eb4"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/mkroot.sh",
+        "bytes": 17357,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b95cd894e91146ce596fc51fe4aa4efc1bd4c6a735bb623eb7f484cc234530c8"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/busybox",
+        "bytes": 1534,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "09c7084cdbb1674683a7dc5db612ff18737347e2a30acb759a7307a111ce447e"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/dropbear",
+        "bytes": 2089,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e67995a721cf0ed4ad38e357438b840950b7ec5613e2befeb925af7007017396"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/dynamic",
+        "bytes": 641,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3bd97db3ea0f8de3cf41f8cf8e29ca10ffda9eb2aecdc159edf10e716f7c5b13"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/lfs-sources",
+        "bytes": 1193,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "025fbf9e466b91e8a616abab1c549caac192ba4abdfd379f925624fd55f493b1"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/overlay",
+        "bytes": 84,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e13ea316ba728793ed0e1ba90dfdd69b7cac61465412bff474d3ddc4bdf13bed"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/plumbing",
+        "bytes": 1630,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f885f1fa00bbb78bc536c8f9d29f81961fd74722f0bc28c43c2b86d0da0d2176"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/packages/tests",
+        "bytes": 518,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "95449b2cf9f1725bbd58b7ae6a5a983cb28140f9cf1bb9d6cc5de8432ddc1337"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/record-commands",
+        "bytes": 936,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "53df7e9ae4078d7e37f68831177802653744760abbba1b2126dbf3d28ca4e550"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/tar-for-web.sh",
+        "bytes": 1222,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c2109b0c356b223bc7b1d3f451d636cdf77c3a12394433a529b2de9fb0d1efc4"
+      },
+      {
+        "path": "toybox-0.8.14/mkroot/testroot.sh",
+        "bytes": 3249,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7b3911578530e62e639c0a3f441ab031b89ab5550a194fec60fc0e6ff344b7e3"
+      },
+      {
+        "path": "toybox-0.8.14/scripts",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/scripts/android_miniconfig",
+        "bytes": 3143,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2b405ec05db41b56b3811cab2c6da24aa850b9fcaff13936c967726413e2878f"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/change.sh",
+        "bytes": 453,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d40fe7b3a4cee6f3065ce1d3ec750401f5e51a3fa119707a2d7c3d9b53e0aa0a"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/freebsd_miniconfig",
+        "bytes": 2420,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e2bd4329a8173d0c12d5d7d289515ee880bdf1c1fbb52f135dbf18d841f75309"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/genconfig.sh",
+        "bytes": 2313,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2335420d8c5fd368eca5c1b44a9747aa1eb7ed94978474ab207741b7e8486440"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/git-static-index.sh",
+        "bytes": 864,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7dc3d267871f42e59167a7449c1b3ecb683c215182e4e2c5fe4b99aa365f82ca"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/help.txt",
+        "bytes": 2489,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a5d8c6a94d5d3d0f9906e81c3ba205b423f43b9f61c2deed2a8718f3e3449f31"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/install.c",
+        "bytes": 1436,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "14683a1cee2451801575892f6b7cab42cec0e67f6330d657127e124100830503"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/install.sh",
+        "bytes": 3992,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "27cd3071e4eb39a3b11c0ff53d3c5b8c93f384e42332771d83ccc7fb8d2df26a"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/kconfig.c",
+        "bytes": 8847,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "72cd69c3b142eb4a3daf8bc368f441ceda81302a15199f5a32998858d319a98e"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/macos_miniconfig",
+        "bytes": 1991,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8fa8d1f5151427544d19ed04244de035100b2afff6ddbcbb02fa7459d2102c91"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/make.sh",
+        "bytes": 9093,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a56f72e811ae89fe90e465c71d20a20bcc225c48b3f62c5c8b289131e0900b38"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/mcm-buildall.sh",
+        "bytes": 8835,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4a0cde1356c906620ef5045ecc50e7bbb149dc80a77bc57410d2eaee41f8e416"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/mkflags.c",
+        "bytes": 6926,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2cffd7fd4ac90b96a1846c8be6c99674d4475250e8878bf138a629e868d0e8b4"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/mkroot.sh",
+        "bytes": 50,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fdc16d54029deb9d1df37236e310bd18920b62e0a9deb3227aa2cd96ff00f1f9"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/mkstatus.py",
+        "bytes": 4679,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e81da6075fcd7977fa834765a92882cbdae852815d63404472cc22404936240b"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/portability.sh",
+        "bytes": 1909,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "91b4b7cf085878651b93a0305a5d870a734178b2f594dfb0012bf95c0df7b74a"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/build.sh",
+        "bytes": 684,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "efd2ff9debaaee0aae4e8b853601c39b9bef772386f62c0d689d543f82e9f400"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/config.h",
+        "bytes": 28939,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "51cc907f8dcb58a986cb1ec7a93324b17e7cb522ffe17d3efd1a764830e537d1"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/flags.h",
+        "bytes": 16717,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9d579c98c51a741f7f3ead46e1941844d134bfe98c32a04a47ac84b4c6cc2ca5"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/globals.h",
+        "bytes": 2331,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "13f48128d0a3c9f7a2415a58b4105d8bf00286be13ae99148a4f0aecba095bf9"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/help.h",
+        "bytes": 670,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4e7f62a2cc41531fb74877bebaeea3cf32ee06bd820a97782e1be30ff2588ca5"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/newtoys.h",
+        "bytes": 10080,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f2ee954a6d41525f0d396541816f21a0122fc16f1c12a272435951b808078fd4"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/generated/tags.h",
+        "bytes": 1,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/recreate.sh",
+        "bytes": 1710,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "45823997ef00bb786ac9c34f7522313cf0911cd2b33fd51419d9542b37f73a0c"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/prereq/use.sh",
+        "bytes": 744,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6431307d1fdc96bd5a473e5162b8b3642ba777fcb9dd7f8c17c23a9fdbf3eaf7"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/GLOBALS",
+        "bytes": 308,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a85232528a97279eb11feb3401442fff8248a80fedb778687b1ff5c2cbec19b0"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/README",
+        "bytes": 68,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2018390f115af68a60005a5b22085cebc7954ab18c56a3cf615020c0b53a563a"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/bloatcheck",
+        "bytes": 1287,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da391402ab9cf46aac1793e101867b0fa62e0527de6c70d750321ccf2ba5e26f"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/cmd2dpkg",
+        "bytes": 632,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6ae06e0009c7a6b9bccd0e5e68f6ffcd3ea522bfc78321f65611d230c4a7773f"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/findglobals",
+        "bytes": 331,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5c910da5ad35152eeaa6a848b7a85cb3dfc797e1cf9b16912fa1e0e059cbcf27"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/probes/showasm",
+        "bytes": 585,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "47e527a921be64efb573da0937bf4d9d0229738c62efa4cef4880b6c88a35d54"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/runtest.sh",
+        "bytes": 7300,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6a96206f47880affdd3c91260873c584491b2a0f621c6953d65a262196738670"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/single.sh",
+        "bytes": 1895,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5378ced71c5b769307b7cb26dccc38f8935f79b92918609e0ed62702f02d70a4"
+      },
+      {
+        "path": "toybox-0.8.14/scripts/test.sh",
+        "bytes": 1878,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "90098f203d7f256831c2e2838fdc492e0245ce6aeb653cc8de5b41253ae6bb51"
+      },
+      {
+        "path": "toybox-0.8.14/tests",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/README.txt",
+        "bytes": 405,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ecbfc872a54f3aa48723279ddf3f1ba9a6e520886487517f41fdf3bbbf0cfec7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/awk.test",
+        "bytes": 25098,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cd6e661c4d7b061e001d5ec31551351d3acf7014818054b2c05dc9683415eacf"
+      },
+      {
+        "path": "toybox-0.8.14/tests/base32.test",
+        "bytes": 1528,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "94774a121bdfd897450ae585b05ea23cdb5db5883f7f47e7d4e0a5ea4e96e934"
+      },
+      {
+        "path": "toybox-0.8.14/tests/base64.test",
+        "bytes": 1415,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3f270294784cd0d3d98bc0b09eacda06309db6b25d20479ed904c9e3029be24a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/basename.test",
+        "bytes": 992,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3392a42fe0da1f2d95c90437338455eaefaec949deeb10d11986eb89bc260dd6"
+      },
+      {
+        "path": "toybox-0.8.14/tests/bc.test",
+        "bytes": 716,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1f90e43c11c3aa42244db53226045d448fa0eb18d9bcf72f63564834b1c469fc"
+      },
+      {
+        "path": "toybox-0.8.14/tests/blkid.test",
+        "bytes": 2435,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d2bc2820ff3a04627f10c15711208b1468ceb4f41d48cf2a080034545c921c3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/bzcat.test",
+        "bytes": 504,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7a4c9247e1b6add14dd450e47e9d22027040a574dbbc4e8e042e58dee73ef30e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cat.test",
+        "bytes": 976,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bd6925030924c047ec883ffbe65d15961b7686bbe12680f8f0bcfdfb797bdc0a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/chattr.test",
+        "bytes": 3370,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2f3f9ca9a9d7aada1f0a7a850dd7c9106f2b2e77bb9c04ff4f97d6094a60f59e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/chgrp.test",
+        "bytes": 3743,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "89ea208172793f29f16b94f4cb13c4749130dffb67fc39a268a8dee6f64bc0b7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/chmod.test",
+        "bytes": 4409,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c41956d91ff705f1920bedb571773b1e95f31982b3920dc94f23a19828841e06"
+      },
+      {
+        "path": "toybox-0.8.14/tests/chown.test",
+        "bytes": 1095,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "240882a1fc91b989c3388fa59078de27ef709a6ad0efab9c028709138242f37e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cksum.test",
+        "bytes": 1246,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "062c1eefb9f9da285635ddbe8df992e3374af1f94026f132cb1b56b0fa39447e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cmp.test",
+        "bytes": 1968,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4c106b0aafed7dd4f256bce04f8448f6bb6a85ad63dc6daf4a7a6d04d18a1abe"
+      },
+      {
+        "path": "toybox-0.8.14/tests/comm.test",
+        "bytes": 418,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "85f9d67d0d3e2ca632f8b4f61d6fb43695d32314ea097154ce0d92510fda72ec"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cp.test",
+        "bytes": 5089,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6e4b5ace98705feb3bb94461a75db3e94deb2ab8a7675c471bb5f733936efe4c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cpio.test",
+        "bytes": 3662,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "68c20288e7fea90ec155a57b3eba9b5e96d69c31fe50dd4dc85644533824bb00"
+      },
+      {
+        "path": "toybox-0.8.14/tests/cut.test",
+        "bytes": 3805,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c3089d43cccd5cc71a709484c4e94e1be27b753c46cfc87b316674fa05559567"
+      },
+      {
+        "path": "toybox-0.8.14/tests/date.test",
+        "bytes": 5358,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "843a9b4a86d75ed8c7e1c3b52b2d7456a557c40f7862b364160ed9d002af6fe4"
+      },
+      {
+        "path": "toybox-0.8.14/tests/dd.test",
+        "bytes": 5699,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "feee61539689c6a610bcab2115b4749f5e1b7cf891f25ea3fdf9bad19030bb2c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/demo_number.test",
+        "bytes": 1010,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f4024db62475be8e4889f79c615f391827f2fcc329c48bd8c371e6f35505add0"
+      },
+      {
+        "path": "toybox-0.8.14/tests/devmem.test",
+        "bytes": 3996,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cf61a60f9036af9488cf88cb0d4de1050d6228b6f4638ed994c8940b1b38f53e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/diff.test",
+        "bytes": 3055,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e9441b721fdbe2612f903a0d1917169f7cda1239c901fecd355acc16313ddca1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/dirname.test",
+        "bytes": 391,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b85e77e5b1b611abc4f4e53eb213fe46658ba0853c59a7d13401049aa11fc9b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/du.test",
+        "bytes": 1926,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9b84a732059ab708057f9622a175fb2c1ff2201184d6bed621639dee169a88dc"
+      },
+      {
+        "path": "toybox-0.8.14/tests/echo.test",
+        "bytes": 1976,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f565db9ff14d76c7bea2acf270d3257a8eb699087003f51cad6a93c226daa155"
+      },
+      {
+        "path": "toybox-0.8.14/tests/env.test",
+        "bytes": 1114,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "967a76f27bc3f2d8b2986e23c67ef65a5584138bfc0a48909c34116e47b4549a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/expand.test",
+        "bytes": 1406,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a52288f909d03c46eabf64d5b5b534fcbfdc909dc38d89150966a030515f937"
+      },
+      {
+        "path": "toybox-0.8.14/tests/expr.test",
+        "bytes": 2974,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8d0391e291f74e75a0bf57b98407898d36fa29ee4b3ffde5255d777f07d867bb"
+      },
+      {
+        "path": "toybox-0.8.14/tests/factor.test",
+        "bytes": 991,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9a4e3df98603e40de4a5df1f79184ff8b813b3886fc830de26eb6ea08b8f53f1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/fallocate.test",
+        "bytes": 268,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d5f1f37d8338400c663e789ccd2bd32fbd82bfc1c51785dc0b74e4077795fbc3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/file.test",
+        "bytes": 5026,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "10b41a7be41f215bb66a66cdd3006ea3aab4dc45a686f9a30fd532c845dd3aaf"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/add.txt",
+        "bytes": 2132,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "047b83f4df599ed192bce9a57910bc97a3d77f2a81bb68c40b643daed07c3d42"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/add_results.txt",
+        "bytes": 1318,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "de9e5b24d24619e6cb954dffe94d661a4efc650de83a68288736b51cce647804"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/arctan.txt",
+        "bytes": 65,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2be1b8d767563b9986221ba8a3a3a492f228fec2dc44e1217512f26030afd2db"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/arctan_results.txt",
+        "bytes": 10632,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ff8465df2ae9253952217f8d5e97349e480b84fb71dd78b2f945ed24acb33c24"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/arrays.txt",
+        "bytes": 66,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e864acddd8d60abe20bf06861d5f906cb664367a61f43242c764503aadceaa4f"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/arrays_results.txt",
+        "bytes": 6,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b37b33a02fce3c752b526f3309b853a5c3e7827e0930202624d8e4ac2dcc1c9a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/bessel.txt",
+        "bytes": 10560,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5a4f718d0a2766efae210e13c9be135ca2d51516f4974916c513e1b8031c6f0f"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/bessel_results.txt",
+        "bytes": 16367,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5f52dac70c52b0ee789f64bded8db75ad4a22186886d6605767d2c8fa6171ece"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/boolean.txt",
+        "bytes": 2312,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "80f8774f1a9b2c07cb3eac8498a9f89531fe7dba2a1dd556f260b1afdbf87e72"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/boolean_results.txt",
+        "bytes": 362,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9562124478249c8764c6994af619f1336eb1eef3f74b357537fdcc98ea2515cb"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/cosine.txt",
+        "bytes": 496,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7abb68d356c6bc1f17ad39c5c4eb28c59cc9099a7ab314ef2adf98823936de0b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/cosine_results.txt",
+        "bytes": 845,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6c9368246eeb39707e9619d2243e4b193fad4870dafe1ead11be62d280841af5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/decimal.txt",
+        "bytes": 1855,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "750cf59ef41179b0f3e5037b1b55552cb5fe852555d51591fcb2ab305712aa8a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/decimal_results.txt",
+        "bytes": 1781,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "767675c0882e766b3a7741f920f30fe4491102f6550df03a479782a6a2335ad4"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/divide.txt",
+        "bytes": 1339,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d4b8a8261bdbb3677194bd5e973cad2935d31097c70089f7602f18ebcc7495df"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/divide_results.txt",
+        "bytes": 809,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "88b54ffb155ed5dd1bf3a57205583c95b44781d507774523ddb01e86e9e08e42"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/exponent.txt",
+        "bytes": 206,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1688c7fca9a2581493d2b0681d89bf7ff23f499e52c432ae208d7e762abf09c2"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/exponent_results.txt",
+        "bytes": 697,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "650c799aa82acf1eaebc43994fa0c99b54b9a1b42580ea0d30a09efacc43b629"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/log.txt",
+        "bytes": 212,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0e79c288a66011f16d9fc806506607a27ee64e44407688c675489cf0cc805155"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/log_results.txt",
+        "bytes": 703,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "762d6dbfe38ccefa9019f48e0f19f88aba58d5c29e23855b3876a6e765d7224b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc.txt",
+        "bytes": 206,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "322cac2da16f0e470cd0ce34643137db33897c68daf28694fc105bbfec769e97"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc1.txt",
+        "bytes": 611,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4c0938e0fc17b051245adc37342a8539dcf9994c9e46339f75d6ced417e1eb13"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc1_results.txt",
+        "bytes": 163,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1a7aae81fe7c41492660267881c59d0f0e9178214c1052fb6f174362ab8580d6"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc2.txt",
+        "bytes": 497,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ed09d1b26ff9dca0ba0e480b836966f8cc56fbd1888f10125f5ba4389972fea5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc2_results.txt",
+        "bytes": 78,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cc999c797e2d882f00ab4d5a139ce49a2af458b8ae2bd725659bb817a7a0b581"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/misc_results.txt",
+        "bytes": 70,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cf873ef48262a892165815d756737551ef1cce6df6f120ca12fe1692cabe90c7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/modulus.txt",
+        "bytes": 1022,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4ac999aaefaa00696c688ec58c0f459d82c8568696434fd608d684906b9058a5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/modulus_results.txt",
+        "bytes": 530,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c38825f74d29ca28228863e40d4c38e6b8235121fc4b4365e526c4a892aeffb0"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/multiply.txt",
+        "bytes": 1495,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "adc7f9ce6bad0a54ff5a25bd39a7476dcf304edda3c04fed1337ce871bc6162b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/multiply_results.txt",
+        "bytes": 1065,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "63d589a570fa67636a0354d13f237c9013d0ddd0efe447212a06b3b7bc1589f5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/parse.txt",
+        "bytes": 22008,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "79932406962e67fe615a72d590a154a738d8ed70c368187274d6ef87a3a2eeff"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/parse_results.txt",
+        "bytes": 19127,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da03c649c2df7e8270a467456f939901d0bc0b766be7f7f369bc7837028271b4"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/pi.txt",
+        "bytes": 52,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2df6dc324303a6c4467f47f8eb0bfb00c017fa68bd46638550357a30bf866567"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/pi_results.txt",
+        "bytes": 5420,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "186a69169aebc404c844f5f392d5ae946455740bd85eb6c03bd0ac88e28278f8"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/power.txt",
+        "bytes": 564,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1b67c8d763097841f2079d5d177f97842de61b46b65397537b7f16659e155c53"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/power_results.txt",
+        "bytes": 1208,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ade63a9fd1774b5473db811068528278304b8c714121ed6eb125e0bdf6e8c6cf"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/print.txt",
+        "bytes": 36808,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "75d9c06c6ed5c4154c1f206068109aad2d30aebe247df2335a7bd87c65a16522"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/print_results.txt",
+        "bytes": 41597,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b8c9bd24f4e3056025a435d73612fec8b5d32f8837ac825772a75ecb49ecd6fc"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/script.sh",
+        "bytes": 294,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9ad39219279a939cab300a076479dcc6439a993030fbbb2cc24b03fc59d6b97a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/sine.txt",
+        "bytes": 3701,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e34a0f38bd4ee0be8fc06af52a64807ad4d7d2dbfd585c453ab0bdf89419357b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/sine_results.txt",
+        "bytes": 4503,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "884fa419105f821cd628489d7aab15b44c067519fcf9b01e07c7845101694435"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/sqrt.txt",
+        "bytes": 229,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4834b373cb450be13960f62e3ecf0ad950f7aa449be5784d62b6a326b6d10fe9"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/sqrt_results.txt",
+        "bytes": 309,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7ab6875bbfd9b0085a704b0e277931b98fda3b68e8a242e588dc069a1632f01c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/subtract.txt",
+        "bytes": 1485,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "93d53f56942f0a331f0546f1c6067b860bceb8e25ef0acdfcdb8c0cf9f0d5fac"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/subtract_results.txt",
+        "bytes": 938,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0bbd0827cee48472f2942d3ad9fc4214533bc3a1646afa04540b211b05ccb1e7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/vars.txt",
+        "bytes": 667,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4627807381aa3b1b5578b9f0e2e05ab4bed435d8506b565ad4e2aa293ead3aec"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bc/vars_results.txt",
+        "bytes": 512,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3ee91c1ef368e345e1526ffb53c0091feca0cf3afdf5e733d9396a94ba7ffad5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/cramfs.bz2",
+        "bytes": 121,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a3d349f767bfe9e60b707b04da513d6dec0181b88fd8fd480847149635bfaa08"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/ext2.bz2",
+        "bytes": 2396,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "01b6dbd1c43937d48d1906b2dd58986f3b05309c8ec5a78134a5b4521fc98d77"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/ext3.bz2",
+        "bytes": 4132,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a6b24f910b66a0c796ab4ff5b3415fdd1b6609af4e82fde63167cf82a2af5a66"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/ext4.bz2",
+        "bytes": 2491,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c743a42ac61c2756fb8808e40a399b02e71e369cbccb8338573e488a4f2f0b58"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/f2fs.bz2",
+        "bytes": 634,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ca752ede0fc38d41901600e327ba1130a0e721f12d6db681847707023ef3e719"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/fat32.bz2",
+        "bytes": 393,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "be7fae748cce09a8cb380782b6b0b8631c64ca5abfb21b9f07215a935c168315"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/iso.bz2",
+        "bytes": 367,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "364381b5bf6c7fcfaf26b039c33f08e4ad296aef5de7755f55d520f622e41fe7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/minix.bz2",
+        "bytes": 157,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "315aca1aebc5618a1d37496c6b2e68b1dfa8713ea19b9c4222b9259318cb7010"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/msdos.bz2",
+        "bytes": 288,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cd037aa277097a389a121745b78762d60d696db8faa3701c80adf6988397bc14"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/ntfs.bz2",
+        "bytes": 35854,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b68e4a1882cd50701ae885d9870bc1dfdbb08e6b5548b056fc50c280c029ffa"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/reiser3.bz2",
+        "bytes": 329,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "178db85686064131df4aa401f1a9f4a4e3f7fe5afe8e6574b0a497efceef5533"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/squashfs.bz2",
+        "bytes": 158,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a66b8c604899ed0103eedce84825a973053dbee114ebbfe396124f58b06f32b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/vfat.bz2",
+        "bytes": 291,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f78c64d5031bea31a7204b453834dca4f354718707ddbd7ea35ba769a9d6cf1e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/blkid/xfs.bz2",
+        "bytes": 437,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7e55f6e18c961b5f4cf00f61f86f6b79c21235e431c8e9aa1d058a026f02677a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bzcat",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bzcat/badcrc.bz2",
+        "bytes": 1080,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fd6888e2157b5f6efbad99eedfa582d3f8922d53ab6ef39d178f3cda95ab69ed"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/bzcat/overflow.bz2",
+        "bytes": 993,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "daf20a2773680de2e80514d33d7fe85d35b79b8a5d61627b5b5b63e739dd6e7d"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/elf",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/elf/fdstatic",
+        "bytes": 9056,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "22e16db81ef5838480ce22910bb6d15d7c5d75417f44874bd5780692e427b998"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/elf/ndk-elf-note-full",
+        "bytes": 9824,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bb4383ae94bd1cbfdbacfba70a787e5c23df8caaeaf6da8d25415ac7abf19b56"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/elf/ndk-elf-note-shflags",
+        "bytes": 4308,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6ec45b2214afab792d86fec59222a0fb71008886a6dfc39447748b581b95baf2"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/elf/ndk-elf-note-short",
+        "bytes": 10976,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f56d92d12f78b935e1361743fdc42956f9ceba8707ac0d78524faff087041a67"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/java.class",
+        "bytes": 182,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "17b3e343a6f0262c5c6143403d9a1e689a7e0e6eba25ecc4bb59c4b50df83f95"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/dir.tar",
+        "bytes": 10240,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f304183d8f5cf98deee0876353bb91b7e4da5fc6716c3d7937b435c1890f7738"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/long_path.tar",
+        "bytes": 1536,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "50d99b1e250d3a288375964a904580664ec73fcf9556d792767cc5df6724a3e3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/oldsparse.tgz",
+        "bytes": 363,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7876c147b5e32477564a5d579d33507e2e2733235a9c423a36490e11f64536f7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/tar.7z",
+        "bytes": 112,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b4fba428a7223cc218308dc4a6a2bfca2f627fd764132dbcaf29b3ce03a614b1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/tar.tar",
+        "bytes": 10240,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "79eb0e1b08834ed40fdfe4bc8239a0c2486fd95d867cb6a56e58fc0f216a4802"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/tar.tbz2",
+        "bytes": 168,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "aad15297aec5ef2531fe20438a60335849dc1cc4882368accd1bd2961096fa20"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/tar/tar.tgz",
+        "bytes": 166,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9f32911c27db8863a4462428755d971785de4a0d5476ae102dfddbe16223d339"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/0xabad1dea.txt",
+        "bytes": 23,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "64015ff2a9ea2dccb950f47029161eaaa5c6b38daa3212ff82d33234d9f1c99a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/arabic.txt",
+        "bytes": 115,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bba93e55ad5ee3d13109fbad3717881cf8ec9466d85d431f75baaad9580e14e3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/bad.txt",
+        "bytes": 6,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "36560d3b3f61c31c149cadeb6579d60e10f070909bc48d5c08c854e8e4f0ae18"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/japan.txt",
+        "bytes": 75,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1a0d53cddcd174a7050075a9e6921e8f0c7a830a09dd9a2e32c92f576e6f8faa"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/test1.txt",
+        "bytes": 208,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "07163a7cbe724ec67c98b1dc71e340ab3ca94039bd37104b0472d64a004ff661"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/utf8/test2.txt",
+        "bytes": 291,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7049f39e0dfcc8a709f4b03f380d3f8300b58ac800bf6428c09c03e29d6aa0dc"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2/a.txt",
+        "bytes": 2,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2/b.txt",
+        "bytes": 3,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a81c31ac62620b9215a14ff00544cb07a55b765594f3ab3be77e70923ae27cf1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2/c.txt",
+        "bytes": 4,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5695d82a086b677962a0b0428ed1a213208285b7b40d7d3604876d36a710302a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2/empty.txt",
+        "bytes": 0,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/d1/d2/x.txt",
+        "bytes": 1024,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "49abd65bbf7f7e40c7055093ed2e3fd75f2f602f2c5fcf955c213e3135eb03f7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/files/zip/example.zip",
+        "bytes": 1082,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b3dc08f70a5d8980673843b09e8cb25d6aa8cdd164c8c26a4760a3f46a340fc"
+      },
+      {
+        "path": "toybox-0.8.14/tests/find.test",
+        "bytes": 6276,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "660fd303f837f59de88f203d828a8b648a9eac0c46a8cba218b901c9f51cb9b4"
+      },
+      {
+        "path": "toybox-0.8.14/tests/fmt.test",
+        "bytes": 1753,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1f770a68c949c989e381ecd33ed9281d1cee0b9730fb36898a2b21123e307fb5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/fold.test",
+        "bytes": 1344,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "47b73f98ea5bcd255fde545d2e0731183c65671d2f5d121aa5fb411161d21abb"
+      },
+      {
+        "path": "toybox-0.8.14/tests/fstype.test",
+        "bytes": 627,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9486b9a0da47fffe9a1e0ba483801f3fac96d4b1d2fb0c2f403f8f6eca251525"
+      },
+      {
+        "path": "toybox-0.8.14/tests/getfattr.test",
+        "bytes": 979,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "391d61fdbb3ef651056612572554eaca8d12fac1631d08e4ac65a290b0bd201a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/getopt.test",
+        "bytes": 1518,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "efc382125ce9092e7a00d928943723b2cfa2eb84f4b1820cbecc8901efc60d6f"
+      },
+      {
+        "path": "toybox-0.8.14/tests/grep.test",
+        "bytes": 10676,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8be1f38da637a5783eeca0aef03198b9a8fd6ac5831c0629564b811bc0b49d78"
+      },
+      {
+        "path": "toybox-0.8.14/tests/groupadd.test",
+        "bytes": 2609,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "09fa48ebd83e98e0e171ca54988d9dc577404a94ab681c5a8569cecf7a9a70a9"
+      },
+      {
+        "path": "toybox-0.8.14/tests/groupdel.test",
+        "bytes": 1232,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5afa3ae2e40eafed2974e42aab9fe67ad610903cc4c697ee75154a973cce1e57"
+      },
+      {
+        "path": "toybox-0.8.14/tests/gunzip.test",
+        "bytes": 1764,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c057618492280b3d438eebfd2dcceef707117b97fe4f05f12319f0f20626226b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/gzip.test",
+        "bytes": 2491,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "83da450762298551347da26b1a1e074d147f26cd234d02d9fee0401855c9cfb8"
+      },
+      {
+        "path": "toybox-0.8.14/tests/head.test",
+        "bytes": 1475,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "55cc1f6f4980f548ff0297045171a77822af5c6497e770eea6b2811827f97d48"
+      },
+      {
+        "path": "toybox-0.8.14/tests/hexdump.test",
+        "bytes": 3596,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6727dd2c91ab5b3298936fedc2ead25c89879f6df3c962fcaf2e9d67a5a2a425"
+      },
+      {
+        "path": "toybox-0.8.14/tests/hostname.test",
+        "bytes": 330,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0a03f6ec633614a1bfce1c6e5f0dabb3240586a728e48fae97f4b92adaf2dda3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/httpd.test",
+        "bytes": 433,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a1cbda0a9ab46bd3a9faef12e28a662ab7b667de2c6b910c2ef8df10e5305eb1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/iconv.test",
+        "bytes": 863,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c67234fcf1ef09db13a7bde31ca19ea6350dd55f88eddc8b50f5c76c477fee7e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/id.test",
+        "bytes": 999,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c1a999605abba3e48a97fc3f47f00c660563b3c8f4a82e63b86788b27e142ab7"
+      },
+      {
+        "path": "toybox-0.8.14/tests/ifconfig.test",
+        "bytes": 8049,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ad63e983b3c0e9eb5796117d4bb952b50f622d0ccbe262e9204425a55a0e136e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/install.test",
+        "bytes": 786,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ad87fd397ae5db864a3c37fdfc4407f6f62c02fd06a5f16a5084ec77eaa40238"
+      },
+      {
+        "path": "toybox-0.8.14/tests/kill.test",
+        "bytes": 258,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "504dc17e012b95d90625b53469de7fcf7fe3db2defd2b527d2b41ec19d61a9ec"
+      },
+      {
+        "path": "toybox-0.8.14/tests/killall.test",
+        "bytes": 625,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bc2e130f1396619ef5fa7ac1c02f65eca8db3c7b3cc5c3fc42ac7c0b52e05cfb"
+      },
+      {
+        "path": "toybox-0.8.14/tests/link.test",
+        "bytes": 821,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ab407dcbf7b8d8941613fdf3ec0682353e2b6d60200ccebc90fd860ccf48de05"
+      },
+      {
+        "path": "toybox-0.8.14/tests/ln.test",
+        "bytes": 2760,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4bb51a6a8786b74e02983567669679f013b081fcff7cb2b41d0ed07b7d7b64b2"
+      },
+      {
+        "path": "toybox-0.8.14/tests/losetup.test",
+        "bytes": 1127,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a809a01eb5f5cddc80816a57edcfee197080e3385466215a330db5d207cb1a81"
+      },
+      {
+        "path": "toybox-0.8.14/tests/ls.test",
+        "bytes": 4500,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0b5a5c722189624b550d80fb2f362379a0cecee858c6e7ea4db48eb28f636224"
+      },
+      {
+        "path": "toybox-0.8.14/tests/lsattr.test",
+        "bytes": 1649,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "98a2a98cbf37f124c8df96138d010b0501b616987c89aaf0aa59a9cb5738a871"
+      },
+      {
+        "path": "toybox-0.8.14/tests/man.test",
+        "bytes": 5952,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bbbbc417899d8ed6b4a35268367cf6f24864d212d09c1aafa69f1b2454d5e81c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/md5sum.test",
+        "bytes": 1679,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f7d1624a5eead9d7904f00b7385610613a10c27d829642887265be80c194776b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mkdir.test",
+        "bytes": 1870,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5544727b402f6cebc738c1799fd99f0b37333b018cba75d5dba9db5d724c70bd"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mkfifo.test",
+        "bytes": 600,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "74b467cbdf8dcd35ce58353a95b6129944189478b41fd7c2422ad941347e50f2"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mkpasswd.test",
+        "bytes": 1069,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c53dee89164295edb554833ccfbcb98478411ab049999b7a94019fe212896023"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mktemp.test",
+        "bytes": 2184,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "acd6c6e644dc65caa284d836ec9e8cf519efaa3692e286b5568cc4df176d3231"
+      },
+      {
+        "path": "toybox-0.8.14/tests/modinfo.test",
+        "bytes": 2098,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a032b099d0f064588ac09f62058b8b75c37828ccd7fa9ba17132511297c2dc22"
+      },
+      {
+        "path": "toybox-0.8.14/tests/more.test",
+        "bytes": 382,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d5c5956a5760c421bf93fb15f84aa15fee9778706ae84589e600772a17433859"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mount.test",
+        "bytes": 3495,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e4b77c65d479dafb5f13e6deda1dc943217943d77b824fe255b8fb909aaa5e2a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/mv.test",
+        "bytes": 4357,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "36cd4cfc848d5645cd5d7a2bac5c881bb1717725cbe9e7c88c7f17193934d62a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/nbd-client.test",
+        "bytes": 2200,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a9a3ed2e5797e02efa7b5676f4bc5f6b9a07e60c1829bf2e2ca503ace68046d5"
+      },
+      {
+        "path": "toybox-0.8.14/tests/netcat.test",
+        "bytes": 337,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a41d83da582b3e74fbd0eb18518108ea677203b7e467850a6f69c5dc73660e3b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/nl.test",
+        "bytes": 2054,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8f098139cd4211bed8df229f651bfbe5f8f8b70cba9377cd0a993881c19d47b4"
+      },
+      {
+        "path": "toybox-0.8.14/tests/paste.test",
+        "bytes": 1123,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "76ed6e0c11d6f7047819a7c6a5c81fadab6c68725d41916b8e89db647750f55b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/patch.test",
+        "bytes": 2696,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e6f51004e2d45dbf7003f857ffd66784373393ce96da5eb6562a0f80bc421a66"
+      },
+      {
+        "path": "toybox-0.8.14/tests/pgrep.test",
+        "bytes": 1779,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7933ef2e47d0c7ec96c69ab06b67c58116ed38efbde5e259a97ed05308c47bd8"
+      },
+      {
+        "path": "toybox-0.8.14/tests/pidof.test",
+        "bytes": 885,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "46ffcbfd36bc70af749f221995ec56a51a1c48a086985cc70dad98fa11dab028"
+      },
+      {
+        "path": "toybox-0.8.14/tests/pkill.test",
+        "bytes": 2648,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a8017a9d868f8c9135c93ea76fdbd507c2d5d66907fab187ae3f3f2d9225147b"
+      },
+      {
+        "path": "toybox-0.8.14/tests/printf.test",
+        "bytes": 3720,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b6e1d304e7ae74927b462f59f9cd0d26f249c825e0980fe22c1914391c46560"
+      },
+      {
+        "path": "toybox-0.8.14/tests/ps.test",
+        "bytes": 251,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c83297091e5a698e5ddd7afc232fb15ab9bba4777dc0a0f5e1db41be9606f52a"
+      },
+      {
+        "path": "toybox-0.8.14/tests/pwd.test",
+        "bytes": 638,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9b59b7be6c544e3b6ef30888f97dd602d0c6e6e91ce641c35ff6c4234e90b67d"
+      },
+      {
+        "path": "toybox-0.8.14/tests/readelf.test",
+        "bytes": 13599,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "69ccd66161ff935e2eb279de54432eb7b0b5aef1967bc8fb0f0a0c99d74d79df"
+      },
+      {
+        "path": "toybox-0.8.14/tests/readlink.test",
+        "bytes": 2781,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e1eca16958b85d970dc4054df7ee9ca14eaa5bbc2f50d8c4b7d98d00670cf227"
+      },
+      {
+        "path": "toybox-0.8.14/tests/realpath.test",
+        "bytes": 2818,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "48c0af087e1877b6814d0e25432bd8a75969bb7a9c92e8a94fa344d18c5edc79"
+      },
+      {
+        "path": "toybox-0.8.14/tests/renice.test",
+        "bytes": 3064,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "be5a165f7d542cd8e32ed5988af0ca4e60a8f89a7bc9b2a0a53b191fbe603810"
+      },
+      {
+        "path": "toybox-0.8.14/tests/rev.test",
+        "bytes": 960,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "24e0bceeeaafe688c3082c1c08d69ee849eefb65cb54e26f806086cbe06590f3"
+      },
+      {
+        "path": "toybox-0.8.14/tests/rm.test",
+        "bytes": 2284,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "99a09a6aca94febb8d3f7039f0d8614d9dec08306fe764017089024e7609acb6"
+      },
+      {
+        "path": "toybox-0.8.14/tests/rmdir.test",
+        "bytes": 1625,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "550ce5384a0c0007e8d3817401d4a494ec7dc56d098719aecb735b3da7842134"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sed.test",
+        "bytes": 10000,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1ad2457d7db8d86defeefeee9e4d80a16a908ce9f0386ddd5c63550f1d668b9c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/seq.test",
+        "bytes": 3334,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "11019f7283b128e8d609ff90ad7d9e4683a21aaa2a47158136fc5be1f3e02c9f"
+      },
+      {
+        "path": "toybox-0.8.14/tests/setfattr.test",
+        "bytes": 921,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a20b70983625cb79d87cc61cef3e9a0e2be1a556a36d06cf70da0b0f0a40ee5e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sh.test",
+        "bytes": 39649,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0734d26b0f9cdc238e83ed37257450004b9c0b717006d43c49d47964faad916d"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha1sum.test",
+        "bytes": 3951,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "340fac1fd0907eb15294f5579fc4c5b6bbb62870459bc7db8f4bd09c53dbb121"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha224sum.test",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "sha1sum.test"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha256sum.test",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "sha1sum.test"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha384sum.test",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "sha1sum.test"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha3sum.test",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "sha1sum.test"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sha512sum.test",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "sha1sum.test"
+      },
+      {
+        "path": "toybox-0.8.14/tests/skeleton.test",
+        "bytes": 2375,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "453da3a05bbc7495dafe7454d4d4b78c87b33e6c6df7e50f28f492f40b80848e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/sort.test",
+        "bytes": 4728,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3bfcdc989ccb4f808a4e82e34f643b14210c5000bd08b8d89d15e807e05d78b6"
+      },
+      {
+        "path": "toybox-0.8.14/tests/split.test",
+        "bytes": 1085,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e745b1fc5f8aa33970832a9a1d73e7f637b02b56060a2cd2928bb6d6faabb1fb"
+      },
+      {
+        "path": "toybox-0.8.14/tests/stat.test",
+        "bytes": 660,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2c27d5024afa564eb71d76b6c42dfb9a08e421204f57f05f0fae421bd0f80520"
+      },
+      {
+        "path": "toybox-0.8.14/tests/strings.test",
+        "bytes": 1121,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "98f81db3e49ea52b3de8ff3b22b7dc931caa3f6d001731c8c6c6bbc50a53cdc0"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tac.test",
+        "bytes": 1098,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6c24374955e71e21747310b73e5464d18989074479c03930d6ec895f43223c2f"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tail.test",
+        "bytes": 3095,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7a1a25718caec0f6dd41a91570eb343fbc0b055eebabbcd32bdac294ab91ac3c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tar.test",
+        "bytes": 18232,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6ac2f1515ff076211d30d4f1ab3012a3acd74271a5849ab77f10706599bb65e1"
+      },
+      {
+        "path": "toybox-0.8.14/tests/taskset.test",
+        "bytes": 2501,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "220a84cb0f7ea513eebac890cf9dfc94770a57c3999fadd1e8696cb0db57f9be"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tee.test",
+        "bytes": 246,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "166ce6c3a32478a60b7ce873e41df9cd7f62cdda6543566f697d3ccbafa6b7e2"
+      },
+      {
+        "path": "toybox-0.8.14/tests/test.test",
+        "bytes": 5476,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c53716f8cbd375740c17216167bd27321d470b43610d4ffe64a16f8a0cb5bd20"
+      },
+      {
+        "path": "toybox-0.8.14/tests/timeout.test",
+        "bytes": 1589,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9f1ecddeafcbbc607f58caf09a0d49fd33afec67fb4dc026710109ef9f47ee27"
+      },
+      {
+        "path": "toybox-0.8.14/tests/top.test",
+        "bytes": 589,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8ebf01c427bcdda949a50f0436653492644cca0e3900c7aaf74457e54d2ed5a0"
+      },
+      {
+        "path": "toybox-0.8.14/tests/touch.test",
+        "bytes": 2766,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c8d7d2cd01810933e3678a789c0eb3d1ceeabc5a18f12085f81d5619ac998dac"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tr.test",
+        "bytes": 438,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e5caa5a1846f372e2e69e6262e8b565b59162d5226f08b245b8cf69c363ffe8c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/truncate.test",
+        "bytes": 1425,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0bec45f4ada377fd3e3c8415a0fd1ff87a893ecc3c0caf569879ac1e6f0bde06"
+      },
+      {
+        "path": "toybox-0.8.14/tests/tsort.test",
+        "bytes": 318,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5e06692561a83a32ba57832a7b5f281008df5d0407411d48539753d4270f328e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/unicode.test",
+        "bytes": 696,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d600e8c7a99c19c5ac4a47e6683e9f24202d2ffba001eb9f9c907e6a60eda11c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/unzip.test",
+        "bytes": 3926,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fd360c149d00621fd27f51260cd320102e4d238e566a2b6977d229ab3c30818c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/uptime.test",
+        "bytes": 339,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c7c77c9544f2a822590da386333e9fc31f944e36bd83a80d0f3b31afdbb70a68"
+      },
+      {
+        "path": "toybox-0.8.14/tests/useradd.test",
+        "bytes": 3245,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ee171efd5e547c8bbe91011585e5c93c96226f73bd5aac355ae9213c75d8ec86"
+      },
+      {
+        "path": "toybox-0.8.14/tests/uudecode.test",
+        "bytes": 984,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "00a2d508c1772a5331923c1f3f5ebcf89c1391c9fd3ad0f723c9b57c7ae581e9"
+      },
+      {
+        "path": "toybox-0.8.14/tests/uuencode.test",
+        "bytes": 840,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "41cb6315aec212f53e048876e52a55a94bf996e5eaef09802a171bd24b65f96c"
+      },
+      {
+        "path": "toybox-0.8.14/tests/uuidgen.test",
+        "bytes": 236,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2e9ffb0efa7123124a4bae14d7cda0cd3a355f6163a0c816a92c4eff367432c0"
+      },
+      {
+        "path": "toybox-0.8.14/tests/vi.test",
+        "bytes": 1329,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2a3dd986c1a5c8ecb2a4c00b0638002a5eced2949b858e92924ad56ea2360c6e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/wc.test",
+        "bytes": 1849,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2fb45e5b72ecb052e5ce14629e406a44ba0a452abb2e1fbe82589c0ed7592978"
+      },
+      {
+        "path": "toybox-0.8.14/tests/xargs.test",
+        "bytes": 4110,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fa62662d84927bc8932cb7b02c36c7786d4eca5c21f10e26d1cf1f0c25d5397d"
+      },
+      {
+        "path": "toybox-0.8.14/tests/xxd.test",
+        "bytes": 3804,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5bcabbe3f3309ca63fab91f4efacdfd1554dc005078d4c785f59c7b7efc82c08"
+      },
+      {
+        "path": "toybox-0.8.14/tests/xzcat.test",
+        "bytes": 1272,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ba7d4f278cbc007b01b57ae2d74392928a7542632b77761c0bb565acd8a0675e"
+      },
+      {
+        "path": "toybox-0.8.14/tests/zcat.test",
+        "bytes": 602,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ce8082fbbe4f48a71783e6628b0d2d6403ef8095eadfa2f7fe3ec3a5aabaa76a"
+      },
+      {
+        "path": "toybox-0.8.14/toys.h",
+        "bytes": 4065,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d52d76d0c2d2f324e6f4ed1fe03eb4ead0bd64823639a8d2cb814689f06c822"
+      },
+      {
+        "path": "toybox-0.8.14/toys",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/android",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/README",
+        "bytes": 157,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1debb20b32ab9441f95a1f76ee1fe76b6f3c65c725df82e39643660805a9be32"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/getenforce.c",
+        "bytes": 631,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b0238b9dc71059f73848b4c50f16f5312ff9ddf75ccccd97242ddfab3d378371"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/load_policy.c",
+        "bytes": 723,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8f76f2d959059b1c927e5e54bf45dd65d420f5d25e1cf7cd3ffd8e8fe647b8e6"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/log.c",
+        "bytes": 1836,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ac046fb595eeee13b11c3b0ec3902eb1e99cc8de928f75b9fc7b0fde12cf159c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/restorecon.c",
+        "bytes": 1209,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8ba6ace732489574ed1ac324df3892e73388c23416418a92dd53b21ccc86d25a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/runcon.c",
+        "bytes": 574,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b7098e272a741c287a96f1b2485f0073be55cd3acc1f8c76dc9da6499b83f5e1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/sendevent.c",
+        "bytes": 834,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2fb0b6a91b647c9e7b2f48ad8f86dd1a41d13b75de89f86c21a5290d98dbad2f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/android/setenforce.c",
+        "bytes": 862,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8d8b47efd83b45d37e97d4052f62e1f64e66dec2903ff72f626caac9faf932a4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/README",
+        "bytes": 915,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da34c24e7fc4fe1aaf5cf9e0df81be99151456b43284b950b2ce49975041ffc0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/demo_many_options.c",
+        "bytes": 551,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a3e98c1f7a764a3bde46d0ad4f556d51c020aee80576748a43da6a32a4f6e8e4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/demo_number.c",
+        "bytes": 895,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6c31bf2d60cdf014d141b6e114dba921e90dd809b0900e4775f1eae57c14ceeb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/demo_scankey.c",
+        "bytes": 1964,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cee2d9b357eef569f3e3a9e76933d568a431d15979eff3d3639d6a494fd2a578"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/demo_utf8towc.c",
+        "bytes": 1105,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6d1506c48bcd280e7b2b205d6f6a2d8cd3c909fd6615e704e57e5579648ed723"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/hello.c",
+        "bytes": 890,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8d0bc4b22076d19d3761d48799c085375c1a5805e27b6b81bbca3feccc3c360a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/hostid.c",
+        "bytes": 579,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e99a724194c8f02435edfe765126b4fcf7923c415be8a32d05ac861527b017dd"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/logpath.c",
+        "bytes": 2022,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f3df4cc1c29e482b32ac16235a00005638dcf4559a1f7c5ae790e8fa28df6339"
+      },
+      {
+        "path": "toybox-0.8.14/toys/example/skeleton.c",
+        "bytes": 3366,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "98547977ec62085f494ac390e0208bca8411a1cc7227b053c91f8eca581eff00"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/README",
+        "bytes": 294,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4fa07d4a3defe60edb04fd0cff2572c91a3002e99adfc5de14efe766ef9b20ae"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/dmesg.c",
+        "bytes": 4859,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "391e2971c4aa5b45155c394a225d010daed470e1fde9b0ec291742cfd4fe7bef"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/gzip.c",
+        "bytes": 4627,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fc96c73c99c7198181d2b3619cd5cb87971762d719c5816a495cd1b08a602cb3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/hostname.c",
+        "bytes": 1878,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b73fcd44db6529bbd029538d75af60e5256fcd45ec3942d140905f09bf731377"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/killall.c",
+        "bytes": 2652,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2b09da2d1eaf67b95c2c148aff0bf5a9ed7f9f96aa80f3403f4899ff9fa8496f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/md5sum.c",
+        "bytes": 3593,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6959b7c4539b217341a823aea1337a13fc797f867501bc8533b736aec5c11718"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/mknod.c",
+        "bytes": 1566,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "171e79245366b4f50b79530782de95822746ff7bf0f3bf1d600f769b7028df1c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/mktemp.c",
+        "bytes": 2565,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b44b8fae691f87efe261571ec8b71ab9d939030c19c7de41b2e5a4ee254dfea4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/mount.c",
+        "bytes": 13292,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9c854efc8b4d699b4eea9f00e6f1ae446b2234aac6a020cd293930de41a466fb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/passwd.c",
+        "bytes": 3670,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b59a0512b8112c1bc7fe17adf85d5aa85798db17f4cb8ae9b6199f027abbf69"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/pidof.c",
+        "bytes": 986,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a5c1af63192bc2c601ba7f8efa82c98ca2517273660f6290e128c8031e223301"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/seq.c",
+        "bytes": 3438,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0a0f6df5d28ed3bbbb43174a8c208b5eabf55f2edb6c594122a81e6e50eb6038"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/su.c",
+        "bytes": 2690,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "622e6ba9a8047b9a4fa15edaf7c11ae68985b39bd4d055e56694431690057062"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/sync.c",
+        "bytes": 429,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8b5d817b931456b387f12671bf443c3a26a41399643840671653e84c51bb28da"
+      },
+      {
+        "path": "toybox-0.8.14/toys/lsb/umount.c",
+        "bytes": 4102,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e0de31b27fc3a8697f0f8e86a162eabae9060f9cab6dcde2d9b0a1951e4b888a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/README",
+        "bytes": 282,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3e2bf9321432a4bfdea8080b9546a1c22fd3ae8ddd82d81b819ca2ae8795a916"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/ftpget.c",
+        "bytes": 5669,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ff221db0db3d32816ada376f862be4c60a0879bd8520c64aeffb9be0d77f8ba7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/host.c",
+        "bytes": 6854,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6303d565feaff6db7473dc8812e60e4002435c3f87c28cce0c22131608ac0bae"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/httpd.c",
+        "bytes": 6137,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "dd835a8fd96dbe252f2687224b19aa522bf9298f33aebb71b6d8c5ce7402a451"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/ifconfig.c",
+        "bytes": 17785,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "09aed8bc2b1b112534dc5be9fdd1ac6a17bd21966330febdaaeb9b0478012f17"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/microcom.c",
+        "bytes": 4014,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7a15e9005cf08ceff209637c360d556792022857cb4f3a034676df25e8964e24"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/netcat.c",
+        "bytes": 7583,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "32a47b2e921ae4b63b8d70db77850e3f42811215958706278fd1c6adcac97a70"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/netstat.c",
+        "bytes": 11183,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7c20722486784a5425997a6652a3afeafdbad329c30e13002858f8cd4f08dfca"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/ping.c",
+        "bytes": 8957,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6a9e141b11b60ebd4c1e6367d84c834ffd4ad16e5c1d7d2869e3d9b6ac34ff7f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/rfkill.c",
+        "bytes": 3095,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "676eb82c2b1a9d1e3fb5949bfc3489ee2a7a8023fb5e487efeb52aeb38c938e2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/sntp.c",
+        "bytes": 8112,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9ba6435dfaf5578fd22c009b3c6fcfd3518d6376b1ac81ba5dcc10183fe3402b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/tunctl.c",
+        "bytes": 1401,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "77f8463021ddb957486f13d8e58aa9a72e4e37d42d766e35a73bff5f40f04e44"
+      },
+      {
+        "path": "toybox-0.8.14/toys/net/wget.c",
+        "bytes": 10825,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2ca710ae0604307d856d498115f07c907718c3d68b076a5acddb0e82ee4ab1ac"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/README",
+        "bytes": 414,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f0c46ec36698902dc3b0478b8ab46821e22469131cbb9bc7f5b5142f8c18a7b9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/acpi.c",
+        "bytes": 3490,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d963a148d552926472e01c437c6c6053651daf2b3e80074a342e9063dc98e3d2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/ascii.c",
+        "bytes": 2307,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f0ffcabda5322826cb2b6b0de8af9294ad3075f59a5101e0a9da8ae398a5dbb5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/base64.c",
+        "bytes": 2598,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e5ede8db75a789db350ac5af74977f3c39dea1c492a8a9124aab5238fc43b85e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/blkdiscard.c",
+        "bytes": 1653,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "836e5aaab3d4b60ddeea3ba80229946d46a1c86d3cc7504d4cdb521cedb093fa"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/blkid.c",
+        "bytes": 7193,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "562c1fa91a44219f814a2fab166765956f06855d56e13f3bae62f86d50015da9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/blockdev.c",
+        "bytes": 1883,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c505e8dd81a339439d9725ea1eab2031842012e13d0d4ad09afb678d3015d945"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/bzcat.c",
+        "bytes": 23561,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "89d1cf01d48846ba473258f84c75e0c17acb387c0cec69502bb216cb2ff709d5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/chcon.c",
+        "bytes": 957,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "364e735b8704d82ca8e3dbbd4fe69119642cb8ccbed7d92535864815d349fb97"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/chroot.c",
+        "bytes": 901,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da4a1b6e7aa063dee869e7e619a796b71a95bc737a0c96648ebf311993a611e0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/chrt.c",
+        "bytes": 2977,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "05688f8d0663469b4ded14c7c4e4a4251bf9bf8ee581ad6901258759e8e3dae7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/clear.c",
+        "bytes": 280,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b7ad648a2d5950a0f0e0274a2f374faf106d8a9bb591bf0e754deee182922eae"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/count.c",
+        "bytes": 2346,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "50c01a8f226cdfd47c3c7d4a09d40a262bd690a720b9d9a4a1fe48e94c5361b9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/devmem.c",
+        "bytes": 2979,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "aa6488971c95a9b73a6659593d2e32c028a62a06a5a23a20d275e27650922844"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/dos2unix.c",
+        "bytes": 1686,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c7bbf462ecfe0c6d9ea16835ba177dedb116fdad71063ddd90ac313abdb8205b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/eject.c",
+        "bytes": 1630,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f5b1623e5521316ac3a0f3e3184d7ca3f8ad2b471d863debc85d652eb07d0709"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/factor.c",
+        "bytes": 1723,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b758a1722c6982c598a1798f60e56b068017e4c20e46f8e90520b522c2bd5248"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/fallocate.c",
+        "bytes": 700,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "867001acd558bd065eb5f3cdf96d9972e22656dade76f345799efc45a1004d44"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/flock.c",
+        "bytes": 754,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2d5192b190cca72ba8f2ba191fe31be666a0cc44ec97a22b207edb3af26c39a0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/fmt.c",
+        "bytes": 2128,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cc8181d5bc8d2b21613ea3313e0cdc02de2692ee60496e4b002cc1a8ecd20587"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/free.c",
+        "bytes": 1513,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e6e6a0602a97ef83d335374ee73b5a662d7ca211e07e6388042ba583450fd53a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/freeramdisk.c",
+        "bytes": 475,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b5bded193a900b40ca07ae32ef3bc059e8fdb15e778a4093f769eaafaaaa3e07"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/fsfreeze.c",
+        "bytes": 506,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "139252f70353a7a347d7cb66f1845c9e65ce0dbd9296e8f4204eacd4581b5c9f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/fsync.c",
+        "bytes": 697,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7701bfd98c5d6b89a564731804fb95bea660d1307db556a7fecd83bceda25e92"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/getopt.c",
+        "bytes": 3046,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b22bbcfbbb68dffea3f43b2537faf03b22337f45dfb9f54c8ce2d0915378c843"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/gpiod.c",
+        "bytes": 6343,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ccc17f6600279b4fab0e858f7cff10ecda76b48a4a98c54718c8543fc09c9bd2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/hd.c",
+        "bytes": 1116,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "09066a639ad91eff8e0c2da9b273ff2608de6fb7c47f67ed2c6810b95d96d8cb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/help.c",
+        "bytes": 2373,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "54c1bc80c18e608e4cb0ca98be54d8c250c24dd076f13a8e03200543b629406a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/hexedit.c",
+        "bytes": 9206,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9224b3867dc23da62c2efd3e76c4cf6d7eb0555bb420249b1a37bce213820ec1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/hwclock.c",
+        "bytes": 2802,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0e925c6eae11747d539f12870be8ac073122965894901ab372f829e719bca24f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/i2ctools.c",
+        "bytes": 11749,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e9d22aa7207270c3d6ff0777baafe5c867775de42a6feb9a26d1be73fcc07e52"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/inotifyd.c",
+        "bytes": 3308,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1649a24a81f57ada2146cf9a82b7c5b74487e826864f7012b9d52a2b111106b1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/insmod.c",
+        "bytes": 1166,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b55213fb0b95cbef0cda8c1aa4d2e09bb09fd24295575211076fc22d5bf1b142"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/ionice.c",
+        "bytes": 2429,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d3c298a9f36253599d520a4dd8cc4e234740b987865bc40847667e19d5785ea8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/linux32.c",
+        "bytes": 562,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2d297d3cd750fc16a2566c938e413d6e3be7ae3cc196084c725c2ce48c16dc0a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/login.c",
+        "bytes": 3746,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5e770ce644c7673d676c4cc4d76e00144c99c7f1f7b67bdf89e6db3b92bfe3c0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/losetup.c",
+        "bytes": 5709,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bdd1fba0e6aa99097908409be6b53f4ed12bcf57ee42d1886c4e9699612dff4e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/lsattr.c",
+        "bytes": 9832,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "11555a509baf58d64107687511925e89c9c7dba3cba51a45817480737051835a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/lsmod.c",
+        "bytes": 899,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8ca337ecfe64747cb3f772b0a9b9ee1cc9c427c1580a306c95a306e29637601f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/lsusb.c",
+        "bytes": 16218,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "227908c9d69198525fe274d924d5b3de2a9b7152f41c066834702359154c9883"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/makedevs.c",
+        "bytes": 3309,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cc3bca70559ae20cc191b65f1bd95076b3847c1fa2f0e64cfdfdf42754601ed0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/mcookie.c",
+        "bytes": 858,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "dee6f278815a942932e25992d8b7438996f446ce8be6b789624b2b23eba0df56"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/memeater.c",
+        "bytes": 717,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ce0e0c0e2f9ba1e9bcf73a3978cb6a7e0418f1855bc43798fdc2b6e4479a9d6f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/mix.c",
+        "bytes": 1698,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e98e95d8036f180ec611236f979dca277140a290d23a00fe198e9ade42bb5039"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/mkpasswd.c",
+        "bytes": 2051,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5c6c67abab371ffbc8479a5dc2d2aa6c472eb7316e9910de12bb40b6c96fa4cc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/mkswap.c",
+        "bytes": 1217,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7ac69de21f0f8c70aa3bdaaee9a4246d6b0c7168502af88d94c7ed201c25432a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/modinfo.c",
+        "bytes": 3093,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e0d45d01430f39f2f71f9d07ed7a5a4ef48b4856fd0f11f9536cf9442ec32212"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/mountpoint.c",
+        "bytes": 1755,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4cf1799ea33f00e0dc741e73d72c07cb4db5d919bc2f4611a7103977cb4a559d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/nbd_client.c",
+        "bytes": 3043,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d3adddc7062be93ceea7366e7bd21ee3d598b5a01b56c05e549a83d0a6e6abc1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/nbd_server.c",
+        "bytes": 2413,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4b5d0596f253432b4cd8c036feb27a100911f2adb21231f5a6efae3ddadb2639"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/nologin.c",
+        "bytes": 423,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cb7b7c0841fec02ab43093dafa026ba1c4a14c7513520689325c7162ab849566"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/nsenter.c",
+        "bytes": 5030,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cdf68640c7e7de0e4f6dfaf21d77da0f93835cf5b1eda639ef2bd6b16e80566f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/oneit.c",
+        "bytes": 4174,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "36f7fc84ff8295846b5b0553b79db0cb0065c4d7797fc30aa3a0a4f76fdd626f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/openvt.c",
+        "bytes": 2914,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "829464707a51d1bbca0c4633c1b75c26ec6fbbc59cf9f9907463ba87e893102f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/partprobe.c",
+        "bytes": 668,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a2253720728c0a70f1664b379daa92ee07f592b9f73317698e939cd442b51b6a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/pivot_root.c",
+        "bytes": 818,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e25337cb85ae3de3bf4092f0e6ad901c6065d222af957c8381a8fa039837bffc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/pmap.c",
+        "bytes": 2845,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d6575e0e42a397da64e186aa8b48744f8fda8b004e8dc5f11e8775c82221703d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/printenv.c",
+        "bytes": 846,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c5063e22910b5f55a6956c078996354c4967ad4f2b08de47c221b90bbc71de66"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/pwdx.c",
+        "bytes": 668,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cdccc0906208c1b25df1c6a268b8338aaa1f904bb2131c02312d83e68ae74ad2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/pwgen.c",
+        "bytes": 2368,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b58263c2e37eeba27ba7f10f3a3fb0180efb379a64b07382f36f55f5ae6502cb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/readahead.c",
+        "bytes": 709,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "54888ae1753901bdf29c198bcac738b67388d29f3e569f161833607f415d3799"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/readelf.c",
+        "bytes": 25929,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cf28328830b9337173cae42aa33147e3f1575095d4684012d380428acb3a7c5a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/readlink.c",
+        "bytes": 3170,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fe44fcbbd5a5a770cc19b2fc8e2bd1f7dd5f902a2cc4ea700789135ccf7e8f11"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/reboot.c",
+        "bytes": 1126,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0bf4396e12f419a0e10d3e9f32e3c18b22d9ccafb2715dbc6a7b17e75508f479"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/reset.c",
+        "bytes": 643,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3f4e3399cb9776af527c80c579d8bd4c6b332cd901c6e02acb9cb8474c927b1d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/rev.c",
+        "bytes": 703,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6529ef748424a5d8c34fc942dc5f51f4de7b54bb31e4a5879bd1d37682a85518"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/rmmod.c",
+        "bytes": 901,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b8ed76d083787300124d5fcc2d4374a76d536f15d54552421129107eae140e6"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/rtcwake.c",
+        "bytes": 3947,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a6425fb6ac39e08090df95523696f11de9a58a2ce48bc45f14a62ccc0b89696"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/setfattr.c",
+        "bytes": 847,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8e47fe5870ec9740fc8430214aebcd8bfbae1f6906854a88f84616a6261ce050"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/setsid.c",
+        "bytes": 1152,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0a4c03f301fe5e9d6847b9b00efc303dc97fd9539b57112c28631b54148feef1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/sha3sum.c",
+        "bytes": 2781,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "45283e5b40bb0021e447d059fc86997b8b1d44fffd37f9ff01f8d0be5169e1df"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/shred.c",
+        "bytes": 2387,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0346a3416ef7d5fb5ffb81d9593d5db67a4ecb42cef5224bc27badeb5db8995e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/shuf.c",
+        "bytes": 1383,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bd6cc2b5e5bb4e4f6facc369edf7ef0af6f20ce18a69a5820a3f7fb072a45803"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/stat.c",
+        "bytes": 7000,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a2904edfefe6094a6ad255cc27a60e25dc80ac746150550905f3fe8689b8c9b9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/swapoff.c",
+        "bytes": 867,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "194e39f52bfc903b51def54b85dd6ade336f6205368d0f6bbada2e385669d5c7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/swapon.c",
+        "bytes": 772,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a83055908241e9f70e8f7327296df610d16da0334caefd2369586c50d5dac178"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/switch_root.c",
+        "bytes": 2903,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "091b94ed1b411c3669ac20752774f38e1f2ea580af1bca2590f61fc632d981ad"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/sysctl.c",
+        "bytes": 3724,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7eb52ca8cc9cbe223a65558e10e06d12f17521cdf90962f02a58540bdb08df2b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/tac.c",
+        "bytes": 644,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3f58d12e3f28c5e6aeba3f69b8430a2ff2e1c3282091b9d7d7b2dc36072799d4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/taskset.c",
+        "bytes": 6705,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6dd9b1091a9ceb20c8e870d4aa750c35c2dbba1e5f0bf9c4a28b775d04172e17"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/timeout.c",
+        "bytes": 2870,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "aec05810836d18782417ff227897ea5d1e8f188bbbc45861eec2272f1887e277"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/truncate.c",
+        "bytes": 1583,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "072f32ac261c8914dffeec88e166f315847335ddb541b88336b6bca9a2a00621"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/ts.c",
+        "bytes": 1283,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bf83d096e73d6e0c8307463dfee7d5111766d8e54bd0af138a48b0144416fb0a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/uclampset.c",
+        "bytes": 2580,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4b1f339db20ec85c5634755cca44853fb05c45e8dd44beafd52fdd0fda59fb7e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/uptime.c",
+        "bytes": 2069,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9d65dd7e26dabcdee5fa8d58b98cc438ef47ae440117ffb124f7830838c4bc4e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/usleep.c",
+        "bytes": 502,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9ea2a2a56bce796872b8d117760ec0dd029b60a2e1d1432c9126dd8dc373c447"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/uuidgen.c",
+        "bytes": 456,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "91acc82fb65c45414d084e11c31baef62a38ba2051dcc37c58d478ad77e3a949"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/vconfig.c",
+        "bytes": 2898,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7fa2c8ecd7f1b1cd1c9029b71cad2c523309745dad2e68233b1f2ed2e01a6e2c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/vmstat.c",
+        "bytes": 5440,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ab9c45f1f67584abb8a2eb09803d9dc583fe61eb2f331313993f673113195706"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/w.c",
+        "bytes": 627,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a7704c5628ea5605fee8359a52fb4b71bef69b68ccbc36b96473dd328d1201aa"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/watch.c",
+        "bytes": 5298,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3526e83cb78f3df96d246800c411bce67ae595ed74c08fdf38e8d9e4536a9527"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/watchdog.c",
+        "bytes": 1201,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3de57fd7b249071041fb0130799762885dadf14abf43385553fe768578089d60"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/which.c",
+        "bytes": 1467,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d37f990bfcfd470c62d94fb6b060454263d436b94e32e985453886b4fb7927b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/xxd.c",
+        "bytes": 5291,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "915bf96a1aeb7ab078bcb8603eb81e7913fedb9d68007ce5f3998877de871b5e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/other/yes.c",
+        "bytes": 1127,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1c21b248f4a81d80c006ecde6a2ec276735cc5fd026a91eb954f9064bdd45dca"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/README",
+        "bytes": 691,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1cb60b45412a8a3fd5c5359ec9379f5d0d07547615ea327ee5661f626fd88aea"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/arp.c",
+        "bytes": 7246,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "874c09578d4d1f0aa492a8222473527ab8f3be7c3a86c16019b71ec957f6a2cb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/arping.c",
+        "bytes": 8953,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "aeeba2a5b79e5176123bb965398cb9988c1cea496377e0fb547725332550e4fb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/awk.c",
+        "bytes": 140894,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "45f80f6b7cb9a35f6fd282f24155d16b20f9d6a2a3fa542898db03d5e6ee96bc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/bc.c",
+        "bytes": 132923,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0ef11c637868b13945c0d33f46e316050ff4098aaa2c0013c23730b75d4d119e"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/bootchartd.c",
+        "bytes": 7654,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d0da30305e1c73b421ba0e31087dae064e6a01ac3a2743bcc0b81f025aca9734"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/brctl.c",
+        "bytes": 8455,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "08f3295f835794ef1408eeeeda3b033bb0d0450b1866960d31034ad3fba9b8c7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/chsh.c",
+        "bytes": 2193,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "74c6e79f78926c4f70af4e413c2fd3b3cc0657404ebfe4d8880b872fb26d26eb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/crond.c",
+        "bytes": 17283,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f1c6f33a1faaa9e121a331f1ce9faf80231d899e88fb7e4e26a286d496177fe3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/crontab.c",
+        "bytes": 9629,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b851fbec456167731eb615696572338d4d6d10c2d25b0ceafb0139cc30caacf9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/csplit.c",
+        "bytes": 4501,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "271c61ca7dbbfc7761bac91498b1ae4d7cd718539281d98f2ffde047529c791f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/dhcp.c",
+        "bytes": 45995,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0ec2d22612e531ec67d5f0e91f76da72e2f38bb4184e492a135ccee400a37628"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/dhcp6.c",
+        "bytes": 19390,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f9ee646a0f20b8408881039fc496cf2996d8eee3353614081251594d5c3fd02a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/dhcpd.c",
+        "bytes": 68781,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cee37544d707a89e4421eede9de7637e03a1653ea9b46e60928fc7c84c476de5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/diff.c",
+        "bytes": 27199,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ebe3a398549fba73a4a05a61a8982302281070db6ea42bfe14305c613b56ddd8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/dumpleases.c",
+        "bytes": 2164,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "187b99416d5d7f04dc3ed111cea23a295aefee72e543c9d5bb8ddf1b60dc4cf8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/expr.c",
+        "bytes": 7568,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1105ac1b411dd8c537a64ee03e9dcc8b52d3fdbff6515ec068ed394e30d78264"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/fdisk.c",
+        "bytes": 46226,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1bab0d59a1f1a4b564996b7a15970a6435274709a47fae4375e971d783491241"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/fsck.c",
+        "bytes": 11739,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "656cd55129750b2000ac40f8860dac673de30e319c2300b67cc2ad9a5ade73bf"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/getfattr.c",
+        "bytes": 2436,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4217addfbd63039a1d5be10be4e3835ed6990e940b677a02f7887b1857be7a54"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/getty.c",
+        "bytes": 7563,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e5f2793bb53c40e5dbed242fd3927bdc6b2ac9705fbee271c8282cae721791e7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/git.c",
+        "bytes": 22294,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8bf8284de93dd93cf6070d492ea88604e7c6250ae81843d98130614b9f8c0b0c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/groupadd.c",
+        "bytes": 2556,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b9686db033397cc02abf141702e5cd94744c35c93014e0edb6c5f4b1b5b9858a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/groupdel.c",
+        "bytes": 1635,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f5e8af5efd2d19fdbad8553fe7d4b2b37679be34be1c1e6987e3790c6920a1f5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/hexdump.c",
+        "bytes": 4144,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2eaf4a12216b03a4b2f3b58289ff84bd4c397376edd93ad9f1deda8e371e9d8b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/init.c",
+        "bytes": 12299,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "edddc0422dd07ef54572a6ec3b8d406850cd4a8ca0ac9ffc1fbf1bb25d9cac6c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/ip.c",
+        "bytes": 95346,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "052dcc73ab1e7bd1e7ca02e3c1f5a67b6cb03ed1c8ac288646fbafba93ac0ae9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/ipcrm.c",
+        "bytes": 2327,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d444ff26501019984d75cdb69c21a137d1248594a07e6f51f710505c7bc1b3f3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/ipcs.c",
+        "bytes": 14427,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "59bd5a0c7733a6b1075a3e0de5cbe19a811f95b1fc6f99c35ffdb91dd5c8912d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/klogd.c",
+        "bytes": 2612,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d822eac8d38dcb67086a5b767563089e99e3688dc96d4c6a8b7bb68c5d0e48f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/last.c",
+        "bytes": 5636,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b2ac28a1117c7430a04e23c24d0cf733ad3168d256767af7aa48ea7938f1ed7d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/lsof.c",
+        "bytes": 12145,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "adba3e90e49b1bd62513361df98c865d59334ea7c070c099b68a520d80095d56"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/man.c",
+        "bytes": 6125,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4e31269fdbb1be2c35df3f2bc10f2b547b3aa517ac748ff17f425a38288abd2d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/mdev.c",
+        "bytes": 8889,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5d078f8005fd387e25d5e68426758092496927d6d8384ae183171ccd7a34d67d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/modprobe.c",
+        "bytes": 14122,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9591f88fe6348c67ac966791c2f57ebec25d85938eb736b3e46ae85060a69338"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/more.c",
+        "bytes": 3908,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "07d416c4c093b6ab20894b7ae9f0ce3b19c41af81d55f2c6f460467148f28060"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/route.c",
+        "bytes": 13151,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "38da32c59ec8a418711f167ca509c35e82a52e28b9c3ff20cf6be7be7a9e87dd"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/sh.c",
+        "bytes": 156682,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cce5f8fb10d495c8594a5ad6268e1ef4d69b43f134a1eafb16c466a871aca05a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/strace.c",
+        "bytes": 19094,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e9f93c57a2aff3e92aa44eadf0a4d5cbbcec0f9fe71344c7c4397ae552f11031"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/stty.c",
+        "bytes": 14519,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b1ee54be4f94f910c1ac74b96360f48eb555ccf63773fef1d3f8d7bdbdffb28"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/sulogin.c",
+        "bytes": 2690,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c9a8c2659bd5dbc366179492a28f0d7b7ebfdc0ae2410c71adfa1cb52903bfd8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/syslogd.c",
+        "bytes": 15747,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "59dcff868cba79f8d4e10e831e39d38e9aa35899e7616f6776a94d8763bd66fb"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/tcpsvd.c",
+        "bytes": 10570,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a1d8bdf434f2e1b52f623607477efac64dd88bc486b23c110e8604007bbf7a7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/telnet.c",
+        "bytes": 6884,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "defcd01b2a2caca0e08f89a080f3e4b3dd36e4864dd3e2d4f70404db09d85c0f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/telnetd.c",
+        "bytes": 11547,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "649e9e7ee0cf1f0cb17ef89853d476813ecfb4a995190c43091d437cb8f1e334"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/tftp.c",
+        "bytes": 14483,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1c9de32527cc8842646f0a70a3327f34194d5a6356ecd2b356d00e6e9899c3ae"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/tftpd.c",
+        "bytes": 9982,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4326755165d9f87c6c75c38a57823cb3844beb878bf87330a599fb70b01e6d14"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/tr.c",
+        "bytes": 5923,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7303af9368dc755d3be3ae519a67661388c82a6db0eefd77de863677b2cc09fc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/traceroute.c",
+        "bytes": 21915,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d3539f482d11ca395eacd37f98e51f92d3d22ad1d022d34a22cbe1247e3a16ef"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/useradd.c",
+        "bytes": 5008,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c01b88e39809ac2d37a36b087daa05b2f1c3e0f214eec5c0e60188a1fafdca41"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/userdel.c",
+        "bytes": 3140,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e6f168d99cc55d57942bb7155be82fc82151c2f05f6e3d0305157b2aea145be5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/vi.c",
+        "bytes": 48563,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a0e77e8d25db9ae0b46b0b4dd052aa97fd654ed72b81dd2c24091567db25c7b9"
+      },
+      {
+        "path": "toybox-0.8.14/toys/pending/xzcat.c",
+        "bytes": 72882,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a6a9bc22ff2c3940e0fc6f7429ef6186e50762d3444d591b5667cf62f304b79"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/README",
+        "bytes": 190,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5905297ee1b1f2faaf1ae7573e1823ec0474c42559dadef11900f669cc8bfb57"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/basename.c",
+        "bytes": 986,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d68b007f698db5d154d9d6891dd28b23fb0b4f781df8fc7913c4cb7cabc27b36"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cal.c",
+        "bytes": 3539,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "672e4bb6c338ecb9af15ab9711e0b0818415afccef70e4f64466146b875b45a2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cat.c",
+        "bytes": 1530,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "989b0911387146522962dafe74e963bc527ff86259d4413782db4ec27521ec2d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/chgrp.c",
+        "bytes": 2599,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "51f37a230a3b7d4512eccf49058de669946e5a5ae003eb98378b3e0cb65d2ed7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/chmod.c",
+        "bytes": 2835,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a2dc0d04e9877b078e1452508b69873c982b7ee1146b01cbfea78b6d0b215e0b"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cksum.c",
+        "bytes": 1922,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "deb7424ccc7eb2fe1b3e8d93913985b7e9870bdff411f6fa634692b42fbfba1f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cmp.c",
+        "bytes": 2351,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3f2a580a31e0b7573d3e71518696c8f8fb141af499d741003c2f9b7f4ef1aaf1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/comm.c",
+        "bytes": 1930,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9eee7c0964bfe5f73276bf33be0af53622756c466bc74fa894192770b9b191d5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cp.c",
+        "bytes": 16930,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ff377ae1b51377b0307e1b94cec2ab27f20c89970073da376d86acd4a9042803"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cpio.c",
+        "bytes": 10661,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "befc92223731122edbf8cb5d59fbca879ec9d6244b9162000f385c0671464fbc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/cut.c",
+        "bytes": 7076,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b1923482477932533586ff61f3e6485f30f3415a1ab74c98ed21a41b81f2f0c0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/date.c",
+        "bytes": 5766,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2b9d5f14814f5831078c85da7d535832e8965b85632152799f5661e30d5fb2dc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/dd.c",
+        "bytes": 9397,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a1683dfa2d88118d6d8becbd83decc3e97b7be7c2a27b702374775120e209b5f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/df.c",
+        "bytes": 5715,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "26366e4a6bf142a4757c3018d444a1da7f0e66db81ffa208c7a4c99a53091291"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/dirname.c",
+        "bytes": 477,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3333f189ad84839a962552f08951a393464b23a91b3197b3bdb0ca864d6bef60"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/du.c",
+        "bytes": 4443,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d418be206c9d05d70b4f78571713d6abb397509c2e615191ce72eabb26317aa5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/echo.c",
+        "bytes": 1573,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e350d895761247d4f05f8599a74cd0eb469f7470426a50cc3935be4006bc9ec2"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/env.c",
+        "bytes": 1903,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "58d78764ffcfe5163746aa476e32650f31144b9709b410fa0bff25bf45913609"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/expand.c",
+        "bytes": 2910,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "cb870222b3828db00bf1e5c3e63ee02a6c6a08cf97d101c7725eccdfc3463900"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/false.c",
+        "bytes": 385,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "692b8666cad02b2343c7a87d769d4b91cfd3e6685d1a347e909c1de7d18884fd"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/file.c",
+        "bytes": 20988,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "fd6932b7fc1054029f5ec7e80e5a2e63a7f73a0ab0c0493142d2395b8888ba97"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/find.c",
+        "bytes": 24471,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a97c303509976975a13552881db920fff1b890bf883f2e91174f8ec0c4c982a0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/fold.c",
+        "bytes": 2121,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3a9e2b3e51047541bba1c1afa39d268ac135663d98c27e6b578b851ef4c55620"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/getconf.c",
+        "bytes": 9518,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a62ee2e8f65e130fc70e29b9970e6d1d8ef5b52e0fd432b1bdcd65bc403c4941"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/grep.c",
+        "bytes": 15879,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/head.c",
+        "bytes": 1645,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "dfa3a260e532baa6977f2c50eefadd0f5e4f2af92cd133bb3ee12cc75bd75673"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/iconv.c",
+        "bytes": 1610,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d4e97f78dc0a2fc346115e178bcc25cd251449c9342e3b87c2b4e4229dbb3fb5"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/id.c",
+        "bytes": 4028,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7bf6f9e95190ca6c1724fd2e74c46fd633db4a94c91ff462fddc9e19fe6880a3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/kill.c",
+        "bytes": 3883,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3b5f1806fe3e229b6bf916aba7b2c8cbf0a1073b37be5a70fde983b5c24baf1c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/link.c",
+        "bytes": 497,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bc61c34340e517cd653f5d293c4c6dbea863daceabfa548793d9ff58c301fe72"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/ln.c",
+        "bytes": 2704,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "53e4185865db04d3a35a1ab7657d202fab1f56e4b036bfaa847e1a5ab3891bd0"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/logger.c",
+        "bytes": 2636,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "5f46c9f5f4b50443e5c9f96b9e1d1abd815b0fe4fbceba34b472fadaf5ffeba8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/ls.c",
+        "bytes": 20461,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4826982bccc01556ae1fb1e68b4ca98a5591ba038e09c16525259464443a0de8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/mkdir.c",
+        "bytes": 1068,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "a74f204215f69125317ad113d277bcb70e4cb0a7725690988568920764c13642"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/mkfifo.c",
+        "bytes": 850,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d8c34b0eec5f6f9bc2ddfc7a085019148a61429202e42aed8a01dc3a9f6dfc01"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/nice.c",
+        "bytes": 983,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7b79a286f812f17426549b87f42ac030c86cc79e869f3b9af5ddfd9799d7ce37"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/nl.c",
+        "bytes": 2164,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ecb18fdd2d8cebd870fbdebf3e706dfd5b242be50a826cebefda6d40c82a563a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/nohup.c",
+        "bytes": 918,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "edd299db629f74f35b0e52e46af81d906583dce761d9fb5fa48b3114fb3afb99"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/od.c",
+        "bytes": 7267,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ccb637ae84448e927760d97527f6c7da22c2121e349e5ee18c6b33ae82bca5c1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/paste.c",
+        "bytes": 3044,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "8f3466b50c72b8ec10c98ef8a6822c603d73d44d263ef8dfd57d5f8e9a4518ed"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/patch.c",
+        "bytes": 14578,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "41fdf3678d0b713a33e84e3227cfc1aeee8e8a3599e97f8f60cd7fe31fafe7b8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/printf.c",
+        "bytes": 3957,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "31fbbe0a847b08190ef74a8fa21e7b4b6b1cd8445f40cfcb050d89726eeeeb87"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/ps.c",
+        "bytes": 67523,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "beb3ec4ff39e121963feec0e9924c0a75c257ee1c7ff0f6bd01fa0510ef8dded"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/pwd.c",
+        "bytes": 1223,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "0d94c3d10ee5483687b3d8a4ea914be59b45abb8b7c9ff0238bbf604f362502d"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/renice.c",
+        "bytes": 991,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d486bfbd01b130ee5dd8c82cfe85bb43c80e90343894f46b76c99e8325c5d0f8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/rm.c",
+        "bytes": 3336,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4ea745757ce1625dd244e37ff766dc0e4f36618e4294e5533b37402163a9d605"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/rmdir.c",
+        "bytes": 1005,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b0f400d0b7eb4c875fe375a14b1cde2c92b3429cb722430acec31a71a54156c7"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/sed.c",
+        "bytes": 36241,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4c0c88181a9df675174942fd0a39f61c777230fd65c3c3b8a4ecc9772e10b1d1"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/sleep.c",
+        "bytes": 747,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "2e42296ba34d623b883a3e711ebcd170625bd7ff2933cec50a334d2bc41b9198"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/sort.c",
+        "bytes": 11170,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "68fad13718b54b89489d03193732da62a5ded9b79ad56614e1bc804837fcc66c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/split.c",
+        "bytes": 2749,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "9411133ae2b5b547cd2dbd2d9fcf6e571a1a0f6da46582072aee42fe29805c6a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/strings.c",
+        "bytes": 2344,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3f2b85abc93102881b144ef93c0c79243203eb4c5755e772cf864582c13940f3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/tail.c",
+        "bytes": 7905,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4156267368af589b0d0e05a6b6ddafd6e0763e65edce23e89cc9abdeb92dbc7c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/tar.c",
+        "bytes": 39265,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "99d258976fc742c2b5fb595e7bb94b7c7f5cee19a9433ae670dd5261d2cad41f"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/tee.c",
+        "bytes": 1389,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ec2d096f20e63d39b21530cf2afdb6c3540b5f859d59af802ed6697e85b8f241"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/test.c",
+        "bytes": 6630,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b488e799a4f997dc807c9065c0ae0aad09647a77acd941d6101adbc26c417538"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/time.c",
+        "bytes": 1982,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b42d55a9f968165a3b8bbbfb45c72d41df210e9f21f927c3a62727a269c853d4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/touch.c",
+        "bytes": 1923,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1d86bd9b3929c71006bb8628fa9d738f6fd294cc324aea54d69533414513d1a3"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/true.c",
+        "bytes": 418,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "f7d4ea5bdc22a472f4336d3a6a7f288efc476fd06bddc4f9c250952f6a5734b8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/tsort.c",
+        "bytes": 5246,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6455f60c77423f36056b5262ab903e4a4ceb5cb5b4a8fb0682697d967b1fee20"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/tty.c",
+        "bytes": 565,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "569f3b342fcd4329b127eb617e38e2bea53ad85e6cbf001d6066b25c050013b4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/ulimit.c",
+        "bytes": 4530,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "01965de7a988ac2d2fd3665c275fa503640a92f45a71fabeb3b38589bc0bb713"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/uname.c",
+        "bytes": 1256,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e975c20933fd3b8994036cafc7800c47a11d8a2e04bdff7d5b218e79b38025a4"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/uniq.c",
+        "bytes": 2597,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d36eeae12acc759f03a1d78740a9c568198b59d3599be96c94eae0381e872cd8"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/unlink.c",
+        "bytes": 447,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "e6693e3a1ed458bfbc7d822f03010054956dec7da7569f3386044f8592f821fc"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/uudecode.c",
+        "bytes": 2516,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "718203b899e6ba7da5067e87d8f0d50bfe4b7b8ea29d5197a68ef9955d6b7cbf"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/uuencode.c",
+        "bytes": 1299,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "71bc88d15aa6a53c5d99b6ad91b1d2f3ac83c2e1a7b11dc9025330656b858e81"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/wc.c",
+        "bytes": 3509,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "7a29091f52c07f9cbd8cfbb2e836c611558f87783f5dea73ccd1a59ac0bdec9a"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/who.c",
+        "bytes": 995,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "dfce3712a158e6608ed2aeaa906b9df2b14680fda08f0c6eb0d69addf950a16c"
+      },
+      {
+        "path": "toybox-0.8.14/toys/posix/xargs.c",
+        "bytes": 6667,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "50d4020ea35fc84b68b25a5d39e69e5b8aeaffa3a94d81cd5423958571b71e92"
+      },
+      {
+        "path": "toybox-0.8.14/www",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/.htaccess",
+        "bytes": 12,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bd2555842d9c70cf8e2fe3e98b1adf2fe0cb4e45a64f59c416fdfc1e29739cf7"
+      },
+      {
+        "path": "toybox-0.8.14/www/0bsd-mckusick.txt",
+        "bytes": 8081,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3788e68174a2178bca2f1ce647c1dc92ef6bf67fc9f0b08c6e52231d9c987cce"
+      },
+      {
+        "path": "toybox-0.8.14/www/about.html",
+        "bytes": 12028,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "13f53b9ec8c1a0616f7f2d672ff4628e2797990e18713b7270ded8568c86c4b0"
+      },
+      {
+        "path": "toybox-0.8.14/www/cleanup.html",
+        "bytes": 17085,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "c34ceaa094db4419a8fe4c8b9f9b6af7e8f6e0f1736b7e865e5fce15f125eb52"
+      },
+      {
+        "path": "toybox-0.8.14/www/code.html",
+        "bytes": 68769,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "655df10667f1dbf89a2e9b824fd41ce853fce14187f54d33fd88f851a1af8e7e"
+      },
+      {
+        "path": "toybox-0.8.14/www/conduct.html",
+        "bytes": 6169,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "be9abcc1cb245a7e010b20b46a7ce263b06f509c32c21778ce8eac8a6f8ceaa2"
+      },
+      {
+        "path": "toybox-0.8.14/www/design.html",
+        "bytes": 48142,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "16b101a9d8a3b7a7b941fb2145f2b2ef038e9d3e914837a2067edd3a6d18f8d2"
+      },
+      {
+        "path": "toybox-0.8.14/www/doc",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/doc/ext2.html",
+        "bytes": 5026,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "bd2bab90f1f1e98f8356a9b876d21f3c3eabb93a84401a0eb7980dcba9243f2d"
+      },
+      {
+        "path": "toybox-0.8.14/www/doc/mount.html",
+        "bytes": 10788,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "89de965a40fafbc7900663254185cd4548ab90cd562a0dc85d64d0b585c3de0c"
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads/binaries",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads/binaries/mkroot",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads/binaries/mkroot/README",
+        "bytes": 400,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "1931baa0453d08c3b6c28c516f7446a7c9734ebdeec1dc8d9b6772ddfc450dbe"
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads/binaries/toolchains",
+        "bytes": 0,
+        "type": "directory",
+        "linkname": ""
+      },
+      {
+        "path": "toybox-0.8.14/www/downloads/binaries/toolchains/README",
+        "bytes": 374,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "b89b7e0f5a6540c50406c336bace4ec237fdf728e8038682a5daac7056c34811"
+      },
+      {
+        "path": "toybox-0.8.14/www/faq.html",
+        "bytes": 56043,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "acd909abf4d739997d47d5472854ceaf961fbc4931468827b5da7128fd980f55"
+      },
+      {
+        "path": "toybox-0.8.14/www/footer.html",
+        "bytes": 44,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "ae6c611c59ac8b9ce354d743e1ebf684fe03a97caa77c0ab5eae3bc82f1e2938"
+      },
+      {
+        "path": "toybox-0.8.14/www/header.html",
+        "bytes": 2154,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "61c355140c8b4c2ebec187d062f49d08ed1c3d74e03d946c8f8d7adefd8541f7"
+      },
+      {
+        "path": "toybox-0.8.14/www/index.html",
+        "bytes": 0,
+        "type": "symbolic-link",
+        "linkname": "about.html"
+      },
+      {
+        "path": "toybox-0.8.14/www/license.html",
+        "bytes": 3845,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "da654c0f29d9c13895ceb8d6cf0a1d538c6a2be6e20f275675d9624e81b3153d"
+      },
+      {
+        "path": "toybox-0.8.14/www/news.html",
+        "bytes": 309111,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "142f7a7ea259a67b1d8aa6a653b9bb804fa14c71b42cef0381a2e06edcfc4e76"
+      },
+      {
+        "path": "toybox-0.8.14/www/oldnews.html",
+        "bytes": 6667,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "6e12e6fe408ab51f17eefc776848f90ea4aa1ebd2fdf035c6d7d9887bccec095"
+      },
+      {
+        "path": "toybox-0.8.14/www/quick.html",
+        "bytes": 3103,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "3627bebf4543e8bb276db187c4138611c7ef5eb03c918189c5e495925a5f633f"
+      },
+      {
+        "path": "toybox-0.8.14/www/release.txt",
+        "bytes": 1325,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "d4f78efd92f5ba5f101bee802ec0ebb50ce60f2c11e96e031e4ee203e21c981b"
+      },
+      {
+        "path": "toybox-0.8.14/www/roadmap.html",
+        "bytes": 77783,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "943ab016953f00700a4175bffe96fb35f7be0caec2c16cff092b7c780031e295"
+      },
+      {
+        "path": "toybox-0.8.14/www/towel.jpg",
+        "bytes": 387102,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4d7828f012d4a98e2ac63052bd7d38d4407fdd8ae799f32a63ed27d9a54b317c"
+      },
+      {
+        "path": "toybox-0.8.14/www/toycans-big.jpg",
+        "bytes": 665128,
+        "type": "regular",
+        "linkname": "",
+        "sha256": "4c6933bfb81679dd8c61047cddf1d1f60da93464afcdca9492e7fdc30e2161e9"
+      },
+      {
+        "path": "toybox-0.8.14/www/toycans.png",
+        "bytes": 1273196,
+        "type": "regular",
+        "linkname": "",
+        "content_read": "NOT READ: exceeds per-file bound"
+      }
+    ],
+    "retained_text": [
+      {
+        "archive_member": "toybox-0.8.14/Config.in",
+        "path": "docs/evidence/base-closure/archive-text/toybox--Config.in.gz",
+        "bytes": 6240,
+        "content_sha256": "950f7aa4c5910f5dc602ce491829d1845f3234f8f067a77c4505bf2323d40862",
+        "sha256": "de191d9ab06b27b4cec344374a4e254e8ef5807816f9f888a17be007fde294c5"
+      },
+      {
+        "archive_member": "toybox-0.8.14/LICENSE",
+        "path": "docs/evidence/base-closure/archive-text/toybox--LICENSE.gz",
+        "bytes": 666,
+        "content_sha256": "948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d",
+        "sha256": "d6b0c30ceb4c2921b2ecd0305388c5206b0c5048a7d7bec8fe81139355a8e939"
+      },
+      {
+        "archive_member": "toybox-0.8.14/Makefile",
+        "path": "docs/evidence/base-closure/archive-text/toybox--Makefile.gz",
+        "bytes": 2997,
+        "content_sha256": "3da9d5e718a0be530db571f3b77336d1f9617cc53bf32144c0bc4a9774b6e7d0",
+        "sha256": "ea683a8fb26b025dbaed9ad87ad3308d0da6776a68def200024b82602b5e1fed"
+      },
+      {
+        "archive_member": "toybox-0.8.14/README",
+        "path": "docs/evidence/base-closure/archive-text/toybox--README.gz",
+        "bytes": 6350,
+        "content_sha256": "0ea881c4a3c60b1c1782473b9d5934684f7635d0051be9e8946ea7b77dd92bac",
+        "sha256": "6de913ed24aefbbead9d92b7a8d73c91072d8352202e1a5bae56c7abd28c31b2"
+      },
+      {
+        "archive_member": "toybox-0.8.14/configure",
+        "path": "docs/evidence/base-closure/archive-text/toybox--configure.gz",
+        "bytes": 905,
+        "content_sha256": "6dc3e7d48be3f7ce2973257e02080a0c0793a8ac60fbd1cfe41767f8bebc8c74",
+        "sha256": "425f2120387ec1098fff5a79082772832dbdb9d2e5b470f8f09c5f3896988486"
+      },
+      {
+        "archive_member": "toybox-0.8.14/lib/portability.h",
+        "path": "docs/evidence/base-closure/archive-text/toybox--lib--portability.h.gz",
+        "bytes": 11693,
+        "content_sha256": "7b6d8869260090a5a4e9dbcc3abf881ccb3b4cbd73344692e159929d2819a78b",
+        "sha256": "1d464ad786d10030516ef05ce21f53217e571f4e0f101ac6331a30907e743bbb"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/genconfig.sh",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--genconfig.sh.gz",
+        "bytes": 2313,
+        "content_sha256": "2335420d8c5fd368eca5c1b44a9747aa1eb7ed94978474ab207741b7e8486440",
+        "sha256": "f872d4325e8b31a34ba5736d75c4db776e3b836b0d76e79c37dbd61f22b72dd1"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/install.sh",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--install.sh.gz",
+        "bytes": 3992,
+        "content_sha256": "27cd3071e4eb39a3b11c0ff53d3c5b8c93f384e42332771d83ccc7fb8d2df26a",
+        "sha256": "865dbcae529ce523a3fc96bede7b877737aba37b183ac3a69086a83b577e73ee"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/make.sh",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--make.sh.gz",
+        "bytes": 9093,
+        "content_sha256": "a56f72e811ae89fe90e465c71d20a20bcc225c48b3f62c5c8b289131e0900b38",
+        "sha256": "ea35062ed81dfe5ed92c1ab0ccc89c36b381b90cfc4a73bff773d246393affba"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/mkflags.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--mkflags.c.gz",
+        "bytes": 6926,
+        "content_sha256": "2cffd7fd4ac90b96a1846c8be6c99674d4475250e8878bf138a629e868d0e8b4",
+        "sha256": "83e1a8053293d5a9808c9322533a1f376bf1bdb87a08f325c9bec1fa85a29e54"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/portability.sh",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--portability.sh.gz",
+        "bytes": 1909,
+        "content_sha256": "91b4b7cf085878651b93a0305a5d870a734178b2f594dfb0012bf95c0df7b74a",
+        "sha256": "58aa8494165d6770024b37a4f59958651d637ccb275d49d7fe671f239a63cc7d"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/single.sh",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--single.sh.gz",
+        "bytes": 1895,
+        "content_sha256": "5378ced71c5b769307b7cb26dccc38f8935f79b92918609e0ed62702f02d70a4",
+        "sha256": "0c8bdb2a81589cba221b43d182ceacd76410c7264723c8ceb7573dad5b0b4a02"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/cat.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--cat.c.gz",
+        "bytes": 1530,
+        "content_sha256": "989b0911387146522962dafe74e963bc527ff86259d4413782db4ec27521ec2d",
+        "sha256": "ad7e301df88111ab1a3736f41296dc8e148eb22fcc7223d8e1b587e32eab71e5"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/false.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--false.c.gz",
+        "bytes": 385,
+        "content_sha256": "692b8666cad02b2343c7a87d769d4b91cfd3e6685d1a347e909c1de7d18884fd",
+        "sha256": "a3bfd9802ffb2e8a61536609604d23759cf1d80647f4eca2bde78acee6d5923b"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/printf.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--printf.c.gz",
+        "bytes": 3957,
+        "content_sha256": "31fbbe0a847b08190ef74a8fa21e7b4b6b1cd8445f40cfcb050d89726eeeeb87",
+        "sha256": "d5e99af0afe9b6846ebc170ef1be15c30d0c5550aec70a4a2cf4e7171fbeffbb"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/test.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--test.c.gz",
+        "bytes": 6630,
+        "content_sha256": "b488e799a4f997dc807c9065c0ae0aad09647a77acd941d6101adbc26c417538",
+        "sha256": "29cbb17ac39fb0f540a38378c3aeca8f3f94909d2ffdce1cfdbbb0137f1944f0"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/true.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--true.c.gz",
+        "bytes": 418,
+        "content_sha256": "f7d4ea5bdc22a472f4336d3a6a7f288efc476fd06bddc4f9c250952f6a5734b8",
+        "sha256": "5e4a0a0076cb11ba132b7366fd395bb8de27fb227c3750622cc85de9141c2bb5"
+      },
+      {
+        "archive_member": "toybox-0.8.14/toys/posix/wc.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--toys--posix--wc.c.gz",
+        "bytes": 3509,
+        "content_sha256": "7a29091f52c07f9cbd8cfbb2e836c611558f87783f5dea73ccd1a59ac0bdec9a",
+        "sha256": "ca27f4273f10cf512f6de338885c6a699027f97352ad419b6bae8684a90257b9"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/kconfig.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--kconfig.c.gz",
+        "bytes": 8847,
+        "sha256": "7a4426c1bf960cda10ce22f93b3f5cfeffe307a84eafa8900382dcb462fad0da",
+        "content_sha256": "72cd69c3b142eb4a3daf8bc368f441ceda81302a15199f5a32998858d319a98e"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/install.c",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--install.c.gz",
+        "bytes": 1436,
+        "sha256": "77805a783868d2d0773d0cb195c469ad4b81e78aab51094917027e75ca536cd5",
+        "content_sha256": "14683a1cee2451801575892f6b7cab42cec0e67f6330d657127e124100830503"
+      },
+      {
+        "archive_member": "toybox-0.8.14/kconfig/Makefile",
+        "path": "docs/evidence/base-closure/archive-text/toybox--kconfig--Makefile.gz",
+        "bytes": 1348,
+        "sha256": "bba15b8d28d7405e6c24803522d840d9595c641a2329341facbcd50ccb776371",
+        "content_sha256": "261c66e48a5b069f7770f696e6b57168adfee6fac4d7cb6664375918ef2beb1c"
+      },
+      {
+        "archive_member": "toybox-0.8.14/scripts/macos_miniconfig",
+        "path": "docs/evidence/base-closure/archive-text/toybox--scripts--macos_miniconfig.gz",
+        "bytes": 1991,
+        "sha256": "0fec2adbc2abcfb0b356abfef6b1f8d5ff3c7ecfb035f4642cb4fdef223dc68a",
+        "content_sha256": "8fa8d1f5151427544d19ed04244de035100b2afff6ddbcbb02fa7459d2102c91"
+      },
+      {
+        "archive_member": "toybox-0.8.14/tests/cat.test",
+        "path": "docs/evidence/base-closure/archive-text/toybox--tests--cat.test.gz",
+        "bytes": 976,
+        "sha256": "0bf1a0bcffbfa71900da44ba224f7d13896a2ba0e6207646e940da954fea56be",
+        "content_sha256": "bd6925030924c047ec883ffbe65d15961b7686bbe12680f8f0bcfdfb797bdc0a"
+      },
+      {
+        "archive_member": "toybox-0.8.14/tests/wc.test",
+        "path": "docs/evidence/base-closure/archive-text/toybox--tests--wc.test.gz",
+        "bytes": 1849,
+        "sha256": "30582836a1b86b003af0529ed47ef656909ba259fe076cb901ab420355a5d1e5",
+        "content_sha256": "2fb45e5b72ecb052e5ce14629e406a44ba0a452abb2e1fbe82589c0ed7592978"
+      },
+      {
+        "archive_member": "toybox-0.8.14/tests/printf.test",
+        "path": "docs/evidence/base-closure/archive-text/toybox--tests--printf.test.gz",
+        "bytes": 3720,
+        "sha256": "8636755e48454fefc8d15e10d6bb94d42704246e01583cc773c32765e023b91b",
+        "content_sha256": "3b6e1d304e7ae74927b462f59f9cd0d26f249c825e0980fe22c1914391c46560"
+      },
+      {
+        "archive_member": "toybox-0.8.14/tests/test.test",
+        "path": "docs/evidence/base-closure/archive-text/toybox--tests--test.test.gz",
+        "bytes": 5476,
+        "sha256": "8c981fc86d5b6185446e70da8bcdc8b9067322e8301d24ffda601fddef8a67b0",
+        "content_sha256": "c53716f8cbd375740c17216167bd27321d470b43610d4ffe64a16f8a0cb5bd20"
+      }
+    ],
+    "selected_paths_absent": [
+      "scripts/config2help.c",
+      "scripts/kconfig/COPYING",
+      "scripts/kconfig/README"
+    ]
+  }
+]

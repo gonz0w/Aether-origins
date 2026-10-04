@@ -1,0 +1,7 @@
+gpg: keybox '/private/tmp/origins-upstream-signature-p9c9i710/pubring.kbx' created
+gpg: /private/tmp/origins-upstream-signature-p9c9i710/trustdb.gpg: trustdb created
+pub:-:4096:1:C7271D0A49B18BA7:1319206238:::-:::scESC::::::23::0:
+fpr:::::::::9F9D45FE50AE361530983792C7271D0A49B18BA7:
+uid:-::::1319206238::F90FF31CF1F4B4728DD3066A1EBD2EF0D4D6C7C0::Herbert Xu <herbert@gondor.apana.org.au>::::::::::0:
+sub:-:4096:1:13858CB6FE0D9A38:1319206238::::::e::::::23:
+fpr:::::::::98EFB9D50B6A6E5F1F11590313858CB6FE0D9A38:

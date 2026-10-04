@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dash-upstream-sha512",
+    "url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz.sha512sum",
+    "date": "2026-10-04T15:00:21.257069+00:00",
+    "status": 200,
+    "resolved_url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz.sha512sum",
+    "path": "docs/evidence/base-closure/retrieval-02/dash-upstream-sha512.gz",
+    "sha256": "2d332803a51d17841a9f46f9a01805ea03ed722e2d9a427ea685559751f1fc32",
+    "content_sha256": "8c1ed83b20be0e10de551f838334a6b601bd43829c783e7e260f3cd389280dea",
+    "bytes": 1039
+  },
+  {
+    "id": "toybox-upstream-config",
+    "url": "https://raw.githubusercontent.com/landley/toybox/b7ec52ac35e075caffca5d330995d44e8dbfc8c3/Config.in",
+    "date": "2026-10-04T15:00:21.400962+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/landley/toybox/b7ec52ac35e075caffca5d330995d44e8dbfc8c3/Config.in",
+    "path": "docs/evidence/base-closure/retrieval-02/toybox-upstream-config.gz",
+    "sha256": "de191d9ab06b27b4cec344374a4e254e8ef5807816f9f888a17be007fde294c5",
+    "content_sha256": "950f7aa4c5910f5dc602ce491829d1845f3234f8f067a77c4505bf2323d40862",
+    "bytes": 6240
+  },
+  {
+    "id": "pkgsrc-toybox-makefile",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/sysutils/toybox/Makefile",
+    "date": "2026-10-04T15:00:21.703680+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "pkgsrc-toybox-distinfo",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/sysutils/toybox/distinfo",
+    "date": "2026-10-04T15:00:21.860478+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "gentoo-toybox-directory",
+    "url": "https://api.github.com/repos/gentoo/gentoo/contents/sys-apps/toybox?ref=5395dfe13dffefc011f386f7e787b197c66166da",
+    "date": "2026-10-04T15:00:22.006929+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/contents/sys-apps/toybox?ref=5395dfe13dffefc011f386f7e787b197c66166da",
+    "path": "docs/evidence/base-closure/retrieval-02/gentoo-toybox-directory.gz",
+    "sha256": "95ff71d7c62acbf9b1da1541739740699c5c44c4d27dd3846f0efac8ae072785",
+    "content_sha256": "49a3c844e5b6a4855a49554e31f7333ba9785452854f50a6d7384bde6fdac4ab",
+    "bytes": 6169
+  }
+]

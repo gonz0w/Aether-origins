@@ -225,6 +225,15 @@ B01 remains partial: trusted authentication, full license/maintenance and native
 SDK/generator/consumer agreement are open. B02 has actual control/donor-conflict
 inputs; no generic option interface or package build was added.
 
+Continuation (2026-10-04): [base closure evidence](../docs/evidence/base-closure/RESULTS.md)
+adds valid upstream dash signature/tamper controls, Toybox's actual applet/help/library/
+Bash/generator controls and33 command mappings. Archive pins and zero-patch proposal
+are unchanged. OR-04 package execution/admission is **blocked** on accepted source
+trust bootstrap and real target/SDK/recipe/materialization/review semantics; current
+owner native/SDK work is acknowledged without promoting its bounded scope. The
+FIRST-HANDOFF table lists known inputs and exact decisions needed. Further inert
+provider research remains possible; it does not bypass these gates or admit a package.
+
 Musl/SDK and ncurses/terminfo are prerequisite dossiers as the selected closure
 requires; Zsh and unresolved external utility providers remain userland decisions.
 No source was fetched, package built or overlay applied by this preparation update.

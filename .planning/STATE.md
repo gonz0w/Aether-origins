@@ -243,3 +243,18 @@ Evidence: docs/evidence/dash-dossier. Authentication, full license/maintenance a
 native SDK/generator/consumer agreement remain open; no native build/admission,
 sibling change, historical evidence mutation or released/source pin change.
 Next: independently trusted authentication and closure handoff, then Toybox mappings.
+
+2026-10-04: continued first base source preparation through the next OR-04 gate.
+Upstream dash signed SHA512 verifies with the observed kernel-keyring Herbert Xu
+fingerprint; checksum mutation rejects, missing-key and Debian observations retained.
+Trust bootstrap/authority is not automatically adopted. Toybox0.8.14 archive agrees
+with fixed Gentoo hashes;33 command mappings, real controls and Bash/host-generator/
+ambient-library closure are recorded. Existing six-app reference remains separate.
+Per-file identities/header/marker review preserves license exceptions and unknowns.
+Current userland matched SDK-08 and sealed ABI23/24/lab work supersede historical
+not-run leads; those bounded adapted profiles are not a general vanilla package SDK.
+Evidence: docs/evidence/base-closure. OR-04 package handoff/build/admission is now
+blocked on source-authority bootstrap, full license disposition and affected-owner
+agreement on real target/SDK/recipe/materialization/review inputs. See FIRST-HANDOFF's
+known/missing table. Further inert research can proceed, but no fabricated recipe,
+reviewer or SDK digest, sibling edit, runtime/build/pin/admission change was made.

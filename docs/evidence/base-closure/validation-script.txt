@@ -1,0 +1,43 @@
+from pathlib import Path
+import base64,gzip,hashlib,json,platform,shutil,subprocess
+p=Path('docs/evidence/base-closure');sha=lambda b:hashlib.sha256(b).hexdigest()
+def write(name,data): (p/name).write_text(json.dumps(data,indent=2)+'\n')
+refs=json.loads((p/'references.json').read_text());archives=json.loads((p/'archives.json').read_text());owners=json.loads((p/'owner-inputs.json').read_text());snapshots=list(refs.values())+[r for a in archives for r in a['retained_text']]
+for r in snapshots:
+ b=Path(r['path']).read_bytes();raw=gzip.decompress(b);assert sha(b)==r['sha256'] and sha(raw)==r['content_sha256'] and len(raw)==r['bytes'],r['path']
+live_owner_changes=[]
+for r in owners:
+ b=Path(r['path']).read_bytes();raw=gzip.decompress(b);assert sha(b)==r['sha256'] and sha(raw)==r['source_sha256'] and len(raw)==r['bytes']
+ if sha(Path(r['source_path']).read_bytes())!=r['source_sha256']:live_owner_changes.append(r['source_path'])
+for a in archives:
+ b=Path(a['source_path']).read_bytes();assert sha(b)==a['archive_sha256'] and len(b)==a['archive_bytes']
+ members={r['path']:r for r in a['members']}
+ for r in a['retained_text']:assert r['content_sha256']==members[r['archive_member']]['sha256']
+for r in json.loads((p/'toybox-command-map.json').read_text())['commands']:
+ for match in r['matches']:assert match['source_sha256']==next(m['sha256'] for m in archives[1]['members'] if m['path']=='toybox-0.8.14/'+match['source'])
+sig=json.loads((p/'signature-upstream.json').read_text())
+for r in sig['commands']:assert sha((p/r['log']).read_bytes())==r['log_sha256']
+assert sig['commands'][2]['exit_code']==0 and sig['commands'][3]['exit_code']!=0 and not sig['accepted_authority']
+assert b'VALIDSIG '+sig['signing_primary_fingerprint'].encode() in (p/'upstream-dash.txt').read_bytes()
+assert b'BADSIG' in (p/'upstream-dash-tampered.txt').read_bytes()
+for r in json.loads((p/'signature-observed.json').read_text())['commands']:assert sha((p/r['log']).read_bytes())==r['log_sha256']
+for name in ['signature-empty-keyring','signature-packets','upstream-signature-empty-keyring','upstream-site-key-packets']:
+ r=json.loads((p/(name+'.json')).read_text());assert sha((p/(name+'.txt')).read_bytes())==r['log_sha256']
+key=base64.b64decode(gzip.decompress(Path(refs['kernel-herbert-public-key']['path']).read_bytes()));assert sha(key)==sig['decoded_key_sha256']
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();protected=['tools','tests','docs/vendor','docs/evidence','docs/research','docs/standards.lock','docs/experience.lock','docs/distribution.lock'];files=subprocess.check_output(['git','ls-tree','-r','--name-only',head,'--']+protected,text=True).splitlines()
+for f in files:assert Path(f).read_bytes()==subprocess.check_output(['git','show',head+':'+f]),f
+write('validation.json',{'status':'running','starting_head':head});(p/'checks.txt').touch();(p/'diff-check.txt').touch();(p/'validation-script.txt').write_bytes(Path(__file__).read_bytes())
+excluded={str(p/x) for x in ['inputs.json','validation.json','checks.txt','diff-check.txt']};inputs=[]
+for raw in subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z']).split(b'\0'):
+ if not raw:continue
+ f=raw.decode();q=Path(f)
+ if f not in excluded and q.is_file():inputs.append({'path':f,'bytes':q.stat().st_size,'sha256':sha(q.read_bytes())})
+write('inputs.json',{'starting_head':head,'excluded_generated_validation_outputs':sorted(excluded),'inputs':inputs})
+tools=[]
+for name,args in [('python3',['--version']),('sh',None),('shellcheck',['--version']),('git',['--version']),('gpg',['--version']),('gpgv',['--version'])]:
+ path=shutil.which(name);assert path,name;tools.append({'name':name,'path':path,'sha256':sha(Path(path).read_bytes()),'version':subprocess.check_output([path]+args,text=True) if args else None})
+checks=[]
+for cmd,log in [(['sh','tests/check.sh'],'checks.txt'),(['git','diff','--check'],'diff-check.txt')]:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(p/log).write_bytes(r.stdout);checks.append({'command':cmd,'exit_code':r.returncode,'status':'pass' if r.returncode==0 else 'fail','log':log,'log_sha256':sha(r.stdout)})
+write('validation.json',{'date':'2026-10-04','status':'pass' if all(c['exit_code']==0 for c in checks) else 'fail','starting_head':head,'platform':platform.platform(),'tools':tools,'checks':checks,'inputs_sha256':sha((p/'inputs.json').read_bytes()),'protected_committed_files_unchanged':len(files),'research_snapshots_checked':len(snapshots),'owner_snapshots_checked':len(owners),'live_owner_changes_since_snapshot':live_owner_changes,'archive_inputs':'unchanged','signature_and_tamper_receipts':'checked','source_authority':'NOT ACCEPTED','native_package_builds':'NOT RUN'})
+print(json.dumps({'checks':checks,'protected_files':len(files),'inputs':len(inputs),'live_owner_changes':live_owner_changes},indent=2));assert all(c['exit_code']==0 for c in checks)
