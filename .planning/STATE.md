@@ -215,3 +215,20 @@ this is separate from base/source admission. Evidence: docs/evidence/base-prepar
 Next: OR-04-B01 upstream authentication/license and source/SDK/generator dossier,
 then real option mappings for selected Toybox applets. No runtime, source pin,
 sibling, package build, cache service or implicit base replacement changed.
+
+
+2026-10-04: headless base Q&A selection completed and recorded in BASE-PACKAGES;
+PROJECT and existing ROADMAP now route provider/closure, included toolchain, encrypted
+persistent/rescue, native network/services and selected update-policy work. Normal
+base includes dash/Zsh, selected Toybox, Helix, rg/fd/fzf/bat, curl/SSH/doas and
+LLVM/Clang/Rust/build tools. Rescue stays smaller without compilers. Git is an
+approved dependency only when required; archive/diagnostic capabilities included,
+packet capture optional. Encryption immediate, hardware-assisted unlock later;
+Ethernet/Wi-Fi/IPv6 intended as supported, with explicit early-image gaps.
+Security updates automatic, ordinary updates approval, no automatic reboot; known-
+good offline recovery required. No exact secure DNS provider (Google excluded),
+filesystem/encryption/time/logging/scheduler/pager/diagnostic implementation is
+selected from the Q&A alone. Evidence: docs/evidence/base-selection. All package
+admission, source closure/native integration and independent release gates remain.
+Next is source/provider research under OR-04-B01/B04/B05 and image-owner requirements,
+not another round of membership approval. No sibling/runtime/pin/package build change.

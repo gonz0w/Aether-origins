@@ -73,3 +73,22 @@ optional caches as separate controls, using actual upstream capabilities. pkg-mg
 owns their execution/state/cache enforcement. Start with a complete dash dossier,
 then selected Toybox applets and runtime/terminal closure, without new base admission
 or lifting existing package-build gates. See docs/BASE-PACKAGES.md and OR-04/07.
+
+
+## Headless bootable base selected — 2026-10-04
+
+The maintainer completed package/capability Q&A for a modern general-purpose
+non-desktop base: dash/Zsh, selected Toybox, offline-ready Helix, rg/fd/fzf/bat,
+pager/manual/completion support, curl, key-only SSH client/server, doas and local
+password authentication. LLVM/Clang, Rust/Cargo and GNU Make/CMake/Meson/Ninja/
+pkg-config/Python are included for local source builds. Git stays conditional on
+actual approved build dependencies; missing recipe tools are offered for installation.
+
+The [base selection](../docs/BASE-PACKAGES.md) records encrypted persistent and
+smaller live/rescue images, intended Ethernet/Wi-Fi/IPv6, secure DNS excluding Google,
+inbound-deny firewall, secure time/logging/scheduling, archive/diagnostic tools,
+automatic security updates versus approval for other updates, explicit reboots and
+known-good offline recovery. Rescue omits compilers/Rust. Hardware disk unlock,
+AI/mesh extensions, packet capture and desktop work are later/optional. Required
+native services/provider choices and image qualification remain open; this is local
+product selection, not owner admission or a release. Existing pins/gates stay intact.

@@ -221,3 +221,26 @@ build engine. Preparation is actionable now; builds/admission await owner contra
 Musl/SDK and ncurses/terminfo are prerequisite dossiers as the selected closure
 requires; Zsh and unresolved external utility providers remain userland decisions.
 No source was fetched, package built or overlay applied by this preparation update.
+
+
+## Selected headless image implementation work — 2026-10-04
+
+[BASE-PACKAGES](../docs/BASE-PACKAGES.md) is the authoritative local record of the
+maintainer's completed membership/capability Q&A. These rows extend existing OR-04/
+06/08 work; userland/pkg-mgr/sys-init/kernel/installer owner acceptance remains open.
+Dossiers/configuration research may proceed now; no package build or activation is
+performed or authorized merely by listing a capability. Desktop gates are preserved.
+
+| Story | Work / owner handoff | Acceptance |
+| --- | --- | --- |
+| OR-04-B04 | Translate selected headless base into exact providers and closures; userland/pkg-mgr | Preserve named selections and dependency boundaries; choose pending utility/pager/archive/diagnostic/service providers using upstream-first evidence; authenticate source/license/SDK closure; Git is conditional, aliases retain script behavior; source/native witness per package |
+| OR-04-B05 | Include local build environment; pkg-mgr/userland | LLVM/Clang and Rust/Cargo plus agreed build systems/runtime/dev inputs build a selected package offline on target; prove host/target distinction, unsupported option rejection and approved missing-tool offers; rescue omits compilers without breaking required apps |
+| OR-08-B01 | Encrypted persistent and small live/rescue profiles; kernel/userland/installer | Easy setup/unlock, explicit key/recovery UX, qualified boot and disk/repair workflows; retained known-good kernel/base recovers offline; denial, corrupt/missing recovery inputs and interruption classified; no invented crypto or automatic rollback claim |
+| OR-08-B02 | Network and secure service defaults; native/sys-init/userland/installer | Qualify Ethernet/Wi-Fi/IPv6 and static/automatic configuration; encrypted DNS choice excludes Google and no silent fallback; trustworthy time, key-only SSH, local password/doas, explicit firewall rules, rotated/redacted logging and per-user cron/timers work with grant/denial/teardown witnesses; partial development images state gaps |
+| OR-08-B03 | Selected update policy; pkg-mgr/sys-init/installer | Authenticated security classification and trusted freshness, security updates automatic under configured policy, other updates require approval; notify both, no automatic reboot; configuration, reverse-dependency, interruption and offline recovery guards remain enforced |
+| OR-08-B04 | Complete usable headless-image qualification; all affected owners | Run integrated boot/login/elevation, offline edit/help/diagnostic, source-build, networking/SSH/firewall, encryption/recovery, service and update-policy witnesses against exact image/profile pins; no complete-base claim from host tests or unavailable native roles |
+
+This closes the local Q&A selection, not any implementation milestone. Continue
+OR-04-B01's dash dossier, map the selected Toybox command gaps, then B04/B05 provider/
+toolchain closure and the B01/B02 platform handoffs. Modern AI/mesh expansion is
+future direction; it does not add packages or services to the first image.

@@ -400,6 +400,26 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-25",
+      "surface": "Maintainer-selected headless and rescue base membership, policies and owner qualification",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/BASE-PACKAGES.md",
+        ".planning/PROJECT.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md"
+      ],
+      "evidence": [
+        "docs/evidence/base-selection/PLAN.md",
+        "docs/evidence/base-selection/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }
