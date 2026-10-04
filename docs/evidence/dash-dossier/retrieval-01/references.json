@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kernel-refs",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON",
+    "date": "2026-10-04T14:34:09.593898+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "upstream-https-index",
+    "url": "https://gondor.apana.org.au/~herbert/dash/files/",
+    "date": "2026-10-04T14:34:09.610822+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "debian-dsc",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-1.dsc",
+    "date": "2026-10-04T14:34:09.611077+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "pkgsrc-distinfo",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo",
+    "date": "2026-10-04T14:34:09.611252+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  {
+    "id": "gentoo-ebuild",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/dash-0.5.13.5.ebuild",
+    "date": "2026-10-04T14:34:09.611403+00:00",
+    "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "kernel-refs": {
+    "id": "kernel-refs",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON",
+    "date": "2026-10-04T14:34:22.709988+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON",
+    "path": "docs/evidence/dash-dossier/retrieval-02/kernel-refs.gz",
+    "sha256": "d872b4a42075586508b2bbf6b7054e1fbe1c1fe774929c65f847cc8fedea2ed2",
+    "content_sha256": "d1a4884dbf11e6154862e780608ccb04ff125ed7da7fc301065419365927048f",
+    "bytes": 2687
+  },
+  "debian-dsc": {
+    "id": "debian-dsc",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-1.dsc",
+    "date": "2026-10-04T14:34:24.096062+00:00",
+    "status": 200,
+    "resolved_url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-1.dsc",
+    "path": "docs/evidence/dash-dossier/retrieval-02/debian-dsc.gz",
+    "sha256": "93bc2f99eae76b6d93323ee5e27574e0285615d834898091850e347087b5a52e",
+    "content_sha256": "acfe536e16b3fbe11d0b1c588cf544894769cebbb9d82efd5542806f9c258f29",
+    "bytes": 1471
+  },
+  "pkgsrc-distinfo": {
+    "id": "pkgsrc-distinfo",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo",
+    "date": "2026-10-04T14:34:24.228777+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo",
+    "path": "docs/evidence/dash-dossier/retrieval-02/pkgsrc-distinfo.gz",
+    "sha256": "649bdf6480a90c69e05420ed48313b3d22d6c77411a1258f1090dc8a01e139ba",
+    "content_sha256": "5a2d0504e6c0409543e3a6a204f8cea830b6e9e5351609191c43e51c1de56d6e",
+    "bytes": 499
+  },
+  "gentoo-ebuild": {
+    "id": "gentoo-ebuild",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/dash-0.5.13.5.ebuild",
+    "date": "2026-10-04T14:34:24.550670+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/dash-0.5.13.5.ebuild",
+    "path": "docs/evidence/dash-dossier/retrieval-02/gentoo-ebuild.gz",
+    "sha256": "9ad2df6a56e53bc07060b7a1b4addc6083dacb9933d638ccaa53d69c912a1c41",
+    "content_sha256": "c2b1aa70e7512de0cf88d73000265d7281a1c9b24c8e7f8dfaf6b103897cc290",
+    "bytes": 1631
+  },
+  "kernel-release-object": {
+    "id": "kernel-release-object",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/?format=JSON",
+    "date": "2026-10-04T14:35:29.796141+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/?format=JSON",
+    "path": "docs/evidence/dash-dossier/retrieval-03/kernel-release-object.gz",
+    "sha256": "e864272b1bb228e3afaa7553d3654d17d9375ecc36f40072e963fea0631b77b8",
+    "content_sha256": "81988e7d6109f79e1ac5210ef44b404584525ff0f03676e6590a14d37774f649",
+    "bytes": 1184
+  },
+  "kernel-configure-ac": {
+    "id": "kernel-configure-ac",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/configure.ac?format=TEXT",
+    "date": "2026-10-04T14:35:30.108703+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/configure.ac?format=TEXT",
+    "path": "docs/evidence/dash-dossier/retrieval-03/kernel-configure-ac.gz",
+    "sha256": "5db282a356c51d6f19fef33babc963c97d0eb9ab4ab1703495216b3108debc5f",
+    "content_sha256": "a17ea2323d9ca6c424786fca1624b3eaef82c7334896bae201aba9526b612f66",
+    "bytes": 9712
+  },
+  "kernel-copying": {
+    "id": "kernel-copying",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/COPYING?format=TEXT",
+    "date": "2026-10-04T14:35:30.367913+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5/COPYING?format=TEXT",
+    "path": "docs/evidence/dash-dossier/retrieval-03/kernel-copying.gz",
+    "sha256": "68c37ce54547b2fd5b42d0a28965b49ddb452090a27ea15a9711fb1236ffebc9",
+    "content_sha256": "6ac9941b9b4da1e8005a1ffa3d309a8465758a4b14d0fd760a7aaed927b4898d",
+    "bytes": 3588
+  },
+  "pkgsrc-head": {
+    "id": "pkgsrc-head",
+    "url": "https://api.github.com/repos/NetBSD/pkgsrc/commits/trunk",
+    "date": "2026-10-04T14:35:30.615569+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/NetBSD/pkgsrc/commits/trunk",
+    "path": "docs/evidence/dash-dossier/retrieval-03/pkgsrc-head.gz",
+    "sha256": "b4e739150f526d1b5525a88c82d71c7c8c4f0e84981d7ef23b95efba63e913e8",
+    "content_sha256": "fe951b3670c1901a78a41ad05ee3d0345d471ab844169203877a492c1d5cad66",
+    "bytes": 2420
+  },
+  "gentoo-head": {
+    "id": "gentoo-head",
+    "url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "date": "2026-10-04T14:35:31.136304+00:00",
+    "status": 200,
+    "resolved_url": "https://api.github.com/repos/gentoo/gentoo/commits/master",
+    "path": "docs/evidence/dash-dossier/retrieval-03/gentoo-head.gz",
+    "sha256": "f9393e3e378b4b515b3ef4f22a575aa164f9b8613561f08832ca511b9fcb2183",
+    "content_sha256": "357f0fc695f28bf0b4b049963e019adc7f6b0be605176b6205b61defc54598c0",
+    "bytes": 5437
+  },
+  "pkgsrc-distinfo-pinned": {
+    "id": "pkgsrc-distinfo-pinned",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/distinfo",
+    "date": "2026-10-04T14:36:17.662589+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/distinfo",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-distinfo-pinned.gz",
+    "sha256": "649bdf6480a90c69e05420ed48313b3d22d6c77411a1258f1090dc8a01e139ba",
+    "content_sha256": "5a2d0504e6c0409543e3a6a204f8cea830b6e9e5351609191c43e51c1de56d6e",
+    "bytes": 499
+  },
+  "pkgsrc-makefile": {
+    "id": "pkgsrc-makefile",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/Makefile",
+    "date": "2026-10-04T14:36:18.320579+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/Makefile",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-makefile.gz",
+    "sha256": "8101977b55094563c408c443f65fdf40c51905ac616390d88949cefb57c135b5",
+    "content_sha256": "fc26e7bdcef5af912c423372793472309ef6ffd424e9965f087be5b79e863b61",
+    "bytes": 651
+  },
+  "pkgsrc-patch-configure": {
+    "id": "pkgsrc-patch-configure",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-configure.ac",
+    "date": "2026-10-04T14:36:18.503087+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-configure.ac",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-patch-configure.gz",
+    "sha256": "5b69df4dd3439c4fed8a4412998d5d085fadc38e082308b7182525725dc3b739",
+    "content_sha256": "8766ab5d489e45cf6143d908268415d8619c95e55a9c45231b1ff703c366ec6f",
+    "bytes": 1405
+  },
+  "pkgsrc-patch-histedit": {
+    "id": "pkgsrc-patch-histedit",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-src_histedit.c",
+    "date": "2026-10-04T14:36:18.690468+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-src_histedit.c",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-patch-histedit.gz",
+    "sha256": "66ccd47c7d3f314b01d89554f438f29f351bdb24bc6d8aab960c793e5c41aa33",
+    "content_sha256": "07e350acbf96c832466691ace3bfa793fa9ec44586f3d39c55cf0f8ed5fd6bbc",
+    "bytes": 381
+  },
+  "gentoo-ebuild-pinned": {
+    "id": "gentoo-ebuild-pinned",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/599ff1a80520909183d8ec1bf8c09187355cfdf8/app-shells/dash/dash-0.5.13.5.ebuild",
+    "date": "2026-10-04T14:36:19.009305+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/599ff1a80520909183d8ec1bf8c09187355cfdf8/app-shells/dash/dash-0.5.13.5.ebuild",
+    "path": "docs/evidence/dash-dossier/retrieval-04/gentoo-ebuild-pinned.gz",
+    "sha256": "9ad2df6a56e53bc07060b7a1b4addc6083dacb9933d638ccaa53d69c912a1c41",
+    "content_sha256": "c2b1aa70e7512de0cf88d73000265d7281a1c9b24c8e7f8dfaf6b103897cc290",
+    "bytes": 1631
+  },
+  "kernel-release-commit": {
+    "id": "kernel-release-commit",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5?format=JSON",
+    "date": "2026-10-04T14:36:19.296206+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5?format=JSON",
+    "path": "docs/evidence/dash-dossier/retrieval-04/kernel-release-commit.gz",
+    "sha256": "7a1c02d785baebd44a4184f75b6c211f653d231f2355731305007f2b7ebe0341",
+    "content_sha256": "f49bb2136e3ceda38c7306f25befd8b061b8920b85684dec6eb86dc5978e3974",
+    "bytes": 787
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-04",
+  "status": "pass",
+  "starting_head": "fb6e212f929b8560c47923deb11369de2b9da3a6",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "tools": [
+    {
+      "name": "python3",
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7\n"
+    },
+    {
+      "name": "sh",
+      "path": "/bin/sh",
+      "sha256": "ff0b291f8142f71b46ba01ace6c9713fc8049a5518e8bd21869ccf2ef1fed05a",
+      "version": null
+    },
+    {
+      "name": "shellcheck",
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool\nversion: 0.11.0\nlicense: GNU General Public License, version 3\nwebsite: https://www.shellcheck.net\n"
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "sha256": "1685f2c90307faa05ef5ae8f707d3a18a519c9dad75882768f66abb475f1b3d7",
+      "version": "git version 2.54.0 (Apple Git-156)\n"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "log": "checks.txt",
+      "log_sha256": "740e1fdb5846fee6e036e08261f44d501be0d11a865f44bf3b7cf29691816e4b"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "log": "diff-check.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_sha256": "fc144bbd85dd2e20e29f41613466e9491dcc98fa3ea087c488d89104f8574e36",
+  "source_comparison_sha256": "82a1d611d79be3abd92f0b29b39ad5d227a3110f8780ed955a90a5d74abb6e8b",
+  "protected_committed_files_unchanged": 819,
+  "native_package_builds": "NOT RUN",
+  "openpgp_authentication": "NOT VERIFIED"
+}

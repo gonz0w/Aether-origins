@@ -420,6 +420,28 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-26",
+      "surface": "Vanilla dash source identity, license and real feature/generator dossier",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/FIRST-HANDOFF.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md"
+      ],
+      "evidence": [
+        "docs/evidence/dash-dossier/PLAN.md",
+        "docs/evidence/dash-dossier/RESULTS.md",
+        "docs/evidence/dash-dossier/archive-inspection.json",
+        "docs/evidence/dash-dossier/byte-path.json",
+        "docs/evidence/dash-dossier/references.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

@@ -109,3 +109,105 @@ Owner input identities are retained under docs/evidence/base-preparation.
 Prioritize the unpatched dash dossier first. Toybox applet/payload choices then
 supply the first real feature-rich comparison. A full USE-style solver, target cache
 service or option DSL is not needed to prepare either source dossier.
+
+## Dash source dossier — 2026-10-04
+
+The existing owner archive has now been read as bounded inert text after verifying
+SHA-256 and size. [Archive inspection](../evidence/dash-dossier/archive-inspection.json)
+records all 82 members and selected source/build/license text hashes; no filesystem
+extraction or package code execution occurred. The source version/pin remains the
+owner's existing 0.5.13.5 comparison anchor, not a newly authenticated release.
+
+### Provenance and authentication findings
+
+- SHA-256/size remain `40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d`
+  / 261,540 bytes. The newly read Debian `dash_0.5.13.5-1.dsc` names exactly these
+  bytes as its original archive. It contains an OpenPGP signature, not verified here.
+- The observed pkgsrc SHA-512 and BLAKE2s both match the local archive, at pinned
+  donor revision `1d0b4bfd1560971538e8ab1f3cb4648c43960c32`. Independent checksum
+  agreement strengthens identity; it is not authenticated source eligibility.
+- Kernel's Git mirror maps `v0.5.13.5` to commit
+  `037bbdfd330017c368caf6242f977974123239b5`, release message 0.5.13.5, tree
+  `a4c44c673810492f94904a8ac0ed3aab97eb385c`. Its `configure.ac` and `COPYING`
+  decode byte-for-byte equal to those archive members. This is a two-file comparison,
+  not full archive/Git equivalence or signature verification.
+- Upstream HTTPS file-directory access was refused in this attempt. The complete
+  history of retrieval errors/successes is retained. No upstream signature absence
+  is inferred from a failed connection. No replacement archive was downloaded.
+
+[Reference receipts](../evidence/dash-dossier/references.json) bind URLs, times,
+compressed/decoded bytes and pinned versus moving discovery inputs. A possible next
+source-authentication route is the Debian descriptor with independently provisioned
+trusted signer keys and an explicitly accepted downstream source authority. That
+requires real verification and policy review; a key fetched beside the descriptor
+would not close UL-016. Upstream-signature/key evidence remains another research
+route. Neither route is silently adopted here. Upstream update/security-contact
+verification is still incomplete; the source license names its historical author,
+not a newly verified operating security contact.
+
+### License and patch baseline
+
+The complete retained `COPYING` grants three-clause BSD terms for the main source,
+then separately identifies `mksignames.c` as GPL version 2 or later and notes that
+its output is linked into dash. Source and binary notices plus generated-source
+obligations need actual redistribution review; do not label the entire closure BSD
+merely because a donor uses that short label. Generated Autotools files and helper
+scripts have their own notices to account for. A complete per-file/combined-license
+inventory and owner sign-off remain open. Optional docs-off never removes legal
+notices required for distribution.
+
+The current reference is unpatched. Preserve it as the proposed vanilla baseline
+for further native qualification; this is not a finding that no Aether patch could
+be needed. Two pinned pkgsrc patches address Illumos 64-bit type aliases and libedit
+`optreset`; both are **not selected** without a matching native defect. pkgsrc's
+recipe enables libedit and regenerates Autotools because it patches configure.ac;
+we can avoid that extra tooling on the supplied unmodified release path.
+
+Gentoo's pinned recipe at `599ff1a80520909183d8ec1bf8c09187355cfdf8`
+provides static/libedit comparison but also edits configure for pkg-config linkage
+and explicitly ties `JOBS` to libedit. Upstream `src/shell.h` instead defaults
+`JOBS=1`. This coupling is donor policy, not an upstream requirement; omitting
+line-editing support does not justify disabling job control. No ebuild, eclass,
+patch or donor hook has been imported into an executable recipe tree.
+
+### Actual feature and build controls
+
+These controls were inspected in this exact archive, not run. The proposed choices
+must still be accepted against the native ABI and consumer record format.
+
+| Concern | Observed upstream interface / effect | Proposed initial baseline |
+| --- | --- | --- |
+| Line editing | `--with-libedit` performs explicit libedit/header checks; without it the build defines SMALL | Explicit `--without-libedit`; Zsh supplies the selected rich interactive shell. Keep dash scripting/recovery semantics |
+| LINENO | `--disable-lineno` removes WITH_LINENO; otherwise enabled | Keep enabled, including rescue for usable script diagnostics; no measured size reason to remove it |
+| Pattern handling | `--enable-fnmatch`; libc glob checked only if fnmatch is selected and `--enable-glob` also selected | Explicit `--disable-fnmatch --disable-glob` for internal implementation as owner reference; test wildcard/quoting/locale/large input behavior later |
+| Linux facilities | `--disable-tee`, `--disable-memfd-create` | Keep both explicitly disabled until native interfaces justify enabling; these flags do not create other process/FD/TTY facilities |
+| Linking | `--enable-static` sets and exports LDFLAGS to `-static` | Static/dynamic provider policy remains pending; do not blindly use this switch and lose selected linker flags. Bind final effective flags/library closure |
+| Job control | `JOBS` is a preprocessor setting, default 1 in shell.h; independent of SMALL | Preserve intended shell behavior. Any scoped JOBS=0 variant needs its own native limitation/acceptance, never an alias for libedit OFF |
+| Executable/data split | `src/Makefile.am` has bin_PROGRAMS dash and man_MANS dash.1 | Normal base includes manual/help. Custom embedded data omission is a packaging selection, not an invented docs configure flag; retain notices and recovery help |
+| i18n | No dedicated translation/NLS configure option in inspected configure.ac | Do not invent a generic i18n OFF flag; investigate actual locale/libc behavior before claiming size reduction or removing data |
+| Build helpers | `CC_FOR_BUILD`, CPPFLAGS/CFLAGS_FOR_BUILD compile mkinit/mksyntax/mknodes/mksignames; shell runs mktokens/mkbuiltins | Pin compiler/scripts/input identities and agree host/target generator ABI. Running with a host compiler is not proof generated signal/type data matches target |
+| Target compiler policy | Upstream Make accepts conventional CFLAGS/CPPFLAGS/LDFLAGS; helper flags are separate | Conservative explicit target flags; keep optimization/cache policy separate from features. No PGO/LTO/cache/performance claim from this inspection |
+
+A normal and rescue dash package may share the same no-libedit/LINENO shell build,
+with different approved payload selections. They do not require two source forks
+or an option resolver now. The existing archive supplies configure and arithmetic
+parser sources, so the vanilla release path need not introduce Autoconf/Automake/
+Bison regeneration unless a concrete change requires it. GNU-compatible make,
+compiler/linker, runtime headers/libraries and actual shell/helper tools remain in
+its full build closure; source and host dependencies are still incompletely pinned.
+
+### Local byte path and remaining handoff
+
+[Byte-path receipt](../evidence/dash-dossier/byte-path.json) records an actual existing
+source-store init/put/verify/get against the known archive in a retained private
+scratch root. Export bytes compare exactly with the input; no archive is in Git or
+an installed prefix. This makes the source-byte path concrete, but does not supply
+authentication, origins record parsing, consumer agreement or a native package.
+
+OR-04-B01 remains partial: independently authenticate the archive, finish combined
+license/maintenance review and exact native SDK/host/generator closure, then obtain
+pkg-mgr/userland/source-profile agreement. OR-04-B02 now has real upstream option
+and donor-conflict evidence. Define shell positive/rejection witnesses for intended
+job control, signals, pipelines/FD lifetime, expansion, diagnostics and recovery;
+changing libedit or static selection must update actual dependency/variant evidence.
+Existing role/admission/root distinctions and negative cases above still apply.

@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "reference_hashes_checked": 15,
+  "retained_archive_texts_checked": 17,
+  "upstream_file_comparisons": [
+    {
+      "reference": "kernel-configure-ac",
+      "archive_member": "configure.ac",
+      "decoded_sha256": "69998b79cfce3028fb52a05c9eeeed648433c4b868980473a8380b3927bb90b1",
+      "status": "equal"
+    },
+    {
+      "reference": "kernel-copying",
+      "archive_member": "COPYING",
+      "decoded_sha256": "254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72",
+      "status": "equal"
+    }
+  ],
+  "descriptor_and_pinned_pkgsrc_checksums": "match",
+  "owner_inputs_and_archive": "unchanged",
+  "export_bytes": "equal",
+  "authentication": "NOT VERIFIED"
+}

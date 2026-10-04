@@ -1,0 +1,52 @@
+[
+  {
+    "id": "kernel-refs",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON",
+    "date": "2026-10-04T14:34:22.709988+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON",
+    "path": "docs/evidence/dash-dossier/retrieval-02/kernel-refs.gz",
+    "sha256": "d872b4a42075586508b2bbf6b7054e1fbe1c1fe774929c65f847cc8fedea2ed2",
+    "content_sha256": "d1a4884dbf11e6154862e780608ccb04ff125ed7da7fc301065419365927048f",
+    "bytes": 2687
+  },
+  {
+    "id": "upstream-https-index",
+    "url": "https://gondor.apana.org.au/~herbert/dash/files/",
+    "date": "2026-10-04T14:34:23.183320+00:00",
+    "error": "<urlopen error [Errno 61] Connection refused>"
+  },
+  {
+    "id": "debian-dsc",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-1.dsc",
+    "date": "2026-10-04T14:34:24.096062+00:00",
+    "status": 200,
+    "resolved_url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-1.dsc",
+    "path": "docs/evidence/dash-dossier/retrieval-02/debian-dsc.gz",
+    "sha256": "93bc2f99eae76b6d93323ee5e27574e0285615d834898091850e347087b5a52e",
+    "content_sha256": "acfe536e16b3fbe11d0b1c588cf544894769cebbb9d82efd5542806f9c258f29",
+    "bytes": 1471
+  },
+  {
+    "id": "pkgsrc-distinfo",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo",
+    "date": "2026-10-04T14:34:24.228777+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo",
+    "path": "docs/evidence/dash-dossier/retrieval-02/pkgsrc-distinfo.gz",
+    "sha256": "649bdf6480a90c69e05420ed48313b3d22d6c77411a1258f1090dc8a01e139ba",
+    "content_sha256": "5a2d0504e6c0409543e3a6a204f8cea830b6e9e5351609191c43e51c1de56d6e",
+    "bytes": 499
+  },
+  {
+    "id": "gentoo-ebuild",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/dash-0.5.13.5.ebuild",
+    "date": "2026-10-04T14:34:24.550670+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/dash-0.5.13.5.ebuild",
+    "path": "docs/evidence/dash-dossier/retrieval-02/gentoo-ebuild.gz",
+    "sha256": "9ad2df6a56e53bc07060b7a1b4addc6083dacb9933d638ccaa53d69c912a1c41",
+    "content_sha256": "c2b1aa70e7512de0cf88d73000265d7281a1c9b24c8e7f8dfaf6b103897cc290",
+    "bytes": 1631
+  }
+]

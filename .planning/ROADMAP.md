@@ -218,6 +218,13 @@ build engine. Preparation is actionable now; builds/admission await owner contra
 | OR-04-B03 | SDK/performance/cache handoff | Separate compiler/CPU/optimization/debug flags from features; define target measurements and correctness oracle, effective identity and cache-off baseline; evaluate optional maintained caches before owner implementation, never infer performance or trust from a cache hit |
 | OR-07-B01 | User-maintained exact-base patch derivation | Retain unchanged upstream/base inputs, ordered licensed patches, derived identity and explicit replacement approval; stale base/patch conflicts/transitive overrides/cache mismatch reject in matching pkg-mgr witness; no priority-based replacement |
 
+Dash progress (2026-10-04): [dossier evidence](../docs/evidence/dash-dossier/RESULTS.md)
+records archive identity, Debian/pkgsrc checksum agreement, upstream two-file
+comparison, real configure/payload controls and successful existing store round trip.
+B01 remains partial: trusted authentication, full license/maintenance and native
+SDK/generator/consumer agreement are open. B02 has actual control/donor-conflict
+inputs; no generic option interface or package build was added.
+
 Musl/SDK and ncurses/terminfo are prerequisite dossiers as the selected closure
 requires; Zsh and unresolved external utility providers remain userland decisions.
 No source was fetched, package built or overlay applied by this preparation update.

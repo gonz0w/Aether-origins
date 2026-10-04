@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-04",
+  "scope": "Existing host source-store byte preservation only, not authenticated intake, source parser, recipe execution or native build",
+  "private_parent": "/private/tmp/origins-dash-dossier-kvzfwl6b",
+  "archive_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+  "archive_bytes": 261540,
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "init",
+        "/private/tmp/origins-dash-dossier-kvzfwl6b/store"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_sha256": "92de13a4f725096358f0ed166d4e00c235b457f7954040625657c6a0d9982f25",
+      "log": "byte-path-0.txt",
+      "log_sha256": "92de13a4f725096358f0ed166d4e00c235b457f7954040625657c6a0d9982f25"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/private/tmp/origins-dash-dossier-kvzfwl6b/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540",
+        "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_sha256": "2a3ea681b5661edaa367ee5bb8c3aae06288c7a359e92b88e29c55c5cfa2d4aa",
+      "log": "byte-path-1.txt",
+      "log_sha256": "2a3ea681b5661edaa367ee5bb8c3aae06288c7a359e92b88e29c55c5cfa2d4aa"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "verify",
+        "/private/tmp/origins-dash-dossier-kvzfwl6b/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_sha256": "ed431c4f02196b961f2b646b15c8d8e2d5838baa71e2a92c95aa80b1496bbce5",
+      "log": "byte-path-2.txt",
+      "log_sha256": "ed431c4f02196b961f2b646b15c8d8e2d5838baa71e2a92c95aa80b1496bbce5"
+    },
+    {
+      "command": [
+        "sh",
+        "tools/source-store.sh",
+        "get",
+        "/private/tmp/origins-dash-dossier-kvzfwl6b/store",
+        "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+        "261540"
+      ],
+      "exit_code": 0,
+      "status": "pass",
+      "stdout_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+      "log": "byte-path-3.txt",
+      "log_sha256": "f496f383307bc334e9c21d30779138cc4e952826d2552575b321a34eee5be26b"
+    }
+  ]
+}

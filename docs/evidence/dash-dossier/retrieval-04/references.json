@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pkgsrc-distinfo-pinned",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/distinfo",
+    "date": "2026-10-04T14:36:17.662589+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/distinfo",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-distinfo-pinned.gz",
+    "sha256": "649bdf6480a90c69e05420ed48313b3d22d6c77411a1258f1090dc8a01e139ba",
+    "content_sha256": "5a2d0504e6c0409543e3a6a204f8cea830b6e9e5351609191c43e51c1de56d6e",
+    "bytes": 499
+  },
+  {
+    "id": "pkgsrc-options",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/options.mk",
+    "date": "2026-10-04T14:36:17.954120+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "pkgsrc-makefile",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/Makefile",
+    "date": "2026-10-04T14:36:18.320579+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/Makefile",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-makefile.gz",
+    "sha256": "8101977b55094563c408c443f65fdf40c51905ac616390d88949cefb57c135b5",
+    "content_sha256": "fc26e7bdcef5af912c423372793472309ef6ffd424e9965f087be5b79e863b61",
+    "bytes": 651
+  },
+  {
+    "id": "pkgsrc-patch-configure",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-configure.ac",
+    "date": "2026-10-04T14:36:18.503087+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-configure.ac",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-patch-configure.gz",
+    "sha256": "5b69df4dd3439c4fed8a4412998d5d085fadc38e082308b7182525725dc3b739",
+    "content_sha256": "8766ab5d489e45cf6143d908268415d8619c95e55a9c45231b1ff703c366ec6f",
+    "bytes": 1405
+  },
+  {
+    "id": "pkgsrc-patch-histedit",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-src_histedit.c",
+    "date": "2026-10-04T14:36:18.690468+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/1d0b4bfd1560971538e8ab1f3cb4648c43960c32/shells/dash/patches/patch-src_histedit.c",
+    "path": "docs/evidence/dash-dossier/retrieval-04/pkgsrc-patch-histedit.gz",
+    "sha256": "66ccd47c7d3f314b01d89554f438f29f351bdb24bc6d8aab960c793e5c41aa33",
+    "content_sha256": "07e350acbf96c832466691ace3bfa793fa9ec44586f3d39c55cf0f8ed5fd6bbc",
+    "bytes": 381
+  },
+  {
+    "id": "gentoo-ebuild-pinned",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/599ff1a80520909183d8ec1bf8c09187355cfdf8/app-shells/dash/dash-0.5.13.5.ebuild",
+    "date": "2026-10-04T14:36:19.009305+00:00",
+    "status": 200,
+    "resolved_url": "https://raw.githubusercontent.com/gentoo/gentoo/599ff1a80520909183d8ec1bf8c09187355cfdf8/app-shells/dash/dash-0.5.13.5.ebuild",
+    "path": "docs/evidence/dash-dossier/retrieval-04/gentoo-ebuild-pinned.gz",
+    "sha256": "9ad2df6a56e53bc07060b7a1b4addc6083dacb9933d638ccaa53d69c912a1c41",
+    "content_sha256": "c2b1aa70e7512de0cf88d73000265d7281a1c9b24c8e7f8dfaf6b103897cc290",
+    "bytes": 1631
+  },
+  {
+    "id": "kernel-release-commit",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5?format=JSON",
+    "date": "2026-10-04T14:36:19.296206+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/037bbdfd330017c368caf6242f977974123239b5?format=JSON",
+    "path": "docs/evidence/dash-dossier/retrieval-04/kernel-release-commit.gz",
+    "sha256": "7a1c02d785baebd44a4184f75b6c211f653d231f2355731305007f2b7ebe0341",
+    "content_sha256": "f49bb2136e3ceda38c7306f25befd8b061b8920b85684dec6eb86dc5978e3974",
+    "bytes": 787
+  }
+]

@@ -1,0 +1,53 @@
+from pathlib import Path
+import base64,gzip,hashlib,json,platform,shutil,subprocess
+p=Path('docs/evidence/dash-dossier')
+def sha(b): return hashlib.sha256(b).hexdigest()
+def write(name,data): (p/name).write_text(json.dumps(data,indent=2)+'\n')
+a=json.loads((p/'archive-inspection.json').read_text()); refs=json.loads((p/'references.json').read_text())
+for r in list(refs.values())+list(a['retained_text'].values()):
+ b=Path(r['path']).read_bytes(); raw=gzip.decompress(b)
+ assert sha(b)==r['sha256'] and sha(raw)==r['content_sha256'] and len(raw)==r['bytes'], r['path']
+comparisons=[]
+for remote,local in [('kernel-configure-ac','configure.ac'),('kernel-copying','COPYING')]:
+ raw=base64.b64decode(gzip.decompress(Path(refs[remote]['path']).read_bytes()))
+ assert sha(raw)==a['retained_text'][local]['content_sha256']
+ comparisons.append({'reference':remote,'archive_member':local,'decoded_sha256':sha(raw),'status':'equal'})
+archive=Path(a['archive_path']).read_bytes()
+assert len(archive)==a['archive_bytes'] and sha(archive)==a['archive_sha256']
+assert hashlib.sha512(archive).hexdigest()==a['archive_sha512']
+assert hashlib.blake2s(archive).hexdigest()==a['archive_blake2s']
+for r in a['owner_inputs']: assert sha(Path(r['path']).read_bytes())==r['sha256'],r['path']
+dsc=gzip.decompress(Path(refs['debian-dsc']['path']).read_bytes()).decode()
+assert a['archive_sha256']+' '+str(a['archive_bytes'])+' dash_0.5.13.5.orig.tar.gz' in dsc
+pkg=gzip.decompress(Path(refs['pkgsrc-distinfo-pinned']['path']).read_bytes()).decode()
+assert a['archive_sha512'] in pkg and a['archive_blake2s'] in pkg and str(a['archive_bytes']) in pkg
+bp=json.loads((p/'byte-path.json').read_text())
+for r in bp['checks']: assert sha((p/r['log']).read_bytes())==r['log_sha256'] and r['exit_code']==0
+assert Path(bp['private_parent'],'dash-export.tar.gz').read_bytes()==archive
+write('source-comparison.json',{'status':'pass','reference_hashes_checked':len(refs),'retained_archive_texts_checked':len(a['retained_text']),'upstream_file_comparisons':comparisons,'descriptor_and_pinned_pkgsrc_checksums':'match','owner_inputs_and_archive':'unchanged','export_bytes':'equal','authentication':'NOT VERIFIED'})
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+protected=['tools','tests','docs/vendor','docs/evidence','docs/research','docs/standards.lock','docs/experience.lock','docs/distribution.lock']
+files=subprocess.check_output(['git','ls-tree','-r','--name-only',head,'--']+protected,text=True).splitlines()
+for f in files: assert Path(f).read_bytes()==subprocess.check_output(['git','show',head+':'+f]),f
+write('validation.json',{'status':'running','starting_head':head})
+(p/'checks.txt').touch(); (p/'diff-check.txt').touch()
+# Retain exact one-off validation source as inert text, not another repository runner.
+(p/'validation-script.txt').write_bytes(Path(__file__).read_bytes())
+excluded={str(p/x) for x in ['inputs.json','validation.json','checks.txt','diff-check.txt']}
+inputs=[]
+for raw in subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z']).split(b'\0'):
+ if not raw: continue
+ f=raw.decode(); q=Path(f)
+ if f not in excluded and q.is_file(): inputs.append({'path':f,'bytes':q.stat().st_size,'sha256':sha(q.read_bytes())})
+write('inputs.json',{'starting_head':head,'excluded_generated_validation_outputs':sorted(excluded),'inputs':inputs})
+tools=[]
+for name,args in [('python3',['--version']),('sh',None),('shellcheck',['--version']),('git',['--version'])]:
+ path=shutil.which(name); assert path,name
+ tools.append({'name':name,'path':path,'sha256':sha(Path(path).read_bytes()),'version':subprocess.check_output([path]+args,text=True) if args else None})
+checks=[]
+for cmd,log in [(['sh','tests/check.sh'],'checks.txt'),(['git','diff','--check'],'diff-check.txt')]:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(p/log).write_bytes(r.stdout)
+ checks.append({'command':cmd,'exit_code':r.returncode,'status':'pass' if r.returncode==0 else 'fail','log':log,'log_sha256':sha(r.stdout)})
+write('validation.json',{'date':'2026-10-04','status':'pass' if all(c['exit_code']==0 for c in checks) else 'fail','starting_head':head,'platform':platform.platform(),'tools':tools,'checks':checks,'inputs_sha256':sha((p/'inputs.json').read_bytes()),'source_comparison_sha256':sha((p/'source-comparison.json').read_bytes()),'protected_committed_files_unchanged':len(files),'native_package_builds':'NOT RUN','openpgp_authentication':'NOT VERIFIED'})
+print(json.dumps({'checks':checks,'protected_files':len(files),'inputs':len(inputs)},indent=2))
+assert all(c['exit_code']==0 for c in checks)

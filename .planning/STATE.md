@@ -232,3 +232,14 @@ selected from the Q&A alone. Evidence: docs/evidence/base-selection. All package
 admission, source closure/native integration and independent release gates remain.
 Next is source/provider research under OR-04-B01/B04/B05 and image-owner requirements,
 not another round of membership approval. No sibling/runtime/pin/package build change.
+
+2026-10-04: vanilla dash source dossier advanced under OR-04-B01/B02. Existing
+0.5.13.5 archive identity agrees with Debian descriptor and pinned pkgsrc checksums;
+upstream Git configure.ac/COPYING match, without trusted signature verification.
+Bounded inert inspection records actual controls and GPL signal-generator/output
+terms. Proposed no-libedit does not inherit Gentoo's JOBS coupling; pkgsrc platform
+patches are not selected. Existing store round trip preserves exact archive bytes.
+Evidence: docs/evidence/dash-dossier. Authentication, full license/maintenance and
+native SDK/generator/consumer agreement remain open; no native build/admission,
+sibling change, historical evidence mutation or released/source pin change.
+Next: independently trusted authentication and closure handoff, then Toybox mappings.

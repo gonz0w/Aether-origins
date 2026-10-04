@@ -1,0 +1,720 @@
+{
+  "date": "2026-10-04",
+  "archive_path": "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz",
+  "archive_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+  "archive_bytes": 261540,
+  "expanded_bytes": 1034240,
+  "member_count": 82,
+  "scope": "Metadata and bounded regular-file content read only; no filesystem extraction or package execution",
+  "members": [
+    {
+      "path": "dash-0.5.13.5",
+      "size": 0,
+      "type": "5",
+      "linkname": ""
+    },
+    {
+      "path": "dash-0.5.13.5/missing",
+      "size": 6878,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "7b3b653a3b256dec2d25ffaa12ce557dcade2b8fe57c969b3e53f025a5a806a4"
+    },
+    {
+      "path": "dash-0.5.13.5/depcomp",
+      "size": 23568,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "b31b449b11f40156b18d2e2a989d78ca3f89be0b96ca0a160455b3299b82d2e6"
+    },
+    {
+      "path": "dash-0.5.13.5/ChangeLog",
+      "size": 22386,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "04776f76862bc13bc70bcb705b97f6ef22b085bd842852b35e81aa069cc380ff"
+    },
+    {
+      "path": "dash-0.5.13.5/Makefile.am",
+      "size": 14,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "8655866ff7e637abebe43db3095456ddce68f85cd8f62f10b3928b5ca04141eb"
+    },
+    {
+      "path": "dash-0.5.13.5/aclocal.m4",
+      "size": 48645,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "9746a25beb7e5e20677ceeb2443111df8d7b174fcc8f00c530b25573a775b9c0"
+    },
+    {
+      "path": "dash-0.5.13.5/Makefile.in",
+      "size": 24961,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "743e9a67ea3f746088948104259dff45944ece239d652d18e917ed6d22bd4580"
+    },
+    {
+      "path": "dash-0.5.13.5/install-sh",
+      "size": 15358,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "3d7488bebd0cfc9b5c440c55d5b44f1c6e2e3d3e19894821bae4a27f9307f1d2"
+    },
+    {
+      "path": "dash-0.5.13.5/compile",
+      "size": 7400,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "1b643a22784ba0da62eb09bccb5f4da476f7e5aa2250b2fa488538564539b11e"
+    },
+    {
+      "path": "dash-0.5.13.5/configure.ac",
+      "size": 7282,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "69998b79cfce3028fb52a05c9eeeed648433c4b868980473a8380b3927bb90b1"
+    },
+    {
+      "path": "dash-0.5.13.5/config.h.in",
+      "size": 8205,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "89faef331d934ccc87d82581ec84918b601685538655de35764a530dec04ef3e"
+    },
+    {
+      "path": "dash-0.5.13.5/src",
+      "size": 0,
+      "type": "5",
+      "linkname": ""
+    },
+    {
+      "path": "dash-0.5.13.5/src/eval.h",
+      "size": 2801,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "b06fbd940ff0b26ccfd29661be95b030d03ecdf9fad53d9d55e34876476fc1a7"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mksignames.c",
+      "size": 10497,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "fa0238dfe9ed2147635e123a66fd39e789dcc7eaa044f43c56da9c40e198cf98"
+    },
+    {
+      "path": "dash-0.5.13.5/src/redir.h",
+      "size": 2378,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "35597633d778b0fc180d3f906e5e671eb87f8f796626fde147c20878c7eefd23"
+    },
+    {
+      "path": "dash-0.5.13.5/src/cd.h",
+      "size": 1770,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "0287d20622d7cdb46d60f8828282056a67b5701551a7d91206b015f74929cbb3"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mksyntax.c",
+      "size": 8127,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "cc03d8dd43edf1268315282fd2e5326f87580cef620ef4f8023f8e5f342b57b5"
+    },
+    {
+      "path": "dash-0.5.13.5/src/output.h",
+      "size": 3775,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "77a0b1786a2ab147cc872cc47b5efaf1ac4a78c58ac8eed58700564beb108b3c"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mail.h",
+      "size": 1869,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "189221bb566f6f0c407fa2a2eceabff0e7ef30b079eda1abe19b8f48ce9287c2"
+    },
+    {
+      "path": "dash-0.5.13.5/src/bltin",
+      "size": 0,
+      "type": "5",
+      "linkname": ""
+    },
+    {
+      "path": "dash-0.5.13.5/src/bltin/bltin.h",
+      "size": 3001,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "015d21bc0cf19901c062b0faa136301d4593742a6b0cfd25f55e9226b1ce38b1"
+    },
+    {
+      "path": "dash-0.5.13.5/src/bltin/test.c",
+      "size": 16709,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "9185367fa96e783dc61798383a22f6523b81b3d18a47a9c17b2b0f6733e202f9"
+    },
+    {
+      "path": "dash-0.5.13.5/src/bltin/printf.c",
+      "size": 11473,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "e06c223b6cb4361c082b739cf73aaa1b8723a481680e13844f773415205554ba"
+    },
+    {
+      "path": "dash-0.5.13.5/src/bltin/times.c",
+      "size": 950,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "471ce56b8473f00555f46c88d1c7b738692d877746b8d6268380f5a329f3a74d"
+    },
+    {
+      "path": "dash-0.5.13.5/src/Makefile.am",
+      "size": 1926,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "93b83ce6667807138536188c84a509727b257ae60deb40c00fc8339f57ee5f33"
+    },
+    {
+      "path": "dash-0.5.13.5/src/machdep.h",
+      "size": 2256,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "08309dffb6a6d03efc14a07c714b82862d7f087bebdb3b46d54058c593100bbb"
+    },
+    {
+      "path": "dash-0.5.13.5/src/exec.c",
+      "size": 18543,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "74455eeb6bfde58ffa0e27ef29e5f66c36ef62ffce41b88f2947f77b708e2b9e"
+    },
+    {
+      "path": "dash-0.5.13.5/src/expand.c",
+      "size": 42215,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "9e51ba3ad94381dbf18fba7c799c0ee32cff2e6968b14ff664532ce04afa98e3"
+    },
+    {
+      "path": "dash-0.5.13.5/src/nodetypes",
+      "size": 5260,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "76c1ae1cd13798c9992da86c8fb942bf9a5f71fd190f7056be24785af6812c0c"
+    },
+    {
+      "path": "dash-0.5.13.5/src/Makefile.in",
+      "size": 28463,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "cd43208e65eb5176051dbef3e2a5ddb6734eb5af037c64ba6c22f3da34364aa6"
+    },
+    {
+      "path": "dash-0.5.13.5/src/histedit.c",
+      "size": 10796,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "18a979b30c03fa3f11516f8a4be54d93fe6ffe8b56f7fb4b2067e349dedf474b"
+    },
+    {
+      "path": "dash-0.5.13.5/src/jobs.h",
+      "size": 4079,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "336f0c7227f7d0297097978b45171ec91963c25805a9b19dbae0e94c787c8c2f"
+    },
+    {
+      "path": "dash-0.5.13.5/src/system.h",
+      "size": 5458,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "42a5045329a132c756513537787a16961b32751864cbef6458174081eaaa5c0a"
+    },
+    {
+      "path": "dash-0.5.13.5/src/builtins.def.in",
+      "size": 3043,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "e8d01dda150290c7460718a18b8758568646df5a50e8d759b64244e8a01dec8f"
+    },
+    {
+      "path": "dash-0.5.13.5/src/show.c",
+      "size": 8054,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "b3c4eb5b54db766625611e8aa69cdae492e94132d9c9b8d84182384730f701fb"
+    },
+    {
+      "path": "dash-0.5.13.5/src/main.h",
+      "size": 2231,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "9291fc0a7290e27ce9279143af658628d1cd6e184b9791440368a2aa7bbd5b75"
+    },
+    {
+      "path": "dash-0.5.13.5/src/output.c",
+      "size": 8211,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "3568bdc7f1901761574baae18cc19a5b5ccd496bf5c0cc47ba04b2ca49db9a6a"
+    },
+    {
+      "path": "dash-0.5.13.5/src/alias.c",
+      "size": 4854,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "a9678107909347d18dad42b0a48167f10f8568f9c44121c04cd0c1afe3330faa"
+    },
+    {
+      "path": "dash-0.5.13.5/src/show.h",
+      "size": 1966,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "0aca8cf4ab81daa5fac8aaa49b090673fda9a7e45d4eeceb505e430c8359da9a"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mail.c",
+      "size": 3223,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "1365a40b97d3ec7f298abab69222d98d725bf6d00178999b38154b81d0147a06"
+    },
+    {
+      "path": "dash-0.5.13.5/src/parser.c",
+      "size": 37323,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "e2152469948872dd78041ec3976a51cd6f195530a2c4f6d3ddbf1086f5cb9075"
+    },
+    {
+      "path": "dash-0.5.13.5/src/redir.c",
+      "size": 10211,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "75fbf41b75b6c507fc6e82560de755966e1778b150487a44318246aac9379375"
+    },
+    {
+      "path": "dash-0.5.13.5/src/error.h",
+      "size": 4137,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "f1ce7bd61782d56a2d85baf469fb7d7acff38d51e1d6f243f3ba2d786d219b7d"
+    },
+    {
+      "path": "dash-0.5.13.5/src/system.c",
+      "size": 4033,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "53aa1536e9970eb49f4bef9e50c99bb24296fcea9dda54c20a2568ce3fbff57b"
+    },
+    {
+      "path": "dash-0.5.13.5/src/shell.h",
+      "size": 3489,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "9bee68f1f80fc5f6fb7e3b3aecad0a5e0f4e266a9768b91ba2339afb90dc37d2"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mkbuiltins",
+      "size": 3683,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "2adb8ac5bab164157f50f8a5d1ef54c1561b8900d73b98d75c2362049ab6d8f7"
+    },
+    {
+      "path": "dash-0.5.13.5/src/jobs.c",
+      "size": 29446,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "18bb28644d5265e787b06f3022ca4e55ab5d5554d3c4865b46e2013bd400727e"
+    },
+    {
+      "path": "dash-0.5.13.5/src/miscbltin.c",
+      "size": 10632,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "0f0214129c57afc876f3fef5a11849583c6eb69aed73336ee661d318347fbfbc"
+    },
+    {
+      "path": "dash-0.5.13.5/src/cd.c",
+      "size": 6793,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "586c2db7171496f86b2594c38a91d922dfed5b682d9cde7d3245c327b1201fa9"
+    },
+    {
+      "path": "dash-0.5.13.5/src/input.c",
+      "size": 13622,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "fcf725398e999f01698351e0ab4f503fc03e07369ccf28eb2ce9622af59d5e94"
+    },
+    {
+      "path": "dash-0.5.13.5/src/arith_yylex.c",
+      "size": 4953,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "2764ae08713b850664d8d9e2a2e81adacddf92a2ff717685698feb7d62d49eb0"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mystring.c",
+      "size": 5392,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "e158c93eaee2b425c8fef85f66c1380485676ef3dbfcdd9efebb072009afced1"
+    },
+    {
+      "path": "dash-0.5.13.5/src/memalloc.h",
+      "size": 3389,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "66c0a06c290cdc98d5ca4ea1c3fc30bdb2a4ffb125fbcba3424882032375a4b9"
+    },
+    {
+      "path": "dash-0.5.13.5/src/arith_yacc.c",
+      "size": 7185,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "34234f79c0a9b379286489779a667307f48d02af4ccfa51edc65ffa3614a0c98"
+    },
+    {
+      "path": "dash-0.5.13.5/src/trap.h",
+      "size": 2281,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "5caddbe628e9447a8907d1da678c2f5ff06794f714d6888b218a5e0cb62e7e94"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mystring.h",
+      "size": 2859,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "d398f347b265f8c8976038aad67d006a0a171c0aeb7de88de53fc6efef6431ef"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mktokens",
+      "size": 3111,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "6c302d134a72db842d69f561e870baed9f804872962c3d27ff2e7d3a02a1213f"
+    },
+    {
+      "path": "dash-0.5.13.5/src/miscbltin.h",
+      "size": 1649,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "757d9c417ca4d082aecfaf6cc9b833c859fbe93831a20cc9cc067c567ed23917"
+    },
+    {
+      "path": "dash-0.5.13.5/src/arith_yacc.h",
+      "size": 2810,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "5750ea7b50434793a639da7ae1d443e8cb82134ddc0b4223ed3f107458bc13ff"
+    },
+    {
+      "path": "dash-0.5.13.5/src/myhistedit.h",
+      "size": 2218,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "0536bbfceae9efbdd760a189085d5f18a9daf5042318c7a13f25aedf5504f244"
+    },
+    {
+      "path": "dash-0.5.13.5/src/error.c",
+      "size": 5267,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "3541541fb86dbb909e8cafd2260628d318d7a85e4b0ad87d4ef25b7e3014311d"
+    },
+    {
+      "path": "dash-0.5.13.5/src/eval.c",
+      "size": 23544,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "4b2edcebe5586730e242b58827940dd67ad70da986f278b4be448c542ae92dda"
+    },
+    {
+      "path": "dash-0.5.13.5/src/nodes.c.pat",
+      "size": 3785,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "5c979a0bf432f00d8e55f31b021ea69182550d9fc78ccb288a08ed9e7f6c36e9"
+    },
+    {
+      "path": "dash-0.5.13.5/src/options.c",
+      "size": 11284,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "d910a02132d375bbca43c65714c7b0ee87d3177b4fe946c63993fe047ecf7bb4"
+    },
+    {
+      "path": "dash-0.5.13.5/src/expand.h",
+      "size": 3280,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "04d5b0686240e2a5f6cb84319158a25319d3dd72781162b09891e3aa70ea0d89"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mkinit.c",
+      "size": 11013,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "3ef0a63fe4762bce897fa0938967727881cd1edce217380e6b5263b2f4b9e7e0"
+    },
+    {
+      "path": "dash-0.5.13.5/src/trap.c",
+      "size": 9078,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "41f871f8d496c96227687ca3c715e177c91d513366eb5514ff69c6337b2b783c"
+    },
+    {
+      "path": "dash-0.5.13.5/src/options.h",
+      "size": 3187,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "8c8174963ffb65d0379275338cdb442ea5c104fce1b2d67224e16c530c0f8f65"
+    },
+    {
+      "path": "dash-0.5.13.5/src/main.c",
+      "size": 7262,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "057362c9929713548fb437504f4d2762d303bf80a548ea4d1b1a6524e35dedfd"
+    },
+    {
+      "path": "dash-0.5.13.5/src/exec.h",
+      "size": 3318,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "6c4408cff1bd760340c4efd1e7d36a34743e51260d08a84fc5d721faa72b55d8"
+    },
+    {
+      "path": "dash-0.5.13.5/src/dash.1",
+      "size": 68686,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "eec955ac61e22199d20c2acb6a197cbe1ab58da29fcb05c39a199b2ddee6bc96"
+    },
+    {
+      "path": "dash-0.5.13.5/src/init.h",
+      "size": 1944,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "8ed686e21fc394d0bcecd4a6701c7bf85aff62360e77426a1bb1bb4c4648d2d7"
+    },
+    {
+      "path": "dash-0.5.13.5/src/parser.h",
+      "size": 3955,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "37c5879bc91445728fa0442b666bd2ab23c95b064b9d1f88427fbc13d9272447"
+    },
+    {
+      "path": "dash-0.5.13.5/src/memalloc.c",
+      "size": 7575,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "496f47b43bc0539628d9f66bdd8d233963fb27bf564dde2348b0d95a6d0ed71e"
+    },
+    {
+      "path": "dash-0.5.13.5/src/input.h",
+      "size": 4199,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "0da461e42a98171c254286d537d6a1173aad51c8ecb6a2f0f71258d2ae6db1c7"
+    },
+    {
+      "path": "dash-0.5.13.5/src/mknodes.c",
+      "size": 10887,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "46fb57a3687283813eadd7ad55a1e29bdbc31221250685b7a3ae271da1b221cd"
+    },
+    {
+      "path": "dash-0.5.13.5/src/alias.h",
+      "size": 2123,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "13f3bfe45466eb4bd2f217ddbb93af70ad9b5c3fd9aa7faef20e34986c0e7693"
+    },
+    {
+      "path": "dash-0.5.13.5/src/var.h",
+      "size": 5458,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "632cc5cfc2c18fd792e7befd58a64dd23ed8103bee6d6f3638cd1f2a33f7416f"
+    },
+    {
+      "path": "dash-0.5.13.5/src/var.c",
+      "size": 14322,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "1d428911970c12ca559d14924728dc24fb0381a747172cf2701bcceb0326ab2b"
+    },
+    {
+      "path": "dash-0.5.13.5/COPYING",
+      "size": 2689,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72"
+    },
+    {
+      "path": "dash-0.5.13.5/configure",
+      "size": 205299,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "8a9b69eb4053655ebde4186157e3ff3851abcab58729815804a086d1b44df5e1"
+    },
+    {
+      "path": "dash-0.5.13.5/INSTALL",
+      "size": 15756,
+      "type": "\u0000",
+      "linkname": "",
+      "sha256": "54be5efe708bd5a7b433ab227130c5548221151698d17eb7eb142f640cf291ec"
+    }
+  ],
+  "retained_text": {
+    "Makefile.am": {
+      "archive_member": "dash-0.5.13.5/Makefile.am",
+      "path": "docs/evidence/dash-dossier/archive-text/Makefile.am.gz",
+      "sha256": "6ae64309bcab843a5d616f4d38655dcd857393e87d74a23d5229a725da8d1501",
+      "content_sha256": "8655866ff7e637abebe43db3095456ddce68f85cd8f62f10b3928b5ca04141eb",
+      "bytes": 14
+    },
+    "configure.ac": {
+      "archive_member": "dash-0.5.13.5/configure.ac",
+      "path": "docs/evidence/dash-dossier/archive-text/configure.ac.gz",
+      "sha256": "b057ee5881f51a84a144dcde147facbfe2aae1ff64e5b6fe3a78fdd988fee2da",
+      "content_sha256": "69998b79cfce3028fb52a05c9eeeed648433c4b868980473a8380b3927bb90b1",
+      "bytes": 7282
+    },
+    "src/mksyntax.c": {
+      "archive_member": "dash-0.5.13.5/src/mksyntax.c",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mksyntax.c.gz",
+      "sha256": "8ff0f83e063cfe5edb984d48fd0b23ce52ac98b58af447ea6c25735048fcff99",
+      "content_sha256": "cc03d8dd43edf1268315282fd2e5326f87580cef620ef4f8023f8e5f342b57b5",
+      "bytes": 8127
+    },
+    "src/Makefile.am": {
+      "archive_member": "dash-0.5.13.5/src/Makefile.am",
+      "path": "docs/evidence/dash-dossier/archive-text/src--Makefile.am.gz",
+      "sha256": "960e8870f27782fa77e11b0b5579b5cdb9dd639353b1a1a828b5744e83757c73",
+      "content_sha256": "93b83ce6667807138536188c84a509727b257ae60deb40c00fc8339f57ee5f33",
+      "bytes": 1926
+    },
+    "src/mkbuiltins": {
+      "archive_member": "dash-0.5.13.5/src/mkbuiltins",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mkbuiltins.gz",
+      "sha256": "b6e82d9dfdf992ea3f073aeeb1086c2a3180ad7229d0a828ceef85d27fc54e1a",
+      "content_sha256": "2adb8ac5bab164157f50f8a5d1ef54c1561b8900d73b98d75c2362049ab6d8f7",
+      "bytes": 3683
+    },
+    "src/mkinit.c": {
+      "archive_member": "dash-0.5.13.5/src/mkinit.c",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mkinit.c.gz",
+      "sha256": "e17c67dca9dd73e6092962fdc5b6f0f1510d70f1c3c0a2f95e12aa90605014c8",
+      "content_sha256": "3ef0a63fe4762bce897fa0938967727881cd1edce217380e6b5263b2f4b9e7e0",
+      "bytes": 11013
+    },
+    "src/mknodes.c": {
+      "archive_member": "dash-0.5.13.5/src/mknodes.c",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mknodes.c.gz",
+      "sha256": "8e00a676f99fc5be172ca3fa14711c588101ecc8a83c3209b81c2f41127a81fd",
+      "content_sha256": "46fb57a3687283813eadd7ad55a1e29bdbc31221250685b7a3ae271da1b221cd",
+      "bytes": 10887
+    },
+    "COPYING": {
+      "archive_member": "dash-0.5.13.5/COPYING",
+      "path": "docs/evidence/dash-dossier/archive-text/COPYING.gz",
+      "sha256": "782d9ad9a49a318ea7592ef3d2a039133b50f239582288a3490b9f45f3323031",
+      "content_sha256": "254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72",
+      "bytes": 2689
+    },
+    "INSTALL": {
+      "archive_member": "dash-0.5.13.5/INSTALL",
+      "path": "docs/evidence/dash-dossier/archive-text/INSTALL.gz",
+      "sha256": "61ea83a99cdbe88cefbd9b45289ddc08342e40dcac5c0cac283e903309e44619",
+      "content_sha256": "54be5efe708bd5a7b433ab227130c5548221151698d17eb7eb142f640cf291ec",
+      "bytes": 15756
+    },
+    "src/mksignames.c": {
+      "archive_member": "dash-0.5.13.5/src/mksignames.c",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mksignames.c.gz",
+      "sha256": "61f78ddae1e93c2618d041a0a478ed9e40cb6c8948934919646ec44ca33d07e6",
+      "content_sha256": "fa0238dfe9ed2147635e123a66fd39e789dcc7eaa044f43c56da9c40e198cf98",
+      "bytes": 10497
+    },
+    "src/mktokens": {
+      "archive_member": "dash-0.5.13.5/src/mktokens",
+      "path": "docs/evidence/dash-dossier/archive-text/src--mktokens.gz",
+      "sha256": "4696af22936f80d5050af9aa3fcb3e3fa2b06157ac2887849d5b874fab92a5f7",
+      "content_sha256": "6c302d134a72db842d69f561e870baed9f804872962c3d27ff2e7d3a02a1213f",
+      "bytes": 3111
+    },
+    "src/dash.1": {
+      "archive_member": "dash-0.5.13.5/src/dash.1",
+      "path": "docs/evidence/dash-dossier/archive-text/src--dash.1.gz",
+      "sha256": "31c539172336b9f5d4699696798a6da7488a600e5c9749d247ab8f1013376d79",
+      "content_sha256": "eec955ac61e22199d20c2acb6a197cbe1ab58da29fcb05c39a199b2ddee6bc96",
+      "bytes": 68686
+    },
+    "configure": {
+      "archive_member": "dash-0.5.13.5/configure",
+      "path": "docs/evidence/dash-dossier/archive-text/configure.gz",
+      "sha256": "e62dea0c75ab1be6918ba12eb4649bc0136728cf06cbbea2735c16f6849a62bb",
+      "content_sha256": "8a9b69eb4053655ebde4186157e3ff3851abcab58729815804a086d1b44df5e1",
+      "bytes": 205299
+    },
+    "Makefile.in": {
+      "archive_member": "dash-0.5.13.5/Makefile.in",
+      "path": "docs/evidence/dash-dossier/archive-text/Makefile.in.gz",
+      "sha256": "1b9c45e42ea4c06144e2c42a6f130785e4fcd2ecfe1dcc8d06fa619af07d119b",
+      "content_sha256": "743e9a67ea3f746088948104259dff45944ece239d652d18e917ed6d22bd4580",
+      "bytes": 24961
+    },
+    "src/Makefile.in": {
+      "archive_member": "dash-0.5.13.5/src/Makefile.in",
+      "path": "docs/evidence/dash-dossier/archive-text/src--Makefile.in.gz",
+      "sha256": "b6c4d86cdfa67881ecccd064e9ef67bf2c24501513ad560063c8e1b8769a1cf8",
+      "content_sha256": "cd43208e65eb5176051dbef3e2a5ddb6734eb5af037c64ba6c22f3da34364aa6",
+      "bytes": 28463
+    },
+    "src/shell.h": {
+      "archive_member": "dash-0.5.13.5/src/shell.h",
+      "path": "docs/evidence/dash-dossier/archive-text/src--shell.h.gz",
+      "sha256": "4b0db7542e47f3cd722e773712093fe2bf5d84d00bd4f41991f70ab214a04866",
+      "content_sha256": "9bee68f1f80fc5f6fb7e3b3aecad0a5e0f4e266a9768b91ba2339afb90dc37d2",
+      "bytes": 3489
+    },
+    "src/jobs.c": {
+      "archive_member": "dash-0.5.13.5/src/jobs.c",
+      "path": "docs/evidence/dash-dossier/archive-text/src--jobs.c.gz",
+      "sha256": "8250e2b938b39fefb7702fbc575eeaed6ab51f5fa7adcc6074d1cac0a0dd120f",
+      "content_sha256": "18bb28644d5265e787b06f3022ca4e55ab5d5554d3c4865b46e2013bd400727e",
+      "bytes": 29446
+    }
+  },
+  "owner_inputs": [
+    {
+      "path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/source.lock.json",
+      "sha256": "b62e8653cf26f380bd486df655cb3a11c026315790605319fd573b0defbbb785"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/README.md",
+      "sha256": "d0ec340271a8f38d6419506d884f326b09e895c1f3b154e4f8bba2b8f43ec97b"
+    },
+    {
+      "path": "/Users/cam/DEV/Aether-userland/experiments/dash-reference/build.py",
+      "sha256": "54d8ddeaff2df926b29bd1d88fe22f98f65c6698c4bfc09d4ba4eac15145fd2a"
+    }
+  ],
+  "owner_head": "e85180dd670c4ab50d528686bfd1429e75f7dd7b",
+  "archive_sha512": "ae326c110713a9da6b7afb977ca6fd931793b03011f0a7aa2c42e873f116ed09448deea9ef5ca4515fe3afe24e210e0aaa580f7de89934edda9cf31ee44c94dd",
+  "archive_blake2s": "0acef945f8d6aad8cacfb53c946cd984de83718cf9af316eb5ef3d7eb55aa93c"
+}
