@@ -1,0 +1,13 @@
+{
+  "command": [
+    "shellcheck",
+    "-s",
+    "sh",
+    "packages/base/dash/0.5.13.5/phases.sh.in",
+    "packages/base/toybox/0.8.14/phases.sh.in"
+  ],
+  "exit_code": 1,
+  "recipe_sha256": "b1b5d5d42036c8ed850f3845c9e3dbee5f72fe1d30afeab8cdee526d9a8ffe5b",
+  "log_sha256": "c937399328813bfba2fd1eb469af4e1d0b91b82dfce6d847d26b33754e0306c7",
+  "disposition": "SC1007: write the intentionally empty CROSS_COMPILE as an explicit quoted empty value; no warning suppression"
+}

@@ -1,0 +1,2 @@
+/private/tmp/origins-package-static-eibsb041/bad.sh: line 2: syntax error near unexpected token `then'
+/private/tmp/origins-package-static-eibsb041/bad.sh: line 2: `if then'

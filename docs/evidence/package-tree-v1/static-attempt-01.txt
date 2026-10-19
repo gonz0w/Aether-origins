@@ -1,0 +1,12 @@
+
+In packages/base/toybox/0.8.14/phases.sh.in line 35:
+        CROSS_COMPILE= KCONFIG_CONFIG=.config \
+                      ^-- SC1007 (warning): Remove space after = if trying to assign a value (for empty string, use var='' ... ).
+
+
+In packages/base/toybox/0.8.14/phases.sh.in line 48:
+        CROSS_COMPILE= KCONFIG_CONFIG=.config VERSION=0.8.14 NOSTRIP=1 \
+                      ^-- SC1007 (warning): Remove space after = if trying to assign a value (for empty string, use var='' ... ).
+
+For more information:
+  https://www.shellcheck.net/wiki/SC1007 -- Remove space after = if trying to...

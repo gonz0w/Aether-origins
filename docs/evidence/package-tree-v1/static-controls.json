@@ -1,0 +1,33 @@
+{
+  "controls": [
+    {
+      "command": [
+        "sh",
+        "-n",
+        "/private/tmp/origins-package-static-eibsb041/valid.sh"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "log": "control-valid.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_text": "#!/bin/sh\nprintf \"%s\\n\" \"$(touch /private/tmp/origins-package-static-eibsb041/should-not-exist)\"\n",
+      "input_sha256": "edb2ac7a4ac93c6ba7494b4ab3992fcf04da965316670660c89377c612e7eaaa"
+    },
+    {
+      "command": [
+        "sh",
+        "-n",
+        "/private/tmp/origins-package-static-eibsb041/bad.sh"
+      ],
+      "exit_code": 2,
+      "expected_exit": 2,
+      "log": "control-bad.txt",
+      "log_sha256": "c025834b84f1b371a9d336a7e0d48826184de52f236ea858ac1b480a01c656f6",
+      "input_text": "#!/bin/sh\nif then\n",
+      "input_sha256": "e3991fd24741d712fa8b1b31f06c8fbe11e7451c1f2ec20a5ffc10081669cdf3"
+    }
+  ],
+  "canary_created": false,
+  "scope": "Syntax inspection only, never execution",
+  "private_root": "/private/tmp/origins-package-static-eibsb041"
+}

@@ -173,3 +173,11 @@ payload/compiler configurations and an inert derived-patch example for owner rev
 Later: pkg-mgr-consumed private builds and native admission with exact SDK/profile
 and positive/rejection evidence. This preparation does not authorize package builds
 or lift the existing desktop NVIDIA gate. Base selection remains userland-owned.
+
+## First package definitions — 2026-10-19
+
+The [authoring tree](../packages/README.md) now contains real dash/Toybox source pins,
+explicit configurations and unexecuted recipes under the [local v1 contract](contracts/PACKAGE-TREE.md).
+These are current preparation inputs, not admitted packages or a change to selected
+membership. Exact SDK/runtime/bootstrap providers and owner-native qualification
+still precede local source builds and broader recipe expansion.

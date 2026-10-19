@@ -332,3 +332,15 @@ blocked on these named authority/owner inputs. Further inert source/provider res
 is possible, but cannot clear this handoff or authorize builds. Continue the existing
 B01/B02/B04/B05 stories when their matching decisions are supplied; do not widen
 implementation or modify siblings merely to keep moving.
+
+## Concrete authoring inputs — 2026-10-19
+
+The [local v1 package tree](PACKAGE-TREE.md) and [first two definitions](../../packages/README.md)
+now supply real source.kv pins, proposed Make bindings, phase drafts, license text
+and Toybox configuration. This advances the recipe/materialization preparation in
+the table above; it is not a completed real source record or consumer acceptance.
+No package code ran. Extract/test phases explicitly reject until owner intake and
+native oracles are bound; the contract names every extra environment/SDK binding.
+Use these actual files for the next owner handoff instead of placeholders or a
+request to repeat already settled base membership. Source trust, combined licenses,
+exact native/generator/bootstrap closure and publication gates remain unchanged.

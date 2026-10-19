@@ -1,0 +1,22 @@
+{
+  "pins": [
+    {
+      "package": "dash",
+      "version": "0.5.13.5",
+      "source_metadata_sha256": "540ab692bf895a6c8dc20539fee387ea6b2db1d175ecac304cd651e988d7629c",
+      "archive_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+      "bytes": 261540
+    },
+    {
+      "package": "toybox",
+      "version": "0.8.14",
+      "source_metadata_sha256": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+      "archive_sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+      "bytes": 3618474
+    }
+  ],
+  "source_authenticity": "not-proven",
+  "gpl_copies": "exact",
+  "recipe_files": "regular non-executable; no Make inspection invoked",
+  "package_builds": "NOT RUN"
+}

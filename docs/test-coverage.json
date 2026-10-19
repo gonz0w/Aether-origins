@@ -704,6 +704,21 @@
       "contract": "docs/STANDARDS-RC1-REVIEW.md",
       "evidence": "docs/evidence/coverage/RESULTS.md",
       "forbidden": "Promote missing evidence into acceptance."
+    },
+    {
+      "id": "PKG-DRAFT-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Inspect draft phase shell with sh -n and ShellCheck without executing recipes or invoking Make.",
+      "forbidden": "Syntax/lint inspection executing package code or being claimed as native build/admission evidence.",
+      "status": "partial",
+      "gap": "Ordinary static checks and inertness/syntax controls only; no recipe execution, upstream/native oracle or owner integration qualified.",
+      "family": "package authoring boundary",
+      "layer": "host static inspection",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/PACKAGE-TREE.md",
+      "tests": [],
+      "evidence": "docs/evidence/package-tree-v1/RESULTS.md"
     }
   ]
 }

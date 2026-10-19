@@ -1,0 +1,62 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unexecuted recipe draft. Read packages/README.md before owner integration.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract)
+        printf '%s\n' 'BLOCKED: owner-validated archive materialization is not bound' >&2
+        exit 2 ;;
+    test)
+        printf '%s\n' 'BLOCKED: effective configuration, target library and command oracles are not bound' >&2
+        exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+: "${WRKDIR:?owner private work directory required}"
+: "${ORIGINS_PACKAGE_DIR:?owner materialized recipe directory required}"
+case $WRKDIR in /*) ;; *) exit 64 ;; esac
+test "$WRKDIR" != / || exit 64
+# The owner must validate stable ancestors, types and confinement before invocation.
+cd "$WRKDIR/source"
+
+case $1 in
+    patch)
+        # This version's proposed patch list is empty, after owner source verification.
+        : ;;
+    configure)
+        : "${BASH_FOR_BUILD:?pinned Bash required}" "${CC:?target compiler required}"
+        : "${HOSTCC:?pinned host compiler required}" "${SED:?pinned compatible sed required}"
+        : "${CFLAGS?required}" "${LDFLAGS?required}"
+        export CC HOSTCC SED CFLAGS LDFLAGS
+        # Empty CROSS_COMPILE prevents an inherited prefix from selecting another compiler.
+        CROSS_COMPILE='' KCONFIG_CONFIG=.config \
+            KCONFIG_ALLCONFIG="$ORIGINS_PACKAGE_DIR/miniconfig" \
+            "$BASH_FOR_BUILD" scripts/genconfig.sh -n ;;
+    build)
+        : "${BASH_FOR_BUILD:?required}" "${CC:?required}" "${HOSTCC:?required}" "${SED:?required}"
+        : "${CFLAGS?required}" "${LDFLAGS?required}" "${OPTIMIZE?required}"
+        : "${LDOPTIMIZE?required}" "${CPUS:?explicit parallel budget required}"
+        case $CPUS in
+            [1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-6]) ;;
+            *) exit 64 ;;
+        esac
+        export CC HOSTCC SED CFLAGS LDFLAGS OPTIMIZE LDOPTIMIZE CPUS
+        # Owner supplies an isolated SDK: upstream still probes optional target libraries.
+        CROSS_COMPILE='' KCONFIG_CONFIG=.config VERSION=0.8.14 NOSTRIP=1 \
+            "$BASH_FOR_BUILD" scripts/make.sh ;;
+    stage-install)
+        : "${ROOT:?owner root required}" "${STAGEDIR:?owner stage required}"
+        case $ROOT in /*) ;; *) exit 64 ;; esac
+        test "$ROOT" != / || exit 64
+        test "$STAGEDIR" = "$ROOT/stage/toybox" || exit 64
+        # Regular-file-only draft: no ambient host imports or multicall links.
+        mkdir -p "$STAGEDIR/usr/bin" "$STAGEDIR/usr/share/licenses/toybox"
+        cp toybox "$STAGEDIR/usr/bin/toybox"
+        chmod 0555 "$STAGEDIR/usr/bin/toybox"
+        cp LICENSE "$STAGEDIR/usr/share/licenses/toybox/license.txt"
+        cp "$ORIGINS_PACKAGE_DIR/files/gpl-2.0.txt" \
+            "$STAGEDIR/usr/share/licenses/toybox/gpl-2.0.txt" ;;
+esac

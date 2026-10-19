@@ -465,6 +465,27 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-28",
+      "surface": "Local v1 package authoring layout and static dash/Toybox recipe preparation",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/PACKAGE-TREE.md",
+        "packages/README.md",
+        "packages/base/dash/0.5.13.5/README.md",
+        "packages/base/toybox/0.8.14/README.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [
+        "docs/evidence/package-tree-v1/PLAN.md",
+        "docs/evidence/package-tree-v1/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

@@ -1,0 +1,160 @@
+# Source package tree — local v1 authoring contract
+
+2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
+
+This completes the initial **local authoring layout**, with two real package drafts.
+It is not a published source profile, executable repository adapter, package admission
+or affected-owner approval. Source execution/publication still requires the existing
+[handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
+manifest language, feature solver or crypto protocol is introduced.
+
+## Tree and identity
+
+Use `packages/<namespace>/<name>/<version>/`. Namespace/name obey the existing
+[source-record](SOURCE-RECORDS.md) token grammar. These initial version directories
+are lowercase tokens, not version-comparison expressions. A different upstream label
+needs an explicit reviewed directory mapping; never silently normalize it. No latest
+symlink, priority ordering or implicit provider selection. One selected upstream
+version per initial package; later coexistence needs explicit selection.
+
+Each initial directory contains:
+
+| File | Responsibility |
+| --- | --- |
+| source.kv | Existing pkg-mgr descriptive checksum fields; exact archive bytes, origin and deferred authenticity |
+| package.mk.in | Literal proposed pkg-mgr recipe variables, including explicit local name and /usr prefix; trusted code, not a metadata inspection interface |
+| phases.sh.in | POSIX-shell phase draft; .in marks unintegrated code, not an expansion/substitution language |
+| miniconfig | Toybox-only actual upstream configuration, retained as a build input |
+| files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review; upstream notices remain separately required |
+| README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
+
+Repository ID is explicitly `base/dash` or `base/toybox`; proposed local names are
+`dash` and `toybox` in their Make definitions. The consumer must check collisions
+across its whole selected closure. A matching basename does not authorize replacement.
+Recipe revision is the selected Git snapshot/object identity; the eventual complete
+source record also carries its existing positive integer revision. No self-hash or
+fabricated final record is stored beside an incomplete SDK/review closure.
+
+Collected executable/data inputs retain lowercase physical relative names. Source
+records can materialize those exact names under their existing path grammar; they
+are not virtual labels that can be lowercased later. Upstream archives remain whole
+source objects under e.g. `dist/dash-0.5.13.5.tar.gz`; extracted Makefile/COPYING names
+are inside a separately validated work tree, not source-record logical paths.
+Authoring README.md is not an executable input or materialized recipe path. Thus
+these first packages need no source-record grammar or sibling parser amendment.
+
+## Metadata, recipes and phases
+
+Read source.kv as data, never dot/source it. Initial files are at most 8192 bytes,
+ASCII printable values and LF separators, one key=value per line with a final LF.
+Split only at the first equals sign; no expansion, quoting language or evaluation.
+Require each of record_type, source_uri, source_kind, source_hash_alg, source_hash,
+source_size, verification_result and result_label exactly once; reject unknown or
+duplicate keys. These initial records use record_type=source, source_kind=release-archive, source_hash_alg=sha256, 64 lowercase
+hex digits and decimal source_size within the existing 16 MiB byte-handoff cap.
+The URI is a bounded opaque provenance string, not a selected transport policy.
+This narrows the existing owner format for these drafts; it does not amend that
+format's parser or authorize a generic key/value loader. Its eight existing fields retain
+verification_result=defer and result_label=source-authenticity-not-proven, including
+when a signature observation exists. It supplies identity to the owner verifier;
+its source_uri is provenance, never permission to fetch. No remote fetch or archive
+is checked into this tree. Inputs are acquired/admitted separately into private
+storage with size/hash/authentication evidence.
+
+The proposed owner adapter binds ORIGINS_PACKAGE_DIR to a pinned private materialized
+recipe directory and LOCAL_SOURCE to an independently selected verified cache file.
+It then includes the trusted package.mk.in through its own mk/pkg.mk recipe workflow.
+Do not run make to inspect metadata, even with -n: Make parsing can execute code.
+No recipe is runnable as a standalone Makefile and there is no root build-all target.
+
+Existing owner phase order remains fetch → verify → extract → patch → configure →
+build → test → stage-install → manifest. Fetch/verify/manifest and all state remain
+pkg-mgr-owned. Each phase invokes `sh phases.sh.in PHASE` in the owner workflow;
+patch lists are empty in these two source drafts. No install, registration, boot or
+service activation follows merely from stage completion.
+
+These drafts deliberately reject extract and test with exit2: safe archive intake
+and exact target oracles have not been bound. Unknown phases/arguments reject with
+exit64. Configure/build/stage commands are concrete, but **have not been executed**.
+The owner must complete extract/test integration before its phase chain can finish;
+there is no environment flag to turn those blocked phases into success.
+
+## Owner environment and confinement seam
+
+The inspected mk/pkg.mk currently exports its own ROOT/PKGNAME/PREFIX/work/stage/
+source fields and CC. It does **not** supply every new variable below; the adapter
+must explicitly bind/forward them and record effective values. This is a proposed
+seam, not a drop-in compatibility claim or permission to change sibling code.
+
+| Binding | Rule |
+| --- | --- |
+| WRKDIR/source | Owner-validated extracted source in its private work tree, original source identity already checked; no symlink/host fallback |
+| ORIGINS_PACKAGE_DIR | Absolute stable materialized recipe/input directory; bind every helper/config/license hash |
+| ROOT, STAGEDIR | Owner's checked private root and exactly ROOT/stage/dash or ROOT/stage/toybox; stage install never uses a live prefix |
+| MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CC_FOR_BUILD, HOSTCC, SED | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
+| BUILD_TRIPLE, HOST_TRIPLE | Actual agreed build-machine and produced-program conventions; a GNU triple is not a native-runtime support claim |
+| CFLAGS/CPPFLAGS/LDFLAGS and generator flags | Explicit applicable values, possibly empty; exact argv/environment recorded; no host CPU auto-selection |
+| OPTIMIZE, LDOPTIMIZE, CPUS | Toybox requires explicit target policy and parallel budget 1..256; preserve unstripped artifact with NOSTRIP=1 |
+| PATH, locale, source/temp environment | Owner pins the required bootstrap tools, C locale and absence of ambient SDK/library fallback, plus any extra upstream environment inputs |
+
+Shell path/equality checks are sanity checks, not hostile filesystem isolation,
+no-follow extraction or native authority enforcement. The owner validates stable
+ancestor/type/mode/confinement and provides its execution isolation before invoking
+trusted recipes. Upstream calls can have partial effects; stop on failure, retain
+owned work/logs, and let the owner reconcile/clean up. These drafts do no cleanup.
+
+Dash's generator strategy must produce runnable helpers with target-correct signal,
+type and syntax data. A host CC_FOR_BUILD name alone proves neither. Toybox's HOSTCC
+helpers differ; its target library probes require an isolated allowed SDK and an
+effective linked-library audit. No native ABI/component/grant or SDK digest is guessed.
+
+## Options, payloads and dependencies
+
+Use actual upstream switches/config files as the first explicit selections. Package
+README tables identify fixed, selectable and unsupported choices. No USE/EAPI/Ports
+DSL is imported. Unknown requested features must be rejected by the future consumer;
+this tree offers no general option CLI that silently ignores them.
+
+Dash implements one narrow payload choice in its stage draft: ORIGINS_DOCS=yes
+(default) or no, controlling install-data independently of install-exec. Legal
+notices are always staged. Toybox uses its committed miniconfig and keeps uncompressed
+help. Its general applet/feature editing remains a reviewed input change, not a
+working consumer option resolver. Final generated configuration and dependencies
+must be compared with the requested input before admission.
+
+Keep application features, payload/docs/locale, compiler/CPU/debug policy and caches
+separate. Source reuse, compiler caches and complete build-output reuse remain owner
+facilities, optional with a cache-off baseline. Relevant source/recipe/config/patch/
+SDK/target/flags/policy changes invalidate reuse; no cache or speed claim is made.
+
+Package docs declare host/bootstrap, generator, target-runtime and test requirements
+with known versus unresolved identities. They are not a dependency lock. Promotion
+needs exact package records for all required roles, including the same provider in
+multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+## Vanilla patches and overlays
+
+Keep original source archives unchanged. No patches are selected for these drafts.
+Necessary native/correctness/security exceptions need exact licensed ordered patches,
+reason, tests, owner/upstream/removal path and explicit patched identity. User feature
+patches follow the existing exact-base overlay contract, not copied baseline trees.
+An overlay binds the base release/record plus ordered patch/config/recipe changes
+and the full effective closure. New repositories add namespaced packages only;
+core or transitive replacement still needs explicit exact-base approval. No overlay
+resolver or replacement is implemented by this authoring layout.
+
+## Promotion and maintenance
+
+Review the immutable upstream/archive/signer and update-contact evidence; complete
+license and source obligations; select exact host/native SDK and recipe inputs;
+agree real consumer profiles/materialization/eligibility; then run private offline
+positive/rejection/native tests. Bind all inputs and reviews into origins-source-v1
+and the owner-agreed release/SDK/evidence records. Publish only through separately
+qualified authenticated distribution. Never call the local drafts an authenticated
+release, installable package or complete base.
+
+Author changes as a new reviewed Git snapshot; preserve historical pins/evidence.
+Updating upstream version, patch order, options or target requires fresh applicable
+closure/native tests. Standards/source-profile changes remain canonical-owner work.
+Further package order stays in ROADMAP: SDK/runtime closure, Toybox extension, build/
+archive/text prerequisites, then selected shell/network/editor/toolchain packages.

@@ -1,0 +1,51 @@
+from pathlib import Path
+import gzip,hashlib,json,platform,shutil,subprocess,tempfile
+p=Path('docs/evidence/package-tree-v1');sha=lambda b:hashlib.sha256(b).hexdigest()
+def write(name,data): (p/name).write_text(json.dumps(data,indent=2)+'\n')
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+root=Path(tempfile.mkdtemp(prefix='origins-package-static-',dir='/private/tmp'))
+canary=root/'should-not-exist';valid=root/'valid.sh';bad=root/'bad.sh'
+valid.write_text('#!/bin/sh\nprintf "%s\\n" "$(touch '+str(canary)+')"\n')
+bad.write_text('#!/bin/sh\nif then\n')
+controls=[]
+for path,expected in [(valid,0),(bad,2)]:
+ cmd=['sh','-n',str(path)];r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=10);log='control-'+path.stem+'.txt';(p/log).write_bytes(r.stdout);controls.append({'command':cmd,'exit_code':r.returncode,'expected_exit':expected,'log':log,'log_sha256':sha(r.stdout),'input_text':path.read_text(),'input_sha256':sha(path.read_bytes())});assert r.returncode==expected
+assert not canary.exists()
+write('static-controls.json',{'controls':controls,'canary_created':False,'scope':'Syntax inspection only, never execution','private_root':str(root)})
+archives=json.loads(Path('docs/evidence/base-closure/archives.json').read_text());pins=[]
+keys=['record_type','source_uri','source_kind','source_hash_alg','source_hash','source_size','verification_result','result_label']
+for a in archives:
+ path=Path('packages/base')/a['package']/a['version'];raw=(path/'source.kv').read_bytes();assert len(raw)<=8192 and raw.endswith(b'\n')
+ rows=[line.split('=',1) for line in raw.decode('ascii').splitlines()];assert [r[0] for r in rows]==keys;data=dict(rows)
+ assert data['source_hash']==a['archive_sha256'] and int(data['source_size'])==a['archive_bytes']
+ assert data['verification_result']=='defer' and data['result_label']=='source-authenticity-not-proven'
+ assert (path/'files/gpl-2.0.txt').read_bytes()==gzip.decompress(Path('docs/evidence/desktop-core-sources/retrieval-05/gentoo-gpl2.gz').read_bytes())
+ mk=(path/'package.mk.in').read_text();assert '$(shell' not in mk and 'include ' not in '\n'.join(l for l in mk.splitlines() if not l.startswith('#'))
+ for required in ['README.md','source.kv','package.mk.in','phases.sh.in','files/gpl-2.0.txt']:
+  assert (path/required).is_file() and not (path/required).is_symlink()
+  assert (path/required).stat().st_mode & 0o111==0
+ for line in (path/'README.md').read_text().splitlines():
+  if '../../../../docs/' in line:assert (path/'../../../../docs/contracts/FIRST-HANDOFF.md').resolve().is_file()
+ pins.append({'package':a['package'],'version':a['version'],'source_metadata_sha256':sha(raw),'archive_sha256':a['archive_sha256'],'bytes':a['archive_bytes']})
+config=Path('packages/base/toybox/0.8.14/miniconfig').read_text();assert set(l for l in config.splitlines() if l.startswith('CONFIG_') and not l.startswith('CONFIG_TOYBOX'))=={'CONFIG_CAT=y','CONFIG_WC=y','CONFIG_PRINTF=y','CONFIG_TEST=y','CONFIG_TRUE=y','CONFIG_FALSE=y'}
+write('package-input-checks.json',{'pins':pins,'source_authenticity':'not-proven','gpl_copies':'exact','recipe_files':'regular non-executable; no Make inspection invoked','package_builds':'NOT RUN'})
+protected=['tools','tests','docs/vendor','docs/evidence','docs/research','docs/standards.lock','docs/experience.lock','docs/distribution.lock'];files=subprocess.check_output(['git','ls-tree','-r','--name-only',head,'--']+protected,text=True).splitlines();unchanged=0
+for f in files:
+ if f=='tests/check.py':continue
+ assert Path(f).read_bytes()==subprocess.check_output(['git','show',head+':'+f]),f
+ unchanged+=1
+write('validation.json',{'status':'running','starting_head':head});(p/'checks.txt').touch();(p/'diff-check.txt').touch();(p/'validation-script.txt').write_bytes(Path(__file__).read_bytes())
+excluded={str(p/x) for x in ['inputs.json','validation.json','checks.txt','diff-check.txt']};inputs=[]
+for raw in subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z']).split(b'\0'):
+ if not raw:continue
+ f=raw.decode();q=Path(f)
+ if f not in excluded and q.is_file():inputs.append({'path':f,'bytes':q.stat().st_size,'sha256':sha(q.read_bytes())})
+write('inputs.json',{'starting_head':head,'excluded_generated_validation_outputs':sorted(excluded),'inputs':inputs})
+tools=[]
+for name,args in [('python3',['--version']),('sh',None),('shellcheck',['--version']),('git',['--version'])]:
+ path=shutil.which(name);assert path,name;tools.append({'name':name,'path':path,'sha256':sha(Path(path).read_bytes()),'version':subprocess.check_output([path]+args,text=True) if args else None})
+checks=[]
+for cmd,log in [(['sh','tests/check.sh'],'checks.txt'),(['git','diff','--check'],'diff-check.txt')]:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=300);(p/log).write_bytes(r.stdout);checks.append({'command':cmd,'exit_code':r.returncode,'status':'pass' if r.returncode==0 else 'fail','log':log,'log_sha256':sha(r.stdout)})
+write('validation.json',{'date':'2026-10-19','status':'pass' if all(c['exit_code']==0 for c in checks) else 'fail','starting_head':head,'platform':platform.platform(),'tools':tools,'checks':checks,'inputs_sha256':sha((p/'inputs.json').read_bytes()),'protected_files_unchanged':unchanged,'intended_checker_change':'tests/check.py static-only extension','source_metadata':'matches retained archive identities','syntax_controls':'valid inert; invalid rejected','package_recipe_execution':'NOT RUN','native_builds':'NOT RUN','owner_or_independent_acceptance':'NOT CLAIMED'})
+print(json.dumps({'checks':checks,'protected_files':unchanged,'inputs':len(inputs)},indent=2));assert all(c['exit_code']==0 for c in checks)

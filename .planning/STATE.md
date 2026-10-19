@@ -258,3 +258,17 @@ blocked on source-authority bootstrap, full license disposition and affected-own
 agreement on real target/SDK/recipe/materialization/review inputs. See FIRST-HANDOFF's
 known/missing table. Further inert research can proceed, but no fabricated recipe,
 reviewer or SDK digest, sibling edit, runtime/build/pin/admission change was made.
+
+2026-10-19: local v1 package-authoring design and first definitions implemented at
+maintainer request. PACKAGE-TREE defines physical layout and reuses source.kv,
+Make/shell and existing source-record semantics. packages/base/dash/0.5.13.5 and
+packages/base/toybox/0.8.14 contain unexecuted recipes, existing source pins, license
+text and explicit config/payload choices. Ordinary gate now syntax/lints phase
+text only; no Make metadata inspection or package-code execution. One ShellCheck
+empty-assignment warning was corrected with an explicit quoted empty value and
+retained as failed evidence. Evidence: docs/evidence/package-tree-v1.
+Local authoring design is concrete; no shared source profile, source enrollment,
+SDK/consumer acceptance or native readiness is claimed. Extract/test remain explicit
+blocked phases; no configure/build/stage, sibling edit or release-pin change.
+Next is owner integration of these real draft inputs and the exact SDK/generator/
+source/test closure before the first private build; membership Q&A is not reopened.

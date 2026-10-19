@@ -40,3 +40,12 @@ Trust validation and source retention remain usable without a website. Any futur
 website reads inert records and escapes hostile metadata; it cannot grant trust,
 change approvals or run recipes. No private source/identity data is automatically
 sent to a public transparency log.
+
+## Local package-authoring boundary
+
+[PACKAGE-TREE](contracts/PACKAGE-TREE.md) fixes the v1 local authoring layout using
+existing checksum metadata and trusted Make/shell drafts. [Package definitions](../packages/README.md)
+keep observed source identity separate from pending SDK/trust/review admission.
+They are not a new publisher/consumer format or executable engine. All collected
+input paths remain lowercase; archive-internal upstream paths are preserved.
+Native dependency/option enforcement and private materialization remain owner-bound.

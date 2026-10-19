@@ -260,3 +260,24 @@ This closes the local Q&A selection, not any implementation milestone. Continue
 OR-04-B01's dash dossier, map the selected Toybox command gaps, then B04/B05 provider/
 toolchain closure and the B01/B02 platform handoffs. Modern AI/mesh expansion is
 future direction; it does not add packages or services to the first image.
+
+## OR-04 authoring implementation — 2026-10-19
+
+Maintainer authorized finishing the small local repository design and creating the
+first package definitions. [Local v1 contract](../docs/contracts/PACKAGE-TREE.md)
+now fixes layout, physical input names, checksum metadata, phase/owner boundaries,
+options/payload/dependency roles and exact-base customization. Existing source
+record/publisher/consumer schemas and released pins remain unchanged.
+
+[Dash and Toybox](../packages/README.md) have real pinned source.kv files, literal
+Make definitions, POSIX phase drafts, required license text and Toybox miniconfig.
+These advance B01/B02; they do not complete OR-04. Source authority, combined license
+and exact SDK/consumer agreement still block execution/admission. Extract/test phases
+reject until the required owner binding/oracles exist; configure/build/stage are
+unexecuted drafts, statically checked only. No donor engine, broad option resolver,
+new parser, package build or sibling implementation is introduced.
+
+Next on the existing B01/B02/B04/B05 path: affected owners review the concrete seam,
+bind source trust, exact runtime/generator/bootstrap inputs and safe intake/test
+oracles, then qualify the first private offline handoff. SDK/runtime and build/archive/
+text prerequisites precede broader selected package recipes; desktop gate is intact.

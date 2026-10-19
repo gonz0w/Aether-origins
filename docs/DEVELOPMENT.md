@@ -92,3 +92,15 @@ they answer the question. Preserve failed attempts and required input/authority
 checks; do not add a runner per documentation change or replace vetted dependencies
 with homemade crypto/parsers to lower a dependency count. Record exceptions to SHOULD
 requirements with scoped reasons. Existing small-fix and test commands remain unchanged.
+
+## Package draft static checks
+
+The ordinary gate discovers up to 64 phase drafts at packages/*/*/*/phases.sh.in,
+requires a nonempty set and uses sh -n plus ShellCheck in sh mode. Neither command
+executes recipes. Do not invoke Make, including -n, to inspect package data.
+The [v1 contract](contracts/PACKAGE-TREE.md) and [authoring guide](../packages/README.md)
+state the missing adapter variables, extraction/native oracle and promotion gates.
+Source.kv files use the existing owner checksum shape, not a new source-authenticator.
+No configure/build/test/stage command was executed for these drafts. Once execution
+is authorized, owner-matched positive/denial/partial-effect/native witnesses become
+required; syntax success cannot substitute for those tests.

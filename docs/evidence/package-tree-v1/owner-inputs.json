@@ -1,0 +1,36 @@
+{
+  "head": "34391c55e3ba8885e7300eecbbfe318404757886",
+  "scope": "Read-only interface observations; no sibling execution/write or acceptance",
+  "files": [
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/mk/pkg.mk",
+      "sha256": "ea8c9666bcbb78f478c4ea89cf023ba35f5ed1d9e9ceb6c57246a55e083d4480",
+      "bytes": 5774
+    },
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/mk/phase.sh",
+      "sha256": "3bd2bd04b890033863a72f2374b2561bd1f386e4763ea6897c0564cacc6b8a40",
+      "bytes": 1752
+    },
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/mk/verify-metadata.sh",
+      "sha256": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+      "bytes": 41089
+    },
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/recipes/bytecount/package.mk",
+      "sha256": "457d4b2489d411e24fd3630052c95d29fe3d6f77fd366bce2e051a66d1622a6d",
+      "bytes": 271
+    },
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/recipes/bytecount/phases.sh",
+      "sha256": "9d7de77e8d194431c18b0d240308f48d989dc93bab663e27ce0951e0d0154184",
+      "bytes": 789
+    },
+    {
+      "path": "/Users/cam/DEV/pkg-mgr/recipes/bytecount/source.kv",
+      "sha256": "93516e9b5ba20fcb61b818606ad02957ea16cabbc5097af1d5e188718dd363e7",
+      "bytes": 275
+    }
+  ]
+}

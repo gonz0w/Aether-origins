@@ -1,0 +1,58 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unexecuted recipe draft. Read packages/README.md before owner integration.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract)
+        printf '%s\n' 'BLOCKED: owner-validated archive materialization is not bound' >&2
+        exit 2 ;;
+    test)
+        printf '%s\n' 'BLOCKED: exact target shell oracle and runner are not bound' >&2
+        exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+: "${WRKDIR:?owner private work directory required}"
+: "${ORIGINS_PACKAGE_DIR:?owner materialized recipe directory required}"
+case $WRKDIR in /*) ;; *) exit 64 ;; esac
+test "$WRKDIR" != / || exit 64
+# The owner must validate stable ancestors, types and confinement before invocation.
+cd "$WRKDIR/source"
+
+case $1 in
+    patch)
+        # This version's proposed patch list is empty, after owner source verification.
+        : ;;
+    configure)
+        : "${CC:?target compiler required}" "${CC_FOR_BUILD:?qualified generator compiler required}"
+        : "${BUILD_SHELL:?pinned build shell required}" "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+        : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+        : "${CFLAGS_FOR_BUILD?required}" "${CPPFLAGS_FOR_BUILD?required}"
+        export CC CC_FOR_BUILD CFLAGS CPPFLAGS LDFLAGS CFLAGS_FOR_BUILD CPPFLAGS_FOR_BUILD
+        "$BUILD_SHELL" ./configure --prefix=/usr \
+            --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+            --without-libedit --enable-lineno --disable-fnmatch --disable-glob \
+            --disable-tee --disable-memfd-create ;;
+    build)
+        : "${MAKE:?pinned GNU make required}" "${BUILD_SHELL:?pinned build shell required}"
+        "$MAKE" SHELL="$BUILD_SHELL" ;;
+    stage-install)
+        : "${MAKE:?pinned GNU make required}" "${BUILD_SHELL:?required}"
+        : "${ROOT:?owner root required}" "${STAGEDIR:?owner stage required}"
+        case $ROOT in /*) ;; *) exit 64 ;; esac
+        test "$ROOT" != / || exit 64
+        test "$STAGEDIR" = "$ROOT/stage/dash" || exit 64
+        case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+        # DESTDIR is always explicit; these are private stage writes, never live install.
+        "$MAKE" SHELL="$BUILD_SHELL" DESTDIR="$STAGEDIR" install-exec
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            "$MAKE" SHELL="$BUILD_SHELL" DESTDIR="$STAGEDIR" install-data
+        fi
+        mkdir -p "$STAGEDIR/usr/share/licenses/dash"
+        cp COPYING "$STAGEDIR/usr/share/licenses/dash/copying.txt"
+        cp "$ORIGINS_PACKAGE_DIR/files/gpl-2.0.txt" \
+            "$STAGEDIR/usr/share/licenses/dash/gpl-2.0.txt" ;;
+esac

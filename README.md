@@ -4,8 +4,10 @@ Source packages and distribution for Aether, hosted on the maintainer's Proxmox
 homelab with Forgejo for Git. Initial membership is limited to the userland-defined
 base candidates and later explicitly selected basics. A package website is optional.
 
-**Status: local host source-store fixture and draft distribution contracts.** No source repository server,
-TUF verifier, package recipe, deployment or native package support is implemented.
+**Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
+production TUF verifier, integrated package recipe, deployment or native package support is implemented.
+The [package tree](packages/README.md) now contains source pins and unexecuted dash/Toybox
+recipe drafts under the [local v1 authoring contract](docs/contracts/PACKAGE-TREE.md).
 No binaries are distributed by this project in the initial scope.
 
 Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECTURE.md),

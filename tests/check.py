@@ -25,7 +25,18 @@ def checked_path(base, name):
     return path
 
 def main():
-    subprocess.run(['shellcheck', 'tests/check.sh', 'tools/source-store.sh'], check=True, timeout=60, cwd=ROOT)
+    draft_recipes = sorted(ROOT.glob('packages/*/*/*/phases.sh.in'))
+    require(0 < len(draft_recipes) <= 64, 'missing or oversized draft recipe set')
+    recipe_names = []
+    for path in draft_recipes:
+        name = path.relative_to(ROOT).as_posix()
+        checked_path(ROOT, name)
+        recipe_names.append(name)
+        subprocess.run(['sh', '-n', name], check=True, timeout=60, cwd=ROOT)
+    # Static inspection only: never source a recipe or invoke make, including -n.
+    subprocess.run(['shellcheck', '-s', 'sh', 'tests/check.sh',
+                    'tools/source-store.sh', *recipe_names],
+                   check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_source_store.py'],
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/check_coverage.py'],
