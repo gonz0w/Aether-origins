@@ -283,3 +283,17 @@ was executed. Metadata inspection stays syntax-only; the synthetic execution sui
 is separately labelled in the ordinary gate. Evidence: docs/evidence/recipe-controls.
 Next: bind real source trust/intake and SDK/consumer/native oracles using the concrete
 package files; this does not fabricate owner acceptance or lift any build gate.
+
+2026-10-19: dash handoff advanced through bounded real host extraction. The new
+research helper reuses stdlib gzip/tarfile and source-store descriptor primitives,
+accepts only the fixed source pin and writes a fresh private source tree after
+full preflight. Twelve host negative/failure tests and real 79-file byte comparison
+are retained. Source authority remains unconfirmed despite refreshed valid upstream
+signature/tamper control. Current keyring revision and exact proposed enrollment
+scope are documented. The corrected ABI23 SDK's 571 sealed files and eight tools
+match; its native application recipe still consumes prebuilt dash/CRT/libc inputs.
+Blocked for real package execution/admission on independently confirmed signer
+bootstrap and affected-owner source-level SDK/adaptation/generator/consumer inputs.
+See DASH-INTAKE and docs/evidence/dash-intake. No package code, compiler, target or
+sibling implementation ran; no source/standards pin, native grant or recipe gate
+was changed. No host LLVM absence or old SDK not-run record is used as a blocker.

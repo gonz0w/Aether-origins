@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "tests/test_dash_intake.py"
+  ],
+  "exit_code": 0,
+  "tests": 12,
+  "test_input_sha256": "fe3927a4c0f3960a207a9f3892e05b4c58e5636d72f31f33f3b1be34020f4b55",
+  "tool_input_sha256": "45841e3842bc06295e534d8917c0f91233b523a65ff08fab98a6153a55ff7099",
+  "log_sha256": "ca28e1b869dd3bb9d6adbb57ec4cde709c33bdb07f1f2b7dfd27f128259d3bb0"
+}

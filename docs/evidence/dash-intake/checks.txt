@@ -1,0 +1,66 @@
+test_actual_interruption_before_and_after_link (__main__.StoreTests.test_actual_interruption_before_and_after_link) ... ok
+test_concurrent_puts (__main__.StoreTests.test_concurrent_puts) ... ok
+test_corruption_no_overwrite_or_output (__main__.StoreTests.test_corruption_no_overwrite_or_output) ... ok
+test_empty_and_exact_limit (__main__.StoreTests.test_empty_and_exact_limit) ... ok
+test_exact_bytes_retry_verify_get (__main__.StoreTests.test_exact_bytes_retry_verify_get) ... ok
+test_fifo_directory_and_input_hardlink (__main__.StoreTests.test_fifo_directory_and_input_hardlink) ... ok
+test_hash_and_size_mismatch (__main__.StoreTests.test_hash_and_size_mismatch) ... ok
+test_help_version_usage_and_missing_python (__main__.StoreTests.test_help_version_usage_and_missing_python) ... ok
+test_input_changes_during_copy (__main__.StoreTests.test_input_changes_during_copy) ... ok
+test_missing_object (__main__.StoreTests.test_missing_object) ... ok
+test_object_directory_and_scratch_symlink (__main__.StoreTests.test_object_directory_and_scratch_symlink) ... ok
+test_over_limit_and_invalid_identity (__main__.StoreTests.test_over_limit_and_invalid_identity) ... ok
+test_paths_and_root_reuse (__main__.StoreTests.test_paths_and_root_reuse) ... ok
+test_publish_failure_preserves_prior_objects (__main__.StoreTests.test_publish_failure_preserves_prior_objects) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_short_writes_and_full_storage (__main__.StoreTests.test_short_writes_and_full_storage) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture disk full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_symlink_root_ancestor_input_and_object (__main__.StoreTests.test_symlink_root_ancestor_input_and_object) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.561s
+
+OK
+test_bad_docs_choice_rejects_before_stage (__main__.PackageDraftTests.test_bad_docs_choice_rejects_before_stage) ... ok
+test_bad_phase_and_arity_have_no_tool_effect (__main__.PackageDraftTests.test_bad_phase_and_arity_have_no_tool_effect) ... ok
+test_dash_configure_keeps_arguments_and_generator_environment (__main__.PackageDraftTests.test_dash_configure_keeps_arguments_and_generator_environment) ... ok
+test_dash_docs_choice_keeps_notices (__main__.PackageDraftTests.test_dash_docs_choice_keeps_notices) ... ok
+test_extract_and_target_test_remain_blocked (__main__.PackageDraftTests.test_extract_and_target_test_remain_blocked) ... ok
+test_failed_dash_install_retains_partial_state_and_stops (__main__.PackageDraftTests.test_failed_dash_install_retains_partial_state_and_stops) ... ok
+test_missing_binding_cannot_reach_recording_tool (__main__.PackageDraftTests.test_missing_binding_cannot_reach_recording_tool) ... ok
+test_stage_root_and_destination_checks_precede_effects (__main__.PackageDraftTests.test_stage_root_and_destination_checks_precede_effects) ... ok
+test_tool_failure_is_preserved (__main__.PackageDraftTests.test_tool_failure_is_preserved) ... ok
+test_toybox_configure_uses_explicit_config_and_clears_prefix (__main__.PackageDraftTests.test_toybox_configure_uses_explicit_config_and_clears_prefix) ... ok
+test_toybox_parallel_budget_and_unstripped_intent (__main__.PackageDraftTests.test_toybox_parallel_budget_and_unstripped_intent) ... ok
+test_toybox_stage_has_exact_regular_payload_and_notices (__main__.PackageDraftTests.test_toybox_stage_has_exact_regular_payload_and_notices) ... ok
+test_work_root_must_be_absolute_nonroot (__main__.PackageDraftTests.test_work_root_must_be_absolute_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.317s
+
+OK
+test_bad_formats_extended_metadata_and_trailing_data_reject (__main__.DashIntakeTests.test_bad_formats_extended_metadata_and_trailing_data_reject) ... ok
+test_cli_help_version_usage_and_missing_input (__main__.DashIntakeTests.test_cli_help_version_usage_and_missing_input) ... ok
+test_duplicate_case_collision_and_file_ancestor_reject (__main__.DashIntakeTests.test_duplicate_case_collision_and_file_ancestor_reject) ... ok
+test_exact_bytes_private_modes_and_research_receipt (__main__.DashIntakeTests.test_exact_bytes_private_modes_and_research_receipt) ... ok
+test_existing_destination_never_overwritten (__main__.DashIntakeTests.test_existing_destination_never_overwritten) ... ok
+test_failed_publication_retains_pending_not_complete_receipt (__main__.DashIntakeTests.test_failed_publication_retains_pending_not_complete_receipt) ... ok
+test_failed_write_retains_partial_without_receipt (__main__.DashIntakeTests.test_failed_write_retains_partial_without_receipt) ... ok
+test_links_special_types_and_special_bits_reject (__main__.DashIntakeTests.test_links_special_types_and_special_bits_reject) ... ok
+test_member_file_and_expansion_budgets (__main__.DashIntakeTests.test_member_file_and_expansion_budgets) ... ok
+test_parent_mode_and_links_reject_without_output (__main__.DashIntakeTests.test_parent_mode_and_links_reject_without_output) ... ok
+test_unsafe_paths_reject_before_materialization (__main__.DashIntakeTests.test_unsafe_paths_reject_before_materialization) ... ok
+test_wrong_source_identity_and_link_input_reject (__main__.DashIntakeTests.test_wrong_source_identity_and_link_input_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.235s
+
+OK
+PASS: 33 requirements/gaps map 82 discovered tests; semantic review remains separate
+25 foundation release files, source snapshots and local links verified; implementation conformance is separate
+Hearth dark: all text roles >= 4.5:1; minimum 5.90:1
+Hearth light: all text roles >= 4.5:1; minimum 4.73:1
+14 release files verified; implementation conformance is separate
+30 offline descriptor/graph/trust/measurement cases pass; no native runtime or cryptographic enforcement claim
+PASS: offline pins, reference cases, approval bytes, inventory and local file links
+NOT RUN: authenticated trust, deployment, native integration, independent review

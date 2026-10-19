@@ -1,0 +1,24 @@
+[
+  {
+    "name": "upstream-sha512",
+    "url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz.sha512sum",
+    "observed_at": "2026-10-19T18:13:02.870966+00:00",
+    "status": 200,
+    "resolved_url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.5.tar.gz.sha512sum",
+    "path": "docs/evidence/dash-intake/retrieval-01/upstream-sha512.gz",
+    "sha256": "2d332803a51d17841a9f46f9a01805ea03ed722e2d9a427ea685559751f1fc32",
+    "content_sha256": "8c1ed83b20be0e10de551f838334a6b601bd43829c783e7e260f3cd389280dea",
+    "bytes": 1039
+  },
+  {
+    "name": "keyring-head",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+refs/heads/master?format=JSON",
+    "observed_at": "2026-10-19T18:13:03.257581+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+refs/heads/master?format=JSON",
+    "path": "docs/evidence/dash-intake/retrieval-01/keyring-head.gz",
+    "sha256": "b65088aca6e2a48c81b7740f7b41e69dc548281f1900b756474664ecd1a7f21a",
+    "content_sha256": "1dc0a63b96d77a6b15fb2394302f93ed671b42c6e1a28f1d28e03d11a31af8b9",
+    "bytes": 94
+  }
+]

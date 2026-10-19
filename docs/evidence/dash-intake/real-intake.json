@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "tools/prepare_dash.py",
+    "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz",
+    "/private/tmp/origins-dash-handoff-2k14xzt8"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "196999b255cbb1dfcfa0bd111a12a3381eb37ece0c960718d25d9aeecf1a8041",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "private_parent": "/private/tmp/origins-dash-handoff-2k14xzt8",
+  "result_directory": "/private/tmp/origins-dash-handoff-2k14xzt8/dash-intake-137290dec79ff292"
+}

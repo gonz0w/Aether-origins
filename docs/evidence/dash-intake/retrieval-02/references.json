@@ -1,0 +1,13 @@
+[
+  {
+    "name": "upstream-public-key",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+/424de2ca199099bc72184ffee93bac717b20369f/keys/C7271D0A49B18BA7.asc?format=TEXT",
+    "observed_at": "2026-10-19T18:15:30.764922+00:00",
+    "status": 200,
+    "resolved_url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+/424de2ca199099bc72184ffee93bac717b20369f/keys/C7271D0A49B18BA7.asc?format=TEXT",
+    "path": "docs/evidence/dash-intake/retrieval-02/upstream-public-key.gz",
+    "sha256": "05bc57f893a799d0e7671659f8e2193eb77294d33b486bfc1a3eba51629dbd31",
+    "content_sha256": "905bd563732870b013fc9ca9ab837613bfe13b71128df22b78e630d783a2c5c1",
+    "bytes": 11392
+  }
+]

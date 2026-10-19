@@ -1,0 +1,47 @@
+from pathlib import Path,PurePosixPath
+import base64,gzip,hashlib,io,json,shutil,subprocess,tarfile,tempfile
+p=Path('docs/evidence/dash-intake');sha=lambda b:hashlib.sha256(b).hexdigest()
+refs={r['name']:r for f in sorted(p.glob('retrieval-*/references.json')) for r in json.loads(f.read_text()) if 'path' in r}
+(p/'references.json').write_text(json.dumps(refs,indent=2)+'\n')
+home=Path(tempfile.mkdtemp(prefix='origins-dash-signer-',dir='/private/tmp'));key=home/'public.asc';key.write_bytes(base64.b64decode(gzip.decompress(Path(refs['upstream-public-key']['path']).read_bytes())))
+signed=gzip.decompress(Path(refs['upstream-sha512']['path']).read_bytes());(home/'signed').write_bytes(signed)
+archive=Path('/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz').read_bytes();digest=hashlib.sha512(archive).hexdigest();assert (digest+' 261540 dash-0.5.13.5.tar.gz').encode() in signed
+(home/'bad').write_bytes(signed.replace(digest.encode(),(('0' if digest[0]!='0' else '1')+digest[1:]).encode(),1))
+commands=[('show-key',[shutil.which('gpg'),'--no-options','--homedir',str(home),'--batch','--with-colons','--show-keys',str(key)]),('dearmor',[shutil.which('gpg'),'--no-options','--homedir',str(home),'--batch','--dearmor','--output',str(home/'public.gpg'),str(key)])]
+for name in ['signed','bad']:commands.append((name,[shutil.which('gpgv'),'--homedir',str(home),'--keyring',str(home/'public.gpg'),'--status-fd','1',str(home/name)]))
+records=[]
+for name,cmd in commands:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30);(p/('signature-'+name+'.txt')).write_bytes(r.stdout);records.append({'command':cmd,'exit_code':r.returncode,'log':'signature-'+name+'.txt','log_sha256':sha(r.stdout),'tool_sha256':sha(Path(cmd[0]).read_bytes())})
+observed=(p/'signature-signed.txt').read_bytes();fingerprint='9F9D45FE50AE361530983792C7271D0A49B18BA7';assert records[2]['exit_code']==0 and ('[GNUPG:] VALIDSIG '+fingerprint).encode() in observed
+assert not any(k in observed for k in [b'REVKEYSIG',b'EXPKEYSIG',b'EXPSIG',b'BADSIG'])
+assert records[3]['exit_code']!=0 and b'BADSIG' in (p/'signature-bad.txt').read_bytes()
+(p/'source-trust.json').write_text(json.dumps({'date':'2026-10-19','status':'observed signature valid; no trust enrollment','primary_fingerprint':fingerprint,'key_sha256':sha(key.read_bytes()),'authority_accepted':False,'fresh_keyring_revision':'424de2ca199099bc72184ffee93bac717b20369f','archive_sha512':digest,'commands':records,'private_home':str(home),'limits':'Observed current certificate/status flags, not independently trusted bootstrap or complete revocation availability/freshness proof'},indent=2)+'\n')
+owner=Path('/Users/cam/DEV/Aether-userland/docs/evidence/session-runtime-python310-2026-10-03');sdk=owner/'candidate.tar.gz';seal=owner/'candidate-SHA256SUMS';artifact=json.loads((owner/'candidate-artifact.json').read_text());raw=sdk.read_bytes();assert sha(raw)==artifact['archive_sha256'];assert sha(seal.read_bytes())==artifact['seal_sha256']=='7d8689e797181750b28b900e1d4b86541da876cdfe8fdc59984dc770ceb485a4'
+assert len(raw)<=16*1024**2
+with gzip.GzipFile(fileobj=io.BytesIO(raw)) as g:expanded=g.read(64*1024**2+1)
+assert len(expanded)<=64*1024**2
+files={};inventory=[]
+with tarfile.open(fileobj=io.BytesIO(expanded),mode='r:') as t:
+ for m in t:
+  assert len(inventory)<4096 and m.isfile() and m.size<=16*1024**2
+  parts=PurePosixPath(m.name).parts;assert parts and not m.name.startswith('/') and '..' not in parts and m.name not in files
+  b=t.extractfile(m).read();files[m.name]=b;inventory.append({'path':m.name,'bytes':len(b),'sha256':sha(b)})
+assert files['SHA256SUMS']==seal.read_bytes();expected={}
+for line in seal.read_text().splitlines():
+ digest,name=line.split('  ',1);assert name not in expected;expected[name]=digest
+assert set(files)==set(expected)|{'SHA256SUMS'}
+for name,digest in expected.items():assert sha(files[name])==digest,name
+selected=['README.md','recipe.json','src/application.c','src/session.h','support/rebuild.py','support/components.py']
+for name in selected:(p/('sdk--'+name.replace('/','--')+'.gz')).write_bytes(gzip.compress(files[name],mtime=0))
+recipe=json.loads(files['recipe.json']);tools=[]
+for name,r in recipe['tools'].items():
+ path=Path(r['path']);tools.append({'name':name,'path':str(path),'expected_sha256':r['sha256'],'present':path.is_file(),'bytes_match':sha(path.read_bytes())==r['sha256'] if path.is_file() else False})
+(p/'sdk-inspection.json').write_text(json.dumps({'scope':'Bounded inert sealed-bundle inspection only; no extraction, import or builder/compiler execution','owner_archive':str(sdk),'archive_sha256':sha(raw),'archive_bytes':len(raw),'expanded_bytes':len(expanded),'owner_manifest_seal':sha(seal.read_bytes()),'files_verified':len(expected),'members':inventory,'profile':recipe['profile'],'commands_observed':[r['name'] for r in recipe['commands']],'components':recipe['components'],'tool_observations':tools,'finding':'Bundle rebuilds bounded runtime/application with prebuilt dash/CRT/libc inputs; not a source-rebuildable vanilla dash package SDK','accepted_for_origins_native_package':False},indent=2)+'\n')
+receipt=json.loads((p/'real-intake.stdout').read_text());directory=Path(receipt['directory']);rows={r['path']:r for r in receipt['members']}
+with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as t:
+ for m in t:
+  if m.isfile():
+   relative=m.name.split('/',1)[1];b=t.extractfile(m).read();assert (directory/'source'/relative).read_bytes()==b
+   assert rows[relative]['sha256']==sha(b)
+(p/'handoff-observation-script.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({'signature':'valid; tamper rejects; authority unaccepted','sdk_verified_files':len(expected),'sdk_profile':recipe['profile'],'tools':[(t['name'],t['bytes_match']) for t in tools],'extracted_source_files':sum(not r['directory'] for r in receipt['members'])},indent=2))

@@ -19,6 +19,7 @@ Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECT
 | Read the host command manual | [source-store(1)](docs/man/man1/source-store.1) |
 | Understand trust and storage | [Security](docs/SECURITY-DESIGN.md), [storage](docs/STORAGE.md) |
 | Review OR-02 source contracts | [Source records](docs/contracts/SOURCE-RECORDS.md), [trust/overlays](docs/contracts/TRUST-OVERLAYS.md), [ownership packet](docs/contracts/OR-02-REVIEW.md) |
+| Prepare pinned dash without execution | [Bounded host research intake and SDK gate](docs/contracts/DASH-INTAKE.md) |
 | Prepare the first source handoff | [Candidate, owner gates and byte walkthrough](docs/contracts/FIRST-HANDOFF.md) |
 | Evaluate authenticated publication | [TUF implementation comparison](docs/contracts/TUF-EVALUATION.md) |
 | Plan the homelab | [Deployment preparation](docs/HOMELAB.md) |

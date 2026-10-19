@@ -1,0 +1,16 @@
+import datetime,gzip,hashlib,json,urllib.request
+from pathlib import Path
+p=Path('docs/evidence/dash-intake');number=1
+while (p/f'retrieval-{number:02d}').exists():number+=1
+out=p/f'retrieval-{number:02d}';out.mkdir();rows=[]
+queries=json.loads(Path('/private/tmp/dash-handoff-urls.json').read_text())
+for name,url in queries.items():
+ row={'name':name,'url':url,'observed_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+ try:
+  with urllib.request.urlopen(url,timeout=15) as r:
+   raw=r.read(1024*1024+1);row.update(status=r.status,resolved_url=r.url)
+  if len(raw)>1024*1024:raise ValueError('research response exceeds1MiB')
+  stored=gzip.compress(raw,mtime=0);path=out/(name+'.gz');path.write_bytes(stored);row.update(path=str(path),sha256=hashlib.sha256(stored).hexdigest(),content_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw))
+ except Exception as error:row['error']=str(error)
+ rows.append(row);print(name,row.get('status'),row.get('error',''),flush=True)
+(out/'references.json').write_text(json.dumps(rows,indent=2)+'\n')

@@ -1,0 +1,17 @@
+test_bad_formats_extended_metadata_and_trailing_data_reject (__main__.DashIntakeTests.test_bad_formats_extended_metadata_and_trailing_data_reject) ... ok
+test_cli_help_version_usage_and_missing_input (__main__.DashIntakeTests.test_cli_help_version_usage_and_missing_input) ... ok
+test_duplicate_case_collision_and_file_ancestor_reject (__main__.DashIntakeTests.test_duplicate_case_collision_and_file_ancestor_reject) ... ok
+test_exact_bytes_private_modes_and_research_receipt (__main__.DashIntakeTests.test_exact_bytes_private_modes_and_research_receipt) ... ok
+test_existing_destination_never_overwritten (__main__.DashIntakeTests.test_existing_destination_never_overwritten) ... ok
+test_failed_publication_retains_pending_not_complete_receipt (__main__.DashIntakeTests.test_failed_publication_retains_pending_not_complete_receipt) ... ok
+test_failed_write_retains_partial_without_receipt (__main__.DashIntakeTests.test_failed_write_retains_partial_without_receipt) ... ok
+test_links_special_types_and_special_bits_reject (__main__.DashIntakeTests.test_links_special_types_and_special_bits_reject) ... ok
+test_member_file_and_expansion_budgets (__main__.DashIntakeTests.test_member_file_and_expansion_budgets) ... ok
+test_parent_mode_and_links_reject_without_output (__main__.DashIntakeTests.test_parent_mode_and_links_reject_without_output) ... ok
+test_unsafe_paths_reject_before_materialization (__main__.DashIntakeTests.test_unsafe_paths_reject_before_materialization) ... ok
+test_wrong_source_identity_and_link_input_reject (__main__.DashIntakeTests.test_wrong_source_identity_and_link_input_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.227s
+
+OK

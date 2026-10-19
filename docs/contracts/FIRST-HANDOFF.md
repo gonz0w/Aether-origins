@@ -344,3 +344,14 @@ native oracles are bound; the contract names every extra environment/SDK binding
 Use these actual files for the next owner handoff instead of placeholders or a
 request to repeat already settled base membership. Source trust, combined licenses,
 exact native/generator/bootstrap closure and publication gates remain unchanged.
+
+## Dash intake and exact SDK gate — 2026-10-19
+
+[Dash intake](DASH-INTAKE.md) now supplies a bounded host preparation helper,
+real exact-byte private extraction and a concrete upstream signer-bootstrap proposal.
+The selected corrected session SDK's seal and 571 files verify, but its bounded
+ABI23 recipe includes prebuilt dash/CRT/libc objects. It is not a source-buildable
+vanilla dash SDK. No compiler, sibling builder or package recipe ran. The contract's
+known/needed table identifies source enrollment, source-level native adaptation,
+generator strategy and consumer mapping required before execution/admission. The
+recipe extract/test blocks remain closed; this host receipt is research-only.

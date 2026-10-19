@@ -289,3 +289,13 @@ without upstream compilation or metadata execution. The ordinary gate and covera
 inventory include 13 host tests. This advances B01/B02 recipe qualification only;
 source enrollment, safe intake, effective config/library/native oracles and owner
 consumer/SDK acceptance remain open. Evidence: docs/evidence/recipe-controls.
+
+OR-04-B01 continuation, 2026-10-19: [dash intake and SDK gate](../docs/contracts/DASH-INTAKE.md)
+adds actual pinned-source private extraction with 12 host policy/failure tests,
+refreshed upstream signature/tamper observations and a narrowly scoped trust-enrollment
+proposal. The corrected session candidate's 571 files/tool identities verify; its
+prebuilt dash/CRT/libc and private ABI23 scope do not close the source SDK handoff.
+Execution/admission is blocked on independent signer confirmation and owner-selected
+source-rebuildable SDK/adaptation/generator/consumer inputs. No missing-tool or
+extraction failure is invented. Source/standards pins and recipe gates stay intact.
+Evidence: docs/evidence/dash-intake. This advances existing B01/B05; no new backlog.

@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-19",
+  "status": "observed signature valid; no trust enrollment",
+  "primary_fingerprint": "9F9D45FE50AE361530983792C7271D0A49B18BA7",
+  "key_sha256": "8a7eada78fc90b98b6b79d58cfc5266c75152422a23de423eb6c1d27523e739e",
+  "authority_accepted": false,
+  "fresh_keyring_revision": "424de2ca199099bc72184ffee93bac717b20369f",
+  "archive_sha512": "ae326c110713a9da6b7afb977ca6fd931793b03011f0a7aa2c42e873f116ed09448deea9ef5ca4515fe3afe24e210e0aaa580f7de89934edda9cf31ee44c94dd",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/bin/gpg",
+        "--no-options",
+        "--homedir",
+        "/private/tmp/origins-dash-signer-xq08d9gh",
+        "--batch",
+        "--with-colons",
+        "--show-keys",
+        "/private/tmp/origins-dash-signer-xq08d9gh/public.asc"
+      ],
+      "exit_code": 0,
+      "log": "signature-show-key.txt",
+      "log_sha256": "c6f0ef3e66ec976fc67fe954121a1ebc25bc81a0146c16aef0d278d7db9e2461",
+      "tool_sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gpg",
+        "--no-options",
+        "--homedir",
+        "/private/tmp/origins-dash-signer-xq08d9gh",
+        "--batch",
+        "--dearmor",
+        "--output",
+        "/private/tmp/origins-dash-signer-xq08d9gh/public.gpg",
+        "/private/tmp/origins-dash-signer-xq08d9gh/public.asc"
+      ],
+      "exit_code": 0,
+      "log": "signature-dearmor.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gpgv",
+        "--homedir",
+        "/private/tmp/origins-dash-signer-xq08d9gh",
+        "--keyring",
+        "/private/tmp/origins-dash-signer-xq08d9gh/public.gpg",
+        "--status-fd",
+        "1",
+        "/private/tmp/origins-dash-signer-xq08d9gh/signed"
+      ],
+      "exit_code": 0,
+      "log": "signature-signed.txt",
+      "log_sha256": "ae9745575df99444681fbe25c9a4a1930e2e89a41d9643a2495ddb8dcabfecc1",
+      "tool_sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gpgv",
+        "--homedir",
+        "/private/tmp/origins-dash-signer-xq08d9gh",
+        "--keyring",
+        "/private/tmp/origins-dash-signer-xq08d9gh/public.gpg",
+        "--status-fd",
+        "1",
+        "/private/tmp/origins-dash-signer-xq08d9gh/bad"
+      ],
+      "exit_code": 1,
+      "log": "signature-bad.txt",
+      "log_sha256": "2c8ac13b6841a96815e4d9f62b4e82fa7760790d7bbc0d87e757c0dcf2d2e9ee",
+      "tool_sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+    }
+  ],
+  "private_home": "/private/tmp/origins-dash-signer-xq08d9gh",
+  "limits": "Observed current certificate/status flags, not independently trusted bootstrap or complete revocation availability/freshness proof"
+}

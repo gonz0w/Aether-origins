@@ -787,6 +787,70 @@
         }
       ],
       "evidence": "docs/evidence/recipe-controls/RESULTS.md"
+    },
+    {
+      "id": "DASH-INTAKE-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Research preparation accepts only the pinned dash archive and preflights bounded safe members before private descriptor-relative materialization; preserves bytes/private modes and retains partial failure state.",
+      "forbidden": "Execute source code, follow archive links, escape/overwrite state, publish receipt before complete files, or turn research output into authority/native admission.",
+      "status": "covered-host",
+      "gap": "Bounded host prototype and fixed source only; no hostile same-UID writer isolation, power-loss durability, generic archive policy, trust enrollment or owner-integrated native extraction.",
+      "family": "dash research intake",
+      "layer": "host process and inert synthetic tar policy",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/DASH-INTAKE.md",
+      "tests": [
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_exact_bytes_private_modes_and_research_receipt"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_unsafe_paths_reject_before_materialization"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_links_special_types_and_special_bits_reject"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_duplicate_case_collision_and_file_ancestor_reject"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_member_file_and_expansion_budgets"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_bad_formats_extended_metadata_and_trailing_data_reject"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_wrong_source_identity_and_link_input_reject"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_parent_mode_and_links_reject_without_output"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_existing_destination_never_overwritten"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_failed_write_retains_partial_without_receipt"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_failed_publication_retains_pending_not_complete_receipt"
+        },
+        {
+          "path": "tests/test_dash_intake.py",
+          "id": "DashIntakeTests.test_cli_help_version_usage_and_missing_input"
+        }
+      ],
+      "evidence": "docs/evidence/dash-intake/RESULTS.md"
     }
   ]
 }

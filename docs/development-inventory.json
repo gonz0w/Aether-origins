@@ -506,6 +506,28 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-30",
+      "surface": "Fixed dash host research intake, trust-bootstrap proposal and verified bounded SDK handoff limits",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/DASH-INTAKE.md",
+        "docs/contracts/FIRST-HANDOFF.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [
+        "docs/evidence/dash-intake/PLAN.md",
+        "docs/evidence/dash-intake/RESULTS.md",
+        "docs/evidence/dash-intake/real-intake.json",
+        "docs/evidence/dash-intake/source-trust.json",
+        "docs/evidence/dash-intake/sdk-inspection.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

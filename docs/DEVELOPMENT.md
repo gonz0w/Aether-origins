@@ -114,3 +114,12 @@ kills/reaps the owned process group. Required tools are Python, POSIX sh, cp, mk
 and chmod; missing tools fail. This is intentional synthetic execution, not metadata
 inspection or upstream compilation. Direct recipe invocation with real sources stays
 gated; no owner/SDK/native acceptance follows from host test results.
+
+## Dash research preparation
+
+`python3 tools/prepare_dash.py --help` describes the fixed-source host intake. The
+[contract](contracts/DASH-INTAKE.md) names its bounds, research-only output, failures
+and source-trust/SDK gates. The ordinary gate runs tests/test_dash_intake.py using
+inert synthetic archives; no sibling/archive download or package-code execution.
+The actual pinned archive round trip is separately retained in dash-intake evidence.
+No source-store API, native recipe extract/test gate or published pin is changed.
