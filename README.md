@@ -6,7 +6,7 @@ base candidates and later explicitly selected basics. A package website is optio
 
 **Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
 production TUF verifier, integrated package recipe, deployment or native package support is implemented.
-The [package tree](packages/README.md) now contains source pins and unexecuted dash/Toybox
+The [package tree](packages/README.md) now contains source pins and unintegrated dash/Toybox
 recipe drafts under the [local v1 authoring contract](docs/contracts/PACKAGE-TREE.md).
 No binaries are distributed by this project in the initial scope.
 

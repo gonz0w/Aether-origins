@@ -1,0 +1,16 @@
+test_bad_docs_choice_rejects_before_stage (draft_tests.PackageDraftTests.test_bad_docs_choice_rejects_before_stage) ... FAIL
+
+======================================================================
+FAIL: test_bad_docs_choice_rejects_before_stage (draft_tests.PackageDraftTests.test_bad_docs_choice_rejects_before_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_package_drafts.py", line 193, in test_bad_docs_choice_rejects_before_stage
+    self.assertEqual(result.returncode, 64)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 64
+
+----------------------------------------------------------------------
+Ran 1 test in 0.232s
+
+FAILED (failures=1)
+Retained synthetic recipe fixture: /private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins recipe-zum_kacf

@@ -39,7 +39,8 @@ providers. Off flags do not establish absence of ambient target libraries.
 Test phase intentionally rejects until effective generated config, exact dispatch
 inventory, allowed target-library linkage and upstream plus independent per-applet
 success/error/output-failure/native-denial/cleanup oracles are bound. Extract phase
-also rejects pending safe intake. No package code or target tests ran here.
+also rejects pending safe intake. Only first-party synthetic phase controls have run; no upstream build code or
+target test was executed.
 
 Top-level LICENSE is 0BSD. Legacy kconfig source has separate GPL terms even though
 its menu is not built here; retain per-file notices and source obligations. Stage

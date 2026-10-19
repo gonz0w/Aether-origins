@@ -1,0 +1,30 @@
+[
+  {
+    "root": "/Users/cam/DEV/pkg-mgr",
+    "head": "34391c55e3ba8885e7300eecbbfe318404757886",
+    "path": "docs/ORIGINS-CLOSURE.md",
+    "sha256": "6188c02a3029e76ff1ce93ad58d786ed17793c818907700206c30403726faca3",
+    "scope": "Read-only current owner context; no execution, modification or acceptance"
+  },
+  {
+    "root": "/Users/cam/DEV/pkg-mgr",
+    "head": "34391c55e3ba8885e7300eecbbfe318404757886",
+    "path": ".planning/STATE.md",
+    "sha256": "c1372928dcfbf27d0df04586687061e1eec6a8b201f6bfa7dfab0c8361d04581",
+    "scope": "Read-only current owner context; no execution, modification or acceptance"
+  },
+  {
+    "root": "/Users/cam/DEV/Aether-userland",
+    "head": "e85180dd670c4ab50d528686bfd1429e75f7dd7b",
+    "path": "docs/SESSION-SDK-BOUNDARY.md",
+    "sha256": "22b29d66b51e30075872c5f5e83392690f9852cbe81ab638310f6b8e300e3e4c",
+    "scope": "Read-only current owner context; no execution, modification or acceptance"
+  },
+  {
+    "root": "/Users/cam/DEV/Aether-userland",
+    "head": "e85180dd670c4ab50d528686bfd1429e75f7dd7b",
+    "path": ".planning/STATE.md",
+    "sha256": "4374a6dd1943cb36c23886b8fff0935b1f40f29020a4c35a98d5ad9ed3a82fba",
+    "scope": "Read-only current owner context; no execution, modification or acceptance"
+  }
+]

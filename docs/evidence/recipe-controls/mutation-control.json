@@ -1,0 +1,13 @@
+{
+  "private_root": "/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins recipe-zum_kacf",
+  "mutant_sha256": "55ac6f5291be9ea5f45105b7877563a120e45892c1467a83ffea47584883c418",
+  "status": "mutant rejected",
+  "test": "PackageDraftTests.test_bad_docs_choice_rejects_before_stage",
+  "tests_run": 1,
+  "failures": 1,
+  "errors": 0,
+  "log_sha256": "043a7afd5f091c18389ad5b9b4a1460202e6f50ed2ccf5c582cf89a80a73909d",
+  "scope": "Expected isolated mutant failure, not a maintained recipe failure or upstream build",
+  "test_input_sha256": "9885e18738328cb496ec72456d3c8956d85de4bd225bd9462d7f83df39edecb8",
+  "maintained_phase_sha256": "3e808465c854599b6b7940c8c92e6446f524eeebacdb39dfc3f8cf9662685ce4"
+}

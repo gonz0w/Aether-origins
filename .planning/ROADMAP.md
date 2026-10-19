@@ -281,3 +281,11 @@ Next on the existing B01/B02/B04/B05 path: affected owners review the concrete s
 bind source trust, exact runtime/generator/bootstrap inputs and safe intake/test
 oracles, then qualify the first private offline handoff. SDK/runtime and build/archive/
 text prerequisites precede broader selected package recipes; desktop gate is intact.
+
+OR-04 authoring follow-up, 2026-10-19: synthetic phase controls now exercise the real
+dash/Toybox draft dispatch against recording tools and private test data. Arg/env
+preservation, payload/notices, guards and failed/partial stage behavior are covered
+without upstream compilation or metadata execution. The ordinary gate and coverage
+inventory include 13 host tests. This advances B01/B02 recipe qualification only;
+source enrollment, safe intake, effective config/library/native oracles and owner
+consumer/SDK acceptance remain open. Evidence: docs/evidence/recipe-controls.

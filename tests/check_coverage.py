@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ('tests/test_source_store.py', 'tests/test_tuf_fixture.py',
-         'tests/test_source_store_extended.py')
+         'tests/test_source_store_extended.py', 'tests/test_package_drafts.py')
 
 def validate(record):
     expected = set()

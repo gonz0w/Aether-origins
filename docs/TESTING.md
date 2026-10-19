@@ -3,7 +3,7 @@
 SPDX-License-Identifier: BSD-2-Clause
 
 Owner: Aether-origins maintainer. Scope: experimental host source-store 0.1.0 and
-optional Python-TUF probe. The [requirement inventory](test-coverage.json) maps all
+optional Python-TUF probe and synthetic package-draft phase controls. The [requirement inventory](test-coverage.json) maps all
 current store/TUF/extended test IDs to requirements, oracles, forbidden effects,
 layer, stage and gaps. Every case is mapped, but that does not mean every contract
 branch is tested. `characterization-gap` is a passing observation of an unmet desired
@@ -33,7 +33,9 @@ The extended suite uses 32 payloads up to 64 KiB, 17 fixed invalid identity case
 and 12 rounds of four cooperating writers. It compares full independent expected
 bytes, object identities and scratch contents, not timing guesses. This is finite
 property/corpus/stress coverage, not a sustained soak or exhaustive fuzz campaign.
-No package parser, recipe execution, daemon or native lifecycle exists to exercise.
+No general source parser, upstream package execution, daemon or native lifecycle
+implementation is qualified here. Synthetic phase controls separately exercise only
+first-party recipe wiring with recording tools and private test payloads.
 A longer workload and performance thresholds require the selected pilot's CPU/RAM,
 storage and latency needs; do not invent release thresholds from this laptop.
 

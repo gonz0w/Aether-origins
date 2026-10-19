@@ -486,6 +486,26 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-29",
+      "surface": "Synthetic host recipe phase guards, argument wiring and private payload/failure controls",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/contracts/PACKAGE-TREE.md",
+        "packages/README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/TESTING.md"
+      ],
+      "evidence": [
+        "docs/evidence/recipe-controls/PLAN.md",
+        "docs/evidence/recipe-controls/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

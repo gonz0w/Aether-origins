@@ -1,0 +1,29 @@
+from contextlib import contextmanager, redirect_stderr
+import gzip,hashlib,importlib.util,io,json,unittest
+from pathlib import Path
+p=Path('docs/evidence/recipe-controls')
+spec=importlib.util.spec_from_file_location('draft_tests',Path('tests/test_package_drafts.py'))
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+original=module.fixture;observed={}
+@contextmanager
+def mutant_fixture(package):
+    with original(package) as case:
+        parent=case.root/'mutant';parent.mkdir()
+        data=(case.recipe/'phases.sh.in').read_text()
+        guard='case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac'
+        if data.count(guard)!=1:raise ValueError('mutation anchor drift')
+        mutated=data.replace(guard,': # isolated mutation: omitted docs validation')
+        (parent/'phases.sh.in').write_text(mutated)
+        (p/'mutant-phase.gz').write_bytes(gzip.compress(mutated.encode(),mtime=0))
+        observed.update(private_root=str(case.root),mutant_sha256=hashlib.sha256(mutated.encode()).hexdigest())
+        case.recipe=parent
+        yield case
+module.fixture=mutant_fixture
+stream=io.StringIO();errors=io.StringIO()
+with redirect_stderr(errors):
+    result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.TestSuite([module.PackageDraftTests('test_bad_docs_choice_rejects_before_stage')]))
+log=(stream.getvalue()+errors.getvalue()).encode();(p/'mutation-control.txt').write_bytes(log)
+passed=result.testsRun==1 and len(result.failures)==1 and len(result.errors)==0
+observed.update(status='mutant rejected' if passed else 'unexpected control outcome',test='PackageDraftTests.test_bad_docs_choice_rejects_before_stage',tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),log_sha256=hashlib.sha256(log).hexdigest(),scope='Expected isolated mutant failure, not a maintained recipe failure or upstream build')
+(p/'mutation-control.json').write_text(json.dumps(observed,indent=2)+'\n');(p/'mutation-script.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps(observed,indent=2))
+if not passed:raise ValueError('Mutation did not fail the intended oracle')

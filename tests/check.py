@@ -39,6 +39,9 @@ def main():
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_source_store.py'],
                    check=True, timeout=60, cwd=ROOT)
+    # Intentional first-party phase execution with synthetic inputs/tools only.
+    subprocess.run([sys.executable, 'tests/test_package_drafts.py'],
+                   check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/check_coverage.py'],
                    check=True, timeout=60, cwd=ROOT)
     for stem in ('standards', 'experience', 'distribution'):

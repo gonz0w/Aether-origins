@@ -272,3 +272,14 @@ SDK/consumer acceptance or native readiness is claimed. Extract/test remain expl
 blocked phases; no configure/build/stage, sibling edit or release-pin change.
 Next is owner integration of these real draft inputs and the exact SDK/generator/
 source/test closure before the first private build; membership Q&A is not reopened.
+
+2026-10-19: first recipe drafts gained 13 synthetic host phase tests. Recording tools
+stand in for configure/build commands; private synthetic payload/notices exercise
+stage behavior. Controls cover blocked extract/test, phase/arity/work/stage/docs/
+parallel input rejection, distinct generator/target env, no inherited cross-prefix,
+regular multicall payload and notices, tool exit 37 propagation and retained partial
+stage/unrelated state. No upstream source, compiler, native target or sibling code
+was executed. Metadata inspection stays syntax-only; the synthetic execution suite
+is separately labelled in the ordinary gate. Evidence: docs/evidence/recipe-controls.
+Next: bind real source trust/intake and SDK/consumer/native oracles using the concrete
+package files; this does not fabricate owner acceptance or lift any build gate.

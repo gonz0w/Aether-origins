@@ -1,0 +1,40 @@
+from pathlib import Path
+import gzip,hashlib,json,os,platform,shutil,subprocess
+p=Path('docs/evidence/recipe-controls');sha=lambda b:hashlib.sha256(b).hexdigest()
+def write(name,data): (p/name).write_text(json.dumps(data,indent=2)+'\n')
+head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+mutant=json.loads((p/'mutation-control.json').read_text())
+assert sha((p/'mutation-control.txt').read_bytes())==mutant['log_sha256']
+assert sha(gzip.decompress((p/'mutant-phase.gz').read_bytes()))==mutant['mutant_sha256']
+assert mutant['failures']==1 and mutant['errors']==0 and mutant['status']=='mutant rejected'
+assert sha(Path('tests/test_package_drafts.py').read_bytes())==mutant['test_input_sha256']
+assert sha(Path('packages/base/dash/0.5.13.5/phases.sh.in').read_bytes())==mutant['maintained_phase_sha256']
+changed={'tests/check.py','tests/check_coverage.py','packages/README.md','packages/base/dash/0.5.13.5/README.md','packages/base/toybox/0.8.14/README.md','packages/base/dash/0.5.13.5/phases.sh.in','packages/base/toybox/0.8.14/phases.sh.in'}
+protected=['tools','tests','packages','docs/vendor','docs/evidence','docs/research','docs/standards.lock','docs/experience.lock','docs/distribution.lock']
+files=subprocess.check_output(['git','ls-tree','-r','--name-only',head,'--']+protected,text=True).splitlines();count=0
+for f in files:
+ before=subprocess.check_output(['git','show',head+':'+f]);after=Path(f).read_bytes()
+ if f in changed:
+  if f.endswith('phases.sh.in'):
+   assert before.splitlines()[3:]==after.splitlines()[3:],f
+  continue
+ assert after==before,f
+ count+=1
+write('validation.json',{'status':'running','starting_head':head})
+for name in ['affected-tests.txt','checks.txt','diff-check.txt']:(p/name).touch()
+(p/'validation-script.txt').write_bytes(Path(__file__).read_bytes())
+excluded={str(p/x) for x in ['inputs.json','validation.json','affected-tests.txt','checks.txt','diff-check.txt']};inputs=[]
+for raw in subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z']).split(b'\0'):
+ if not raw:continue
+ f=raw.decode();q=Path(f)
+ if f not in excluded and q.is_file():inputs.append({'path':f,'bytes':q.stat().st_size,'sha256':sha(q.read_bytes())})
+write('inputs.json',{'starting_head':head,'excluded_generated_validation_outputs':sorted(excluded),'inputs':inputs})
+tools=[]
+for name,args in [('python3',['--version']),('sh',None),('shellcheck',['--version']),('git',['--version']),('cp',None),('mkdir',None),('chmod',None)]:
+ path=shutil.which(name,path=os.defpath if name in ('cp','mkdir','chmod') else None);assert path,name
+ tools.append({'name':name,'path':path,'sha256':sha(Path(path).read_bytes()),'version':subprocess.check_output([path]+args,text=True) if args else None})
+checks=[]
+for cmd,log in [(['python3','tests/test_package_drafts.py'],'affected-tests.txt'),(['sh','tests/check.sh'],'checks.txt'),(['git','diff','--check'],'diff-check.txt')]:
+ r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=300);(p/log).write_bytes(r.stdout);checks.append({'command':cmd,'exit_code':r.returncode,'status':'pass' if r.returncode==0 else 'fail','log':log,'log_sha256':sha(r.stdout)})
+write('validation.json',{'date':'2026-10-19','status':'pass' if all(c['exit_code']==0 for c in checks) else 'fail','starting_head':head,'platform':platform.platform(),'tools':tools,'checks':checks,'inputs_sha256':sha((p/'inputs.json').read_bytes()),'protected_files_unchanged':count,'intentional_protected_path_changes':sorted(changed),'recipe_functional_bodies':'unchanged','synthetic_host_tests':13,'mutation_control':'one expected test failure, zero errors','upstream_builds_and_native_tests':'NOT RUN','independent_review_and_owner_acceptance':'NOT CLAIMED'})
+print(json.dumps({'checks':checks,'protected_files':count,'inputs':len(inputs)},indent=2));assert all(c['exit_code']==0 for c in checks)

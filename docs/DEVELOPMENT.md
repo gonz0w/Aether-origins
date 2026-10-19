@@ -101,6 +101,16 @@ executes recipes. Do not invoke Make, including -n, to inspect package data.
 The [v1 contract](contracts/PACKAGE-TREE.md) and [authoring guide](../packages/README.md)
 state the missing adapter variables, extraction/native oracle and promotion gates.
 Source.kv files use the existing owner checksum shape, not a new source-authenticator.
-No configure/build/test/stage command was executed for these drafts. Once execution
+No real-source configure/build/test/stage command has been executed for these drafts. Once execution
 is authorized, owner-matched positive/denial/partial-effect/native witnesses become
 required; syntax success cannot substitute for those tests.
+
+The ordinary gate separately runs `python3 tests/test_package_drafts.py` (60-second
+suite budget, ten-second child deadlines). It executes first-party phase drafts
+with a recording program replacing build/configure tools and synthetic payloads in
+private temporary roots. Successful roots are removed; unexpected failure roots,
+commands, explicit fixture environment and outputs are retained. Child timeout
+kills/reaps the owned process group. Required tools are Python, POSIX sh, cp, mkdir
+and chmod; missing tools fail. This is intentional synthetic execution, not metadata
+inspection or upstream compilation. Direct recipe invocation with real sources stays
+gated; no owner/SDK/native acceptance follows from host test results.

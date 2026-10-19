@@ -35,7 +35,8 @@ Test phase intentionally rejects until the owner binds shell-script, expansion,
 quoting/locale, pipelines/signals/FD lifetime, failed exec, job-control and recovery
 positive/denial/cleanup oracles to this exact configuration. No target executable is
 run on the build host as a substitute. Extract phase also rejects until bounded
-safe materialization is wired. The draft has never run configure/build/stage.
+safe materialization is wired. Only synthetic host phase controls have run; upstream configure/build/stage
+remain unexecuted.
 
 Proposed payload is /usr/bin/dash, optional upstream manual data and required notices.
 No automatic /bin/sh link or shell-provider switch is performed. COPYING is staged

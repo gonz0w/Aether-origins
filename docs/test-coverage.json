@@ -712,13 +712,81 @@
       "requirement": "Inspect draft phase shell with sh -n and ShellCheck without executing recipes or invoking Make.",
       "forbidden": "Syntax/lint inspection executing package code or being claimed as native build/admission evidence.",
       "status": "partial",
-      "gap": "Ordinary static checks and inertness/syntax controls only; no recipe execution, upstream/native oracle or owner integration qualified.",
+      "gap": "Static inspection boundary only; synthetic execution is separately mapped to PKG-DRAFT-02. No upstream/native oracle or owner integration qualified.",
       "family": "package authoring boundary",
       "layer": "host static inspection",
       "stage": "local/before-merge",
       "contract": "docs/contracts/PACKAGE-TREE.md",
       "tests": [],
       "evidence": "docs/evidence/package-tree-v1/RESULTS.md"
+    },
+    {
+      "id": "PKG-DRAFT-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Synthetic first-party phase execution preserves requested argv/environment, blocks invalid/unbound phases and inputs, stages only owned synthetic payload/notices, and propagates failures with partial state retained.",
+      "forbidden": "Invoke upstream build tools or target binaries; treat a recorder success as native/source admission; continue after install failure or alter unrelated/live state.",
+      "status": "covered-host",
+      "gap": "Controlled host fixtures and trusted first-party recipe code only; no hostile filesystem confinement, upstream effective config/library audit, native build or owner acceptance.",
+      "family": "synthetic recipe phase boundaries",
+      "layer": "host process with recording tools",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/PACKAGE-TREE.md",
+      "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_extract_and_target_test_remain_blocked"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_bad_phase_and_arity_have_no_tool_effect"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_work_root_must_be_absolute_nonroot"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dash_configure_keeps_arguments_and_generator_environment"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dash_docs_choice_keeps_notices"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_bad_docs_choice_rejects_before_stage"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_stage_root_and_destination_checks_precede_effects"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_toybox_configure_uses_explicit_config_and_clears_prefix"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_toybox_parallel_budget_and_unstripped_intent"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_toybox_stage_has_exact_regular_payload_and_notices"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_missing_binding_cannot_reach_recording_tool"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_tool_failure_is_preserved"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_failed_dash_install_retains_partial_state_and_stops"
+        }
+      ],
+      "evidence": "docs/evidence/recipe-controls/RESULTS.md"
     }
   ]
 }

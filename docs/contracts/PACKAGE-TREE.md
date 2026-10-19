@@ -75,7 +75,8 @@ service activation follows merely from stage completion.
 
 These drafts deliberately reject extract and test with exit2: safe archive intake
 and exact target oracles have not been bound. Unknown phases/arguments reject with
-exit64. Configure/build/stage commands are concrete, but **have not been executed**.
+exit64. Configure/build/stage commands are concrete; **real upstream execution
+has not run**. Separate synthetic host controls are described below.
 The owner must complete extract/test integration before its phase chain can finish;
 there is no environment flag to turn those blocked phases into success.
 
@@ -158,3 +159,14 @@ Updating upstream version, patch order, options or target requires fresh applica
 closure/native tests. Standards/source-profile changes remain canonical-owner work.
 Further package order stays in ROADMAP: SDK/runtime closure, Toybox extension, build/
 archive/text prerequisites, then selected shell/network/editor/toolchain packages.
+
+## Synthetic phase qualification — 2026-10-19
+
+The ordinary gate also runs tests/test_package_drafts.py as a separate **execution
+test**, after static inspection. It invokes trusted first-party phase code against
+private synthetic source/data and recording tools; no upstream configure, Make,
+Bash build script, compiler, generator or target executable runs. Metadata inspection
+remains inert. These tests cover argument/environment wiring, payload requests,
+usage/path/parallel-budget guards and propagation/retention of failures. They do
+not qualify upstream outputs, hostile filesystem isolation or native packages.
+Source trust, safe extraction, real test-oracle and affected-owner gates stay open.

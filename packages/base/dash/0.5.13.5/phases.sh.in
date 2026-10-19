@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: BSD-2-Clause
-# Unexecuted recipe draft. Read packages/README.md before owner integration.
+# Unintegrated recipe draft; synthetic host controls only. Read packages/README.md before owner integration.
 set -eu
 
 test "$#" -eq 1 || exit 64
