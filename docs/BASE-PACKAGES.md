@@ -88,7 +88,7 @@ The earlier reviewed userland inventory below remains provisional implementation
 research; the current maintainer selections above take precedence for product intent.
 Neither is an admitted install set.
 See the exact [input receipt](evidence/setup/input-identities.json). Navigation to
-[sibling package research](../../Aether-userland/docs/research/PACKAGES.md) is for
+[sibling package research](../../Aether/userland/docs/research/PACKAGES.md) is for
 review only; builds will not read a moving sibling checkout.
 
 | Source package/provider | Initial role and status |

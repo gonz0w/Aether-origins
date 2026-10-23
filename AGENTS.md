@@ -1,5 +1,19 @@
 # Working on Aether-origins
 
+## System source organization — 2026-10-22
+
+The maintainer consolidated kernel, userland, sys-init and pkg-mgr into the
+[Aether system repository](../Aether/docs/REPOSITORY.md). Kernel sources remain
+at its root; the other components are `userland/`, `sys-init/` and `pkg-mgr/`.
+Use these paths for new work; the original sibling checkouts may be removed.
+Component names and backlog IDs still identify responsibilities, not repositories.
+All four components target Aether only; other-OS product support and portability
+qualification campaigns are retired. Host tools/tests and POSIX conventions remain
+useful development inputs. Preserve capability boundaries, exact native contracts,
+release pins, upstream source and historical evidence. This organizational change
+is not native acceptance or release qualification.
+
+
 Read README.md, .planning/PROJECT.md, .planning/ROADMAP.md, .planning/STATE.md,
 docs/ARCHITECTURE.md, CONTRIBUTING.md and docs/DEVELOPMENT.md before major work.
 Read docs/STANDARDS.md and applicable offline pinned profiles before interfaces,

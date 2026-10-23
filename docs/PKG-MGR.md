@@ -18,10 +18,10 @@ local contracts; sibling links are navigation, not build dependencies.
 | Boot/service handoff | Preserve current owner protocols; source admission does not authorize boot selection, service start or capabilities |
 | CLI inspection and future metadata website | Inert bounded records; Hearth for first-party output; preserve machine contracts |
 
-Current references: [architecture](../../pkg-mgr/docs/ARCHITECTURE.md),
-[CLI](../../pkg-mgr/docs/CLI.md), [state](../../pkg-mgr/docs/PACKAGE-STATE.md),
-[replacement](../../pkg-mgr/docs/REPLACEMENT-POLICY.md),
-[distribution](../../pkg-mgr/docs/DISTRIBUTION.md).
+Current references: [architecture](../../Aether/pkg-mgr/docs/ARCHITECTURE.md),
+[CLI](../../Aether/pkg-mgr/docs/CLI.md), [state](../../Aether/pkg-mgr/docs/PACKAGE-STATE.md),
+[replacement](../../Aether/pkg-mgr/docs/REPLACEMENT-POLICY.md),
+[distribution](../../Aether/pkg-mgr/docs/DISTRIBUTION.md).
 
 Before each handoff: identify producer/consumer revisions and required capabilities,
 freeze input hashes, define positive/semantic rejection oracles and preserve old

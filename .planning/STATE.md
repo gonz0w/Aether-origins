@@ -1,5 +1,14 @@
 # Current state
 
+## Source organization update — 2026-10-22
+
+Kernel, userland, sys-init and pkg-mgr now live in `../Aether/`; their respective
+component roots are `.`, `userland/`, `sys-init/`, `pkg-mgr/`. See Aether's
+`docs/REPOSITORY.md`. All four are Aether-only products. Use current component
+contracts and root integration STATE, preserving pins and distinct authority.
+Prior dated findings below retain their original source/evidence scope.
+
+
 2026-09-06: OR-01 setup complete. Source-only project structure, security/storage
 plans, userland candidate scope, pkg-mgr compatibility map, homelab preparation,
 offline standards releases and approved-draft review snapshot are present.
