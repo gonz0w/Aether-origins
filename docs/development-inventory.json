@@ -531,7 +531,7 @@
     },
     {
       "id": "DOC-31",
-      "surface": "Pinned Agent Temper workflow, local work authority and reviewed local integration",
+      "surface": "Pinned Agent Temper workflow, local work authority and reviewed local integration and selected developer Codex roles",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -545,7 +545,12 @@
         ".planning/PROJECT.md",
         ".planning/ROADMAP.md",
         ".planning/STATE.md",
-        ".agent-temper/SOURCE.md"
+        ".agent-temper/SOURCE.md",
+        ".agent-temper/profiles/codex.md",
+        ".codex/agents/temper_workflow.toml",
+        ".codex/agents/temper_implementer.toml",
+        ".codex/agents/temper_analyst.toml",
+        ".codex/agents/temper_reviewer.toml"
       ],
       "evidence": [],
       "reviewer": null,

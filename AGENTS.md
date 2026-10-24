@@ -2,7 +2,7 @@
 
 Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md)
 and the selected finite item in [.planning/ROADMAP.md](.planning/ROADMAP.md) first.
-PROJECT.md records the local tracker, no selected profiles, persistent decisions,
+PROJECT.md records the local tracker, selected Codex profile, persistent decisions,
 checks, separate review and local integration authority. Upstream updates do not
 change that policy automatically.
 
@@ -68,3 +68,14 @@ docs/development-inventory.json. Missing required tools fail; no fabricated revi
 Use Markdown, future mdoc manuals and Hearth for first-party presentation; upstream
 command behavior remains upstream-owned. Original work uses BSD-2-Clause with SPDX
 headers where appropriate; preserve third-party licenses and immutable evidence.
+
+## Codex routing
+
+Apply the Codex routing profile selected in PROJECT.md. When a bounded handoff
+is useful, assign routine inspection to `temper_workflow`, accepted implementation
+to `temper_implementer`, difficult analysis to `temper_analyst`, and final separate
+review to `temper_reviewer`. Supply the owning work record and discussion,
+applicable policy, relevant inputs, acceptance, checks and edit boundaries.
+Follow the recorded resource, escalation and fallback rules; the lead verifies
+returned evidence and owns integration. Installation does not change an existing
+chat's model or prove runtime role discovery.

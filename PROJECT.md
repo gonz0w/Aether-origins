@@ -7,11 +7,12 @@ This is the policy for work on Aether-origins. Read the selected work item in
 ## Adopted method and settled choices
 
 Adopt the [Agent Temper method](.agent-temper/METHOD.md) at revision
-`588698ff019fbde5bfc01f426c02af66c4987b6d`. The eight upstream files retain their
+`c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`. The nine upstream files retain their
 original paths and BSD-3-Clause [license](.agent-temper/LICENSE);
 [SOURCE](.agent-temper/SOURCE.md) and [SHA256SUMS](.agent-temper/SHA256SUMS)
-identify the offline copy. **Selected profiles: none.** The bundled GitHub and
-strict-test-first profiles are reference material, not active requirements.
+identify the offline copy. **Selected profile: [Codex](.agent-temper/profiles/codex.md).** The local routing
+policy below records its selection. Bundled GitHub and strict-test-first profiles
+remain reference material, not active requirements.
 This repository uses its existing local work tracker and verification rules.
 No departure from a core method requirement is selected.
 
@@ -138,3 +139,56 @@ real-prefix mutation or destructive cleanup. Those actions need their own
 explicit scope and authority. No remote tracker, PR review, hosted CI or Forgejo
 service is configured by this adoption; local hooks are bypassable helpers.
 Use [SECURITY.md](SECURITY.md) for reporting limits and keep secrets out of records.
+
+## Codex routing selection
+
+Owner decision, 2026-10-24: the requested fleet update in OR-10 selects
+[the Codex profile](.agent-temper/profiles/codex.md) at immutable source
+`c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`.
+This explicitly supersedes only the earlier no-optional-profile selection.
+Keep the existing local tracker, verification, review, integration and external
+action boundaries. Presence of other bundled profiles does not select them.
+
+| Role | Assignment | Model | Reasoning effort |
+| --- | --- | --- | --- |
+| `temper_workflow` | Bounded read-only inspection and evidence summaries | `gpt-6-luna` | `medium` |
+| `temper_implementer` | Accepted implementation, tests and ordinary debugging | `gpt-6.1-sol` | `high` |
+| `temper_analyst` | Ambiguity, architecture and difficult failures or separate review | `gpt-6-astra` | `high` |
+| `temper_reviewer` | Separate examination of the final change and evidence | `gpt-6.1-sol` | `high` |
+
+The local files in [.codex/agents](.codex/agents/temper_workflow.toml) set both
+model and effort. Read all four files with this policy. They are adapted project
+configuration outside the immutable bundle; an upstream update cannot replace
+them automatically. No primary-chat model, personal defaults, provider, trust,
+sandbox, approval, integration or permission setting changes.
+
+The lead assigns finite tasks with the owning work record and discussion,
+applicable policy, relevant inputs, acceptance, checks and nonoverlapping edit
+boundaries. The lead owns tracker updates, returned-evidence review and integration.
+The required separate reviewer must not have authored the implementation.
+Complexity or repeated failure returns to the lead for a narrower task or a
+separately assigned analyst; it does not authorize automatic model escalation.
+
+At most three subagents may run simultaneously, excluding the primary, within
+any lower client or task limit. This selects no extra spending authority.
+No recursive helpers, higher effort or model changes without a bounded lead
+assignment consistent with this policy. Cam authorizes changes to this standing
+role/model/effort, fallback or resource selection through the existing policy
+change process. Agents choose suitable tasks within the recorded routes.
+
+If a named role or model is unavailable, report the outcome. The lead may perform
+the bounded task on its current model only when that model, permissions and
+resource limits satisfy the applicable policy. Otherwise stop dependent work
+for the required owner decision. Never silently substitute or claim that the
+requested model ran. A supporting runtime that cannot load named files may use
+an explicit fresh-agent mapping to the same role/model/effort and full brief;
+record requested and observed settings separately before relying on that mapping.
+
+Runtime routing is unverified. Configuration syntax and source checks do not
+verify runtime routing. The current
+chat cannot prove discovery or model selection in a fresh consumer session.
+OR-10 records that limit; use the fallback until a fresh trusted client exposes
+actual role and model/effort metadata for each selected route. Record client/version,
+source revision, requested/observed settings, outcome and limits in the owning item.
+Do not infer support from an agent's self-description. No trust or permissions
+change is authorized merely to make routing work.
