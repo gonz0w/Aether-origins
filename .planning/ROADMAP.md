@@ -2,7 +2,7 @@
 
 ## OR-10 — Update Agent Temper and select Codex routing
 
-State: in review; not integrated. Owner: Cam; implementation: assigned Aether adoption agent;
+State: complete; reviewed source integrated locally. Owner: Cam; implementation: assigned Aether adoption agent;
 integration: lead after required checks and separate review.
 Base: `cffe93b1423a7035f85af25b4d990f5da9d7c463`. Branch: `codex/temper-codex-routing`.
 Integration target: `main`. The owner's fleet-update request authorizes this
@@ -48,12 +48,12 @@ Role discovery/model metadata in a fresh client is unavailable in this running
 chat; mark runtime routing unverified and use the recorded fallback. Existing
 active agents do not change models or permissions when files are installed.
 
-Continuation: prepare and check the bounded candidate, then stop for the lead's
-separate review before local integration. No completed check or review is claimed.
+Initial checkpoint: candidate preparation and separate review were pending.
+The executed results and actual integration are recorded below.
 
 ### Candidate verification — 2026-10-24
 
-State: in review; not integrated. Checked implementation commit:
+Historical pre-integration checkpoint. Checked implementation commit:
 `3a4d9486bde0f395ebe5b49bba3093ac0333b0c4`. Interpreter: Python 3.14.7 on macOS arm64.
 All selected gates below returned zero; no required check failed or was skipped.
 The compact private evidence packet is `/private/tmp/temper-routing-aether-20261024/Aether-origins-evidence`; its results.json SHA-256 is
@@ -102,9 +102,44 @@ runtime role/model uses the reported fallback, never a fabricated routing pass.
 No runtime guest, cross-component owner acceptance, release or operational action
 follows from this procedure.
 
-Continuation: await the lead's separate final source/evidence review. Do not
-integrate before findings are resolved. Refresh affected checks for changed inputs;
-record-only reconciliation can reuse unchanged gate inputs with explicit review.
+The source and evidence subsequently received the separate review recorded below.
+The pre-integration checkpoint remains historical; it assigns no further work.
+
+### Separate review and completion — 2026-10-24
+
+Separate peer-agent reviewer `/root/aether_final_review` examined exact candidate
+`d22871e65083a7d4f7b4e9ac2ea44646b3a769ad` and reported no actionable finding.
+It read AGENTS, PROJECT, local acceptance and the final diff; independently
+compared all nine upstream files and eleven bundle paths, rejected symlinks,
+parsed the four local roles, and verified receipt/log hashes and scope.
+Across the six bounded consumers that review parsed 24 roles. It did not rerun
+project suites, prove actual role discovery, supply independent human or specialist
+assurance, or approve a release. The lead requested `gpt-6.1-sol` / `high` for
+that review; exact runtime model identity was not independently exposed.
+
+The lead authorized local integration after that review. At
+`2026-10-24T23:23:36Z`, the target `main` still matched reviewed base
+`cffe93b1423a7035f85af25b4d990f5da9d7c463`. The exact reviewed candidate above was integrated locally, and
+its commit/tree identity matched the verified source. No remote push, tag,
+release, deployment, trust/permission change or runtime guest occurred.
+
+Acceptance 1–3 maps to the exact bundle/configuration/local-gate receipts above;
+acceptance 4 maps to the recorded policy walkthrough and separate review;
+acceptance 5 maps to the actual source integration and persistent limits here.
+This record-only reconciliation changes no bundle, role, model, runtime or gate
+input. Narrow record/link/whitespace and normal hook checks apply; unchanged
+executed suites retain their exact earlier source identities and limits.
+
+Runtime routing remains unverified until a fresh trusted consumer client exposes
+actual role/model/effort metadata. Until then use PROJECT's reported fallback.
+A parsed TOML file, successful answer or agent self-description is not routing
+proof. The update selects no further implementation, recurring work or spending.
+
+Continuation: none for this bounded method update. Select future authorized work
+through the existing local tracker and preserve remaining product/release gates.
+
+The original integration checkout remains clean. Existing identity, signing,
+hooks, immutable domain pins and historical evidence are unchanged.
 
 ## OR-09 — Adopt Agent Temper
 
