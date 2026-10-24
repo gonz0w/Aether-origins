@@ -24,8 +24,9 @@ The [package tree](packages/README.md) now contains source pins and unintegrated
 recipe drafts under the [local v1 authoring contract](docs/contracts/PACKAGE-TREE.md).
 No binaries are distributed by this project in the initial scope.
 
-Start with [project intent](.planning/PROJECT.md), [architecture](docs/ARCHITECTURE.md),
-[roadmap](.planning/ROADMAP.md) and [current state](.planning/STATE.md).
+Start with [project policy and Agent Temper adoption](PROJECT.md),
+[product intent](.planning/PROJECT.md), [architecture](docs/ARCHITECTURE.md),
+[authoritative work records](.planning/ROADMAP.md) and [dated evidence history](.planning/STATE.md).
 
 | Reader need | Document |
 | --- | --- |

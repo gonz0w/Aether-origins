@@ -528,6 +528,28 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-31",
+      "surface": "Pinned Agent Temper workflow, local work authority and reviewed local integration",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "PROJECT.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/DEVELOPMENT.md",
+        "docs/STANDARDS.md",
+        ".planning/PROJECT.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md",
+        ".agent-temper/SOURCE.md"
+      ],
+      "evidence": [],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

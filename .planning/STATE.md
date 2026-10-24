@@ -1,4 +1,10 @@
-# Current state
+# Dated state and evidence history
+
+Current work and continuation are authoritative in [ROADMAP](ROADMAP.md), including
+the OR-09 Agent Temper adoption. [Project policy](../PROJECT.md) records standing
+authority and checks. The dated entries below retain their original observations
+and next-action context; they do not override the current ROADMAP or requalify
+their historical source inputs.
 
 ## Source organization update — 2026-10-22
 

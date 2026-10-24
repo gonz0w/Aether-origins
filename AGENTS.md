@@ -1,5 +1,11 @@
 # Working on Aether-origins
 
+Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md)
+and the selected finite item in [.planning/ROADMAP.md](.planning/ROADMAP.md) first.
+PROJECT.md records the local tracker, no selected profiles, persistent decisions,
+checks, separate review and local integration authority. Upstream updates do not
+change that policy automatically.
+
 ## System source organization — 2026-10-22
 
 The maintainer consolidated kernel, userland, sys-init and pkg-mgr into the
@@ -20,9 +26,11 @@ Read docs/STANDARDS.md and applicable offline pinned profiles before interfaces,
 build/evidence, trust or presentation changes. Aether-standards is canonical for
 shared rules; never edit immutable vendor bytes to make a check pass.
 
-Use PROJECT for intent, ARCHITECTURE for boundaries, ROADMAP for acceptance and
-STATE for current evidence/next action. Do not introduce generated planning trees
-or a parallel backlog. Preserve failed evidence and user work.
+Use .planning/PROJECT.md for product intent and ARCHITECTURE for boundaries.
+ROADMAP alone owns live work, acceptance, priority, dependencies and continuation;
+STATE preserves dated evidence history and links back to the current work record.
+Do not introduce generated planning trees or a parallel backlog. Preserve failed
+evidence and user work.
 
 This project owns source package collection and distribution. pkg-mgr owns the
 build engine, local state, installation and client enforcement; userland owns base

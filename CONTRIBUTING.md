@@ -1,8 +1,17 @@
 # Contributing
 
-Read [development](docs/DEVELOPMENT.md), [standards](docs/STANDARDS.md), architecture
-and current STATE before changes. Original contributions use BSD-2-Clause; preserve
-upstream terms. Package recipes never relicense upstream payloads.
+Read [project policy](PROJECT.md), the [pinned method](.agent-temper/METHOD.md),
+the selected [ROADMAP work item](.planning/ROADMAP.md), [development](docs/DEVELOPMENT.md),
+[standards](docs/STANDARDS.md) and architecture before changes. Original contributions
+use BSD-2-Clause; preserve upstream terms. Package recipes never relicense upstream
+payloads.
+
+Define finite acceptance and checks in that work item before implementation.
+Keep its approach, progress, evidence, review and continuation there; STATE holds
+dated history. After checks and separate review, the assigned lead may integrate
+locally under PROJECT.md's recorded authority. Close the item after integration
+and reconcile dependent/parent acceptance. Peer-agent review is not independent
+human or specialist acceptance. External actions retain their separate gates.
 
 Keep scope base-source distribution. Record requirements, oracle, forbidden outcomes
 and selected tests before behavior changes. Update the canonical reference and

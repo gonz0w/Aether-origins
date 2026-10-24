@@ -1,5 +1,78 @@
 # Roadmap
 
+## OR-09 — Adopt Agent Temper
+
+Status: in review; separate review and local integration pending. Owner: Cam;
+implementation: the assigned Origins agent.
+This bounded process adoption precedes the next implementation item. Preserve
+OR-01–08 and all child IDs, acceptance, historical evidence and pending owner gates.
+
+Outcome: adopt Agent Temper revision
+`588698ff019fbde5bfc01f426c02af66c4987b6d` with no selected profiles, an offline
+eight-file upstream bundle, and one local project policy. Keep this ROADMAP as
+the sole authority for live work; STATE retains dated evidence history.
+
+Non-goals: runtime/tool/recipe changes, package builds, trust enrollment, native
+qualification, standards-pin updates, remote setup, publication or deployment.
+Existing source-signing, SDK, consumer, licensing and NVIDIA gates remain open.
+
+Owner decision, 2026-10-24: "Allow local integration after checks and separate
+review." This authorizes local integration of bounded changes after their gates;
+it does not authorize releases, deployments, remote setup or nightly commits.
+Record this persistent authority in PROJECT.md. A separate peer-agent review is
+a second examination, not independent human or specialist acceptance.
+
+Acceptance and verification:
+
+- Preserve the exact eight upstream files, LICENSE, provenance and SHA-256
+  manifest; verify source identity, complete membership and offline links.
+- Record the source-of-truth mapping, routine delegation, checks, review and
+  integration boundaries; reconcile entry docs without creating another tracker.
+- Preserve all existing vendor, pin, evidence, runtime, recipe and tool bytes.
+- Run `sh tests/check.sh`, targeted bundle/link/policy checks and whitespace
+  checks; record actual outcomes and retained failure evidence here.
+- Obtain separate review, resolve findings, integrate locally, then close OR-09.
+
+Approach: add the pinned method and root PROJECT.md; update the existing entry,
+development, standards and coverage documents. The simpler alternative of adding
+only a method link leaves authority and integration policy ambiguous. Reuse the
+existing tracker and checks, and replace competing live-status pointers.
+No new runner, service, runtime dependency or review framework is needed.
+
+Validation, 2026-10-24: the pre-adoption document check observed the missing root
+policy and method/provenance files; this is prose/source validation, not a claimed
+runtime red test. `sh tests/check.sh` passed on macOS arm64 with Python 3.14.7:
+16 source-store, 13 synthetic recipe-phase and 12 dash-intake tests; coverage
+maps 82 discovered tests to 33 requirements/gaps, including optional unrun cases.
+ShellCheck, the three pinned releases, approval/snapshot hashes, inventory and
+local file links passed. The distribution reference checker passed 30 cases.
+
+All eight method files match the exact upstream commit and manifest; membership
+and provenance checks passed. A separate read-only audit checked 135 local links
+across the 17 changed/bundled Markdown documents and preserved all 1,069 protected
+vendor, pin, evidence, runtime, recipe, test, hook and license file hashes from
+base `3572a151e7a28ff43fda2ac2965821f7ca848592`. Whitespace checks passed.
+Full logs and the protected-input inventory are retained for this handoff under
+`/private/tmp/aether-method-20261024/origins-evidence/`; earlier evidence is unchanged.
+
+Author policy walkthrough: OR-09 supplies finite acceptance and non-goals; this
+ROADMAP supplies ownership/progress; PROJECT.md identifies ordinary and adoption
+checks, separate review and persistent local-integration authority. Completion
+waits for the lead's review/integration record. Peer-agent review cannot satisfy
+the separate independent/owner gates of OR-02/04/08. No upstream method change
+was needed; the local tracker mapping is a supported project choice.
+
+Not applicable to this documentation-only change: package builds, TUF fixture,
+extended storage/concurrency, manual rendering, native or deployment gates.
+Remote URLs and Markdown fragment anchors were not checked. No independent
+human/specialist review, source enrollment or native acceptance is claimed.
+
+Continuation: the lead obtains separate review of the exact candidate, resolves
+findings and integrates locally under PROJECT.md, then records the accepted
+revision and closes OR-09. Existing product acceptance remains unchanged.
+
+## Existing product roadmap
+
 Status labels: setup complete, planned, blocked or accepted with linked evidence.
 No runtime milestone is complete at initialization.
 

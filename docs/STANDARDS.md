@@ -1,5 +1,18 @@
 # Standards adoption
 
+## Agent Temper workflow
+
+[PROJECT.md](../PROJECT.md) adopts Agent Temper revision
+`588698ff019fbde5bfc01f426c02af66c4987b6d` for repository workflow, with no selected
+profiles and the existing ROADMAP as live work authority. The offline bundle's
+[source record](../.agent-temper/SOURCE.md), [manifest](../.agent-temper/SHA256SUMS)
+and BSD-3-Clause [license](../.agent-temper/LICENSE) preserve its identity and terms.
+OR-09 records adoption acceptance. This adds no runtime dependency, changes no
+shared Aether standard and supplies no package/native or independent acceptance.
+The existing releases, approved drafts and local requirements below remain intact.
+
+## Aether standards
+
 Canonical shared rules: Aether-standards. This project adopts applicable ownership,
 inert metadata, evidence and Hearth requirements for new work. Adoption is scoped
 documentation/process, not runtime conformance or an amendment to the shared catalog.

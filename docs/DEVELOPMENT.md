@@ -1,5 +1,12 @@
 # Development and validation
 
+Read [project policy](../PROJECT.md) and the selected finite
+[ROADMAP item](../.planning/ROADMAP.md). ROADMAP owns live work and its validation,
+review and continuation; STATE retains dated observations. Method adoption and
+update checks are documented in PROJECT.md alongside the existing gates below.
+Local integration requires passing checks and separate review of the candidate;
+it does not establish release, deployment or independent-reader acceptance.
+
 Current executable surfaces: offline project verification and the private host
 [source-store fixture](contracts/LOCAL-STORE.md). Python 3.10+ and
 POSIX sh and ShellCheck 0.11.0 (tested) are development dependencies, not proposed package-manager runtime needs.

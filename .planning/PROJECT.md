@@ -1,5 +1,8 @@
 # Project
 
+Repository method and action authority live in [PROJECT.md](../PROJECT.md).
+This document retains product intent; it is not a second work tracker.
+
 ## Objective
 
 Build an auditable source-package collection and secure distribution system for
@@ -34,7 +37,9 @@ in its owner repo; it does not open binary distribution here.
 
 ## Tracking
 
-ROADMAP contains work and acceptance; STATE contains current results and next action.
+[ROADMAP](ROADMAP.md) alone owns live scope, acceptance, priority, dependencies,
+progress and continuation. [STATE](STATE.md) retains dated observations and points
+back to ROADMAP; its historical next-action text is not a competing current queue.
 Cross-project standards belong in Aether-standards. Exact origins implementation
 contracts belong here and require matching pkg-mgr consumer review.
 
