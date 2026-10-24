@@ -1,5 +1,56 @@
 # Roadmap
 
+## OR-10 — Update Agent Temper and select Codex routing
+
+State: in progress. Owner: Cam; implementation: assigned Aether adoption agent;
+integration: lead after required checks and separate review.
+Base: `cffe93b1423a7035f85af25b4d990f5da9d7c463`. Branch: `codex/temper-codex-routing`.
+Integration target: `main`. The owner's fleet-update request authorizes this
+bounded method update and optional Codex selection; it grants no other authority.
+
+Outcome: update the unchanged offline framework from
+`588698ff019fbde5bfc01f426c02af66c4987b6d` to reviewed immutable revision
+`c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`, deliberately select the Codex profile,
+and install four project role files with explicit model/effort settings.
+Keep the existing local work authority, domain policies, pins and integration gates.
+
+Non-goals: product/runtime/checker changes, tracker migration, global settings,
+permission or trust changes, remote setup/push, release/deployment, native guests,
+new schedules or changes to standing automation. Preserve unrelated work and evidence.
+
+Acceptance:
+
+1. Exact upstream bundle, complete inventory, license, SOURCE and SHA256SUMS;
+   compare changed obligations and verify offline links and hashes.
+2. PROJECT explicitly selects Codex roles, model/effort, fallback, resource and
+   change authority; AGENTS routes bounded tasks; four TOML files parse and match.
+3. Preserve local policy and immutable inputs; run all required local checks on
+   the exact candidate and record actual results, failures and unavailable coverage.
+4. Walk a representative finite item through combined policy. Obtain separate
+   review of final source/evidence; resolve findings before authorized integration.
+5. Record final identities, integration and remaining routing limits here.
+
+Approach and compatibility: core METHOD and existing local authority remain.
+The upstream workflow adds bounded discovery/specification, orientation,
+maintenance and outcome evaluation; these do not assign new work or schedules.
+The bundled GitHub and strict-test-first profiles remain inactive. Codex is the
+only newly selected profile. Keep local roles outside the immutable bundle.
+The simpler alternative of updating only the bundle cannot select or install
+routing; merge the four upstream templates with the existing local policy.
+No checker or product behavior is changed. Validate syntax/source contracts and
+reader routes honestly; parsing alone cannot establish actual runtime routing.
+
+Verification: required existing repository gates, exact upstream byte/inventory/
+SHA256 comparison, offline file/heading links, role TOML required fields/model map,
+preserved-input comparison, normal commit hooks and whitespace. Record any
+configuration classification concern before changing broader checkers or policy.
+Role discovery/model metadata in a fresh client is unavailable in this running
+chat; mark runtime routing unverified and use the recorded fallback. Existing
+active agents do not change models or permissions when files are installed.
+
+Continuation: prepare and check the bounded candidate, then stop for the lead's
+separate review before local integration. No completed check or review is claimed.
+
 ## OR-09 — Adopt Agent Temper
 
 Status: complete; reviewed adoption integrated into local main. Owner: Cam;
