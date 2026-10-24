@@ -2,7 +2,7 @@
 
 ## OR-10 — Update Agent Temper and select Codex routing
 
-State: in progress. Owner: Cam; implementation: assigned Aether adoption agent;
+State: in review; not integrated. Owner: Cam; implementation: assigned Aether adoption agent;
 integration: lead after required checks and separate review.
 Base: `cffe93b1423a7035f85af25b4d990f5da9d7c463`. Branch: `codex/temper-codex-routing`.
 Integration target: `main`. The owner's fleet-update request authorizes this
