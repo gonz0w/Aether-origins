@@ -2,9 +2,9 @@
 
 ## OR-09 — Adopt Agent Temper
 
-Status: in review; separate review and local integration pending. Owner: Cam;
-implementation: the assigned Origins agent.
-This bounded process adoption precedes the next implementation item. Preserve
+Status: complete; reviewed adoption integrated into local main. Owner: Cam;
+implementation: the assigned Origins agent; integration: the adoption lead.
+This bounded process adoption selects no next implementation item. Preserve
 OR-01–08 and all child IDs, acceptance, historical evidence and pending owner gates.
 
 Outcome: adopt Agent Temper revision
@@ -58,7 +58,7 @@ Full logs and the protected-input inventory are retained for this handoff under
 Author policy walkthrough: OR-09 supplies finite acceptance and non-goals; this
 ROADMAP supplies ownership/progress; PROJECT.md identifies ordinary and adoption
 checks, separate review and persistent local-integration authority. Completion
-waits for the lead's review/integration record. Peer-agent review cannot satisfy
+is recorded in the review/integration entry below. Peer-agent review cannot satisfy
 the separate independent/owner gates of OR-02/04/08. No upstream method change
 was needed; the local tracker mapping is a supported project choice.
 
@@ -67,9 +67,25 @@ extended storage/concurrency, manual rendering, native or deployment gates.
 Remote URLs and Markdown fragment anchors were not checked. No independent
 human/specialist review, source enrollment or native acceptance is claimed.
 
-Continuation: the lead obtains separate review of the exact candidate, resolves
-findings and integrates locally under PROJECT.md, then records the accepted
-revision and closes OR-09. Existing product acceptance remains unchanged.
+Review and integration, 2026-10-24: separate read-only peer-agent reviewer
+`suite_adoption_checks_review` found no actionable issue on candidate
+`37d31e5f674371d87e9905217ee594b8b6b56885`, tree
+`a82bf36e9f190cd7d9b85a6369891d411779b8b1`. The reviewer independently matched all
+1,121 committed files to the checked-input manifest, all 1,069 protected inputs
+to base, all 20 changed paths to the handoff and logs to their recorded hashes.
+It confirmed finite scope, persistent authority and unqualified technical gates.
+This was a peer source/evidence review, not independent specialist acceptance.
+
+The lead fast-forwarded clean local main from
+`3572a151e7a28ff43fda2ac2965821f7ca848592` to that exact candidate and verified the
+resulting tree and clean checkout. OR-09 acceptance is satisfied; this entry closes
+the work record. Its record-only reconciliation receives ordinary checks and
+separate delta review before local integration. No other product milestone closes.
+
+Continuation: none for OR-09. Select/refine the next authorized finite item using
+PROJECT.md and its actual prerequisites; adoption creates no package/build/native,
+trust-enrollment, remote or deployment authority. Existing product acceptance
+remains unchanged.
 
 ## Existing product roadmap
 
