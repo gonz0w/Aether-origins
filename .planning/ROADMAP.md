@@ -51,6 +51,61 @@ active agents do not change models or permissions when files are installed.
 Continuation: prepare and check the bounded candidate, then stop for the lead's
 separate review before local integration. No completed check or review is claimed.
 
+### Candidate verification — 2026-10-24
+
+State: in review; not integrated. Checked implementation commit:
+`3a4d9486bde0f395ebe5b49bba3093ac0333b0c4`. Interpreter: Python 3.14.7 on macOS arm64.
+All selected gates below returned zero; no required check failed or was skipped.
+The compact private evidence packet is `/private/tmp/temper-routing-aether-20261024/Aether-origins-evidence`; its results.json SHA-256 is
+`ce386eaff6d269945986a01799ede3083ad522482d538f8d0b8cff27e472332d`. It retains commands, durations, exact implementation identity,
+output logs and their hashes. This source record describes observations, not
+independent review or actual Codex routing verification.
+
+| Command or source check | Actual result |
+| --- | --- |
+| `/opt/homebrew/opt/python@3.14/bin/python3.14 -B disposable bundle/role contract checker .` | Pass; 0.138 seconds |
+| `sh tests/check.sh` | Pass; 4.3 seconds |
+| `git diff --check cffe93b1423a7035f85af25b4d990f5da9d7c463 HEAD` | Pass; 0.015 seconds |
+| `git diff --exit-code HEAD --` | Pass; 0.017 seconds |
+
+The required gate passes 16 source-store tests, 13 synthetic phase tests,
+12 dash-intake tests, pinned reference cases, inventory and local file links.
+Authenticated trust, deployment, native integration and specialist/independent
+review were not run. Unchanged optional TUF/extended-store/manual inputs did not
+trigger those separate gates.
+
+All nine upstream files match Git objects at the selected full revision;
+all eleven bundle paths and the complete SHA-256 manifest match, with no extras
+or symlinks. Four TOML roles have the required fields and exact model/effort map.
+Twelve deliberate wrong-name, wrong-model and empty-effort controls are rejected.
+Current entry-point and imported-bundle offline links/heading anchors resolve.
+Remote documentation links were not fetched. No global/default/permission file
+was changed; runtime discovery and actual model metadata remain unverified.
+
+An initial disposable source-contract run found that the proposed policy needed
+an explicit runtime-unverified statement; the distribution policy also needed its
+full pin written directly. Those source omissions were corrected and the same
+contract check passed. This was source/configuration validation after preparation,
+not a claimed test-first product/runtime red run. No production checker changed.
+
+Preservation check: 0 pre-existing entries inspected; 0 changed.
+Scope: pre-existing modified/untracked nonignored files; clean source preserved by isolated worktree. The original checkout was not used for checks.
+No unrelated source, standards/release pin, evidence, identity or signing setting
+is included in the candidate. Git diff and normal commit hooks passed.
+
+Author walkthrough: this bounded item supplies outcome, non-goals, owner,
+acceptance and checks; the existing local tracker supplies continuation. PROJECT
+selects only Codex and records fallback/resources; AGENTS and four local files
+route bounded interactive work. The lead verifies returned evidence and obtains
+a reviewer who did not author the change before local integration. A missing
+runtime role/model uses the reported fallback, never a fabricated routing pass.
+No runtime guest, cross-component owner acceptance, release or operational action
+follows from this procedure.
+
+Continuation: await the lead's separate final source/evidence review. Do not
+integrate before findings are resolved. Refresh affected checks for changed inputs;
+record-only reconciliation can reuse unchanged gate inputs with explicit review.
+
 ## OR-09 — Adopt Agent Temper
 
 Status: complete; reviewed adoption integrated into local main. Owner: Cam;
