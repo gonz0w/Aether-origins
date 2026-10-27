@@ -1,5 +1,86 @@
 # Roadmap
 
+## OR-11 — Add Terra product routing
+
+State: ready for local integration; checks and separate source review passed. Owner: Cam; implementation: delegated
+Temper adoption agent; integration: lead after checks and separate review.
+Authority: the owner requested Terra product routing across existing adopters on
+2026-10-27, limited to workflow and model routing. Upstream work is
+[Agent Temper issue 17](https://github.com/gonz0w/agent-temper/issues/17).
+Base: `f31c67ffda289a8a2d2baefb09981ab6065f2f92`. Branch: `codex/terra-product-role`.
+Integration target: local `main`; no remote publication is selected.
+
+Outcome: pin reviewed upstream `fcfb819f62d1a1091010db1df8fc5b7560cd1b8a`,
+add `temper_product` with `gpt-6.1-terra` / `medium`, and record lead-controlled
+`temper_implementer` with Sol/high as fallback. Preserve the four existing roles,
+local contracts, work authority, resource limits, and required checks/review.
+
+Non-goals: CI infrastructure, workflows/hooks/tools/checkers, runtime/product code,
+new tools, permissions, protection changes, releases, deployment, native guests,
+remote setup or publication. Existing dirty work and immutable evidence remain.
+
+Acceptance:
+
+1. Complete upstream inventory/bytes/checksums match the immutable revision; only
+   the Codex profile changes within the upstream payload.
+2. PROJECT and AGENTS select the new role and explicit fallback. The four existing
+   role files remain byte-identical. The new TOML matches the reviewed template.
+3. Applicable existing checks pass; source/link/policy checks and representative
+   work-item walkthrough are recorded honestly.
+4. A separate reviewer examines the final source; resolve findings before local
+   integration. Verify the canonical tree and reconcile this record afterward.
+
+Approach: update the profile, provenance, local policy/routing entry and one role;
+retain the repository's established process. Validate prose/configuration without
+invented runtime red/green tests. The lead assigns accepted product work with facts,
+requirements, ownership and checks; the separate final reviewer is not its author.
+An unavailable model/tool returns to the lead, which may use the named Sol route
+only within available permissions/tools. No tool installation follows.
+
+Verification selected: exact bundle and role comparison, SHA-256 manifest/inventory,
+TOML required fields/model/effort, offline local links/anchors, whitespace, existing
+repository gates and normal local commit hooks. No runtime Terra invocation is
+claimed; actual role discovery/model metadata and benefit remain unverified.
+
+Verification — 2026-10-27: complete nine-file upstream byte comparison, exact
+11-path bundle inventory with no symlinks, checksum verification, five-role TOML
+syntax/fields, byte preservation of the four existing roles, offline bundle and
+edited-entry-point links/anchors, and whitespace checks passed. SOURCE links into
+the consumer were checked at the consumer boundary rather than as upstream files.
+The initial supplemental checker used the bundle boundary for those provenance
+links and was corrected; no repository assertions or source were weakened.
+
+Representative walkthrough: this record supplies owner, accepted outcome, non-goals,
+source and checks. PROJECT selects Terra/medium with lead-controlled Sol/high fallback
+within existing tools/permissions and resource limits; AGENTS names the route. A
+product agent receives owned files and observable acceptance; final review stays
+separate and integration follows only the existing local gate. Tool/model absence
+is reported rather than fabricated as execution or expanded authority.
+
+Existing repository gate results:
+- `sh tests/check.sh`: passed; 3.458 seconds.
+
+After the inventory update, unchanged `sh tests/check.sh` passed again: 33
+requirements/gaps map 82 discovered tests; offline pin and link checks passed.
+
+Documentation inventory: existing DOC-01 owns project entry and contributor
+workflow. Its document list now includes AGENTS.md and PROJECT.md; status remains
+draft with no invented reviewer/acceptance. The immutable upstream bundle and local
+role configuration remain identified separately by SOURCE and PROJECT.
+
+Runtime Terra discovery, observed model/effort and measured benefit remain unverified.
+Separate source reviewer `/root/terra_review` examined final source tree
+`8709cac3b911de1eec97fca3fa4c8bcaa7caa8e9`, including corrections to owning-record placement,
+historical decision pins and current provenance. It found no remaining blocking
+source findings. This was a peer-agent source review, not independent human,
+native, accessibility, model-routing or release assurance. Existing four roles,
+exact upstream bytes, scope and fallback boundaries were checked independently.
+The lead authorized local integration after applicable gates and review.
+
+Continuation: integrate the accepted source under existing local authority,
+verify canonical identity and preserve unrelated dirty work. Then reconcile this
+owning record with the actual integration result.
+
 ## OR-10 — Update Agent Temper and select Codex routing
 
 State: complete; reviewed source integrated locally. Owner: Cam; implementation: assigned Aether adoption agent;

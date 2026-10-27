@@ -7,7 +7,7 @@ This is the policy for work on Aether-origins. Read the selected work item in
 ## Adopted method and settled choices
 
 Adopt the [Agent Temper method](.agent-temper/METHOD.md) at revision
-`c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`. The nine upstream files retain their
+`fcfb819f62d1a1091010db1df8fc5b7560cd1b8a`. The nine upstream files retain their
 original paths and BSD-3-Clause [license](.agent-temper/LICENSE);
 [SOURCE](.agent-temper/SOURCE.md) and [SHA256SUMS](.agent-temper/SHA256SUMS)
 identify the offline copy. **Selected profile: [Codex](.agent-temper/profiles/codex.md).** The local routing
@@ -152,12 +152,13 @@ action boundaries. Presence of other bundled profiles does not select them.
 | Role | Assignment | Model | Reasoning effort |
 | --- | --- | --- | --- |
 | `temper_workflow` | Bounded read-only inspection and evidence summaries | `gpt-6-luna` | `medium` |
+| `temper_product` | Product documentation, visual inspection, bounded browser tasks and small specified UI fixes | `gpt-6.1-terra` | `medium` |
 | `temper_implementer` | Accepted implementation, tests and ordinary debugging | `gpt-6.1-sol` | `high` |
 | `temper_analyst` | Ambiguity, architecture and difficult failures or separate review | `gpt-6-astra` | `high` |
 | `temper_reviewer` | Separate examination of the final change and evidence | `gpt-6.1-sol` | `high` |
 
 The local files in [.codex/agents](.codex/agents/temper_workflow.toml) set both
-model and effort. Read all four files with this policy. They are adapted project
+model and effort. Read all five files with this policy. They are adapted project
 configuration outside the immutable bundle; an upstream update cannot replace
 them automatically. No primary-chat model, personal defaults, provider, trust,
 sandbox, approval, integration or permission setting changes.
@@ -192,3 +193,22 @@ actual role and model/effort metadata for each selected route. Record client/ver
 source revision, requested/observed settings, outcome and limits in the owning item.
 Do not infer support from an agent's self-description. No trust or permissions
 change is authorized merely to make routing work.
+
+## Terra product routing update — 2026-10-27
+
+The owner explicitly selected upstream revision
+`fcfb819f62d1a1091010db1df8fc5b7560cd1b8a` and the new
+`temper_product` role with Terra/medium for accepted product-facing work. This supplements the existing four routes.
+The lead may assign its bounded task to `temper_implementer` with Sol/high when
+Terra or its needed tools are unavailable, only when that fallback has suitable
+available tools and meets the same permissions, acceptance and resource limits.
+Record this fallback explicitly; no silent model substitution or tool installation.
+Substantial implementation remains with the implementer, ambiguity with the analyst,
+and final separate review with a reviewer who did not author the change.
+
+This owner decision supersedes only the previous four-role selection and its
+unavailable-role rule for this explicit product fallback. All other fallback,
+resource, work-authority, verification, integration and effect-specific gates remain.
+Codex CLI requires version 0.159.0 or newer for Terra; desktop/account support must
+be checked in the intended client. Runtime discovery/model routing remain unverified
+until observed metadata establishes them. The primary chat's model is unchanged.

@@ -79,3 +79,8 @@ applicable policy, relevant inputs, acceptance, checks and edit boundaries.
 Follow the recorded resource, escalation and fallback rules; the lead verifies
 returned evidence and owns integration. Installation does not change an existing
 chat's model or prove runtime role discovery.
+
+For accepted product documentation, visual inspection, bounded browser tasks and
+small specified UI fixes, the lead may assign `temper_product` under PROJECT.md.
+Use its recorded Sol implementer fallback only through the lead, with suitable
+available tools and unchanged permissions/checks; retain separate final review.

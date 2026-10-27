@@ -10,7 +10,9 @@
       "status": "draft",
       "revision": null,
       "documents": [
-        "README.md"
+        "README.md",
+        "AGENTS.md",
+        "PROJECT.md"
       ],
       "evidence": [],
       "reviewer": null,
