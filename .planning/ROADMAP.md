@@ -1,5 +1,36 @@
 # Roadmap
 
+## OR-12 — Refresh Temper guidance and audit adoption
+
+State: in progress. Owner: Cam; implementation/integration: lead agent.
+Authority: owner-requested 19-adopter refresh on 2026-10-27, coordinated in
+[Temper issue 25](https://github.com/gonz0w/agent-temper/issues/25).
+Base: `7db4f75723b9fac9a52ce526bd60ba9706341243`. Target: local `main`; no remote hosting/publication.
+
+| Preflight | Agreed boundary |
+| --- | --- |
+| Source | Move retained pin `fcfb819f62d1a1091010db1df8fc5b7560cd1b8a` to reviewed `4e6804a2c10be6e9ffc9fd057a7d109dcc167504`. |
+| Contract | Three upstream prose files add efficiency evaluation and execution guidance; replace complete bundle/provenance/manifest and current pin reference only. |
+| Preservation | All five adapted role files, current models/effort, local policy/trackers, standards/product/evidence pins, CI/hooks and unrelated dirty work. |
+| Checks | Exact source/inventory/manifest and five-role auditor; affected links/policy walkthrough; all existing required local checks and hooks. An unavailable required gate blocks integration. |
+| Authority | Existing identity/signing/DCO conventions, separate final review, then verified local-main integration. No new permissions or exception. |
+| Bounds | No VM/native/runner startup, CI repair, tool installation, runtime qualification, product change, release/deployment or remote setup. Stop on policy conflict, source drift or failed required gate. |
+
+Acceptance:
+
+1. Nine upstream files match the reviewed source; provenance/manifest are complete.
+2. The five local role files and unrelated source remain unchanged; runtime routing,
+   source authenticity and policy conformance are not inferred from the auditor.
+3. Applicable local checks, source/link/policy walkthrough and auditor pass; record
+   actual evidence and limits, with no fabricated test-first/runtime history.
+4. Separate review findings are resolved before integration; verify canonical
+   commit/tree and preserved dirty work, then reconcile this owning record.
+
+Approach: trusted source preparation, passive comparison, existing required gates,
+separate reader/source review and current local integration process. No checker,
+CI or hook behavior changes. Verification and review are pending.
+
+
 ## OR-11 — Add Terra product routing
 
 State: complete; reviewed source integrated into local main and verified. Owner: Cam; implementation: delegated

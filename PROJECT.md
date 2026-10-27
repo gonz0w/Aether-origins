@@ -7,7 +7,7 @@ This is the policy for work on Aether-origins. Read the selected work item in
 ## Adopted method and settled choices
 
 Adopt the [Agent Temper method](.agent-temper/METHOD.md) at revision
-`fcfb819f62d1a1091010db1df8fc5b7560cd1b8a`. The nine upstream files retain their
+`4e6804a2c10be6e9ffc9fd057a7d109dcc167504`. The nine upstream files retain their
 original paths and BSD-3-Clause [license](.agent-temper/LICENSE);
 [SOURCE](.agent-temper/SOURCE.md) and [SHA256SUMS](.agent-temper/SHA256SUMS)
 identify the offline copy. **Selected profile: [Codex](.agent-temper/profiles/codex.md).** The local routing
