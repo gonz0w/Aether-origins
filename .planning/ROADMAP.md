@@ -1,5 +1,117 @@
 # Roadmap
 
+## OR-13 — Modular policies and pinned selection checker
+
+State: in progress; source preparation, checks and separate review remain open.
+Owner: Cam (`gonz0w`); assigned implementation agent prepares source; lead owns
+records, final verification, review and integration.
+Authority: owner-selected 19-adopter modular/checker migration on 2026-10-27,
+coordinated in [Temper issue 32](https://github.com/gonz0w/agent-temper/issues/32).
+Base: `97bb0f709077fdf33a48b6710f733a3ddf6fd457`. Target: local `main`; this repository remains local only.
+
+Outcome: select reviewed Temper `781a4b9f71d002b93bc4ad26669d01a3b37c482e`,
+extract existing verification, execution, integration and routing concerns where
+useful, declare the selected modules in root `policy.toml`, and retain unchanged
+upstream `tools/check_policy.py` at `tools/temper/check_policy.py` with its license,
+source hash and manual command. PROJECT remains the policy entry point and retains
+its original heading anchors; moved policy has one canonical home.
+
+Non-goals: product/native execution, new services/tools/dependencies, remote setup,
+CI wiring/repair, hook/validator changes, signing configuration, roles/models,
+permissions, release/deployment, unrelated work or renewal of historical decisions.
+Preserve existing product, licensing, standards/evidence pins, active/historical
+limits, local work authority, all five role files and unrelated dirty primary work.
+
+Acceptance:
+
+1. Preserve all existing policy clauses and source identities; rebase moved links,
+   retain root heading routes, and explicitly select an acyclic dependency graph.
+2. Checker and BSD-3-Clause license match reviewed upstream exactly. Its manual
+   report is selection data; approval, meaning, execution and conformance stay human
+   review concerns. Python 3.11+ is needed only for this passive manual helper.
+3. Record meaningful actual checker red/green contract evidence, source/hash,
+   inventory, links/anchors, policy walkthrough, five-role auditor and all applicable
+   existing gates. Required unavailable or failed gates block integration.
+4. Resolve separate final reviewer findings, integrate only the exact checked
+   candidate under existing local authority, verify the canonical result and
+   reconcile this record. No completion is claimed before those gates.
+
+Approach: move coherent existing sections with their normative wording unchanged
+except relative Markdown link rebasing; keep pointer headings at PROJECT. Root
+`policy.toml` is the sole module-selection home; local modules retain owner change
+authority and bind to their containing source revision. Historical/expired records
+remain evidence and do not become selected active exceptions. Preserve command
+working directories and all current execution, fallback and resource boundaries.
+The simpler alternative of leaving all policy in PROJECT does not supply the
+requested modular reader route; extraction removes duplicated full policy homes.
+No runtime mechanism can be removed in this source-only adoption.
+
+Test-first evidence: before helper installation, the lead ran six inert external
+contract cases here (valid, missing dependency, declared conflict, cycle, expired
+exception and unsafe path); all six failed because the helper was absent. This is
+observed new-tool adoption evidence, not invented historical checker execution.
+Green must exercise those same contracts with semantic JSON results after install.
+
+Continuation: prepare the finite candidate; finish source/preservation and existing
+required gates, obtain separate review, then integrate under unchanged local rules.
+
+### Prepared-source evidence — 2026-10-27
+
+Extraction mapping (original PROJECT heading anchors still route to these sections):
+
+- [integration policy](../docs/policy/integration.md): Review, local integration and external actions.
+- [routing policy](../docs/policy/routing.md): Codex routing selection; Terra product routing update — 2026-10-27.
+- [verification policy](../docs/policy/verification.md): Verification, documentation and preserved inputs.
+
+Mechanical preservation compared all 7 original PROJECT sections with HEAD:
+each is retained verbatim or has exactly one canonical extracted copy after
+Markdown link rebasing. The intentional additional change replaces only current
+`4e6804a2c10be6e9ffc9fd057a7d109dcc167504` method pin references with
+`781a4b9f71d002b93bc4ad26669d01a3b37c482e`; historical dated pins remain.
+All five role files match HEAD byte for byte. Existing policy clauses, execution,
+fallback and resource limits, product/standards/evidence pins and historical work
+records were preserved. Original command paths/working directories are unchanged.
+
+Actual green on the installed helper: all six inert synthetic cases pass. Valid
+selection exits 0 with no errors; missing dependency, selected conflict, cycle,
+expired date and unsafe path each exit 1 with `missing_dependency`,
+`selected_conflict`, `dependency_cycle`, `expired_exception` and `unsafe_reference`
+respectively. Authority and conformance fields remain `unverified`. Owned temporary
+fixtures were removed. This follows the lead-observed pre-install absent-helper
+red (all six exit 2); it does not claim a defect in the unchanged upstream helper.
+
+Actual manual own-repository selection exits 0: 10 explicit modules, acyclic
+requirements and zero errors. The checker and its BSD-3-Clause license match the
+reviewed upstream exactly; helper SHA-256 is
+`e61f9bac92fc5296c3f12182f6490ed957006da36cba9f2900213af864cd2d9c`.
+The upstream read-only adoption auditor exits 0, compares all nine payload files
+and reports all five roles; local role-instruction differences remain intentional.
+Complete bundle hashes/inventory and 38 edited policy/helper links and heading
+anchors pass. Whitespace passes after removing new final blank lines from PROJECT.
+No CI, hook or validator was modified.
+
+Existing required local commands ran with Python 3.14.7 and their existing bounds:
+
+- `sh tests/check.sh`: exit 0, 3.74 seconds.
+
+These gate results precede the final current-pin/SOURCE clarification and work-record
+reconciliation; execution results retain those inputs. Final affected source/link
+checks, required gate applicability and separate exact-candidate review remain with
+the lead before integration. Optional missing renderer coverage, native/product,
+independent human/owner/release acceptance and actual role/model runtime discovery
+remain distinct from these source/host results.
+
+Representative walkthrough: this finite item supplies acceptance and authority;
+AGENTS routes to PROJECT, root policy.toml and all selected modules. Those modules
+retain the local tracker, effect boundaries, verification and separate review.
+A product task uses the unchanged Terra route or the explicit lead-selected Sol
+fallback only when suitable tools/permissions exist. Final review stays separate;
+selection success grants no execution or integration permission. The existing local
+integration process still gates acceptance, checked source and canonical verification.
+
+Continuation: lead verifies the final exact candidate and records separate review,
+then integrates only after all applicable current gates pass; this item remains open.
+
 ## OR-12 — Refresh Temper guidance and audit adoption
 
 State: complete; reviewed source integrated and canonically verified. Owner: Cam;

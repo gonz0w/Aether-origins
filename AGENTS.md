@@ -1,5 +1,9 @@
 # Working on Aether-origins
 
+Read [PROJECT](PROJECT.md), the root [module selection](policy.toml), and every
+selected policy module before the owning work record and affected contracts.
+Keep the distinct requirements below; selection/checker success grants no authority.
+
 Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md)
 and the selected finite item in [.planning/ROADMAP.md](.planning/ROADMAP.md) first.
 PROJECT.md records the local tracker, selected Codex profile, persistent decisions,
