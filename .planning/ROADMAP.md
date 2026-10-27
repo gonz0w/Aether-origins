@@ -2,7 +2,7 @@
 
 ## OR-13 — Modular policies and pinned selection checker
 
-State: in progress; source preparation, checks and separate review remain open.
+State: complete; reviewed source adoption integrated and canonically verified.
 Owner: Cam (`gonz0w`); assigned implementation agent prepares source; lead owns
 records, final verification, review and integration.
 Authority: owner-selected 19-adopter modular/checker migration on 2026-10-27,
@@ -50,10 +50,7 @@ Test-first evidence: before helper installation, the lead ran six inert external
 contract cases here (valid, missing dependency, declared conflict, cycle, expired
 exception and unsafe path); all six failed because the helper was absent. This is
 observed new-tool adoption evidence, not invented historical checker execution.
-Green must exercise those same contracts with semantic JSON results after install.
-
-Continuation: prepare the finite candidate; finish source/preservation and existing
-required gates, obtain separate review, then integrate under unchanged local rules.
+Green exercised those same contracts with semantic JSON results after install.
 
 ### Prepared-source evidence — 2026-10-27
 
@@ -63,12 +60,12 @@ Extraction mapping (original PROJECT heading anchors still route to these sectio
 - [routing policy](../docs/policy/routing.md): Codex routing selection; Terra product routing update — 2026-10-27.
 - [verification policy](../docs/policy/verification.md): Verification, documentation and preserved inputs.
 
-Mechanical preservation compared all 7 original PROJECT sections with HEAD:
+Mechanical preservation compared all 7 original PROJECT sections with the recorded pre-adoption base:
 each is retained verbatim or has exactly one canonical extracted copy after
 Markdown link rebasing. The intentional additional change replaces only current
 `4e6804a2c10be6e9ffc9fd057a7d109dcc167504` method pin references with
 `781a4b9f71d002b93bc4ad26669d01a3b37c482e`; historical dated pins remain.
-All five role files match HEAD byte for byte. Existing policy clauses, execution,
+All five role files match the pre-adoption base byte for byte. Existing policy clauses, execution,
 fallback and resource limits, product/standards/evidence pins and historical work
 records were preserved. Original command paths/working directories are unchanged.
 
@@ -94,12 +91,10 @@ Existing required local commands ran with Python 3.14.7 and their existing bound
 
 - `sh tests/check.sh`: exit 0, 3.74 seconds.
 
-These gate results precede the final current-pin/SOURCE clarification and work-record
-reconciliation; execution results retain those inputs. Final affected source/link
-checks, required gate applicability and separate exact-candidate review remain with
-the lead before integration. Optional missing renderer coverage, native/product,
-independent human/owner/release acceptance and actual role/model runtime discovery
-remain distinct from these source/host results.
+These preparation results retain their original inputs. The final checked source,
+separate review and canonical integration are recorded below. Optional missing
+renderer coverage, native/product, independent human/owner/release acceptance and
+actual role/model runtime discovery remain distinct from source/host results.
 
 Representative walkthrough: this finite item supplies acceptance and authority;
 AGENTS routes to PROJECT, root policy.toml and all selected modules. Those modules
@@ -109,8 +104,50 @@ fallback only when suitable tools/permissions exist. Final review stays separate
 selection success grants no execution or integration permission. The existing local
 integration process still gates acceptance, checked source and canonical verification.
 
-Continuation: lead verifies the final exact candidate and records separate review,
-then integrates only after all applicable current gates pass; this item remains open.
+### Source completion and reconciliation — 2026-10-27
+
+The separate read-only agent reviewer `modular_allowed_review` (assigned Sol/high)
+examined the final source, policy composition, reader routes and evidence. Its
+findings were resolved before integration. This is a separate agent source review,
+not independent human approval or backend/model execution attestation. The lead
+retained ownership of final checks and integration.
+
+The final source-bound auditor, bundle inventory/hash comparison, helper/license
+comparison, explicit policy selection and preservation checks passed. The audit
+compared all nine imported payload files; all five local role files remain unchanged.
+The final policy/helper/bundle document check covered 66 affected links.
+The manifest is acyclic with zero selection errors and no active exceptions;
+historical and consumed decisions retain their original scope. Helper identity is
+unchanged from the SHA-256 recorded above. Conformance, approval, execution authority,
+source authenticity and actual runtime routing are not established by the auditor
+or selection checker.
+
+Actual final source gates (Python 3.14.7; existing command/resource bounds):
+
+- `sh tests/check.sh`: exit 0, 3.527 seconds.
+- `python3 -B tests/check_coverage.py`: exit 0, 0.028 seconds.
+
+The lead integrated the separately reviewed SSH-signed, actual-author-DCO source
+from local `main` `97bb0f709077fdf33a48b6710f733a3ddf6fd457` to
+source commit `fedbbc78ad91b3a4dcf853365a1cc6ab908916bd`, tree
+`9433c9c50b4757c84e1c34594c07e6cfe6371ac5`. Its canonical integration receipt
+verifies that the resulting source commit/tree matches the accepted candidate;
+the signature and actual-author DCO were verified with existing authorized signing
+configuration. No key, trust, permission or remote setup was introduced.
+
+Acceptance 1 maps to preserved clauses/anchors, extraction and the explicit graph;
+acceptance 2 to exact upstream helper/license identity and the manual source record;
+acceptance 3 to actual red/green, auditor, selection, links, role preservation and
+required source gates; acceptance 4 to resolved separate review and verified canonical
+integration. This completes the bounded local source adoption. Existing product,
+native, reader/owner, release, publication and operational gates retain their scope.
+
+This completion reconciliation changes only the owning work record and its local
+navigation. The integrated source commit/tree above remains the identity for the
+source evidence; a later record-only commit does not replace that identity or claim
+fresh runtime execution. The lead will apply the required affected checks and
+separate delta review to this reconciliation before signing and integration.
+Continuation: none for the completed source adoption; no new work is selected.
 
 ## OR-12 — Refresh Temper guidance and audit adoption
 
