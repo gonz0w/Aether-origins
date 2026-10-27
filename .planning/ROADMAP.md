@@ -2,7 +2,8 @@
 
 ## OR-12 — Refresh Temper guidance and audit adoption
 
-State: in progress. Owner: Cam; implementation/integration: lead agent.
+State: complete; reviewed source integrated and canonically verified. Owner: Cam;
+implementation/integration: lead agent.
 Authority: owner-requested 19-adopter refresh on 2026-10-27, coordinated in
 [Temper issue 25](https://github.com/gonz0w/agent-temper/issues/25).
 Base: `7db4f75723b9fac9a52ce526bd60ba9706341243`. Target: local `main`; no remote hosting/publication.
@@ -28,7 +29,35 @@ Acceptance:
 
 Approach: trusted source preparation, passive comparison, existing required gates,
 separate reader/source review and current local integration process. No checker,
-CI or hook behavior changes. Verification and review are pending.
+CI or hook behavior changes. Verification and separate review completed as recorded below.
+
+### Evidence and completion
+
+Separate read-only agent reviewer `/root/refresh_local_review` examined the
+source, policy, evidence and reader routes, and approved the final candidate
+with no remaining findings after correcting current provenance links. The lead ran the upstream
+read-only auditor: nine payload files compared, zero errors, all five explicitly
+selected role files preserved. Model/effort observations include intentional local
+instructions; actual routing, policy conformance and source authenticity remain
+unverified by the auditor. No native/product qualification or measured gain.
+
+Actual required checks (all exit 0):
+
+- `sh tests/check.sh`: passed (3.79 seconds).
+- `python3 -B tests/check_coverage.py`: passed (0.03 seconds).
+
+Source integration complete: local `main` advanced from `7db4f75723b9fac9a52ce526bd60ba9706341243`
+to the separately reviewed SSH-signed commit `2dd41bd67f35f29c95b0397982014979a4b90277`, tree
+`924d9a5bba71f185fdc759c03deee4489cc2bb58`. The lead verified the cryptographic signature using the
+existing approved allowed-signers source and verified actual-author DCO; no key
+or trust configuration was created. Canonical commit/tree and preservation were
+checked after integration. This is separate agent source review with lead-observed
+execution, not independent human or runtime assurance.
+
+This record-only completion reconciliation follows the checked source integration.
+It changes no upstream payload, role, checker, CI, product or historical evidence.
+Normal hooks and focused source/link checks apply; prior execution retains its
+exact source identity. Continuation: none for this bounded method refresh.
 
 
 ## OR-11 — Add Terra product routing
