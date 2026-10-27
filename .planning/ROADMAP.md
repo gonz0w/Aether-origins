@@ -2,7 +2,7 @@
 
 ## OR-11 — Add Terra product routing
 
-State: ready for local integration; checks and separate source review passed. Owner: Cam; implementation: delegated
+State: complete; reviewed source integrated into local main and verified. Owner: Cam; implementation: delegated
 Temper adoption agent; integration: lead after checks and separate review.
 Authority: the owner requested Terra product routing across existing adopters on
 2026-10-27, limited to workflow and model routing. Upstream work is
@@ -77,9 +77,23 @@ native, accessibility, model-routing or release assurance. Existing four roles,
 exact upstream bytes, scope and fallback boundaries were checked independently.
 The lead authorized local integration after applicable gates and review.
 
-Continuation: integrate the accepted source under existing local authority,
-verify canonical identity and preserve unrelated dirty work. Then reconcile this
-owning record with the actual integration result.
+Canonical source integration — 2026-10-27: local `main` advanced from
+`f31c67ffda289a8a2d2baefb09981ab6065f2f92` to accepted source commit
+`8623671b885debcec3d785572c2dbc5bdd97a1c6`, whose tree
+`c25ee1d4f499acd0e655323e9db5c4d48c4d4d0a` matches the final separately reviewed
+candidate. Source and canonical tree identity were verified after integration.
+
+The primary working tree was clean before and after the fast-forward.
+
+Acceptance 1–2 maps to the exact-source/configuration checks above; acceptance 3
+to the actual applicable gates and walkthrough; acceptance 4 to separate source
+review and verified local integration. This completion reconciliation changes only
+work records/navigation, with focused links/whitespace and normal hooks; it does
+not alter the checked role/configuration or upstream payload.
+
+Continuation: none for this bounded source adoption. Runtime discovery, observed
+model/effort and benefit remain unverified; any later client evaluation is separate
+accepted work and does not authorize infrastructure or permission changes.
 
 ## OR-10 — Update Agent Temper and select Codex routing
 
