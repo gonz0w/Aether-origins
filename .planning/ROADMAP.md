@@ -2,7 +2,7 @@
 
 ## OR-14 — Bounded Temper delivery instructions
 
-State: source acceptance complete; integration and canonical verification pending.
+State: complete; reviewed source adopted and canonical integration verified.
 Owner: Cam; implementation/integration lead: the assigned Temper rollout agent.
 Authority: owner-selected 2026-10-31 method rollout, coordinated in
 [Temper issue 38](https://github.com/gonz0w/agent-temper/issues/38).
@@ -25,7 +25,7 @@ Acceptance:
   work remain intact; no silently expanded WIP or execution authority.
 - [x] Existing applicable checks pass on the identified source and separate final
   source/reader review resolves findings; unavailable gates stay blocked.
-- [ ] Integrate only under current local authority and verify canonical source.
+- [x] Integrate only under current local authority and verify canonical source.
 
 Attempt: one source preparation plus applicable required checks and separate
 review; repair material source findings within this boundary. At drift, missing
@@ -33,9 +33,8 @@ required tools/executors or repeated unexplained failure, preserve evidence and
 checkpoint/replan; do not broaden into tooling or product fixes. Source evidence
 does not establish native qualification, runtime role routing or productivity.
 
-Continuation: integrate the accepted exact source under existing authority,
-then verify the canonical revision and reconcile this record. No new checks or
-review are requested unless inputs or relevant evidence change.
+Continuation: none for this completed method update. Select subsequent work
+through the existing tracker and authority; unfinished product/native gates remain.
 
 ### Source acceptance evidence — 2026-10-31
 
@@ -52,6 +51,18 @@ tracker routing findings repaired. Requested reviewer settings were Sol/high;
 actual model/effort execution identity was not exposed. No independent human,
 native/platform, runtime-routing, release or productivity assurance is claimed.
 Local integration and canonical source verification remain pending.
+
+### Canonical source integration — 2026-10-31
+
+Reviewed source integrated by clean local main fast-forward at
+`da0d03ed0023f45701bd66e4247cd2efcc70cdad`, tree `6d744fa19455043d1022ceb60397bbc5e88bbf44`.
+The exact signed commits were cryptographically verified against the existing
+authorized SSH public identity and actual-author DCO; normal hooks passed.
+No key, agent identity, trust file or persistent signing setting was created.
+Main and the reviewed source tree matched after integration, with clean primary
+status. This completion receipt changes only the owning record and navigation;
+the adopted instruction bytes and earlier scoped check evidence remain unchanged.
+No remote, release, deployment, native workload or runtime model claim follows.
 
 
 ## OR-13 — Modular policies and pinned selection checker
