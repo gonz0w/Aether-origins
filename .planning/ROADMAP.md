@@ -1,5 +1,42 @@
 # Roadmap
 
+## OR-14 — Bounded Temper delivery instructions
+
+State: in progress; source candidate prepared, required checks/review pending.
+Owner: Cam; implementation/integration lead: the assigned Temper rollout agent.
+Authority: owner-selected 2026-10-31 method rollout, coordinated in
+[Temper issue 38](https://github.com/gonz0w/agent-temper/issues/38).
+
+Outcome: retain reviewed Temper `cf928f4120b687f34f1b1f974603a4979b5b874c`
+and route agents to bounded issue/batch selection, discovery disposition,
+milestone prioritization and verification stopping rules. Preserve this project's
+local tracker, selected policies, current ownership and all required gates.
+
+Scope: exact nine-file method bundle, provenance/manifest, concise AGENTS route
+and current framework pin reference only; this record owns the finite update.
+Non-goals: product/runtime/checker changes, CI/hooks/validators, roles/models,
+standards/release pins, new executors, permissions, remote setup or publication.
+No historical exception or attempt allowance is renewed.
+
+Acceptance:
+
+- [x] Exact upstream bytes, inventory, manifest and offline reader routes agree.
+- [x] Existing policy, tracker history, roles, protected source and unrelated dirty
+  work remain intact; no silently expanded WIP or execution authority.
+- [x] Existing applicable checks pass on the identified source and separate final
+  source/reader review resolves findings; unavailable gates stay blocked.
+- [ ] Integrate only under current local authority and verify canonical source.
+
+Attempt: one source preparation plus applicable required checks and separate
+review; repair material source findings within this boundary. At drift, missing
+required tools/executors or repeated unexplained failure, preserve evidence and
+checkpoint/replan; do not broaden into tooling or product fixes. Source evidence
+does not establish native qualification, runtime role routing or productivity.
+
+Continuation: inspect the exact candidate, run existing permitted checks, obtain
+separate review, then integrate only if every applicable gate is satisfied.
+
+
 ## OR-13 — Modular policies and pinned selection checker
 
 State: complete; reviewed source adoption integrated and canonically verified.
@@ -833,3 +870,20 @@ Execution/admission is blocked on independent signer confirmation and owner-sele
 source-rebuildable SDK/adaptation/generator/consumer inputs. No missing-tool or
 extraction failure is invented. Source/standards pins and recipe gates stay intact.
 Evidence: docs/evidence/dash-intake. This advances existing B01/B05; no new backlog.
+
+
+### Source acceptance evidence — 2026-10-31
+
+The existing permitted host gate passed on the prepared source; required final
+review is CLEAR after the recorded navigation repairs where applicable. Exact
+source/reader review preserves local authority, WIP and stronger gates. All nine
+upstream files match the reviewed source and all role/model bytes are unchanged.
+The checked-source manifest and command log are retained as inert local evidence.
+This receipt-only update adds no behavior, gate or execution authority; existing
+check evidence is reused for unchanged relevant inputs. Normal hooks still apply.
+
+Review type: separate peer-agent source/reader examination, with concrete WIP and
+tracker routing findings repaired. Requested reviewer settings were Sol/high;
+actual model/effort execution identity was not exposed. No independent human,
+native/platform, runtime-routing, release or productivity assurance is claimed.
+Local integration and canonical source verification remain pending.
