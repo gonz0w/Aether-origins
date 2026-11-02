@@ -1,5 +1,36 @@
 # Roadmap
 
+## OR-15 — Align economical Temper guidance
+
+State: in progress; source preparation selected.
+Owner: gonz0w; lead: Temper adoption coordinator.
+Authority: owner-selected 2026-11-02 existing-adopter refresh,
+[Temper coordination](https://github.com/gonz0w/agent-temper/issues/38).
+
+Outcome: adopt reviewed Temper `5222ac45c9edaa23c188816c7727fc70780a95a8` for economical context,
+bounded work and evaluation-input preflight. Scope: retained nine-file bundle,
+provenance/checksums, active pin references and this owning record/selection.
+Preserve local policies/work authority, historical receipts, role/model files,
+product work, hooks/checkers and all execution/integration gates. No new hosting,
+installation, native campaign, release, deployment or model trial.
+
+Acceptance:
+
+- [ ] Exact reviewed bytes, manifest/inventory and offline links agree; protected
+  source and roles remain unchanged outside the selected paths.
+- [ ] Existing required gate `sh tests/check.sh`, applicable policy selection and focused
+  source checks pass; unavailable checks remain explicit blockers.
+- [ ] Separate final source/preservation review resolves findings.
+- [ ] Local integration follows current authority; reconcile actual identity,
+  checks and remaining limits without rewriting old evidence.
+
+Attempt: one bounded source update and required checks. Diagnose failures before
+one scoped repair/recheck; stop on unavailable authority/executor, source drift or
+repeated unexplained failure. Do not broaden into product or gate repairs.
+
+Continuation: proposed source is prepared; application, current checks and
+integration remain pending. Record actual results here.
+
 ## OR-14 — Bounded Temper delivery instructions
 
 State: complete; reviewed source adopted and canonical integration verified.
