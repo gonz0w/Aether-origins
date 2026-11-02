@@ -2,7 +2,7 @@
 
 ## OR-15 — Align economical Temper guidance
 
-State: in progress; source preparation selected.
+State: complete; source integrated and canonical identity verified.
 Owner: gonz0w; lead: Temper adoption coordinator.
 Authority: owner-selected 2026-11-02 existing-adopter refresh,
 [Temper coordination](https://github.com/gonz0w/agent-temper/issues/38).
@@ -16,20 +16,32 @@ installation, native campaign, release, deployment or model trial.
 
 Acceptance:
 
-- [ ] Exact reviewed bytes, manifest/inventory and offline links agree; protected
+- [x] Exact reviewed bytes, manifest/inventory and offline links agree; protected
   source and roles remain unchanged outside the selected paths.
-- [ ] Existing required gate `sh tests/check.sh`, applicable policy selection and focused
+- [x] Existing required gate `sh tests/check.sh`, applicable policy selection and focused
   source checks pass; unavailable checks remain explicit blockers.
-- [ ] Separate final source/preservation review resolves findings.
-- [ ] Local integration follows current authority; reconcile actual identity,
+- [x] Separate final source/preservation review resolves findings.
+- [x] Local integration follows current authority; reconcile actual identity,
   checks and remaining limits without rewriting old evidence.
 
 Attempt: one bounded source update and required checks. Diagnose failures before
 one scoped repair/recheck; stop on unavailable authority/executor, source drift or
 repeated unexplained failure. Do not broaden into product or gate repairs.
 
-Continuation: proposed source is prepared; application, current checks and
-integration remain pending. Record actual results here.
+Continuation: this source update is complete; no additional work is selected.
+
+### Source integration evidence — 2026-11-02
+
+Canonical source commit `6876d372526bb7a6af526f6c012bdc0892b741c0`, tree
+`00490376313b8d71af2b408aeff8adfa5567977c`, matches the separately reviewed candidate.
+The exact retained nine-file source, provenance/checksums, offline links and
+protected roles/policies passed review and source checks. The required local
+gate passed; normal hooks were retained. Source/preservation review was
+peer-agent review, not independent human or native qualification. Signed source
+and actual-author DCO were verified against the existing authorized SSH key;
+the initial unavailable-default-GPG failure is retained, with no persistent
+Git/security change. Local main was fast-forwarded only after these gates and
+was clean at source acceptance. No remote, release or product work followed.
 
 ## OR-14 — Bounded Temper delivery instructions
 
