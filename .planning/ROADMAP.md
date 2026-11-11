@@ -2,7 +2,7 @@
 
 ## OR-16 — Adopt Temper artifact retention
 
-State: in progress. Owner: Cam. Lead: Temper rollout agent.
+State: complete. Owner: Cam. Lead: Temper rollout agent.
 Authority: owner-selected existing-adopter refresh in
 [Temper #65](https://github.com/gonz0w/agent-temper/issues/65).
 
@@ -14,6 +14,13 @@ publication are separate decisions.
 Check the old and new bundle bytes, complete manifest, local links and policy
 selection. Run `sh tests/check.sh` and obtain separate review before signed
 local integration.
+
+Source integrated on local main as `978ea5f88f8a6563384e053d171baf701bf15d12`, tree `8767141d269f908cfc0c6266ddfcdd4c862ff34b`.
+The current host gate passed including 82 discovered tests and 30 offline descriptor cases.
+Historical and current bundle audits, SHA-256 and selected-policy checks passed.
+Separate peer review cleared the source and tracker corrections. Existing-key
+signing and actual-author DCO were verified. This work provides local source
+acceptance. Native qualification and publication have their own work records.
 
 ## OR-15 — Align economical Temper guidance
 
