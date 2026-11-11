@@ -1,5 +1,20 @@
 # Roadmap
 
+## OR-16 — Adopt Temper artifact retention
+
+State: in progress. Owner: Cam. Lead: Temper rollout agent.
+Authority: owner-selected existing-adopter refresh in
+[Temper #65](https://github.com/gonz0w/agent-temper/issues/65).
+
+Adopt reviewed Temper `bc4ae7f68ee346b9970f07c7c4bff020120f0278` as one bundle. Refresh provenance, the
+active method pin and reader routes. Preserve role selection, historical
+records, product source, released bytes and required checks. Cleanup and
+publication are separate decisions.
+
+Check the old and new bundle bytes, complete manifest, local links and policy
+selection. Run `sh tests/check.sh` and obtain separate review before signed
+local integration.
+
 ## OR-15 — Align economical Temper guidance
 
 State: complete; source integrated and canonical identity verified.

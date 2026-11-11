@@ -2,15 +2,15 @@
 
 Repository: https://github.com/gonz0w/agent-temper
 
-Revision: `5222ac45c9edaa23c188816c7727fc70780a95a8`
+Revision: `bc4ae7f68ee346b9970f07c7c4bff020120f0278`
 
-Source: https://github.com/gonz0w/agent-temper/tree/5222ac45c9edaa23c188816c7727fc70780a95a8
+Source: https://github.com/gonz0w/agent-temper/tree/bc4ae7f68ee346b9970f07c7c4bff020120f0278
 
 Manifest: [SHA256SUMS](SHA256SUMS), SHA-256 per upstream file.
-The nine upstream files plus SOURCE.md and SHA256SUMS are the complete bundle.
+The ten upstream files plus SOURCE.md and SHA256SUMS are the complete bundle.
 Upstream files retain their original paths and unchanged BSD-3-Clause bytes.
 
-Updated under OR-11. [PROJECT.md](../PROJECT.md) explicitly selects the
+Current refresh: [OR-16](../.planning/ROADMAP.md#or-16--adopt-temper-artifact-retention). Earlier routing work: OR-11. [PROJECT.md](../PROJECT.md) explicitly selects the
 [Codex profile](profiles/codex.md); the GitHub and strict-test-first profiles
 remain inactive. Adapted local role files live outside this immutable bundle.
 Earlier adoption remains recoverable in Git history. Upstream changes do not

@@ -25,7 +25,7 @@ policy meaning, approval, event expiry, conformance and execution need review.
 ## Adopted method and settled choices
 
 Adopt the [Agent Temper method](.agent-temper/METHOD.md) at revision
-`5222ac45c9edaa23c188816c7727fc70780a95a8`. The nine upstream files retain their
+`bc4ae7f68ee346b9970f07c7c4bff020120f0278`. The ten upstream files retain their
 original paths and BSD-3-Clause [license](.agent-temper/LICENSE);
 [SOURCE](.agent-temper/SOURCE.md) and [SHA256SUMS](.agent-temper/SHA256SUMS)
 identify the offline copy. **Selected profile: [Codex](.agent-temper/profiles/codex.md).** The local routing
@@ -109,3 +109,11 @@ See the canonical [routing policy](docs/policy/routing.md#codex-routing-selectio
 ## Terra product routing update — 2026-10-27
 
 See the canonical [routing policy](docs/policy/routing.md#terra-product-routing-update--2026-10-27).
+
+## Artifact retention
+
+Follow the adopted [artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md).
+Before substantial generated output, record the location, storage limit, owner
+and retention trigger in the owning work item. Keep required receipts and unique
+inputs separate from temporary output. Preserve release and recovery assets,
+active work and applicable holds under existing local authority.

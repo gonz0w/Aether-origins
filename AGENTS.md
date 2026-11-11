@@ -106,3 +106,6 @@ repeated unexplained failure, preserve evidence and checkpoint/replan rather tha
 renewing the attempt or broadening scope. Required checks and action authority
 remain binding. Preserve current branches/work and record any WIP transition;
 no historical exception, new executor, role or permission is activated here.
+
+Before substantial generated output, follow the
+[artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md) and the project's retention decisions.
