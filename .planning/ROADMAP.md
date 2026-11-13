@@ -2,7 +2,7 @@
 
 ## OR-17 — Refresh current Temper template
 
-State: active. Owner: Cam. Lead: Temper template rollout agent.
+State: complete. Owner: Cam. Lead: Temper template rollout agent.
 Authority: owner's 2026-11-13 request to update every project using Temper
 as its template so development can continue.
 
@@ -23,7 +23,10 @@ by `review_local_templates` (requested Sol/high; no independent runtime model
 attestation) verified bundle inventory/bytes, internal links and unchanged gates.
 ReverseProxy tree provenance and DIST tracker findings were corrected and
 rechecked. This is documentation acceptance, not runtime or release qualification.
-Canonical integration remains pending; DIST also requires committed archive check.
+Canonical local main was fast-forwarded to `a28b37ee1eb0bc224677babe49308317dfde3a61`,
+tree `36cf2265faf4e0c27b351d11fc0889896cf504b0`, after final gates and separate
+source and acceptance-record review. The signature matches the existing authorized identity and
+the actual-author DCO is present. The ordinary host/source gate passed without native execution. No native acceptance, automatic cleanup or publication is claimed.
 
 
 ## OR-16 — Adopt Temper artifact retention
