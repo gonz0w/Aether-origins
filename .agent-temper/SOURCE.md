@@ -2,9 +2,9 @@
 
 Repository: https://github.com/gonz0w/agent-temper
 
-Revision: `bc4ae7f68ee346b9970f07c7c4bff020120f0278`
+Revision: `1c9e9fb7e5e1152691dbc669d5f7222a7c0c377d`
 
-Source: https://github.com/gonz0w/agent-temper/tree/bc4ae7f68ee346b9970f07c7c4bff020120f0278
+Source: https://github.com/gonz0w/agent-temper/tree/1c9e9fb7e5e1152691dbc669d5f7222a7c0c377d
 
 Manifest: [SHA256SUMS](SHA256SUMS), SHA-256 per upstream file.
 The ten upstream files plus SOURCE.md and SHA256SUMS are the complete bundle.
@@ -27,3 +27,6 @@ and existing local authority remain unchanged.
 Current modular-policy adoption: OR-13. The selected local modules and manual
 checker are outside this immutable bundle. This adoption preserves existing local
 requirements, historical decisions and all five role files. CI is unchanged.
+
+Current template refresh: OR-17 (2026-11-13), source guidance only.
+Optional executable tools and existing local policies are unchanged.

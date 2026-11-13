@@ -1,5 +1,31 @@
 # Roadmap
 
+## OR-17 — Refresh current Temper template
+
+State: active. Owner: Cam. Lead: Temper template rollout agent.
+Authority: owner's 2026-11-13 request to update every project using Temper
+as its template so development can continue.
+
+Outcome: pin the unchanged ten-file upstream guidance bundle to `1c9e9fb7e5e1152691dbc669d5f7222a7c0c377d`.
+Only artifact-lifecycle guidance changes from the preceding pin; refresh source
+identity and manifest without changing local roles, gates, product code or
+automatically enabling optional executable guards. Preserve history and active
+work. No native execution, deployment, security change or cleanup is selected.
+
+Acceptance: exact upstream inventory/bytes and manifest, local links and policy
+selection; `sh tests/check.sh`; separate source/reader review, then normal local integration.
+The optional capacity/Git guard requires producer-specific integration; this
+template update alone does not make the project automatically self-cleaning.
+
+Verification (2026-11-13): exact ten upstream files, manifest and selected-policy
+checks passed; ordinary host/source gate passed. Separate read-only peer review
+by `review_local_templates` (requested Sol/high; no independent runtime model
+attestation) verified bundle inventory/bytes, internal links and unchanged gates.
+ReverseProxy tree provenance and DIST tracker findings were corrected and
+rechecked. This is documentation acceptance, not runtime or release qualification.
+Canonical integration remains pending; DIST also requires committed archive check.
+
+
 ## OR-16 — Adopt Temper artifact retention
 
 State: complete. Owner: Cam. Lead: Temper rollout agent.
