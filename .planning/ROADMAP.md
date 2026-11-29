@@ -1,5 +1,34 @@
 # Roadmap
 
+## OR-18 — Route Temper guidance by development step
+
+State: planned. Triage owner: Cam. Implementation lead: unassigned.
+Authority: the owner authorized tracker intake for
+[Temper #71](https://github.com/gonz0w/agent-temper/issues/71).
+Implementation requires local selection.
+
+Outcome: use reviewed Temper revision `35492a5376b48ce1603dc847624104b9af175ec1` for one
+adoption update. Keep a short startup section and route each development step
+to its applicable checks, authority, prerequisite sections and active
+exceptions. The current local entry or project policy requires a broad
+selected-module read.
+Upstream work: [Temper #69](https://github.com/gonz0w/agent-temper/issues/69)
+and [reviewed PR #72](https://github.com/gonz0w/agent-temper/pull/72).
+
+Prerequisites: confirm the current immutable pin, affected local policy,
+active work and permitted gates. Reconcile any earlier pin refresh or open
+integration work in the same local update (see OR-17).
+
+Acceptance: compare the full bundle and manifest with the reviewed revision.
+Verify the startup and action links offline and walk a fresh or resumed
+representative work item. Preserve required gates, local authority and active
+work. Run the project's applicable checks and obtain separate final review
+before local integration.
+
+Scope excludes product changes, CI, role settings and native or release work.
+Next action: select a local adoption batch when the owner is ready to use the
+shared candidate.
+
 ## OR-17 — Refresh current Temper template
 
 State: complete. Owner: Cam. Lead: Temper template rollout agent.
