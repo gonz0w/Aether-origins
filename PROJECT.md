@@ -4,11 +4,26 @@ This is the policy for work on Aether-origins. Read the selected work item in
 [ROADMAP](.planning/ROADMAP.md) before implementation. Product scope remains in
 [project intent](.planning/PROJECT.md) and [architecture](docs/ARCHITECTURE.md).
 
+## Stage-specific guidance
+
+Keep [policy.toml](policy.toml) as the sole declaration of selected
+modules and dependencies. Directory presence does not select a module. Read the owning work record
+and the [method entry](.agent-temper/METHOD.md#start-here). Follow the
+[reading paths](.agent-temper/docs/reference/workflow.md#find-the-guidance-for-your-next-step)
+and applicable local requirements before each action. Read any governing
+prerequisites and current exceptions before relying on their scope.
+Use the sections of the local rules that govern the action.
+
+| Before this action | Local policy |
+| --- | --- |
+| Plan or run verification | [verification](docs/policy/verification.md) |
+| Review, integrate, or prepare a release | [integration and release](docs/policy/integration.md) |
+| Choose or apply an optional role | [optional role selection](docs/policy/routing.md) |
+
 ## Selected policy modules
 
-The root [policy.toml](policy.toml) is the sole declaration of selected modules and
-their dependencies. Read PROJECT first, then every selected module and the owning
-work record before affected work. Directory presence does not select a module.
+The root [policy.toml](policy.toml) is the sole declaration of selected modules and dependencies.
+Use the [stage-specific guidance](#stage-specific-guidance) for each action.
 The selected local sections below keep their original requirements and heading
 routes; canonical text now lives in `docs/policy/`. Apply compatible rules together.
 An unresolved required conflict stops dependent work for the existing owner process;

@@ -1,10 +1,9 @@
 # Working on Aether-origins
 
-Read [PROJECT](PROJECT.md), the root [module selection](policy.toml), and every
-selected policy module before the owning work record and affected contracts.
-Keep the distinct requirements below; selection/checker success grants no authority.
+Use the [project reading route](PROJECT.md#stage-specific-guidance) to find
+applicable requirements before each step.
 
-Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md)
+Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md#start-here)
 and the selected finite item in [.planning/ROADMAP.md](.planning/ROADMAP.md) first.
 PROJECT.md records the local tracker, selected Codex profile, persistent decisions,
 checks, separate review and local integration authority. Upstream updates do not
