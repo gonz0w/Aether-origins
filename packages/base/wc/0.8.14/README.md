@@ -39,6 +39,44 @@ one `APPLET(wc)`. An unexpected table fails. Success at this check reaches
 an explicit blocked link (exit 2). Extraction, target tests and staging
 also stop with exit 2. There is no host executable fallback.
 
+## Private source inspection
+
+Use the [offline Toybox archive](../../../README.md#prepare-the-native-import-sources)
+and Python 3.10+ from the Origins root. Choose a stable physical absolute
+input path without links. Supply an existing private parent owned by the
+caller with mode 0700. Reserve 16 MiB per attempt.
+
+```sh
+archive=/absolute/offline/toybox-0.8.14.tar.gz
+parent=$(mktemp -d /private/tmp/origins-wc.XXXXXXXX)
+python3 tools/prepare_toybox.py "$archive" "$parent"
+```
+
+The [host helper](../../../../tools/prepare_toybox.py) accepts only the
+3,618,474-byte pinned archive through a single-link regular descriptor.
+It checks the complete digest before decompression. It shares the
+[dash intake](../../../../docs/contracts/DASH-INTAKE.md#host-use-and-policy)
+path, mode, count and expansion limits with these Toybox-specific rules.
+
+- Require root `toybox-0.8.14` and exactly the PAX comment
+  `b7ec52ac35e075caffca5d330995d44e8dbfc8c3` on each parsed member.
+  Only `www/toycans.png` may exceed 1 MiB, up to 1,273,196 bytes.
+- Require the five test aliases for sha224sum, sha256sum, sha384sum,
+  sha3sum and sha512sum pointing to `sha1sum.test` in tests, and
+  `www/index.html` pointing to `about.html`. Require regular sibling
+  targets and no link ancestors. Create these exact six links last
+  without opening them. No hard links, substitutions or omitted members.
+
+Success prints a research receipt identical to the fresh child's
+`receipt.json`. Inspect the sibling `source/` privately. The receipt
+lists link paths and literal targets separately from file hashes and modes.
+Failures leave any partial work for inspection. Usage exits 64, policy
+rejections 2, I/O failures 1 and interruption 130. Never resume into an
+existing child. Keep the stable-ancestor and no-competing-writer assumptions.
+The [actual comparison](../../../../docs/evidence/wc-intake/real.json)
+checked all 639 members including the root. This private copy carries no
+execution approval. The owner recipe extract phase remains blocked.
+
 ## What the system owners need
 
 1. Resolve [source authentication, updates and license review](../../../../docs/contracts/FIRST-HANDOFF.md#toybox-vanilla-source-and-concrete-selections).

@@ -1,0 +1,63 @@
+{
+  "head": "2d95be6cf47e2249ed14eecd45ba753191cb0391",
+  "time": "2026-12-13T13:20:39.649306-07:00",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98",
+      "version": null
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "git version 2.54.0 (Apple Git-156)"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe",
+      "version": null
+    },
+    "mv": {
+      "path": "/bin/mv",
+      "sha256": "11799263e37f42c95e26687413561674ee8be702743ecb06d6e834c61e71496b",
+      "version": null
+    },
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "Apple clang version 21.0.0 (clang-2100.3.20.102)"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "6cfad4e98b045a8f639d2a394fdd063e6b562a699ffcbacfb81caceca7774440",
+    "tests/test_dash_intake.py": "44ef999f1e5c4ab43bf408b609b98f0ae9cf99d3234a8038b6752eb4f7dd5b4c",
+    "tools/prepare_dash.py": "db904e773a04b1b205ab1eec0967e701e4ab1d2abde78d4785f922ed8c6913c0",
+    "docs/evidence/wc-intake/focused-red.log": "b3aa480ea8bf5fd82dc4e9a3b67c8abe84b384409195495b8ba83eafde0976c7",
+    "docs/evidence/wc-intake/validation-red.json": "59ebd062a360b7ebad38b9efda743e7dae3d78fa35aec99af0106c4fb5b2e6d1",
+    "tests/test_toybox_intake.py": "8832985e2935169ebe67d53e3631fc9c4b1cb44137a94c58d7b3b64c0bb33043",
+    "tools/prepare_toybox.py": "a5fdc1b2b57e984dea44038302761c9f056b299fcb45ad4d514f220ecfb13ed7",
+    "tools/research_intake.py": "d09ca4f3679d807996e20fde09401c8a24fdf8ad850a0854fa4bdd8902194231"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/test_toybox_intake.py"
+      ],
+      "exit": 0,
+      "log": "focused-green.log",
+      "sha256": "e844e4cc405758a7ed516aa0647cbbf4fefd61746c8392b256bb396292aa0417"
+    }
+  ]
+}

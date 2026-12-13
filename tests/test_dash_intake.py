@@ -17,13 +17,13 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-import prepare_dash as intake  # noqa: E402
+import research_intake as intake  # noqa: E402
 
 
 def archive(entries):
     output = io.BytesIO()
     with tarfile.open(fileobj=output, mode='w', format=tarfile.USTAR_FORMAT) as out:
-        root = tarfile.TarInfo(intake.ARCHIVE_ROOT)
+        root = tarfile.TarInfo(intake.DASH.root)
         root.type, root.mode = tarfile.DIRTYPE, 0o755
         out.addfile(root)
         for name, kind, data, mode in entries:
@@ -37,7 +37,7 @@ def archive(entries):
 
 
 def regular(name='configure', data=b'not executable by intake\n', mode=0o755):
-    return (intake.ARCHIVE_ROOT + '/' + name, tarfile.REGTYPE, data, mode)
+    return (intake.DASH.root + '/' + name, tarfile.REGTYPE, data, mode)
 
 
 class DashIntakeTests(unittest.TestCase):
@@ -65,12 +65,12 @@ class DashIntakeTests(unittest.TestCase):
 
     def test_unsafe_paths_reject_before_materialization(self):
         for name in ('/outside', '../outside', 'another-root/file',
-                     intake.ARCHIVE_ROOT + '/../outside',
-                     intake.ARCHIVE_ROOT + '//file',
-                     intake.ARCHIVE_ROOT + '/./file',
-                     intake.ARCHIVE_ROOT + '/back\\slash',
-                     intake.ARCHIVE_ROOT + '/control\tname',
-                     intake.ARCHIVE_ROOT + '/' + 'x' * 65):
+                     intake.DASH.root + '/../outside',
+                     intake.DASH.root + '//file',
+                     intake.DASH.root + '/./file',
+                     intake.DASH.root + '/back\\slash',
+                     intake.DASH.root + '/control\tname',
+                     intake.DASH.root + '/' + 'x' * 65):
             with self.subTest(name=name), self.assertRaises(intake.IntakeError):
                 intake.tar_plan(archive([(name, tarfile.REGTYPE, b'x', 0o644)]))
 
@@ -78,7 +78,7 @@ class DashIntakeTests(unittest.TestCase):
         for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.FIFOTYPE,
                      tarfile.CHRTYPE, tarfile.BLKTYPE):
             with self.subTest(kind=kind), self.assertRaises(intake.IntakeError):
-                intake.tar_plan(archive([(intake.ARCHIVE_ROOT + '/entry',
+                intake.tar_plan(archive([(intake.DASH.root + '/entry',
                                           kind, b'', 0o644)]))
         for mode in (0o4755, 0o2755, 0o1755):
             with self.subTest(mode=mode), self.assertRaises(intake.IntakeError):
@@ -96,7 +96,7 @@ class DashIntakeTests(unittest.TestCase):
 
     def test_member_file_and_expansion_budgets(self):
         with mock.patch.object(intake, 'MAX_MEMBERS', 2):
-            self.assertEqual(len(intake.tar_plan(archive([regular()]))), 2)
+            self.assertEqual(len(intake.tar_plan(archive([regular()]))[0]), 2)
             with self.assertRaises(intake.IntakeError):
                 intake.tar_plan(archive([regular('one'), regular('two')]))
         with mock.patch.object(intake, 'MAX_FILE', 3):
@@ -116,7 +116,7 @@ class DashIntakeTests(unittest.TestCase):
             intake.tar_plan(archive([regular()]) + b'nonzero trailer')
         data = io.BytesIO()
         with tarfile.open(fileobj=data, mode='w', format=tarfile.PAX_FORMAT) as out:
-            member = tarfile.TarInfo(intake.ARCHIVE_ROOT)
+            member = tarfile.TarInfo(intake.DASH.root)
             member.type = tarfile.DIRTYPE
             member.pax_headers = {'comment': 'not in this profile'}
             out.addfile(member)
@@ -130,7 +130,7 @@ class DashIntakeTests(unittest.TestCase):
             source.write_bytes(b'x')
             with self.assertRaises(intake.IntakeError):
                 intake.read_archive(str(source))
-            source.write_bytes(b'x' * intake.ARCHIVE_SIZE)
+            source.write_bytes(b'x' * intake.DASH.size)
             with self.assertRaises(intake.IntakeError):
                 intake.read_archive(str(source))
             with self.assertRaises(intake.IntakeError):

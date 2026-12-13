@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: BSD-2-Clause
+"""Frozen Toybox research intake with inert tar fixtures."""
+from contextlib import contextmanager, redirect_stderr
+import io
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import research_intake as intake  # noqa: E402
+
+PROFILE = intake.TOYBOX
+COMMENT = {'comment': 'b7ec52ac35e075caffca5d330995d44e8dbfc8c3'}
+LINKS = {'tests/sha' + n + 'sum.test': 'sha1sum.test'
+         for n in ('224', '256', '384', '512', '3')}
+LINKS['www/index.html'] = 'about.html'
+
+
+@contextmanager
+def scratch():
+    parent = Path(tempfile.mkdtemp(prefix='origins-toybox-')).resolve()
+    try:
+        yield parent
+    except BaseException:
+        print('Retained fixture:', parent, file=sys.stderr)
+        raise
+    else:
+        shutil.rmtree(parent)
+
+
+def archive(*, comment=COMMENT, links=LINKS, missing=False, extra=None):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode='w', format=tarfile.PAX_FORMAT,
+                      pax_headers=comment) as tar:
+        def add(path, kind, data=b'', target=''):
+            item = tarfile.TarInfo('toybox-0.8.14/' + path)
+            item.type, item.size, item.linkname = kind, len(data), target
+            tar.addfile(item, io.BytesIO(data))
+        for directory in ('', 'tests', 'www'):
+            add(directory, tarfile.DIRTYPE)
+        for path, target in links.items():
+            add(path, tarfile.SYMTYPE, target=target)
+        if not missing:
+            add('tests/sha1sum.test', tarfile.REGTYPE, b'inert')
+        add('www/about.html', tarfile.REGTYPE, b'page')
+        if extra:
+            add(*extra)
+    return buf.getvalue()
+
+
+class ToyboxIntakeTests(unittest.TestCase):
+    def test_exact_links_and_private_source_receipt(self):
+        plan = intake.tar_plan(archive(), PROFILE)
+        with scratch() as parent:
+            receipt = intake.materialize(plan, str(parent), PROFILE)
+            self.assertEqual(receipt['schema'], 'origins-toybox-research-intake-v1')
+            self.assertEqual(receipt['source_authority'], 'not-enrolled')
+            self.assertEqual(receipt['sdk'], 'unbound')
+            root = Path(receipt['directory']) / 'source'
+            self.assertEqual(root.stat().st_mode & 0o777, 0o700)
+            self.assertEqual((root / 'www/about.html').read_bytes(), b'page')
+            self.assertEqual({row['path']: row['link'] for row in receipt['members']
+                              if 'link' in row}, LINKS)
+            for path, target in LINKS.items():
+                self.assertEqual(os.readlink(root / path), target)
+
+    def test_link_target_set_and_ancestors_are_fixed(self):
+        for target in ('/outside', '../www/about.html', 'sha256sum.test', 'other'):
+            with self.subTest(target=target), self.assertRaises(intake.IntakeError):
+                intake.tar_plan(archive(links={**LINKS, 'tests/sha224sum.test': target}), PROFILE)
+        for data in (archive(missing=True), archive(links={}),
+                     archive(links={**LINKS, 'www/extra': 'about.html'}),
+                     archive(extra=('tests/sha224sum.test/child', tarfile.REGTYPE)),
+                     archive(extra=('tests/sha1sum.test', tarfile.DIRTYPE), missing=True),
+                     archive(extra=('tests/extra', tarfile.LNKTYPE, b'', 'sha1sum.test'))):
+            with self.assertRaises(intake.IntakeError):
+                intake.tar_plan(data, PROFILE)
+
+    def test_metadata_and_png_exception_are_narrow(self):
+        for comment in ({}, {'comment': 'other'}, dict(COMMENT, unrelated='x')):
+            with self.assertRaises(intake.IntakeError):
+                intake.tar_plan(archive(comment=comment), PROFILE)
+        for name, size in (('www/other.png', 1048577), ('www/toycans.png', 1273197)):
+            with self.assertRaises(intake.IntakeError):
+                intake.tar_plan(archive(extra=(name, tarfile.REGTYPE, b'x' * size)), PROFILE)
+        intake.tar_plan(archive(extra=('www/toycans.png', tarfile.REGTYPE,
+                                       b'x' * 1273196)), PROFILE)
+
+    def test_wrong_bytes_reject_before_private_output(self):
+        with scratch() as parent:
+            path = parent / 'bad.gz'
+            path.write_bytes(b'x' * 3618474)
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/prepare_toybox.py'),
+                                     str(path), str(parent)], capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn(b'ORIGINS-TOYBOX-INTAKE', result.stderr)
+            self.assertEqual(result.stdout, b'')
+            self.assertEqual(list(parent.iterdir()), [path])
+
+    def test_link_creation_failure_retains_files_without_receipt(self):
+        with scratch() as parent, redirect_stderr(io.StringIO()):
+            plan = intake.tar_plan(archive(), PROFILE)
+            with mock.patch.object(os, 'symlink', side_effect=OSError('injected')):
+                with self.assertRaises(OSError):
+                    intake.materialize(plan, str(parent), PROFILE)
+            child, = parent.iterdir()
+            self.assertFalse((child / 'receipt.json').exists())
+            self.assertEqual((child / 'source/tests/sha1sum.test').read_bytes(), b'inert')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tools/prepare_dash.py",
+    "/Users/cam/DEV/Aether-userland/build/dash-0.5.13.5.tar.gz",
+    "/Users/cam/DEV/Aether-origins/work/or04-wc"
+  ],
+  "env": {
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "69dff79fa1c807f87c74f91c49974cc9f610e833035c9e2ae0de0766a3ad324f",
+  "reference": "docs/evidence/dash-intake/real-intake.stdout",
+  "directory": "/Users/cam/DEV/Aether-origins/work/or04-wc/dash-intake-68d613ba2b7f6974",
+  "members": 81,
+  "result": "Matches retained dash receipt after normalizing only the fresh directory."
+}

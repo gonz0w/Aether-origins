@@ -598,6 +598,26 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-34",
+      "surface": "Private Toybox source preparation and dash compatibility",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/base/wc/0.8.14/README.md",
+        "docs/contracts/DASH-INTAKE.md",
+        "docs/DEVELOPMENT.md"
+      ],
+      "evidence": [
+        "docs/evidence/wc-intake/real.json",
+        "docs/evidence/wc-intake/dash.json",
+        "docs/evidence/wc-intake/focused-green.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

@@ -1,0 +1,10 @@
+test_exact_links_and_private_source_receipt (__main__.ToyboxIntakeTests.test_exact_links_and_private_source_receipt) ... ok
+test_link_creation_failure_retains_files_without_receipt (__main__.ToyboxIntakeTests.test_link_creation_failure_retains_files_without_receipt) ... ok
+test_link_target_set_and_ancestors_are_fixed (__main__.ToyboxIntakeTests.test_link_target_set_and_ancestors_are_fixed) ... ok
+test_metadata_and_png_exception_are_narrow (__main__.ToyboxIntakeTests.test_metadata_and_png_exception_are_narrow) ... ok
+test_wrong_bytes_reject_before_private_output (__main__.ToyboxIntakeTests.test_wrong_bytes_reject_before_private_output) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.061s
+
+OK

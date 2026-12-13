@@ -137,6 +137,15 @@ inert synthetic archives; no sibling/archive download or package-code execution.
 The actual pinned archive round trip is separately retained in dash-intake evidence.
 No source-store API, native recipe extract/test gate or published pin is changed.
 
+## Toybox research preparation
+
+Use [private source inspection](../packages/base/wc/0.8.14/README.md#private-source-inspection)
+for the standalone wc candidate. Both entry points use
+[research_intake.py](../tools/research_intake.py) with a fixed profile.
+The ordinary gate runs `python3 tests/test_toybox_intake.py` within 60 seconds.
+Only inert synthetic bytes enter these tests. The real archive comparison
+and [dash receipt regression](evidence/wc-intake/dash.json) are separate.
+
 ## Native import source preparation
 
 Follow the [offline procedure](../packages/README.md#prepare-the-native-import-sources).

@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One offline materialization and independent comparison with pinned tar members."""
+from pathlib import Path
+import hashlib, io, json, os, stat, subprocess, sys, tarfile
+
+base = Path('work/or04-wc').resolve()
+archive = Path('work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz').resolve()
+command = [sys.executable, '-B', 'tools/prepare_toybox.py', str(archive), str(base)]
+env = dict(PATH='/usr/bin:/bin', LC_ALL='C')
+sha = lambda data: hashlib.sha256(data).hexdigest()
+raw = archive.read_bytes()
+pin = '827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0'
+assert len(raw) == 3618474 and sha(raw) == pin
+run = subprocess.run(command, capture_output=True, timeout=30, env=env)
+(base / 'intake.stdout').write_bytes(run.stdout)
+(base / 'intake.stderr').write_bytes(run.stderr)
+run.check_returncode()
+receipt = json.loads(run.stdout)
+child = Path(receipt['directory'])
+assert child.parent == base and child.name.startswith('toybox-intake-')
+assert child.lstat().st_mode == stat.S_IFDIR | 0o700
+assert {p.name for p in child.iterdir()} == {'receipt.json', 'source'}
+assert (child / 'receipt.json').read_bytes() == run.stdout
+assert (child / 'receipt.json').lstat().st_mode == stat.S_IFREG | 0o600
+assert receipt['archive_sha256'] == pin and receipt['archive_size'] == len(raw)
+assert receipt['source_authority'] == 'not-enrolled' and receipt['sdk'] == 'unbound'
+rows = {row['path']: row for row in receipt['members']}
+assert len(rows) == len(receipt['members']) == 638
+tree = child / 'source'
+assert tree.lstat().st_mode == stat.S_IFDIR | 0o700
+assert {str(p.relative_to(tree)) for p in tree.rglob('*')} == set(rows)
+counts = dict(directory=0, regular=0, link=0)
+with tarfile.open(fileobj=io.BytesIO(raw), mode='r:gz') as tar:
+    for entry in tar:
+        assert entry.name.split('/')[0] == 'toybox-0.8.14'
+        name = '/'.join(entry.name.split('/')[1:])
+        path = tree / name
+        mode = path.lstat().st_mode
+        if entry.isdir():
+            counts['directory'] += 1
+            assert mode == stat.S_IFDIR | 0o700
+            if not name:
+                continue
+            data = b''
+        elif entry.issym():
+            counts['link'] += 1
+            assert stat.S_ISLNK(mode) and os.readlink(path) == entry.linkname
+            assert rows.pop(name) == {'path':name, 'link':entry.linkname}
+            continue
+        else:
+            counts['regular'] += 1
+            assert entry.isfile() and mode == stat.S_IFREG | (0o700 if entry.mode & 0o100 else 0o600)
+            data = tar.extractfile(entry).read()
+            assert path.read_bytes() == data
+        assert rows.pop(name) == dict(path=name, directory=entry.isdir(),
+                                      mode=oct(stat.S_IMODE(mode)), size=len(data), sha256=sha(data))
+assert not rows and counts == dict(directory=37, regular=596, link=6)
+inputs = {path:sha(Path(path).read_bytes()) for path in
+          [sys.executable,'tools/prepare_toybox.py','tools/research_intake.py','tools/source_store.py',__file__]}
+print(json.dumps(dict(command=command, env=env, inputs=inputs, python=sys.version, exit=run.returncode,
+                      stdout_sha256=sha(run.stdout), stderr=run.stderr.decode(), directory=str(child),
+                      archive_sha256=pin, compared_members=counts,
+                      wc_sha256=sha((tree / 'toys/posix/wc.c').read_bytes())), indent=2))

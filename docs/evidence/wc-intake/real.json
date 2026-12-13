@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tools/prepare_toybox.py",
+    "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz",
+    "/Users/cam/DEV/Aether-origins/work/or04-wc"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C"
+  },
+  "inputs": {
+    "/opt/homebrew/opt/python@3.14/bin/python3.14": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+    "tools/prepare_toybox.py": "a5fdc1b2b57e984dea44038302761c9f056b299fcb45ad4d514f220ecfb13ed7",
+    "tools/research_intake.py": "d09ca4f3679d807996e20fde09401c8a24fdf8ad850a0854fa4bdd8902194231",
+    "tools/source_store.py": "cca78e5fab3e248640a2c852c0f6d1eded9bb7428d36a32e9d9efb29c72241b6",
+    "/Users/cam/DEV/Aether-origins/docs/evidence/wc-intake/verify.py.txt": "322bddb7e2320f70f1f11ef0919fe12ecd80c7d768387f0458ab74c277781c07"
+  },
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "exit": 0,
+  "stdout_sha256": "5b1bf73deb03c531d50d6b309e6d5033939c98d33b5dcfe103def6ad70bc3938",
+  "stderr": "",
+  "directory": "/Users/cam/DEV/Aether-origins/work/or04-wc/toybox-intake-165693f4f9caddb4",
+  "archive_sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+  "compared_members": {
+    "directory": 37,
+    "regular": 596,
+    "link": 6
+  },
+  "wc_sha256": "7a29091f52c07f9cbd8cfbb2e836c611558f87783f5dea73ccd1a59ac0bdec9a"
+}

@@ -1,5 +1,40 @@
 # Roadmap
 
+## OR-04-B02 / B05 — Private wc source preparation
+
+2026-12-13. In progress, Origins lead Codex on `codex/or04-wc-intake`
+from 2d95be6. Continue Cam's wc request with one bounded research step.
+Prepare the pinned Toybox archive in private scratch for owner inspection
+and verify every file, directory and link. Reuse the dash descriptor and
+archive checks, keeping dash CLI, schema and acceptance unchanged. Exclude
+package execution, recipe activation, trust, SDK and sibling changes.
+
+Require an exact size/hash before parsing, 16 MiB expansion, 1024 members,
+the pinned PAX comment, only the six recorded same-directory links to
+regular files and a larger allowance only for the known website PNG.
+Check synthetic success, changed source/comment/link/target/size, link
+ancestors, retained partial failure, dash regressions and the real private
+tree against independent reads of the pinned archive. No link traversal,
+unverified output, overwrites, host installs or upstream commands.
+Run focused tests, sh tests/check.sh (300 s), coverage, diff and separate
+review before integration. Stop on input drift or repeated unexplained
+failure. Keep the single real tree and failures for owner review in private
+ignored work/or04-wc (within the 32 MiB budget) and compact tracked
+receipts. Clean only successful disposable fixtures.
+
+The simpler alternative of using dash intake unchanged rejects this
+archive. Sharing one bounded reader and writer avoids duplicating path,
+failure and publication checks. Two fixed entry points keep Toybox's
+exceptions out of dash. No generic archive interface is added.
+
+Five controls passed after the expected missing-module run.
+`python3 docs/evidence/wc-intake/verify.py.txt` compared [all 639 members](../docs/evidence/wc-intake/real.json)
+including the six links and checked the receipt. For the [dash regression](../docs/evidence/wc-intake/dash.json),
+the archived input path from the historical receipt was read only. All
+81 member rows and other fields matched after normalizing only the new
+directory. Keep both private trees and logs for review. No package code
+ran. The next action is separate review after the ordinary gate.
+
 ## OR-04-B02 / B04 — Standalone wc for the second development package
 
 2026-12-13. Cam selected wc after bytecount. Origins lead Codex on
@@ -40,6 +75,16 @@ Clang executable and a separate table capture passed. Both used private
 copies of retained reference text and inert generator replacements.
 Command was `python3 docs/evidence/wc/observe.py.txt`. No native ELF was
 created. See the [system handoff](../docs/PKG-MGR.md#second-command-standalone-wc).
+
+Source recipe delivery complete. [Checks](../docs/evidence/wc/validation01.json)
+passed 55 host tests, 96 mapped tests and whitespace verification. Separate
+peer-agent `temper_reviewer` (requested Sol/high, runtime settings unverified)
+found no actionable issues on staged diff SHA-256
+`7f6d4dd10b7ab5a83bffb884975d1c85a4597a622e158aae8d7a41850204cb15`.
+The committed diff matched and local main advanced by fast-forward to
+`2d95be6cf47e2249ed14eecd45ba753191cb0391`. Native work remains blocked
+on source and license acceptance, standalone userland providers, distinct
+pkg-mgr records and launch rules, and a second sys-init image input.
 
 ## OR-04-B04 / B02 / B05 — Native package import source set
 

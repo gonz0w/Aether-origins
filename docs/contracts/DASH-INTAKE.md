@@ -9,6 +9,12 @@ recipe extract/test gates remain closed pending owner integration. The
 [evidence](../evidence/dash-intake/RESULTS.md) includes an actual source extraction,
 signature controls and a sealed SDK inspection.
 
+The [shared implementation](../../tools/research_intake.py) also supports
+the separate [Toybox inspection command](../../packages/base/wc/0.8.14/README.md#private-source-inspection).
+The dash entry point still selects only dash and rejects all links and PAX
+members. The [compatibility check](../evidence/wc-intake/dash.json) compares
+the actual receipt to the earlier run.
+
 ## Host use and policy
 
 With the existing Python 3.10+ host tools, choose a new private parent and use a

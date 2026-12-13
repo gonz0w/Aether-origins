@@ -939,6 +939,42 @@
         }
       ],
       "evidence": "docs/evidence/wc/focused-green.log"
+    },
+    {
+      "id": "TOYBOX-INTAKE-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Accept only the pinned Toybox source, its exact PAX comment, bounded PNG and six literal links to regular siblings. Complete the research receipt only after all writes.",
+      "forbidden": "Follow an archive link, allow other targets, loosen dash intake or publish a receipt after a link failure.",
+      "status": "covered-host",
+      "gap": "Private stable parents only. No malicious same-UID isolation, authentication or owner execution.",
+      "family": "Toybox research preparation",
+      "layer": "host filesystem and tar fixtures",
+      "stage": "local/before-merge",
+      "contract": "packages/base/wc/0.8.14/README.md",
+      "tests": [
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_exact_links_and_private_source_receipt"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_link_target_set_and_ancestors_are_fixed"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_metadata_and_png_exception_are_narrow"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_wrong_bytes_reject_before_private_output"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_link_creation_failure_retains_files_without_receipt"
+        }
+      ],
+      "evidence": "docs/evidence/wc-intake/focused-green.log"
     }
   ]
 }
