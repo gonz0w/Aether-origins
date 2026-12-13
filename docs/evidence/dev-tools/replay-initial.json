@@ -1,0 +1,66 @@
+{
+  "compiler": {
+    "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+    "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+  },
+  "inputs": {
+    "Config.in": "950f7aa4c5910f5dc602ce491829d1845f3234f8f067a77c4505bf2323d40862",
+    "main.c": "fadb39573d30456b66639e9d374e604dd27e34665af98560114c1850b1b2d725",
+    "scripts/kconfig.c": "72cd69c3b142eb4a3daf8bc368f441ceda81302a15199f5a32998858d319a98e",
+    "scripts/make.sh": "a56f72e811ae89fe90e465c71d20a20bcc225c48b3f62c5c8b289131e0900b38",
+    "toys/posix/grep.c": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6",
+    "toys/posix/cut.c": "b1923482477932533586ff61f3e6485f30f3415a1ab74c98ed21a41b81f2f0c0",
+    "tests/grep.test": "8be1f38da637a5783eeca0aef03198b9a8fd6ac5831c0629564b811bc0b49d78",
+    "tests/cut.test": "c3089d43cccd5cc71a709484c4e94e1be27b753c46cfc87b316674fa05559567",
+    "lib/lib.c": "b01c3ff78efe2b7d3e9501949229e8088bbdf9d5fade3c2abaa7fc25fc316579",
+    "lib/xwrap.c": "1bf10aed306c548ac732c79cb3ece1c71b6dc575b1eec621f946746bed147a7d",
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/.config": "5d74387315a638c2b33fac4f98e283540d1f644d613f59cd95e48cc4dc35b0b7",
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/generated/config.h": "b87a68d325b525ed6b1c2f5d27212a2b63f6057c9a4bb4a5d3e621e96507ad4d",
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/generated/newtoys.h": "db666e6d67311d788cb09a5619885e4cb021da1c5cb11f1e7b50fe6932a7cde9"
+  },
+  "modified": {
+    ".config": "5f3939de09fa4ba9b207eb51e563d2bc42267db2089285549ce8e8394797ea32",
+    "generated/config.h": "d099fc8a5390ca85a1532d22222f9441f4f303c60b5636c9d050314c80e7ac64"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14/phases.sh.in",
+        "build"
+      ],
+      "extra_alias": false,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14/phases.sh.in",
+        "build"
+      ],
+      "extra_alias": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Synthetic config and retained table. No Kconfig, package or target execution.",
+  "archive_sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "WRKDIR": "/Users/cam/DEV/Aether-origins/work/or04-dev-tools/tmpwfay_wsp",
+    "ORIGINS_PACKAGE_DIR": "/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14",
+    "BASH_FOR_BUILD": "/usr/bin/true",
+    "HOSTCC": "/uninvoked",
+    "CC": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+    "SED": "/uninvoked",
+    "CFLAGS": "",
+    "LDFLAGS": "",
+    "OPTIMIZE": "",
+    "LDOPTIMIZE": "",
+    "CPUS": "1"
+  }
+}

@@ -15,7 +15,24 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+PACKAGES = {'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+DEV_INPUT = """CONFIG_TOYBOX=y
+CONFIG_TOYBOX_HELP=y
+CONFIG_TOYBOX_HELP_DASHDASH=y
+CONFIG_TOYBOX_LSM_NONE=y
+CONFIG_TOYBOX_SUID=n
+CONFIG_TOYBOX_ZHELP=n
+CONFIG_TOYBOX_LIBCRYPTO=n
+CONFIG_TOYBOX_LIBZ=n
+CONFIG_GREP=y
+CONFIG_EGREP=n
+CONFIG_FGREP=n
+CONFIG_CUT=y
+"""
+DEV_CONFIG = ''.join(('# ' + line[:-2] + ' is not set' if line.endswith('=n') else line) +
+                     '\n' for line in DEV_INPUT.splitlines()) + (
+    'CONFIG_TOYBOX_FORK=y\nCONFIG_TOYBOX_UID_SYS=100\nCONFIG_TOYBOX_UID_USR=500\n')
+DEV_TABLE = 'APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)\n'
 WC_CONFIG = ('CONFIG_WC=y\nCONFIG_TOYBOX=y\n# CONFIG_TOYBOX_SUID is not set\n'
              'CONFIG_TOYBOX_HELP=y\nCONFIG_TOYBOX_HELP_DASHDASH=y\n'
              'CONFIG_TOYBOX_FLOAT=y\nCONFIG_TOYBOX_FORK=y\n')
@@ -60,6 +77,9 @@ class PhaseFixture:
         self.tool.chmod(0o700)
         self.stage = self.root / 'stage' / package
         self.recipe = ROOT / 'packages/base' / package / PACKAGES[package]
+        if package == 'toybox-dev':
+            (self.source / '.config').write_text(DEV_CONFIG)
+            (self.material / 'miniconfig').write_text(DEV_INPUT)
         if package == 'wc':
             (self.source / '.config').write_text(STANDALONE)
         self.env = {'PATH': os.defpath, 'LANG': 'C', 'LC_ALL': 'C',
@@ -134,7 +154,7 @@ def fixture(package):
 class PackageDraftTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        for tool in ('sh', 'cp', 'chmod', 'mkdir', 'awk', 'mv'):
+        for tool in ('sh', 'cp', 'chmod', 'mkdir', 'awk', 'mv', 'grep', 'cut', 'sed'):
             if shutil.which(tool) is None:
                 raise RuntimeError('Required host tool missing: ' + tool)
 
@@ -338,6 +358,137 @@ class PackageDraftTests(unittest.TestCase):
                              b'synthetic GPL notice\n')
             self.assertFalse(any(p.is_symlink() for p in case.stage.rglob('*')))
             self.assertEqual(case.events(), [])
+
+    def test_dev_only_grep_and_cut(self):
+        with fixture('toybox-dev') as case:
+            base = ROOT / 'packages/base/toybox/0.8.14'
+            self.assertEqual((case.recipe / 'source.kv').read_bytes(),
+                             (base / 'source.kv').read_bytes())
+            self.assertEqual((case.recipe / 'files/gpl-2.0.txt').read_bytes(),
+                             (base / 'files/gpl-2.0.txt').read_bytes())
+            metadata = (case.recipe / 'package.mk.in').read_text().splitlines()
+            self.assertIn('PKGNAME := toybox-dev', metadata)
+            self.assertIn('DISTNAME := toybox-0.8.14.tar.gz', metadata)
+            self.assertEqual((case.recipe / 'miniconfig').read_text(), DEV_INPUT)
+            result = case.run('configure', changes={'RAW_CONFIG': DEV_CONFIG,
+                                                     'CROSS_COMPILE': 'host-'})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            event, = case.events()
+            self.assertEqual(event['argv'], ['scripts/genconfig.sh', '-n'])
+            self.assertEqual(event['environment']['KCONFIG_ALLCONFIG'],
+                             str(case.material / 'miniconfig'))
+            self.assertEqual(event['environment']['CROSS_COMPILE'], '')
+            self.assertEqual(event['environment']['KCONFIG_CONFIG'], '.config')
+            self.assertEqual(event['environment']['GENDIR'], 'generated')
+            self.assertEqual((case.source / '.config').read_text(), DEV_CONFIG)
+
+    def test_dev_rejects_config_drift(self):
+        for invalid in (DEV_CONFIG.replace('CONFIG_GREP=y\n', ''),
+                        DEV_CONFIG.replace('CONFIG_CUT=y\n', ''),
+                        DEV_CONFIG.replace('# CONFIG_EGREP is not set', 'CONFIG_EGREP=y'),
+                        DEV_CONFIG.replace('# CONFIG_FGREP is not set', 'CONFIG_FGREP=y'),
+                        DEV_CONFIG.replace('# CONFIG_TOYBOX_SUID is not set',
+                                           'CONFIG_TOYBOX_SUID=y'),
+                        DEV_CONFIG.replace('UID_SYS=100', 'UID_SYS=0'),
+                        DEV_CONFIG + '# CONFIG_TOYBOX_UID_USR is not set\n',
+                        DEV_CONFIG + 'CONFIG_SH=y\n', DEV_CONFIG + 'CONFIG_CUT=y\n',
+                        DEV_CONFIG + '# CONFIG_GREP is not set\n',
+                        DEV_CONFIG + 'CONFIG_TOYBOX_LIBZ=y\n'):
+            with self.subTest(invalid=invalid), fixture('toybox-dev') as case:
+                result = case.run('configure', changes={'RAW_CONFIG': invalid})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual((case.source / '.config').read_text(), invalid)
+                for phase in ('build', 'stage-install'):
+                    self.assertNotEqual(case.run(phase).returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+                self.assertFalse(case.stage.exists())
+
+    def test_dev_build_and_stage(self):
+        with fixture('toybox-dev') as case:
+            settings = {'CC': str(case.tool), 'TABLE': DEV_TABLE}
+            result = case.run('build', changes=settings)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            build, cpp = case.events()
+            self.assertEqual(build['argv'], ['scripts/make.sh'])
+            self.assertEqual(build['environment']['NOSTRIP'], '1')
+            self.assertEqual(cpp['argv'], ['-I.', '-E', '-P', '-x', 'c', '-'])
+            result = case.run('stage-install', changes=settings)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            payload = case.stage / 'usr/bin'
+            self.assertEqual(sorted(p.name for p in payload.iterdir()), ['cut', 'grep'])
+            for command in ('cut', 'grep'):
+                file = payload / command
+                self.assertEqual(file.read_bytes(), (case.source / 'toybox').read_bytes())
+                self.assertEqual(file.stat().st_mode & 0o777, 0o555)
+                self.assertEqual(file.stat().st_nlink, 1)
+            notices = case.stage / 'usr/share/licenses/toybox-dev'
+            self.assertEqual((notices / 'license.txt').read_bytes(), b'synthetic toybox notice\n')
+            self.assertEqual((notices / 'gpl-2.0.txt').read_bytes(), b'synthetic GPL notice\n')
+            self.assertFalse(any(p.is_symlink() for p in case.stage.rglob('*')))
+            self.assertNotEqual(case.run('stage-install', changes=settings).returncode, 0)
+
+    def test_dev_dispatch_and_stage_guards(self):
+        with fixture('toybox-dev') as case:
+            for table in ('', 'APPLET(cut)\nAPPLET(grep)\n', DEV_TABLE + 'APPLET(egrep)\n',
+                          DEV_TABLE.replace('cut', 'grep'), DEV_TABLE.replace('grep', 'wc')):
+                for phase in ('build', 'stage-install'):
+                    result = case.run(phase, changes={'CC': str(case.tool), 'TABLE': table})
+                    self.assertNotEqual(result.returncode, 0)
+            settings = {'CC': str(case.tool), 'TABLE': DEV_TABLE}
+            result = case.run('build', changes=dict(settings, CPP_EXIT='42'))
+            self.assertEqual(result.returncode, 42)
+            self.assertEqual(case.run('build', changes={'CPUS': '257'}).returncode, 64)
+            artifact = case.source / 'toybox'
+            artifact.unlink()
+            artifact.symlink_to(case.source / 'LICENSE')
+            self.assertNotEqual(case.run('stage-install', changes=settings).returncode, 0)
+            self.assertFalse(case.stage.exists())
+
+    def test_dev_requires_empty_private_stage_and_notices(self):
+        settings = {'TABLE': DEV_TABLE}
+        for kind in ('stale', 'symlink', 'missing GPL', 'missing LICENSE'):
+            with self.subTest(kind=kind), fixture('toybox-dev') as case:
+                settings['CC'] = str(case.tool)
+                case.stage.parent.mkdir()
+                if kind == 'stale':
+                    case.stage.mkdir()
+                    (case.stage / '.old').touch()
+                elif kind == 'symlink':
+                    case.stage.symlink_to(case.source)
+                elif kind == 'missing GPL':
+                    (case.material / 'files/gpl-2.0.txt').unlink()
+                else:
+                    (case.source / 'LICENSE').unlink()
+                self.assertEqual(case.run('stage-install', changes=settings).returncode, 64)
+                self.assertFalse((case.stage / 'usr').exists())
+
+    def test_dev_reference_command_bytes(self):
+        # Host reference behavior only. Repeat with staged commands on Aether.
+        with fixture('toybox-dev') as case:
+            status = case.root / 'config.status'
+            manifest = case.root / 'manifest with spaces.tsv'
+            missing = case.root / 'missing'
+            row = b'S["GENERATE_STDIO_H_FALSE"]=""\n'
+            status.write_bytes(row + b'S["GENERATE_STDINT_H_FALSE"]="#"\n')
+            manifest.write_bytes(b'a' * 64 + b'\t3\tusr/bin/grep\n' +
+                                 b'b' * 64 + b'\t1\tusr/share/a b\n')
+            def check(name, args, code, output):
+                result = subprocess.run([shutil.which(name, path=os.defpath), *args], cwd=case.root,
+                                        env={'LC_ALL': 'C', 'PATH': os.defpath},
+                                        capture_output=True, timeout=10)
+                self.assertEqual((result.returncode, result.stdout), (code, output))
+                self.assertEqual(bool(result.stderr), code > 1 or name == 'cut' and code != 0)
+            check('grep', ['GENERATE_STDIO_H_FALSE"]=""', status], 0, row)
+            check('grep', ['GENERATE_STDINT_H_FALSE"]=""', status], 1, b'')
+            template = case.root / 'stdint.in.h'
+            template.write_bytes(b'#ifndef @GUARD_PREFIX@_STDINT_H\n'
+                                 b'#define GETOPT @GNULIB_UNISTD_H_GETOPT@\n#endif\n')
+            check('sed', ['-e', 's|@GUARD_PREFIX@|GL|g', '-e',
+                          's/@GNULIB_UNISTD_H_GETOPT@/0/g', template], 0,
+                  b'#ifndef GL_STDINT_H\n#define GETOPT 0\n#endif\n')
+            check('grep', ['pattern', missing], 2, b'')
+            check('cut', ['-f3', manifest], 0, b'usr/bin/grep\nusr/share/a b\n')
+            check('cut', ['-f3', missing], 1, b'')
 
     def test_wc_shares_source_and_pins_owner_selection(self):
         with fixture('wc') as case:

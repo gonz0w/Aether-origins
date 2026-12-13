@@ -1,0 +1,119 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated development pair. See README.md for owner requirements.
+set -eu
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract|test)
+        echo 'BLOCKED: owner extraction and native tests are unbound' >&2
+        exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# The owner must validate confinement and stable ancestors.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+private_path "${WRKDIR:?private work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?recipe required}"
+cd "$WRKDIR/source"
+
+check_config() {
+    test -f .config && test ! -L .config || exit 64
+    # Enforce the effective allowlist independently of the requested input.
+    awk '
+        BEGIN {
+            required["CONFIG_TOYBOX_UID_SYS"] = 100
+            required["CONFIG_TOYBOX_UID_USR"] = 500
+            n = split("TOYBOX TOYBOX_HELP TOYBOX_HELP_DASHDASH TOYBOX_LSM_NONE TOYBOX_FORK GREP CUT", on)
+            for (i=1; i<=n; i++) required["CONFIG_" on[i]] = 1
+            n = split("TOYBOX_SUID TOYBOX_ZHELP TOYBOX_LIBCRYPTO TOYBOX_LIBZ EGREP FGREP", off)
+            for (i=1; i<=n; i++) required["CONFIG_" off[i]] = 0
+        }
+        /^# CONFIG_[A-Z0-9_]+ is not set$/ { key=$2; value=0; check=1 }
+        /^CONFIG_[A-Z0-9_]+=y$/ { key=$0; sub(/=y$/, "", key); value=1; check=1 }
+        /^CONFIG_TOYBOX_UID_(SYS=100|USR=500)$/ {
+            split($0, uid, "="); key=uid[1]; value=uid[2]; check=1
+        }
+        check {
+            if (seen[key]++ || (key in required ? value != required[key] : value)) exit 1
+            check=0
+            next
+        }
+        /^# CONFIG_/ || !/^(#|$)/ { exit 1 }
+        END { for (key in required) if (!seen[key]) exit 1 }
+    ' .config
+}
+
+check_table() {
+    table=$("$CC" -I. -E -P -x c - <<'TABLE'
+#include "generated/config.h"
+#define NEWTOY(name,...) APPLET(name)
+#define OLDTOY(name,...) APPLET(name)
+#include "generated/newtoys.h"
+TABLE
+)
+    printf '%s\n' "$table" | awk '
+        BEGIN { split("APPLET(toybox) APPLET(cut) APPLET(grep)", expected) }
+        NF && (NF != 1 || $1 != expected[++count]) { exit 1 }
+        END { if (count != 3) exit 1 }
+    '
+}
+
+case $1 in
+    patch) exit 0 ;;
+    stage-install)
+        private_path "${ROOT:?private root required}"
+        test "${STAGEDIR:?stage required}" = "$ROOT/stage/toybox-dev" || exit 64
+        test ! -L "$STAGEDIR" || exit 64
+        : "${CC:?required}"
+        check_config
+        check_table
+        gpl=$ORIGINS_PACKAGE_DIR/files/gpl-2.0.txt
+        for file in toybox LICENSE "$gpl"; do
+            test -s "$file" && test -f "$file" && test ! -L "$file" || exit 64
+        done
+        mkdir -p "$STAGEDIR"
+        for entry in "$STAGEDIR"/* "$STAGEDIR"/.[!.]* "$STAGEDIR"/..?*; do
+            test ! -e "$entry" && test ! -L "$entry" || exit 64
+        done
+        usr=$STAGEDIR/usr
+        mkdir "$usr"
+        notices=$usr/share/licenses/toybox-dev
+        mkdir -p "$usr/bin" "$notices"
+        # The current consumer requires single-link regular payload files.
+        for command in cut grep; do
+            cp toybox "$usr/bin/$command"
+            chmod 0555 "$usr/bin/$command"
+        done
+        cp LICENSE "$notices/license.txt"
+        cp "$gpl" "$notices/gpl-2.0.txt"
+        exit 0 ;;
+esac
+
+: "${BASH_FOR_BUILD:?required}" "${CC:?required}" "${HOSTCC:?required}" "${SED:?required}"
+: "${CFLAGS?required}" "${LDFLAGS?required}" "${OPTIMIZE?required}" "${LDOPTIMIZE?required}"
+case ${CPUS-} in
+    [1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-6]) ;;
+    *) exit 64 ;;
+esac
+unset NOBUILD
+export CROSS_COMPILE='' KCONFIG_CONFIG=.config GENDIR=generated
+export KCONFIG_ALLCONFIG="$ORIGINS_PACKAGE_DIR/miniconfig"
+export VERSION=0.8.14 NOSTRIP=1 OUTNAME=toybox
+if test "$1" = configure; then
+    test -f "$KCONFIG_ALLCONFIG" && test ! -L "$KCONFIG_ALLCONFIG" || exit 64
+    test ! -L .config || exit 64
+    "$BASH_FOR_BUILD" scripts/genconfig.sh -n
+    check_config
+else
+    check_config
+    "$BASH_FOR_BUILD" scripts/make.sh
+    check_config
+    check_table
+fi

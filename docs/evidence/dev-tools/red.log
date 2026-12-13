@@ -1,0 +1,25 @@
+9fbef629a495c185f6161fe909b13b432d5922ccdf361fb1fa366c84ebdaf0ad  tests/test_package_drafts.py
+test_dev_only_grep_and_cut (__main__.PackageDraftTests.test_dev_only_grep_and_cut) ... Retained synthetic recipe fixture: /Users/cam/DEV/Aether-origins/work/or04-dev-tools/origins recipe-z4hhcbhf
+ERROR
+test_dev_reference_command_bytes (__main__.PackageDraftTests.test_dev_reference_command_bytes) ... ok
+
+======================================================================
+ERROR: test_dev_only_grep_and_cut (__main__.PackageDraftTests.test_dev_only_grep_and_cut)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_package_drafts.py", line 364, in test_dev_only_grep_and_cut
+    self.assertEqual((case.recipe / 'source.kv').read_bytes(),
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14/source.kv'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.023s
+
+FAILED (errors=1)
+exit 1

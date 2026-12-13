@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline declaration replay. Does not generate upstream configuration or build Toybox."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tarfile
+import tempfile
+
+if not __debug__:
+    raise SystemExit('assertions required')
+os.umask(0o077)
+base = Path('work/or04-dev-tools')
+source = Path(tempfile.mkdtemp(dir=base)).resolve() / 'source'
+(source / 'generated').mkdir(parents=True)
+recipe = Path('packages/base/toybox-dev/0.8.14').resolve()
+reference = Path('work/or04-wc/replay/source')
+old = json.loads(Path('docs/evidence/wc/observations.json').read_text())['inputs']
+clang = json.loads(Path('docs/evidence/developer-bootstrap/observations.json').read_text())['tools']['clang']
+sha = lambda data: hashlib.sha256(data).hexdigest()
+assert sha(Path(clang['path']).read_bytes()) == clang['sha256']
+report = dict(compiler=clang, inputs={}, modified={}, runs=[],
+              scope='Synthetic config and retained table. No Kconfig, package or target execution.')
+archive = Path('work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz')
+assert sha(archive.read_bytes()) == old[str(archive)]['sha256']
+report['archive_sha256'] = sha(archive.read_bytes())
+with tarfile.open(archive) as tar:
+    for name in ('Config.in', 'main.c', 'scripts/kconfig.c', 'scripts/make.sh',
+                 'toys/posix/grep.c', 'toys/posix/cut.c', 'tests/grep.test',
+                 'tests/cut.test', 'lib/lib.c', 'lib/xwrap.c'):
+        member = tar.getmember('toybox-0.8.14/' + name)
+        assert member.isfile() and member.size <= 1048576
+        raw = tar.extractfile(member).read()
+        report['inputs'][name] = sha(raw)
+        if name.startswith('toys/'):
+            for line in raw.splitlines():
+                if line.startswith(b'USE_'):
+                    assert line in (reference / 'generated/newtoys.h').read_bytes().splitlines()
+
+for name in ('.config', 'generated/config.h', 'generated/newtoys.h'):
+    data = (reference / name).read_bytes()
+    ident, = [key for key in old if key.endswith('/wc/source/' + name)]
+    assert sha(data) == old[ident]['sha256']
+    report['inputs'][ident] = sha(data)
+    assert b'#include' not in data
+    (source / name).write_bytes(data)
+# Change a private copy of wc fixture data to represent the requested pair.
+config = (source / '.config').read_text()
+header = (source / 'generated/config.h').read_text()
+for symbol in ('TOYBOX', 'CUT', 'GREP', 'WC', 'TOYBOX_FLOAT'):
+    enabled = symbol in ('TOYBOX', 'CUT', 'GREP')
+    on, off = 'CONFIG_' + symbol + '=y', '# CONFIG_' + symbol + ' is not set'
+    before, after = (off, on) if enabled else (on, off)
+    assert config.splitlines().count(before) == 1
+    config = config.replace(before + '\n', after + '\n')
+    for key, suffix in [('CFG_', (' 0', ' 1')), ('USE_', ('(...)', '(...) __VA_ARGS__')),
+                        ('SKIP_', ('(...) __VA_ARGS__', '(...)'))]:
+        prefix = '#define ' + key + symbol
+        before, after = prefix + suffix[not enabled], prefix + suffix[enabled]
+        assert header.splitlines().count(before) == 1
+        header = header.replace(before + '\n', after + '\n')
+(source / '.config').write_text(config)
+(source / 'generated/config.h').write_text(header)
+report['modified'] = {'.config':sha(config.encode()), 'generated/config.h':sha(header.encode())}
+env = dict(PATH='/usr/bin:/bin', LC_ALL='C', WRKDIR=str(source.parent),
+           ORIGINS_PACKAGE_DIR=str(recipe), BASH_FOR_BUILD='/usr/bin/true',
+           HOSTCC='/uninvoked', CC=clang['path'], SED='/uninvoked',
+           CFLAGS='', LDFLAGS='', OPTIMIZE='', LDOPTIMIZE='', CPUS='1')
+report['environment'] = env
+for alias in (False, True):
+    if alias:
+        (source / 'generated/config.h').write_text(header.replace(
+            '#define USE_EGREP(...)\n', '#define USE_EGREP(...) __VA_ARGS__\n'))
+    cmd = ['/bin/sh', str(recipe / 'phases.sh.in'), 'build']
+    result = subprocess.run(cmd, env=env, cwd=source, capture_output=True, text=True, timeout=15)
+    report['runs'].append(dict(argv=cmd, extra_alias=alias, exit=result.returncode,
+                               stdout=result.stdout, stderr=result.stderr))
+    (source.parent / 'receipt.json').write_text(json.dumps(report, indent=2) + '\n')
+    assert result.returncode == int(alias), result
+print(json.dumps(report, indent=2))

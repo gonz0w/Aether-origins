@@ -1051,6 +1051,46 @@
         }
       ],
       "evidence": "docs/evidence/llvm-core/import-tests.log"
+    },
+    {
+      "id": "BUILD-TOOLS-04",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Select grep and cut only, verify generated declarations and stage private copies with notices. Check Make and manifest examples.",
+      "forbidden": "Alias, privilege or config drift, stale stage, links or missing notice accepted.",
+      "status": "covered-host",
+      "gap": "Synthetic build and host references only. Native read and output errors, actual generator and SDK remain open.",
+      "family": "Developer tools",
+      "layer": "synthetic recipe",
+      "stage": "local/before-merge",
+      "contract": "packages/base/toybox-dev/0.8.14/README.md",
+      "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_only_grep_and_cut"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_rejects_config_drift"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_build_and_stage"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_dispatch_and_stage_guards"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_requires_empty_private_stage_and_notices"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_reference_command_bytes"
+        }
+      ],
+      "evidence": "docs/evidence/dev-tools/focused.log"
     }
   ]
 }

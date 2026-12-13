@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes four package drafts.
+The **local authoring layout** now includes five package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -31,8 +31,8 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review, shared by reference for wc; upstream notices remain separately required |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
-Repository IDs `base/make`, `base/dash`, `base/toybox` and `base/wc` propose the local names
-`make`, `dash`, `toybox` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
+Repository IDs `base/make`, `base/dash`, `base/toybox`, `base/toybox-dev` and `base/wc` propose the local names
+`make`, `dash`, `toybox`, `toybox-dev` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
 shares Toybox's exact source pin and has its own standalone selection. The consumer must check collisions
 across its whole selected closure. A matching basename does not authorize replacement.
 Recipe revision is the selected Git snapshot/object identity; the eventual complete
@@ -127,7 +127,11 @@ ORIGINS_DOCS=yes (default) or no. COPYING remains mandatory.
 Dash implements one narrow payload choice in its stage draft: ORIGINS_DOCS=yes
 (default) or no, controlling install-data independently of install-exec. Legal
 notices are always staged. Toybox uses its committed miniconfig and keeps uncompressed
-help. Its general applet/feature editing remains a reviewed input change, not a
+help. The [development pair](../../packages/base/toybox-dev/0.8.14/README.md)
+shares the Toybox source and notice bytes. It stages two separate single-link
+copies for grep and cut in an empty private stage. Check both command
+paths for collisions and retain the full cost of both files in accounting.
+General applet/feature editing remains a reviewed input change, not a
 working consumer option resolver. Final generated configuration and dependencies
 must be compared with the requested input before admission.
 

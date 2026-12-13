@@ -118,7 +118,7 @@ with a recording program replacing build/configure tools and synthetic payloads 
 private temporary roots. Successful roots are removed; unexpected failure roots,
 commands, explicit fixture environment and outputs are retained. Child timeout
 kills/reaps the owned process group. Required tools are Python, POSIX sh, cp, mkdir,
-chmod, awk and mv; missing tools fail. This is intentional synthetic execution, not metadata
+chmod, awk, mv, grep, sed and cut. Missing tools fail. This is intentional synthetic execution, not metadata
 inspection or upstream compilation. Direct recipe invocation with real sources stays
 gated; no owner/SDK/native acceptance follows from host test results.
 
@@ -126,6 +126,12 @@ The [GNU Make draft](../packages/base/make/4.4.1/README.md) uses the
 same recording tools to check the shell bootstrap, flags and payload.
 The separate [C link check](../packages/BUILD-TOOLS.md#first-c-build)
 requires pinned host tools and stays outside the ordinary gate.
+
+The [Toybox development draft](../packages/base/toybox-dev/0.8.14/README.md)
+checks the selected configuration, dispatch table and private stage. Host
+grep, sed and cut provide expected bytes for Make and manifest examples.
+The optional [offline replay](evidence/dev-tools/replay.py.txt) needs the
+retained archive, generated header fixtures and matching host Clang.
 
 The [standalone wc draft](../packages/base/wc/0.8.14/README.md) also
 checks its generated configuration and preprocessor result. The ordinary

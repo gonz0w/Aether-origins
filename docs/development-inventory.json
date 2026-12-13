@@ -721,6 +721,35 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-39",
+      "surface": "Toybox grep and cut private development recipe and consumer checks",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "packages/README.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/DEVELOPMENT.md",
+        "packages/base/make/4.4.1/README.md",
+        "packages/base/toybox-dev/0.8.14/README.md",
+        "packages/base/toybox-dev/0.8.14/source.kv",
+        "packages/base/toybox-dev/0.8.14/package.mk.in",
+        "packages/base/toybox-dev/0.8.14/miniconfig",
+        "packages/base/toybox-dev/0.8.14/phases.sh.in",
+        "packages/base/toybox-dev/0.8.14/files/gpl-2.0.txt"
+      ],
+      "evidence": [
+        "docs/evidence/dev-tools/red.log",
+        "docs/evidence/dev-tools/focused.log",
+        "docs/evidence/dev-tools/replay.json",
+        "docs/evidence/dev-tools/replay.py.txt"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

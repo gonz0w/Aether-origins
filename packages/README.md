@@ -3,7 +3,7 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks 19 upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
+Origins tracks 19 upstream archives. GNU Make, dash and Toybox supply five **unintegrated recipe drafts**.
 All 19 still need Origins package admission.
 Repository checks never download, build or install an upstream package.
 
@@ -106,6 +106,8 @@ owner integration; no text-substitution engine exists.
   arguments and manual payload choice.
 - [base/toybox 0.8.14](base/toybox/0.8.14/README.md): six selected applets plus bracket
   alias, concrete miniconfig and regular-file multicall stage proposal.
+- [base/toybox-dev 0.8.14](base/toybox-dev/0.8.14/README.md) selects grep and cut
+  for generated headers and package manifests using the same archive.
 - [base/wc 0.8.14](base/wc/0.8.14/README.md) uses the same upstream Toybox
   archive with a standalone applet check. Aether built it separately. The Origins draft stops before linking.
 

@@ -21,7 +21,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
-| B05-07 | Shell and build utilities, command audit drafted | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
+| B05-07 | Shell and build utilities, grep and cut recipe drafted | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
 | B05-08 | pkgconf 3.0.11, source pinned | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
@@ -39,6 +39,39 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-07 / B02 — Toybox development commands
+
+2026-12-13. Cam selected grep and cut and requested continued headless
+administration and development work. Origins lead Codex from 8fff89e on
+`codex/or04-toybox-dev`. Prepare a separately named two-command recipe
+using Toybox 0.8.14, leaving the six-applet draft, wc and 19-command
+system trial untouched. Use upstream controls for hidden aliases. Only
+regular command files and required notices may enter a fresh private
+stage. No links or automatic replacements. Reuse the recording harness
+and the existing package contract. No upstream execution, sibling edits,
+release changes, installation or target acceptance. Treat owner extraction,
+source authority and native testing as open gates.
+
+Check the exact generated config and ordered dispatch list, refusal of
+missing, extra, duplicate and privileged selections, command failures,
+stale paths and blocked phases. Test Make's generated-header decision and
+manifest projection with independent host reference commands, exact
+stdout, failure and space-containing paths. Separate host observations
+from actual Toybox behavior. Preserve inputs and failures in Git and in
+ignored lead-owned `work/or04-dev-tools` through review (32 MiB, 671 GiB
+free). Run focused tests, ShellCheck, ordinary suite within 300 s, coverage,
+diff checks and separate review before local integration. Stop on drift
+or repeated unexplained failures. Next assess pkgconf and the selected
+base diagnostic roles without bundling a second utility suite.
+
+The [development pair](../packages/base/toybox-dev/0.8.14/README.md)
+uses one existing upstream release. Extending the six-applet proposal
+would change its command set and would still lack explicit external
+paths. Two regular copies avoid a new link policy or a second source
+provider at the cost of duplicate bytes. No existing path can retire
+before the native consumer checks. Retain the late-read failure cases
+for both commands before accepting any generated header or manifest.
 
 ### B05-02 / B05-07 — Compiler archives and Make command audit
 
