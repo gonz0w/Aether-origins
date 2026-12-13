@@ -2,7 +2,7 @@
 
 ## OR-04-B05 — First developer-tool sources
 
-2026-12-13. In progress. Cam prioritizes packages for building software on
+2026-12-13. Source-only batch complete. Cam prioritizes packages for building software on
 Aether. Origins lead Codex on `codex/or04-build-tools` from 9950560.
 Prepare vanilla GNU Make, Ninja and a pkg-config provider candidate as
 source-only inputs. Identify the host versus Aether build requirements
@@ -20,6 +20,25 @@ in ignored `work/or04-build-tools` within 32 MiB through owner review
 (650 GiB free). Retain compact receipts. Stop affected work on drift.
 Reuse the source-only layout to avoid a parallel installer or speculative
 option format. Keep development inputs out of the rescue selection.
+
+The [three records and build order](../packages/BUILD-TOOLS.md) use
+unchanged upstream bytes. Initial sandbox DNS failed. The bounded HTTPS
+retry succeeded. The [host verifier](../docs/evidence/build-tools/observations.json)
+accepted all three archives and rejected three changed and three shortened
+copies. No upstream build ran. The [ordinary checks](../docs/evidence/build-tools/validation.json)
+passed 61 host tests, 102 mapped tests and diff checks. Separate peer-agent
+`temper_reviewer` (Sol/high requested, actual runtime settings unverified)
+found no blockers on SHA-256
+`35ec2cb71e027f9fb6e718671f170995bf6933b4a4698c326509ef8580f1e42c`.
+The committed patch matched and local main advanced by fast-forward to
+`b49fada2d77f494d4cc34f644ffd2e8a8a957514`.
+
+**B05 remains open.** Next map the matching Aether-native Clang, LLD,
+archive tools, resource headers and runtime inputs to an offline two-file
+C build. Review large source intake separately. Then draft GNU Make's
+bootstrap and test with the same program. Source authentication, license
+review, the SDK and native workspace/child execution are still required.
+Package removal in the system repository does not block this preparation.
 
 ## OR-04-B02 / B05 — Private wc source preparation
 
