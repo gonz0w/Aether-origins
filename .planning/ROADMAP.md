@@ -16,12 +16,12 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
 | B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
-| B05-02 | LLVM source intake, partial | Size and authenticate one matched upstream release for 03–05 and 09. Apply the approved 80 MiB archive limit and verify LLVM and Clang separately. |
+| B05-02 | LLVM source intake, ten archives pinned | Size and authenticate one matched upstream release for 03–05 and 09. Apply the approved 80 MiB archive limit and verify LLVM and Clang separately. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
-| B05-07 | Shell and build utilities, planned | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
+| B05-07 | Shell and build utilities, command audit drafted | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
 | B05-08 | pkgconf 3.0.11, source pinned | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
@@ -74,6 +74,33 @@ scratch. Its relative links belong to the published Make recipe guide.
 Keep the matching fragment as scratch text, verify the complete local
 link set, then repeat the assembled gate. Retain attempt 05 too.
 
+**Integrated locally.** The [compiler observations](../docs/evidence/llvm-core/observations.json)
+cover full readback, retry, two valid signatures against the earlier key
+snapshot, changed signature inputs and rejected checksum and size cases.
+A sandbox DNS failure preceded successful bounded retrieval. No archives
+were extracted. [Manual attempt 06](../docs/evidence/source-store-manual/attempt-06/validation.json)
+passed all 14 checks. The lead checked both terminal widths, HTML, examples
+and the revised operand limit. The [coverage run](../docs/evidence/coverage/attempt-03/validation.json)
+passed 67 ordinary, 3 extended storage and 38 TUF tests plus four host
+interpreter/shell combinations. A raw unittest line tripped the staged
+whitespace check. Its [lossless JSON encoding](../docs/evidence/llvm-core/boundary-red.json)
+decodes to the original boundary-red.log hash in the input manifests.
+Lead verified all final input hashes and run log digests. Separate Codex
+peer-agent `temper_reviewer` (Sol/high requested, actual settings and
+client version unverified) reported no blockers on patch SHA-256
+`dbcc725b0fdfca69f06972849616b8a806b5c53d3404be7413860948f0fa2a73`.
+The committed diff matched and local main fast-forwarded to
+`f56428426d2bba3403275e9ca27017ad30535ae8`. Retain private source
+inputs and comparison files (about 331 MiB) through owner review.
+
+**Next ready work is B05-07.** Prepare a separate Toybox development
+selection for [grep and cut](../packages/base/make/4.4.1/README.md#bootstrap-utilities)
+and byte-level tests for generated headers and tab-separated paths.
+Keep the six-applet draft and import experiment intact. Check actual
+configure and config.status needs before selecting further utilities.
+B05-02 still needs signer authorization and license review. Qualify xz
+extraction and SDK bindings separately before building compiler packages.
+
 ### B05-02 — LLVM release and source limits
 
 First eight records integrated, 2026-12-13. Origins lead Codex on `codex/or04-llvm-intake`
@@ -108,10 +135,8 @@ it left the reviewed patch unchanged. Local main advanced by fast-forward
 to `0b1cc8fc5a24bfbb4e8dc74e30a5bd0c656fa5db`. Private inputs and
 store remain in the recorded scratch root (20 MiB).
 
-**B05-02 remains open.** Owner review is needed before increasing the
-16 MiB object limit. Consider 80 MiB for the separate LLVM and Clang
-archives, with storage, consumer and failure checks first. No change
-approved here. Signer approval, license review, safe xz extraction and
+At the first intake, increasing the 16 MiB limit to 80 MiB required
+owner review. The subsequent compiler entry above records that approval. Signer approval, license review, safe xz extraction and
 target qualification remain open. **Next ready work is B05-07**, mapping
 GNU Make's bootstrap and pkg-mgr commands to shell and utility providers.
 
