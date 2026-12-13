@@ -51,6 +51,43 @@ class ImportSourcesTests(unittest.TestCase):
                     'verification_result=defer',
                     'result_label=source-authenticity-not-proven'])
 
+    def test_llvm_release_inputs(self):
+        evidence = ROOT / 'docs/evidence/llvm/observations.json'
+        report = json.loads(evidence.read_text())
+        expected = {'lld', 'compiler-rt', 'libcxx', 'libcxxabi', 'libunwind',
+                    'llvm-cmake', 'llvm-runtimes', 'llvm-third-party'}
+        self.assertEqual(set(report['measured']), expected)
+        for package, item in report['measured'].items():
+            with self.subTest(package=package):
+                record = ROOT / 'packages/base' / package / '21.1.8/source.kv'
+                archive = package.removeprefix('llvm-') + '-21.1.8.src.tar.xz'
+                url = 'https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/'
+                self.assertEqual(record.read_text(encoding='ascii').splitlines(), [
+                    'record_type=source', 'source_uri=' + url + archive,
+                    'source_kind=release-archive', 'source_hash_alg=sha256',
+                    'source_hash=' + item['sha256'], 'source_size=' + str(item['bytes']),
+                    'verification_result=defer', 'result_label=source-authenticity-not-proven'])
+                self.assertEqual(hashlib.sha256(record.read_bytes()).hexdigest(),
+                                 item['record_sha256'])
+                self.assertEqual(intake.store.identity(item['sha256'], str(item['bytes'])),
+                                 item['bytes'])
+
+    def test_llvm_oversize_is_metadata_only(self):
+        evidence = ROOT / 'docs/evidence/llvm/observations.json'
+        blocked = json.loads(evidence.read_text())['remote_only']
+        self.assertEqual(set(blocked), {'llvm', 'clang', 'llvm-project'})
+        digest = '0' * 64
+        self.assertEqual(intake.store.identity(digest, '16777216'), 16777216)
+        for package, item in list(blocked.items()) + [
+                ('boundary', {'sha256': digest, 'bytes': 16777217})]:
+            with self.subTest(package=package):
+                with self.assertRaises(intake.store.StoreError) as caught:
+                    intake.store.identity(item['sha256'], str(item['bytes']))
+                self.assertEqual(caught.exception.code, 'LIMIT-EXCEEDED')
+                if package != 'boundary':
+                    record = ROOT / 'packages/base' / package / '21.1.8/source.kv'
+                    self.assertFalse(record.exists())
+
     def setup_files(self):
         self.out = self.root / 'private output'
         self.out.mkdir(mode=0o700)

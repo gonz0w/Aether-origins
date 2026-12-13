@@ -1027,6 +1027,30 @@
         }
       ],
       "evidence": "docs/evidence/developer-bootstrap/focused.log"
+    },
+    {
+      "id": "BUILD-TOOLS-03",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Match eight LLVM component sources to measured bytes and keep oversized archives metadata-only.",
+      "forbidden": "Silent identity drift, trust promotion or accepting an oversized object.",
+      "status": "covered-host",
+      "gap": "No signer approval, large archive intake, extraction or native qualification.",
+      "family": "Developer tool sources",
+      "layer": "offline metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/LLVM.md",
+      "tests": [
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_llvm_release_inputs"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_llvm_oversize_is_metadata_only"
+        }
+      ],
+      "evidence": "docs/evidence/llvm/focused.log"
     }
   ]
 }

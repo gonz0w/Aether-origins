@@ -16,7 +16,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
 | B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
-| B05-02 | LLVM source intake, planned | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
+| B05-02 | LLVM source intake, selected | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
@@ -39,6 +39,24 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-02 — LLVM release and source limits
+
+In progress, 2026-12-13. Origins lead Codex on `codex/or04-llvm-intake`
+from 078ab8b. Compare the official 21.1.8 assets with the six host tools
+used by B05-01. Determine exact sizes, digests, authentication options and
+the smallest matched inputs for 03–05 and 09. Check actual consumer limits.
+Use only original upstream archives within existing bounds for any new
+source records. Require measured size, hash comparison, explicit deferred
+trust and bad-input checks. Test the 16 MiB boundary and prevent treating
+a remote digest as a locally verified object. Document any blocked inputs
+and the smallest viable decision. No change to storage limits, trust roots,
+SDK, installer, siblings or existing pins. No extraction or upstream execution.
+Use existing metadata and verification tools. Retain receipts and failures
+in Git and private inputs in lead-owned ignored `work/or04-llvm` through
+review, 64 MiB aggregate budget (660 GiB free). Stop on drift or repeated
+unexplained failures. Run targeted checks, ordinary suite (300 s), coverage,
+diff checks and separate review before local integration.
 
 ### B05-01 / B05-06 — First C witness and GNU Make recipe
 

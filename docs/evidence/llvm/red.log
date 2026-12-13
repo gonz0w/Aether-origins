@@ -1,0 +1,39 @@
+a9e83056cf1521db72018ae977c9bd0a35b5c80b5560306ebf913db290b720c8  tests/test_import_sources.py
+test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs) ... ERROR
+test_llvm_oversize_is_metadata_only (__main__.ImportSourcesTests.test_llvm_oversize_is_metadata_only) ... ERROR
+
+======================================================================
+ERROR: test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_import_sources.py", line 56, in test_llvm_release_inputs
+    report = json.loads(evidence.read_text())
+                        ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cam/DEV/Aether-origins/docs/evidence/llvm/observations.json'
+
+======================================================================
+ERROR: test_llvm_oversize_is_metadata_only (__main__.ImportSourcesTests.test_llvm_oversize_is_metadata_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_import_sources.py", line 77, in test_llvm_oversize_is_metadata_only
+    blocked = json.loads(evidence.read_text())['remote_only']
+                         ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cam/DEV/Aether-origins/docs/evidence/llvm/observations.json'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)
+exit 1

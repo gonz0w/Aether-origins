@@ -1,0 +1,131 @@
+{
+  "base": "078ab8be7d451a36e1caec2c219390c2646b1bb0",
+  "start": "2026-12-13T15:43:21.162310-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "618fa0ad0b82d5988b32175368ffa4be091af13c6b02d4e3ff3279eea5cfe443"
+    },
+    "gpg": {
+      "path": "/opt/homebrew/bin/gpg",
+      "sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac"
+    },
+    "gpgv": {
+      "path": "/opt/homebrew/bin/gpgv",
+      "sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+    },
+    "xz": {
+      "path": "/opt/homebrew/bin/xz",
+      "sha256": "2f4914fe7d39269b0baf8ea3b4e3045c7496b9a607a0903605cd28275d608ba6"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "b83ff89837f25a68d541c208cadd87f19e86734891121b0c3411223310e5719e",
+    "README.md": "2829c923a5ebccc0cc18917ae99bb3276122ba197b7cfd135796195af66329ea",
+    "docs/development-inventory.json": "ceb0b45f3e988af29031eca8fc90db71725503147435bc20488eb1c3d7f87381",
+    "docs/test-coverage.json": "582c4833dc3c67b40e3e4364ac35608ae484e6b5bcfd7e4ad98233100ed33e5e",
+    "packages/BUILD-TOOLS.md": "56420ddc6c4cd8b62421420c57cc95d1c762f900f3af26aaf84f913d2cf4256f",
+    "packages/README.md": "5c81f4418f28141dcff140e95d78062a4765f97eb0937485db5e8037ea0127ec",
+    "tests/test_import_sources.py": "a9e83056cf1521db72018ae977c9bd0a35b5c80b5560306ebf913db290b720c8",
+    "docs/evidence/llvm/focused.log": "c5d3fee590e5a1e752b54945f5c9263976407a6f2d43bd91900709ffa0a5fa36",
+    "docs/evidence/llvm/inspection.json": "81665cdb268c3f439c39926774c04c8c0389f208fec73c884be68753b8357c47",
+    "docs/evidence/llvm/observations.json": "b646eb8cccbe988e04bb6feae99411f082a5456f6e63b99cdd099bfffb56636d",
+    "docs/evidence/llvm/observe.py.txt": "efc9fe6f777e3e77e0fdfcbb5a9fba84f6e3f6a2cdfbbb3c0f724be0d023497a",
+    "docs/evidence/llvm/red.log": "810ba83cdecee5cf97ad14671f52778bd359b4256591bf410a7fc356fc981aa2",
+    "docs/evidence/llvm/store.json": "5eb7f0ad17c84db8a06d8dfc7777122d9ca73035c420b08821c46404707fa5ee",
+    "docs/evidence/llvm/store.py.txt": "d405f49336ddae6a52ee9da411ab4d7c8c2f675b73d58a9f12da915560f5a10d",
+    "packages/LLVM.md": "f1bdbfcdd4528032f4b10a39a19f60ade39c39aee9becd7a055a89450998fcee",
+    "packages/base/compiler-rt/21.1.8/source.kv": "19edd6dde7cc078b268c897dcb60710536e98f26b5ba23e64fe62e826e1dc1b0",
+    "packages/base/libcxx/21.1.8/source.kv": "52a121719982177a613c55b7bbaf6b158ca3eca08fa40e555246366021f97b5a",
+    "packages/base/libcxxabi/21.1.8/source.kv": "3250e0db6bd785bed45ce4fc467f2837e1954d66d92986836c58a264a1650423",
+    "packages/base/libunwind/21.1.8/source.kv": "2a73bc17769c838139354ff5185a38cd545944b698f04ee62ce0d32d1a74a635",
+    "packages/base/lld/21.1.8/source.kv": "bf0303112b16b8be741ce239c63709a1b7fc1543b72950768ffa1342b1b17e45",
+    "packages/base/llvm-cmake/21.1.8/source.kv": "a32961db21e5cf507548035d51cd6838e0eaae740d9f47e93adc0c9a5944d3af",
+    "packages/base/llvm-runtimes/21.1.8/source.kv": "060b184a48f8c6b801af401d6f187d86ba023f6ad6699b9b7b47682a26914cf1",
+    "packages/base/llvm-third-party/21.1.8/source.kv": "31162970402690e674ee0bb18f3824a38bac5173780e0bb7a4015294ebedf4dd"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 8.26,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "57764cd2a5be4ca1da81afe35ed10ae6611676056c92cdb90da9ecb8fdea5e68"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "5e32ff20b9033275feadc33bb3de44a636bd613f25877691343060b17e5368f3"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "acquisition": [
+    "curl -q -fsSL --proto '=https' --max-time 30 --max-filesize 1048576 https://api.github.com/repos/llvm/llvm-project/releases/tags/llvmorg-21.1.8 -o work/or04-llvm/release.json",
+    "set -eu\numask 077\ncd work/or04-llvm\ncurl -q -fsSL --proto '=https' --max-time 30 --max-filesize 1048576 https://releases.llvm.org/release-keys.asc -o release-keys.asc\nfor name in cmake third-party lld compiler-rt libcxx libcxxabi libunwind runtimes; do\n  for suffix in .sig ''; do\n    file=\"$name-21.1.8.src.tar.xz$suffix\"\n    echo \"$file\"\n    curl -q -fsSL --proto '=https' --max-time 45 --max-filesize 5242880 \"https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/$file\" -o \"$file\"\n  done\ndone"
+  ],
+  "observations": [
+    "python3 -B docs/evidence/llvm/observe.py.txt ../Aether",
+    "python3 -B docs/evidence/llvm/store.py.txt",
+    "xz --robot --list work/or04-llvm/*.xz and Python tarfile stream metadata/selected file hashes"
+  ],
+  "focused": "python3 -B tests/test_import_sources.py",
+  "red": "python3 -B tests/test_import_sources.py ImportSourcesTests.test_llvm_release_inputs ImportSourcesTests.test_llvm_oversize_is_metadata_only",
+  "notes": "Sandbox manifest request exited 6 (DNS). Authorized HTTPS retry succeeded. Expected first test failures before adding observations. Repeated signature and checksum observations matched. No upstream execution.",
+  "tool_versions": {
+    "gpgv": "gpgv (GnuPG) 2.5.21",
+    "gpg": "gpg (GnuPG) 2.5.21",
+    "xz": "xz (XZ Utils) 5.8.4",
+    "curl": "curl 8.14.1 (x86_64-apple-darwin26.0) libcurl/8.14.1 LibreSSL/3.3.6 (SecureTransport) zlib/1.2.12 nghttp2/1.69.0"
+  },
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

@@ -3,14 +3,16 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks nine upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
-All nine still need Origins package admission.
+Origins tracks 17 upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
+All 17 still need Origins package admission.
 Repository checks never download, build or install an upstream package.
 
 ## Developer tools
 
 The [native build plan](BUILD-TOOLS.md) starts with a small C program, then
-a Makefile. These three developer sources are separate from the five
+a Makefile. The [LLVM 21.1.8 source review](LLVM.md) covers eight
+additional build and runtime inputs. LLVM core and Clang still exceed
+the current size limit. Developer sources stay separate from the five
 inputs to the script trial below.
 
 - [GNU Make 4.4.1](base/make/4.4.1/source.kv) for the package workflow

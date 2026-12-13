@@ -1,0 +1,22 @@
+test_cli_distinguishes_usage_and_missing_file (__main__.ImportSourcesTests.test_cli_distinguishes_usage_and_missing_file) ... ok
+test_developer_sources_match_observed_records (__main__.ImportSourcesTests.test_developer_sources_match_observed_records) ... ok
+test_exact_set_private_bytes_and_repeat (__main__.ImportSourcesTests.test_exact_set_private_bytes_and_repeat) ... ok
+test_failed_write_retains_incomplete_output (__main__.ImportSourcesTests.test_failed_write_retains_incomplete_output) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-t0zqxpct/private output/import-84692fa65d9de71a'
+ok
+test_llvm_oversize_is_metadata_only (__main__.ImportSourcesTests.test_llvm_oversize_is_metadata_only) ... ok
+test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs) ... ok
+test_missing_and_linked_inputs (__main__.ImportSourcesTests.test_missing_and_linked_inputs) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rzdynicq/private output/import-49fa69d4775e982f'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rzdynicq/private output/import-8428615195b9ed1d'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rzdynicq/private output/import-cde4b137b39610b2'
+ok
+test_parent_and_destination_conflict (__main__.ImportSourcesTests.test_parent_and_destination_conflict) ... ok
+test_pinned_selection_and_archive_names (__main__.ImportSourcesTests.test_pinned_selection_and_archive_names) ... ok
+test_record_drift_fails_before_copy (__main__.ImportSourcesTests.test_record_drift_fails_before_copy) ... ok
+test_truncated_or_same_size_corrupt_last_input (__main__.ImportSourcesTests.test_truncated_or_same_size_corrupt_last_input) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-3mmg3uqf/private output/import-1217a8b308bca1a5'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-3mmg3uqf/private output/import-557f3733943c3dea'
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.184s
+
+OK

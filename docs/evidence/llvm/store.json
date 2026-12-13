@@ -1,0 +1,358 @@
+[
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "init",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store"
+    ],
+    "exit": 0,
+    "stdout_sha256": "85dddf7469b4f8f04d8b19955a06c1dededb8ba3b13a6fb21ae2b53736254dc0",
+    "stdout_bytes": 76,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+      "8980",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/cmake-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+      "8980"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+      "8980"
+    ],
+    "exit": 0,
+    "stdout_sha256": "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+    "stdout_bytes": 8980,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+      "8512",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/runtimes-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+      "8512"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+      "8512"
+    ],
+    "exit": 0,
+    "stdout_sha256": "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+    "stdout_bytes": 8512,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+      "455776",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/third-party-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+      "455776"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+      "455776"
+    ],
+    "exit": 0,
+    "stdout_sha256": "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+    "stdout_bytes": 455776,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+      "1772380",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/lld-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+      "1772380"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+      "1772380"
+    ],
+    "exit": 0,
+    "stdout_sha256": "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+    "stdout_bytes": 1772380,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+      "2642260",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/compiler-rt-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+      "2642260"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+      "2642260"
+    ],
+    "exit": 0,
+    "stdout_sha256": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+    "stdout_bytes": 2642260,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+      "4561840",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/libcxx-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+      "4561840"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+      "4561840"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+    "stdout_bytes": 4561840,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+      "584788",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/libcxxabi-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+      "584788"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+      "584788"
+    ],
+    "exit": 0,
+    "stdout_sha256": "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+    "stdout_bytes": 584788,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "put",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+      "121872",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/libunwind-21.1.8.src.tar.xz"
+    ],
+    "exit": 0,
+    "stdout_sha256": "5e859857c926f477614140d829595d875fba4b582c6e1643f43857ada6a0ae06",
+    "stdout_bytes": 75,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "verify",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+      "121872"
+    ],
+    "exit": 0,
+    "stdout_sha256": "6dcd308d547c293ab11ba644451e088a1c27bbcf5161b69ad1b0657d32f2e1a0",
+    "stdout_bytes": 78,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "sh",
+      "tools/source-store.sh",
+      "get",
+      "/Users/cam/DEV/Aether-origins/work/or04-llvm/tmpdnm9tpvg/store",
+      "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+      "121872"
+    ],
+    "exit": 0,
+    "stdout_sha256": "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+    "stdout_bytes": 121872,
+    "stderr": ""
+  }
+]

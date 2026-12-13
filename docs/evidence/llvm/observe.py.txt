@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Repeat the bounded local LLVM observation from the retained private inputs."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+if not __debug__:
+    sys.exit('assertions required')
+os.umask(0o077)
+base = Path('work/or04-llvm')
+system = Path(sys.argv[1])
+verifier = Path('pkg-mgr/mk/verify-metadata.sh')
+revision = '18ffb671f44d9c2e036c1f535d21ae4ca1af10cb'
+key = 'FFB3368980F3E6BB5737145A316C56D064CACBA5'
+url = 'https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/'
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def run(*args):
+    return subprocess.run(args, capture_output=True, text=True, timeout=20,
+                          env=dict(os.environ, LC_ALL='C', TZ='UTC'))
+
+manifest = base / 'release.json'
+keys = base / 'release-keys.asc'
+assert sha(manifest) == 'd883c76206ff66bbdfa4ec45a3afcff98efe769b28c967c65c49ef554dc47e51'
+assert sha(keys) == 'f38bd19b7f2d22cafa755841e6ce9375b9a2e6d41f7b974e4953d6b084839001'
+assert (system / verifier).read_bytes() == subprocess.check_output(
+    ['git', '-C', system, 'show', f'{revision}:{verifier}'], timeout=20)
+release = json.loads(manifest.read_bytes())
+assert release['tag_name'] == 'llvmorg-21.1.8' and not release['draft'] and not release['prerelease']
+assets = {a['name']: a for a in release['assets']}
+assert len(assets) == len(release['assets'])
+report = dict(tag=release['tag_name'], release_id=release['id'], manifest_sha256=sha(manifest),
+              key_bundle_sha256=sha(keys), observed_fingerprint=key,
+              verifier_sha256=sha(system / verifier), system_revision=revision,
+              scope='Signature observation against downloaded keys only. Trust deferred.',
+              measured={}, remote_only={})
+
+def metadata(name):
+    asset = assets[name]
+    assert asset['browser_download_url'] == url + name and asset['state'] == 'uploaded'
+    assert asset['digest'].startswith('sha256:')
+    return dict(archive=name, asset_id=asset['id'], bytes=asset['size'],
+                sha256=asset['digest'][7:])
+
+for name in ('llvm', 'clang', 'llvm-project'):
+    item = metadata(name + '-21.1.8.src.tar.xz')
+    assert item['bytes'] > 16777216
+    item['signature'] = metadata(item['archive'] + '.sig')
+    report['remote_only'][name] = item
+
+with tempfile.TemporaryDirectory(dir=base) as directory:
+    home = Path(directory).resolve()
+    ring = home / 'release.gpg'
+    run('gpg', '--no-options', '--homedir', home, '--batch', '--dearmor',
+        '--output', ring, keys).check_returncode()
+    for package in ('llvm-cmake', 'llvm-runtimes', 'llvm-third-party', 'lld',
+                    'compiler-rt', 'libcxx', 'libcxxabi', 'libunwind'):
+        name = package.removeprefix('llvm-') + '-21.1.8.src.tar.xz'
+        item = metadata(name)
+        item['signature'] = metadata(name + '.sig')
+        for entry in (item, item['signature']):
+            path = base / entry['archive']
+            assert path.stat().st_size == entry['bytes'] <= 16777216
+            assert sha(path) == entry['sha256']
+        archive = base / name
+        record = Path('packages/base') / package / '21.1.8/source.kv'
+        item['record_sha256'] = sha(record)
+        raw = archive.read_bytes()
+        changed = home / 'changed'
+        changed.write_bytes(bytes([raw[0] ^ 1]) + raw[1:])
+        short = home / 'short'
+        short.write_bytes(raw[:-1])
+        for path, code, token in [(archive, 0, 'VALIDSIG ' + key + ' '),
+                                  (changed, 1, 'BADSIG ' + key[-16:] + ' ')]:
+            sig = run('gpgv', '--homedir', home, '--keyring', ring,
+                      '--status-fd', '1', base / (name + '.sig'), path)
+            assert sig.returncode == code and '[GNUPG:] ' + token in sig.stdout, sig
+            item['signature']['original' if code == 0 else 'changed'] = sig.stdout.splitlines()
+        item['checks'] = []
+        for path, code, label in [(archive, 0, 'source-bytes-match'),
+                                  (changed, 1, 'source-hash-mismatch'),
+                                  (short, 1, 'source-size-mismatch')]:
+            result = run('sh', system / verifier, 'verify-source', record, path)
+            status = 'pass' if code == 0 else 'fail'
+            assert result.returncode == code, result
+            assert result.stdout == f'result={status} label={label} target={path}\n', result
+            item['checks'].append(dict(exit=code, label=label, stderr=result.stderr.strip()))
+        report['measured'][package] = item
+print(json.dumps(report, indent=2))

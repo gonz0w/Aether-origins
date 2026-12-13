@@ -7,6 +7,9 @@ small C program **on Aether, offline**. Start with the compiler and linker
 directly. Repeat with a Makefile and rebuild after a header changes. That
 separates toolchain problems from shell, process and timestamp problems.
 
+[LLVM 21.1.8](LLVM.md) has eight measured source inputs. LLVM core and
+Clang exceed the current per-object limit. Native compilation remains open.
+
 ## First source inputs
 
 These are vanilla candidates for the [development base](../docs/BASE-PACKAGES.md).

@@ -665,6 +665,34 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-37",
+      "surface": "LLVM 21.1.8 component source records and storage bounds",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/LLVM.md",
+        "packages/BUILD-TOOLS.md",
+        "packages/README.md",
+        "packages/base/compiler-rt/21.1.8/source.kv",
+        "packages/base/libcxx/21.1.8/source.kv",
+        "packages/base/libcxxabi/21.1.8/source.kv",
+        "packages/base/libunwind/21.1.8/source.kv",
+        "packages/base/lld/21.1.8/source.kv",
+        "packages/base/llvm-cmake/21.1.8/source.kv",
+        "packages/base/llvm-runtimes/21.1.8/source.kv",
+        "packages/base/llvm-third-party/21.1.8/source.kv"
+      ],
+      "evidence": [
+        "docs/evidence/llvm/observations.json",
+        "docs/evidence/llvm/store.json",
+        "docs/evidence/llvm/focused.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

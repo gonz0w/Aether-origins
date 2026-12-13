@@ -1,0 +1,386 @@
+{
+  "tag": "llvmorg-21.1.8",
+  "release_id": 270687675,
+  "manifest_sha256": "d883c76206ff66bbdfa4ec45a3afcff98efe769b28c967c65c49ef554dc47e51",
+  "key_bundle_sha256": "f38bd19b7f2d22cafa755841e6ce9375b9a2e6d41f7b974e4953d6b084839001",
+  "observed_fingerprint": "FFB3368980F3E6BB5737145A316C56D064CACBA5",
+  "verifier_sha256": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+  "system_revision": "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb",
+  "scope": "Signature observation against downloaded keys only. Trust deferred.",
+  "measured": {
+    "llvm-cmake": {
+      "archive": "cmake-21.1.8.src.tar.xz",
+      "asset_id": 329317943,
+      "bytes": 8980,
+      "sha256": "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+      "signature": {
+        "archive": "cmake-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317978,
+        "bytes": 119,
+        "sha256": "36995ed41ba791cc0ba609e9f82e8402e1441ceea6d853a8cac0b61b2f5afa95",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID QBStbhbtZ8K+cOUHrdpBtOw0CR4 2025-12-16 1765883353",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883353 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "a32961db21e5cf507548035d51cd6838e0eaae740d9f47e93adc0c9a5944d3af",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected 85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9, got 8a352c23de74994c8eaba928affe4232fb7cda941a74e07ab46a1e1a16a26843"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 8980 bytes, got 8979"
+        }
+      ]
+    },
+    "llvm-runtimes": {
+      "archive": "runtimes-21.1.8.src.tar.xz",
+      "asset_id": 329317966,
+      "bytes": 8512,
+      "sha256": "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+      "signature": {
+        "archive": "runtimes-21.1.8.src.tar.xz.sig",
+        "asset_id": 329318006,
+        "bytes": 119,
+        "sha256": "67d49f7bebbf9842e3ad0d68d9208c8ee17e2ce28e3a478a7c2105e12a1b691c",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID treFIqM7v8dj09G3TAU9sgk6w7E 2025-12-16 1765883406",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883406 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "060b184a48f8c6b801af401d6f187d86ba023f6ad6699b9b7b47682a26914cf1",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8, got 2c403e8af5363cb98e733efc89d8bf6d4c92716224f1cdaef9624cdcc817de02"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 8512 bytes, got 8511"
+        }
+      ]
+    },
+    "llvm-third-party": {
+      "archive": "third-party-21.1.8.src.tar.xz",
+      "asset_id": 329317970,
+      "bytes": 455776,
+      "sha256": "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+      "signature": {
+        "archive": "third-party-21.1.8.src.tar.xz.sig",
+        "asset_id": 329318009,
+        "bytes": 119,
+        "sha256": "bdc2051cf4409b5746c48e54e626ab7ac90a22a6402d19148c95d29276adf944",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID pxUabCdS/nc8esZORHi664KMzzo 2025-12-16 1765883415",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883415 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "31162970402690e674ee0bb18f3824a38bac5173780e0bb7a4015294ebedf4dd",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected 7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7, got 305e844b4b1b13525a332e2bc6aeba479d9a76124b5bb4e517872e03c1c38f6b"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 455776 bytes, got 455775"
+        }
+      ]
+    },
+    "lld": {
+      "archive": "lld-21.1.8.src.tar.xz",
+      "asset_id": 329317957,
+      "bytes": 1772380,
+      "sha256": "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+      "signature": {
+        "archive": "lld-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317991,
+        "bytes": 119,
+        "sha256": "0f4b9f03c6eafcf2a2c61cf23347f5432727338178635445e25655981555550d",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID FN1bKQdbq/wWKcFO6EntO2ROPkw 2025-12-16 1765883379",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883379 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "bf0303112b16b8be741ce239c63709a1b7fc1543b72950768ffa1342b1b17e45",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1, got ffaa20fbb8d9ca8ea1e219c448aeb7919c46a3f025765f784b1b4fc56ee2109b"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 1772380 bytes, got 1772379"
+        }
+      ]
+    },
+    "compiler-rt": {
+      "archive": "compiler-rt-21.1.8.src.tar.xz",
+      "asset_id": 329317940,
+      "bytes": 2642260,
+      "sha256": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+      "signature": {
+        "archive": "compiler-rt-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317982,
+        "bytes": 119,
+        "sha256": "71116e13cc468bb6f5f146537c91a39ac90fd79a68e4f3cda7cbdb9e84ef8378",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID 5Fc9RaPd+M0XDiLuiBGseXOUOoY 2025-12-16 1765883357",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883357 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "19edd6dde7cc078b268c897dcb60710536e98f26b5ba23e64fe62e826e1dc1b0",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229, got 11b1c50600639c2b56a45f7b5e8a17b8f58807753b0d771cb1d7325e28e6b326"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 2642260 bytes, got 2642259"
+        }
+      ]
+    },
+    "libcxx": {
+      "archive": "libcxx-21.1.8.src.tar.xz",
+      "asset_id": 329317950,
+      "bytes": 4561840,
+      "sha256": "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+      "signature": {
+        "archive": "libcxx-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317987,
+        "bytes": 119,
+        "sha256": "15791b71e48d9e5b03574165e12da4629dc092ece0164f7662ca7995d3746b17",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID GCxtMtRcqhP9wJILJGiQqAjeNRI 2025-12-16 1765883368",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883368 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "52a121719982177a613c55b7bbaf6b158ca3eca08fa40e555246366021f97b5a",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected 6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809, got 650cd04a16eed8db7f6c366fa475a163a2bb73b3d74780cc9fb582dcab812c36"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 4561840 bytes, got 4561839"
+        }
+      ]
+    },
+    "libcxxabi": {
+      "archive": "libcxxabi-21.1.8.src.tar.xz",
+      "asset_id": 329317951,
+      "bytes": 584788,
+      "sha256": "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+      "signature": {
+        "archive": "libcxxabi-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317988,
+        "bytes": 119,
+        "sha256": "665b0af997fbae8a595d9f26a127488702dc7de64f53b0eae9ff8d9043e2a008",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID rl/vcBfR2ptWPzC/jUWaZddA7RU 2025-12-16 1765883372",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883372 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "3250e0db6bd785bed45ce4fc467f2837e1954d66d92986836c58a264a1650423",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected 709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da, got e4a2e834c9951002988d99e432437ed4d72ab2716c7b8684bf7e98512fdd85b1"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 584788 bytes, got 584787"
+        }
+      ]
+    },
+    "libunwind": {
+      "archive": "libunwind-21.1.8.src.tar.xz",
+      "asset_id": 329317955,
+      "bytes": 121872,
+      "sha256": "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+      "signature": {
+        "archive": "libunwind-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317990,
+        "bytes": 119,
+        "sha256": "df6307d1603086430878151d79f1966a2a5902ea1422e8664a9637729eb3a2d4",
+        "original": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] SIG_ID XaG7exGYigNQ3DJFU3XY/W0WxOc 2025-12-16 1765883376",
+          "[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>",
+          "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883376 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5"
+        ],
+        "changed": [
+          "[GNUPG:] NEWSIG",
+          "[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0",
+          "[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>"
+        ]
+      },
+      "record_sha256": "2a73bc17769c838139354ff5185a38cd545944b698f04ee62ce0d32d1a74a635",
+      "checks": [
+        {
+          "exit": 0,
+          "label": "source-bytes-match",
+          "stderr": ""
+        },
+        {
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "stderr": "SHA-256 mismatch: expected 03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc, got 92072c69617ab694e95297065145e41cd1dd3fe04ddebe61c1d389c39dffeadd"
+        },
+        {
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "stderr": "size mismatch: expected 121872 bytes, got 121871"
+        }
+      ]
+    }
+  },
+  "remote_only": {
+    "llvm": {
+      "archive": "llvm-21.1.8.src.tar.xz",
+      "asset_id": 329317961,
+      "bytes": 77744808,
+      "sha256": "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+      "signature": {
+        "archive": "llvm-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317995,
+        "bytes": 119,
+        "sha256": "4978962652c59050f06de3c8ee5776835af8f80ada573087ad110acb7c858019"
+      }
+    },
+    "clang": {
+      "archive": "clang-21.1.8.src.tar.xz",
+      "asset_id": 329317942,
+      "bytes": 27016228,
+      "sha256": "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+      "signature": {
+        "archive": "clang-21.1.8.src.tar.xz.sig",
+        "asset_id": 329317975,
+        "bytes": 119,
+        "sha256": "349b2a08774d8e23ed4428eeb9440afd69abf50f4ba1f12f5160acc855bbd4f5"
+      }
+    },
+    "llvm-project": {
+      "archive": "llvm-project-21.1.8.src.tar.xz",
+      "asset_id": 329317960,
+      "bytes": 158958576,
+      "sha256": "4633a23617fa31a3ea51242586ea7fb1da7140e426bd62fc164261fe036aa142",
+      "signature": {
+        "archive": "llvm-project-21.1.8.src.tar.xz.sig",
+        "asset_id": 329318000,
+        "bytes": 119,
+        "sha256": "ee44b67f2260fd87d40377560672ac0562bf9dc335b89d3c35edc41faa350424"
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "llvm-cmake": {
+    "tar_stream_bytes": 40960,
+    "members": 17,
+    "inspected": {
+      "cmake-21.1.8.src/Modules/LLVMVersion.cmake": "60219e5b22a681bdcaec210f362912a67c5ee2e4207d995f2c3ec38c11b110c7",
+      "cmake-21.1.8.src/README.rst": "1f572164887a5966cdd7a5e2b38e9e082c2d3fd773024be9e01d8950263934f4"
+    }
+  },
+  "llvm-runtimes": {
+    "tar_stream_bytes": 40960,
+    "members": 15,
+    "inspected": {
+      "runtimes-21.1.8.src/CMakeLists.txt": "041bf69b40a71359736c20a0dbc162be62a9f59ace9f89c87d0bc612956a1c7d"
+    }
+  },
+  "llvm-third-party": {
+    "tar_stream_bytes": 2805760,
+    "members": 271,
+    "inspected": {
+      "third-party-21.1.8.src/benchmark/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "third-party-21.1.8.src/unittest/googlemock/LICENSE.txt": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+      "third-party-21.1.8.src/unittest/googletest/LICENSE.TXT": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+    }
+  },
+  "lld": {
+    "tar_stream_bytes": 15831040,
+    "members": 4130,
+    "inspected": {
+      "lld-21.1.8.src/CMakeLists.txt": "2739c6976f2f19286371f35a850b3bceb5964cecdd548142b18b0397db860b5a",
+      "lld-21.1.8.src/LICENSE.TXT": "f7891568956e34643eb6a0db1462db30820d40d7266e2a78063f2fe233ece5a0",
+      "lld-21.1.8.src/README.md": "e56d2eacf19921a6405f1a03ffbe86b8b1c5c527176da53e89b8441b9b29ac06"
+    }
+  },
+  "compiler-rt": {
+    "tar_stream_bytes": 43571200,
+    "members": 4860,
+    "inspected": {
+      "compiler-rt-21.1.8.src/CMakeLists.txt": "3e1f2905cdf8409ad2dfeb37d664629bb24390acbb629831269a400ccb4e590e",
+      "compiler-rt-21.1.8.src/LICENSE.TXT": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "compiler-rt-21.1.8.src/README.txt": "a9ed6807100a66fd5e44d4af4a2bf2cb25c9243c896e7bf1d4941b7353b388e3"
+    }
+  },
+  "libcxx": {
+    "tar_stream_bytes": 68915200,
+    "members": 14081,
+    "inspected": {
+      "libcxx-21.1.8.src/CMakeLists.txt": "be5dfd07d984548013b1d5a31c9ae20a9e50e27eb183b2050932cd12b24bac19",
+      "libcxx-21.1.8.src/LICENSE.TXT": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    }
+  },
+  "libcxxabi": {
+    "tar_stream_bytes": 6563840,
+    "members": 181,
+    "inspected": {
+      "libcxxabi-21.1.8.src/CMakeLists.txt": "bda155abae5bab843d7cd6dc0a485959ae51b2a72d261639b2a47f466b376be8",
+      "libcxxabi-21.1.8.src/LICENSE.TXT": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    }
+  },
+  "libunwind": {
+    "tar_stream_bytes": 880640,
+    "members": 80,
+    "inspected": {
+      "libunwind-21.1.8.src/CMakeLists.txt": "bb6d1a902f17773ddc53ab2d99b57360440612f1034416576ff7764f5f1fb815",
+      "libunwind-21.1.8.src/LICENSE.TXT": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+    }
+  }
+}
