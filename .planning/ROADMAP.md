@@ -2,7 +2,7 @@
 
 ## OR-04-B04 / B02 / B05 — Native package import source set
 
-2026-12-13, in review. Origins lead Codex on `codex/or04-native-package-sources`
+2026-12-13, offline source preparation complete. Origins lead Codex on `codex/or04-native-package-sources`
 from ba5fe59. Cam requested progress toward installable packages on the bootable
 system. One delivery covers the five upstream archives consumed by Aether's
 package script trial at `31c58e0b79f7969680620d04fd85778c89141d67`.
@@ -59,7 +59,12 @@ found unconditional test cleanup on unexpected failure. The test fixture
 now removes only successful cases. A [controlled failure](../docs/evidence/import-sources/retention.log)
 propagated and retained its private files for review. The helper and real
 inputs are unchanged, so the original byte and signature evidence still
-applies. Refresh the ordinary gate and separate review for the correction.
+applies. [Refreshed checks](../docs/evidence/import-sources/validation02.json)
+passed (49 ordinary host tests, coverage mapping of 90 tests, whitespace).
+The same separate reviewer confirmed retention and no remaining findings on
+diff SHA-256 `f541ab1fd27493bad13330008a087b333e24ff84c874cda10341bf7ad2f3ee02`.
+The committed diff matched. Local main advanced by fast-forward to
+`8d31e2798f30bf7ee54c68e44c48aeefac204ad1` with hooks enabled.
 
 OR-04 remains open for
 trust, license, consumer and native approval. Proposed system follow-up
