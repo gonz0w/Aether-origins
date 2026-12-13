@@ -1021,3 +1021,29 @@ Execution/admission is blocked on independent signer confirmation and owner-sele
 source-rebuildable SDK/adaptation/generator/consumer inputs. No missing-tool or
 extraction failure is invented. Source/standards pins and recipe gates stay intact.
 Evidence: docs/evidence/dash-intake. This advances existing B01/B05; no new backlog.
+
+## OR-19 — Adopt Temper engineering and verification guidance
+
+Cam selected this update on 2026-12-13. The Temper lead owns this change.
+The target is local `main` from `a25b7aec7dd25e6d49b117e6d7ffc99016e4c07b`.
+The current source is `35492a5376b48ce1603dc847624104b9af175ec1`.
+The reviewed replacement is `38582d6f08504a82b5990ce83a1aad30357828cb`.
+
+Update the method, documentation, workflow and verification references, provenance,
+manifest and any duplicate live pin. Check the owning component and caller contracts,
+select checks by risk, and keep existing delivery requirements. Preserve local policy,
+role choices, active work and budgets. No product or publication work is included.
+
+Verify both inventories, hashes, links, startup and handoff. Require
+sh tests/check.sh, applicable hooks and separate review.
+Stop integration for drift, missing authority or failed checks. Keep temporary output
+isolated. Record actual evidence and integration here.
+
+Separate source reviewer: rollout_review (peer agent). The retained inventories,
+checksums and ten upstream files matched the reviewed sources. The local
+entry point leads to the selected item, applicable checks and integration policy.
+No change to the local work selection rules is required.
+The initial host source checks passed. Final check and review evidence belongs
+to the private OR-19 receipt tied to the integrated tree. No runtime, native or
+release acceptance follows. This item completes when the reviewed candidate
+passes its gates and lands on the named target. Until then it remains in review.

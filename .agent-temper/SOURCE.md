@@ -2,9 +2,9 @@
 
 Repository: https://github.com/gonz0w/agent-temper
 
-Revision: `35492a5376b48ce1603dc847624104b9af175ec1`
+Revision: `38582d6f08504a82b5990ce83a1aad30357828cb`
 
-Source: https://github.com/gonz0w/agent-temper/tree/35492a5376b48ce1603dc847624104b9af175ec1
+Source: https://github.com/gonz0w/agent-temper/tree/38582d6f08504a82b5990ce83a1aad30357828cb
 
 Manifest: [SHA256SUMS](SHA256SUMS), SHA-256 per upstream file.
 The ten upstream files plus SOURCE.md and SHA256SUMS are the complete bundle.
@@ -32,3 +32,5 @@ Current template refresh: OR-17 (2026-11-13), source guidance only.
 Optional executable tools and existing local policies are unchanged.
 
 Step-specific guidance adoption: OR-18.
+
+Engineering and verification guidance adopted through OR-19.
