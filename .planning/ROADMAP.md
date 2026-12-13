@@ -2,7 +2,7 @@
 
 ## OR-04-B02 / B05 — Private wc source preparation
 
-2026-12-13. In progress, Origins lead Codex on `codex/or04-wc-intake`
+2026-12-13. Source preparation complete, Origins lead Codex on `codex/or04-wc-intake`
 from 2d95be6. Continue Cam's wc request with one bounded research step.
 Prepare the pinned Toybox archive in private scratch for owner inspection
 and verify every file, directory and link. Reuse the dash descriptor and
@@ -32,8 +32,25 @@ Five controls passed after the expected missing-module run.
 including the six links and checked the receipt. For the [dash regression](../docs/evidence/wc-intake/dash.json),
 the archived input path from the historical receipt was read only. All
 81 member rows and other fields matched after normalizing only the new
-directory. Keep both private trees and logs for review. No package code
-ran. The next action is separate review after the ordinary gate.
+directory. Both private trees and the other wc scratch files occupy 9 MiB
+under `work/or04-wc`. Keep through owner review. No package code ran.
+
+[Validation](../docs/evidence/wc-intake/validation01.json) passed 60
+host tests, coverage mapping of 101 tests and whitespace checks. Separate
+peer-agent `temper_reviewer` (requested Sol/high, runtime settings unverified)
+checked the receipts, source and tests and found no actionable issues on
+staged diff SHA-256
+`ec28684cda1fd196958e2d8ea6ebad29ce884c779f4e80ac3446aea676952b74`.
+The committed diff matched. Local main advanced by fast-forward to
+`4b5203cd70f1722de52d5afb195806b8826f2e46` with hooks enabled.
+
+**Blocked for native build and installation.** OR-04 remains open. The
+[wc handoff](../packages/base/wc/0.8.14/README.md#what-the-system-owners-need)
+requires accepted source authentication, licensing and materialization.
+Userland must bind the standalone target to the development SDK and
+measure the ELF. pkg-mgr and sys-init need a second independently verified
+bundle. Userland must support both commands across clean reboot. Resume
+Origins integration against those inputs and the recorded guest cases.
 
 ## OR-04-B02 / B04 — Standalone wc for the second development package
 
