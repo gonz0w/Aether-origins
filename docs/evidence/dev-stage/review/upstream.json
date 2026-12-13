@@ -1,0 +1,29 @@
+{
+  "repo": "landley/toybox",
+  "ref": "master",
+  "revision": "6a0c0ef5eeb2c43e4feef9781398c1718b8bddcb",
+  "scope": "Read-only comparison via GitHub fetch_commit and fetch_file. No source update, release or authenticity finding.",
+  "files": {
+    "toys/posix/grep.c": {
+      "blob": "f12918a92cfaa50f047567b4e822621712a352b9",
+      "lines": [
+        164,
+        165,
+        547
+      ]
+    },
+    "lib/lib.c": {
+      "blob": "1bfed02865a08bfbe9dbad6559dfd40d634dd175",
+      "lines": [
+        1430,
+        1447
+      ]
+    },
+    "toys/posix/cut.c": {
+      "blob": "40cc15c3d69f60a9f10119c781d0ae81c7a14f1f",
+      "lines": [
+        246
+      ]
+    }
+  }
+}

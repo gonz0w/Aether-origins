@@ -17,6 +17,15 @@ used to build these tools. The interactive bundle and the trial's staged
 package records have different layouts. Neither accepts source archives at
 the guest prompt.
 
+### Development pair under evaluation
+
+The [Toybox grep and cut build](../packages/base/toybox-dev/0.8.14/README.md#aether-build-and-private-stage)
+passed the Aether loader and a private Origins stage. The image has no
+record or execution rights for this pair. A single stripped copy exceeds
+the current combined intake. A host fault control also showed that cut
+can exit successfully with only the first manifest path. Require a
+nonzero status and rejection of partial output before relying on cut.
+
 ### Second command, standalone wc
 
 Cam selected [standalone Toybox wc](../packages/base/wc/0.8.14/README.md)

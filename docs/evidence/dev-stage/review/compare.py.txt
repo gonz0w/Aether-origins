@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Exact two-file patch comparison for review only. No upstream execution."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+
+if not __debug__:
+    raise SystemExit('assertions required')
+os.umask(0o077)
+here = Path(__file__).resolve().parent
+src = Path('work/or04-wc/toybox-intake-165693f4f9caddb4/source')
+replay = json.loads(Path('docs/evidence/dev-tools/replay.json').read_text())
+after = {'lib/lib.c': '9a70f75a17c3e039252e272252f080d1d2c26e9a4b7db6c663c2585b7e9e8540',
+         'toys/posix/grep.c': 'fe629a74b356333c03d092f828041a700458ae43d1646d0b477c13b995d7ac29'}
+before = {name: replay['inputs'][name] for name in after}
+patch = (here / 'line-read.patch').read_bytes()
+pin = '15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462'
+sha = lambda b: hashlib.sha256(b).hexdigest()
+tool = Path('/usr/bin/patch')
+tool_pin = '66cbc7f30b7bd9469e1b7297c8423e78d3e2af7ca81e6a9bfc1bd65e4cbd9ce7'
+assert sha(tool.read_bytes()) == tool_pin
+cmd = [str(tool), '-p1', '-F', '0', '-f']
+result = dict(scope='inert review, no recipe or build', before=before, after=after,
+              patch=pin, tool=tool_pin, command=cmd, rejected=[])
+
+
+def check(root, data):
+    if sha(data) != pin:
+        raise ValueError('patch')
+    for name, digest in before.items():
+        if sha((root / name).read_bytes()) != digest:
+            raise ValueError(name)
+
+
+with tempfile.TemporaryDirectory(dir='work/or04-dev-tools') as directory:
+    work = Path(directory).resolve()
+    for name in before:
+        (work / name).parent.mkdir(parents=True)
+        (work / name).write_bytes((src / name).read_bytes())
+    check(work, patch)
+    for key in ['patch', *before]:
+        if key != 'patch':
+            (work / key).write_bytes((src / key).read_bytes() + b'x')
+        try:
+            check(work, patch + b'x' if key == 'patch' else patch)
+        except ValueError as error:
+            assert str(error) == key
+            result['rejected'].append(key)
+        else:
+            raise RuntimeError('accepted changed ' + key)
+        if key != 'patch':
+            (work / key).write_bytes((src / key).read_bytes())
+    check(work, patch)
+    completed = subprocess.run(cmd, cwd=work, input=patch, timeout=15,
+                               env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'TMPDIR': str(work)},
+                               capture_output=True)
+    result.update(exit=completed.returncode, stdout=completed.stdout.decode(),
+                  stderr=completed.stderr.decode())
+    print(json.dumps(result, indent=2))
+    completed.check_returncode()
+    for name, digest in after.items():
+        assert sha((work / name).read_bytes()) == digest
+        assert sha((src / name).read_bytes()) == before[name]
+assert not work.exists()

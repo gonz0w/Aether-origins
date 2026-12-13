@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One-time local fit comparison. Requires the original pre-cleanup inputs."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+if not __debug__ or len(sys.argv) != 2:
+    raise SystemExit('usage: python3 -B stage.py.txt AETHER_WORKTREE (assertions required)')
+os.umask(0o077)
+system = Path(sys.argv[1]).resolve()
+fit = system / 'userland/build/grep-cut250/pair'
+app = fit / 'grep-cut'
+tree = app / 'toybox-0.8.14'
+recipe = Path('packages/base/toybox-dev/0.8.14').resolve()
+sha = lambda b: hashlib.sha256(b).hexdigest()
+reports = {}
+
+
+def read(path, expected):
+    data = path.read_bytes()
+    if sha(data) != expected:
+        raise ValueError('input changed: ' + path.name)
+    return data
+
+
+base = subprocess.check_output(['git', '-C', str(system), 'rev-parse', 'HEAD'], timeout=15).decode().strip()
+assert base == '4fc93d5603694a18e8de3f04ac25793b610b15af'
+fp = '547ce195dd2f9979550e3995ea3fc56d9feeac4bccf8195dfb36cd12670f2b66'
+hp = '47d0b56229876953cf377a3da255e3ba7856fde14f9300f7878600e46e4c39f9'
+report = json.loads(read(fit / 'receipt.json', fp))
+host = json.loads(read(fit / 'host-reference/results.json', hp))
+assert host['fit'] == fp and report['provider_profile'] == 'development-grep-cut'
+assert list(report['candidates']) == ['grep-cut'] and report['source']['patches'] == []
+fields = dict(line.split('=', 1) for line in (recipe / 'source.kv').read_text().splitlines())
+assert fields['source_hash'] == report['source']['sha256'] and fields['verification_result'] == 'defer'
+assert report['source']['url'] == fields['source_uri']
+trial = system / 'userland/experiments/package-hash-fit'
+read(trial / 'build.py', report['builder_sha256'])
+read(system / 'pkg-mgr/mk/verify-metadata.sh', report['consumer_sha256'])
+old = json.loads(Path('docs/evidence/llvm-core/inspection.json').read_text())
+consumer = 'pkg-mgr/mk/phase.sh'
+read(system / consumer, old['system_sha256'][consumer])
+for path in (recipe / 'miniconfig', trial / 'miniconfig-grep-cut'):
+    read(path, report['miniconfig_sha256'])
+candidate = report['candidates']['grep-cut']
+assert candidate['effective_table'] == 'APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)'
+assert not candidate['undefined_symbols'] and not candidate['syscall_instruction_sites']
+compiler = report['tools']['clang']
+read(Path(compiler['path']), compiler['sha256'])
+reports.update(base=base, fit=fp, host=hp, builder=report['builder_sha256'],
+               compiler=compiler, miniconfig=report['miniconfig_sha256'],
+               candidate=candidate, host_cases=host['cases'], consumer=old['system_sha256'][consumer],
+               interface='Private stage of unstripped target ELF. No target execution or installation.')
+with tempfile.TemporaryDirectory(dir='work/or04-dev-tools') as scratch:
+    root = Path(scratch).resolve()
+    source = root / 'source'
+    (source / 'generated').mkdir(parents=True)
+    files = {'toybox': (app / 'grep-cut.elf', candidate['sha256']),
+             'LICENSE': (tree / 'LICENSE', '948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d'),
+             '.config': (tree / '.config', candidate['config_sha256'])}
+    for name in ('generated/config.h', 'generated/newtoys.h'):
+        path = tree / name
+        files[name] = (path, host['inputs'][path.relative_to(system).as_posix()])
+    for name, (path, digest) in files.items():
+        (source / name).write_bytes(read(path, digest))
+    reports['inputs'] = {k: v[1] for k, v in files.items()}
+    for name, expected in [('toybox', candidate['sha256']), ('phase.sh', reports['consumer'])]:
+        bad = root / name
+        original = source / name if name == 'toybox' else system / consumer
+        bad.write_bytes(original.read_bytes() + b'x')
+        try:
+            read(bad, expected)
+        except ValueError:
+            reports.setdefault('changed_rejected', []).append(name)
+        else:
+            raise RuntimeError('accepted modified ' + name)
+    stage = root / 'stage/toybox-dev'
+    cmd = ['/bin/sh', str(recipe / 'phases.sh.in'), 'stage-install']
+    env = dict(PATH='/usr/bin:/bin', LC_ALL='C', CC=compiler['path'], TMPDIR=str(root),
+               ORIGINS_PACKAGE_DIR=str(recipe), ROOT=str(root), WRKDIR=str(root), STAGEDIR=str(stage))
+    reports.update(command=cmd, env=env, runs=[])
+    for code in (0, 64):
+        result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=15)
+        reports['runs'].append(dict(exit=result.returncode, stdout=result.stdout, stderr=result.stderr))
+        assert result.returncode == code, result
+        expected = {'usr/bin/' + n: source / 'toybox' for n in ('cut', 'grep')}
+        expected['usr/share/licenses/toybox-dev/license.txt'] = source / 'LICENSE'
+        expected['usr/share/licenses/toybox-dev/gpl-2.0.txt'] = recipe / 'files/gpl-2.0.txt'
+        assert not any(p.is_symlink() for p in stage.rglob('*'))
+        assert {str(p.relative_to(stage)) for p in stage.rglob('*') if not p.is_dir()} == set(expected)
+        reports['payload'] = {}
+        for name, path in expected.items():
+            dest = stage / name
+            assert dest.is_file() and dest.stat().st_nlink == 1
+            data = read(dest, sha(path.read_bytes()))
+            mode = oct(dest.stat().st_mode & 0o7777)
+            if name.startswith('usr/bin/'):
+                assert mode == '0o555'
+            reports['payload'][name] = dict(bytes=len(data), mode=mode, sha256=sha(data))
+assert not root.exists()
+reports['cleanup'] = 'private stage removed'
+print(json.dumps(reports, indent=2))

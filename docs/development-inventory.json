@@ -773,6 +773,33 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-41",
+      "surface": "Toybox development pair cross-build, private stage and failed late read cases",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/base/toybox-dev/0.8.14/README.md",
+        "packages/base/make/4.4.1/README.md",
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [
+        "docs/evidence/dev-stage/observations.json",
+        "docs/evidence/dev-stage/stage.py.txt",
+        "docs/evidence/dev-stage/focused.log",
+        "docs/evidence/dev-stage/review/compare.json",
+        "docs/evidence/dev-stage/review/compare.py.txt",
+        "docs/evidence/dev-stage/review/first-inputs.json",
+        "docs/evidence/dev-stage/review/first.json",
+        "docs/evidence/dev-stage/review/first.log",
+        "docs/evidence/dev-stage/review/line-read.patch",
+        "docs/evidence/dev-stage/review/upstream.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

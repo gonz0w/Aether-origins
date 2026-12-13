@@ -1,0 +1,265 @@
+{
+  "base": "4fc93d5603694a18e8de3f04ac25793b610b15af",
+  "fit": "547ce195dd2f9979550e3995ea3fc56d9feeac4bccf8195dfb36cd12670f2b66",
+  "host": "47d0b56229876953cf377a3da255e3ba7856fde14f9300f7878600e46e4c39f9",
+  "builder": "3c8b2b7d8e5eb8d0ccd246ed12e6c68c126263580bb4d5adc4fb8ed4c7cebd6a",
+  "compiler": {
+    "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+    "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+  },
+  "miniconfig": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+  "candidate": {
+    "bytes": 209784,
+    "sha256": "2cb14580a90262607d7758433a1be0543af5682ed5133fcb9b211bb137f54c14",
+    "active_config": [
+      "CONFIG_CUT=y",
+      "CONFIG_GREP=y",
+      "CONFIG_TOYBOX=y",
+      "CONFIG_TOYBOX_LSM_NONE=y",
+      "CONFIG_TOYBOX_HELP=y",
+      "CONFIG_TOYBOX_HELP_DASHDASH=y",
+      "CONFIG_TOYBOX_FORK=y"
+    ],
+    "effective_table": "APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)",
+    "config_sha256": "55b211e61c229755661c25f1a03107a6ee95185ae6127bc6aaed1523f8574b3a",
+    "geometry": {
+      "backing_pages": 67,
+      "segments": 4,
+      "stack_bytes": 65536
+    },
+    "undefined_symbols": [],
+    "syscall_instruction_sites": 0,
+    "largest_linked_source_local_frames": [
+      {
+        "function": "do_grep",
+        "bytes": 488,
+        "kind": "static"
+      },
+      {
+        "function": "perror_msg",
+        "bytes": 232,
+        "kind": "static"
+      },
+      {
+        "function": "perror_exit",
+        "bytes": 232,
+        "kind": "static"
+      },
+      {
+        "function": "fdlength",
+        "bytes": 232,
+        "kind": "static"
+      },
+      {
+        "function": "error_exit",
+        "bytes": 216,
+        "kind": "static"
+      },
+      {
+        "function": "help_exit",
+        "bytes": 216,
+        "kind": "static"
+      },
+      {
+        "function": "xprintf",
+        "bytes": 216,
+        "kind": "static"
+      },
+      {
+        "function": "dirtree_add_node",
+        "bytes": 216,
+        "kind": "static"
+      },
+      {
+        "function": "get_optflags",
+        "bytes": 168,
+        "kind": "static"
+      },
+      {
+        "function": "cut_line",
+        "bytes": 136,
+        "kind": "static"
+      },
+      {
+        "function": "crunch_str",
+        "bytes": 88,
+        "kind": "static"
+      },
+      {
+        "function": "comma_args",
+        "bytes": 88,
+        "kind": "static"
+      }
+    ],
+    "stack_limitations": "Source local frames only; no complete musl/indirect-call stack or heap peak proof",
+    "stripped": {
+      "bytes": 176896,
+      "sha256": "a17f8379943763ac4b04fd4d2772aa162897e75d5ca827c28e45cb1c783a9dbb",
+      "intake_48k_fits": false,
+      "intake_96k_fits": false,
+      "program_headers_identical": true,
+      "tls_bytes_identical": true,
+      "load_byte_changes_only_section_metadata_at": [
+        40,
+        41,
+        42,
+        60,
+        62
+      ]
+    },
+    "two_regular_files_bytes": 353792
+  },
+  "host_cases": [
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/grep",
+        "GENERATE_STDIO_H_FALSE\"]=\"\"",
+        "config.status"
+      ],
+      "fault": false,
+      "exit": 0,
+      "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/grep",
+        "GENERATE_STDINT_H_FALSE\"]=\"\"",
+        "config.status"
+      ],
+      "fault": false,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/grep",
+        "pattern",
+        "absent"
+      ],
+      "fault": false,
+      "exit": 2,
+      "stdout": "",
+      "stderr": "grep: absent: No such file or directory\n"
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/cut",
+        "-f3",
+        "manifest rows"
+      ],
+      "fault": false,
+      "exit": 0,
+      "stdout": "usr/bin/grep\nusr/share/a b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/cut",
+        "-f3",
+        "absent"
+      ],
+      "fault": false,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "cut: absent: No such file or directory\n"
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/grep",
+        "GENERATE_STDIO_H_FALSE\"]=\"\"",
+        "config.status"
+      ],
+      "fault": true,
+      "exit": 0,
+      "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+      "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/grep",
+        "GENERATE_STDINT_H_FALSE\"]=\"\"",
+        "config.status"
+      ],
+      "fault": true,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+    },
+    {
+      "argv": [
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/grep-cut250/pair/host-reference/cut",
+        "-f3",
+        "manifest rows"
+      ],
+      "fault": true,
+      "exit": 0,
+      "stdout": "usr/bin/grep\n",
+      "stderr": "line control: EIO\n"
+    }
+  ],
+  "consumer": "3bd2bd04b890033863a72f2374b2561bd1f386e4763ea6897c0564cacc6b8a40",
+  "interface": "Private stage of unstripped target ELF. No target execution or installation.",
+  "inputs": {
+    "toybox": "2cb14580a90262607d7758433a1be0543af5682ed5133fcb9b211bb137f54c14",
+    "LICENSE": "948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d",
+    ".config": "55b211e61c229755661c25f1a03107a6ee95185ae6127bc6aaed1523f8574b3a",
+    "generated/config.h": "d099fc8a5390ca85a1532d22222f9441f4f303c60b5636c9d050314c80e7ac64",
+    "generated/newtoys.h": "db666e6d67311d788cb09a5619885e4cb021da1c5cb11f1e7b50fe6932a7cde9"
+  },
+  "changed_rejected": [
+    "toybox",
+    "phase.sh"
+  ],
+  "command": [
+    "/bin/sh",
+    "/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14/phases.sh.in",
+    "stage-install"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "CC": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+    "TMPDIR": "/Users/cam/DEV/Aether-origins/work/or04-dev-tools/tmpio_o45bq",
+    "ORIGINS_PACKAGE_DIR": "/Users/cam/DEV/Aether-origins/packages/base/toybox-dev/0.8.14",
+    "ROOT": "/Users/cam/DEV/Aether-origins/work/or04-dev-tools/tmpio_o45bq",
+    "WRKDIR": "/Users/cam/DEV/Aether-origins/work/or04-dev-tools/tmpio_o45bq",
+    "STAGEDIR": "/Users/cam/DEV/Aether-origins/work/or04-dev-tools/tmpio_o45bq/stage/toybox-dev"
+  },
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "exit": 64,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "payload": {
+    "usr/bin/cut": {
+      "bytes": 209784,
+      "mode": "0o555",
+      "sha256": "2cb14580a90262607d7758433a1be0543af5682ed5133fcb9b211bb137f54c14"
+    },
+    "usr/bin/grep": {
+      "bytes": 209784,
+      "mode": "0o555",
+      "sha256": "2cb14580a90262607d7758433a1be0543af5682ed5133fcb9b211bb137f54c14"
+    },
+    "usr/share/licenses/toybox-dev/license.txt": {
+      "bytes": 666,
+      "mode": "0o600",
+      "sha256": "948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d"
+    },
+    "usr/share/licenses/toybox-dev/gpl-2.0.txt": {
+      "bytes": 17986,
+      "mode": "0o600",
+      "sha256": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    }
+  },
+  "cleanup": "private stage removed"
+}

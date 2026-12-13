@@ -1,0 +1,132 @@
+{
+  "base": "8fc110d84b2a20ce102d57c1636e4f4fda8157c1",
+  "start": "2026-12-13T16:43:37.916405-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "grep": {
+      "path": "/usr/bin/grep",
+      "sha256": "fe7e97c39997ee8856ce9fc9256acdf7a27e6dca980666bcfe8bbab4ec22a32f"
+    },
+    "cut": {
+      "path": "/usr/bin/cut",
+      "sha256": "765de18abbf34084a705b760fd7319cddf035d9724cc1523559b6fc290a7daad"
+    },
+    "sed": {
+      "path": "/usr/bin/sed",
+      "sha256": "62508265deb0e262549e534591d488cc85b07e79f90cb6a28eb381f05880fdaf"
+    },
+    "patch": {
+      "path": "/usr/bin/patch",
+      "sha256": "66cbc7f30b7bd9469e1b7297c8423e78d3e2af7ca81e6a9bfc1bd65e4cbd9ce7"
+    },
+    "cp": {
+      "path": "/bin/cp",
+      "sha256": "e3240a2dcec45d092db30d84067fabdb494c06d4ff98ba19ffab0d0906a5007d"
+    },
+    "mkdir": {
+      "path": "/bin/mkdir",
+      "sha256": "e0a64a2564feaba94aa5dff48fe146e15811358731e5caf58c8866e2686fec79"
+    },
+    "chmod": {
+      "path": "/bin/chmod",
+      "sha256": "d3c6d48d945413437edbfb2c8732d1d0b3fe36941deacb3a9dfeda5496a75e0f"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "8c13a8e1c2359954707fa96de61992c17e38b47e3526c4fa88fab77924a21c52",
+    "docs/PKG-MGR.md": "efa984cc77f1598693dc15bcd4aa917306f1d81dda8c5920df686435469901c6",
+    "docs/development-inventory.json": "d646781d63fa1c2c81b6897f4eabfeebaaee7302815dc783cd9ebf8a6f740de2",
+    "packages/base/make/4.4.1/README.md": "fc3c649d0b57839f21540e082b264170c1100db8a387cb7f771f759c42a6589e",
+    "packages/base/toybox-dev/0.8.14/README.md": "11c8167595ff108d8f8a9b2f19d0eda3a81ad1199e5520ee81b05cd87dc31808",
+    "docs/evidence/dev-stage/focused.log": "b32149b6c2e72974321e9a0000d8ee008974e02c7f2e355cb1e23c6a107e14ae",
+    "docs/evidence/dev-stage/observations.json": "3f0e9f80185db0773294f060eba3400a35a6af8cbf4ececf95ff968214393360",
+    "docs/evidence/dev-stage/review/compare.json": "37c862c5b41bafc4527d1a0a1288abf2af635fd0fdd971f5db8bdb268274721c",
+    "docs/evidence/dev-stage/review/compare.py.txt": "70afffd894021bc4c0fb71d0d97d6e07f97026e8e94b52ce928c3a21dc8a4c6b",
+    "docs/evidence/dev-stage/review/first-inputs.json": "9cb2be66bd5c3498639ed121d17392e1388881ef18a2888a014b0884c619a9e6",
+    "docs/evidence/dev-stage/review/first.json": "330fd00ad88448930d5634110e1b8fa0a7dccdf711c8716ad90872d3b71a230b",
+    "docs/evidence/dev-stage/review/first.log": "439cb9b5440b2f1c004c0f35eb94b0ff2d6d0e291ad2a0e076fdda57deeee2e4",
+    "docs/evidence/dev-stage/review/line-read.patch": "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462",
+    "docs/evidence/dev-stage/review/upstream.json": "e8390847d4a6c3e9dbee3b4416e55582de46d55a38e3c0297b5767cbaf585eef",
+    "docs/evidence/dev-stage/stage.py.txt": "60ac98de8089a0e940ea0734a7a3e81d6b204fe367a4837436d3f15c536136ad"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 10.62,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "5cc8beeac26bf87f9a4658060ab69a719a7f33ff80db8ec724d49ea2fa0883e6"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "e85266a4d354d122594dbd8ba1ec1d629772cd5be54ed446a5c217152041b219"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_check": "python3 -B docs/evidence/dev-stage/stage.py.txt /Users/cam/.codex/worktrees/origins-grep-cut/Aether",
+  "other_checks": [
+    "python3 -B docs/evidence/dev-stage/review/compare.py.txt",
+    "python3 -B tests/test_package_drafts.py -v"
+  ],
+  "fixed_inputs": {
+    "packages/base/toybox-dev/0.8.14/phases.sh.in": "de0ad4ea2568b01a9347b3cda69588cad7d50f7af36cd22f8280109956f1afc6",
+    "packages/base/toybox-dev/0.8.14/source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+    "packages/base/toybox-dev/0.8.14/miniconfig": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+    "packages/base/toybox-dev/0.8.14/files/gpl-2.0.txt": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b",
+    "packages/base/toybox-dev/0.8.14/package.mk.in": "1f207ebc3f9c2b7cb1938db8905e8afc04cf63443ba8af9af6ed72aee239dba1",
+    "docs/evidence/dev-tools/replay.json": "6a98dc5ec181ee8d86a5a984212037a69906b2d8079c5b1d8f3edd125aae7498",
+    "docs/evidence/llvm-core/inspection.json": "6ebf5874de239841b79ce07a136ec05dfd22336bbc84ab6226981cdc3bb1ce17"
+  },
+  "notes": "Aether base 4fc93d5 plus local b1701fd fit before compact cleanup. No upstream execution in Origins. First diff representation failed to apply. Replaced hunk with explicit replacement and checked identical expected full hashes.",
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

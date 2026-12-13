@@ -37,6 +37,84 @@ pending owner review. Always retain LICENSE (0BSD) and the
 [GPL text](files/gpl-2.0.txt) for separate kconfig terms. Preserve
 per-file notices and review source obligations before redistribution.
 
+## Aether build and private stage
+
+On 2026-12-13 the separate [Aether experiment](https://github.com/gonz0w/Aether/issues/250)
+at local commit `b1701fd8f778699abb1f9154fcb027c678f5fe4c` used the
+same vanilla source digest and byte-identical miniconfig. Its guarded
+SDK produced the expected table. The kernel ELF and launch checks
+accepted both forms with four segments and 67 backing pages. The system
+builder used its own explicit compiler and provider bindings.
+
+[Origins staging evidence](../../../../docs/evidence/dev-stage/observations.json)
+covers just the first-party stage-install phase with the resulting
+unstripped binary, upstream LICENSE, effective config and generated
+headers copied into disposable scratch. The [comparison script](../../../../docs/evidence/dev-stage/stage.py.txt)
+records the pre-cleanup procedure. Its exact inputs were local to that
+run. Rebuild and review fresh identities before repeating. Only compact
+receipts remain. A changed ELF and changed consumer failed comparison.
+A repeat stage returned 64. No package was registered.
+
+| Measurement | Bytes |
+| --- | ---: |
+| One unstripped executable | 209,784 |
+| Both staged commands with both notices | 438,220 |
+| One stripped executable | 176,896 |
+| Two stripped copies before notices and packaging | 353,792 |
+
+The [development image](../../../../docs/PKG-MGR.md#development-image)
+has 148 KiB combined for bytecount and wc. A new package needs a reviewed
+layout, measured total and launch policy. Do not silently replace the two
+copies with a link or grant arbitrary multicall dispatch.
+
+### Failed read controls
+
+**Blocked for build and manifest use.** A macOS reference built from the
+same source and generated headers gave the expected bytes and statuses
+for both header decisions, both missing files and complete tab-separated
+paths. The control then made the second getdelim return -1 with errno EIO.
+It simulated the return and errno only, without setting the stream error
+indicator. These are host observations, pending native confirmation.
+
+| Late error | Observed | Required |
+| --- | --- | --- |
+| grep after a match | Diagnostic and exit 0 | Exit 2 and stop header generation |
+| grep without a match | Diagnostic and exit 1 | Exit 2 and stop header generation |
+| cut after one path | First path only and exit 0 | Fail and discard the partial manifest |
+
+### Review-only correction
+
+The [upstream comparison](../../../../docs/evidence/dev-stage/review/upstream.json)
+at 6a0c0ef still shows [grep's final status assignment](https://github.com/landley/toybox/blob/6a0c0ef5eeb2c43e4feef9781398c1718b8bddcb/toys/posix/grep.c#L547)
+and [cut's shared line reader](https://github.com/landley/toybox/blob/6a0c0ef5eeb2c43e4feef9781398c1718b8bddcb/lib/lib.c#L1430-L1447).
+No switch in the inspected selection changes those paths.
+
+The [single proposed diff](../../../../docs/evidence/dev-stage/review/line-read.patch)
+has **no recipe binding**. It is an Origins proposal for toybox-dev
+0.8.14 only. Original changes use BSD-2-Clause. Preserve the upstream
+0BSD terms and notices. The [comparison receipt](../../../../docs/evidence/dev-stage/review/compare.json)
+binds the only patch, both original files and both proposed results.
+The [check](../../../../docs/evidence/dev-stage/review/compare.py.txt)
+applies it to scratch copies after exact identity checks and verifies
+each complete result. It rejects changed inputs without trying to merge.
+The first patch representation [failed to apply](../../../../docs/evidence/dev-stage/review/first.json).
+Expressing the insertion around getdelim as a replacement succeeded
+with zero fuzz and unchanged expected outputs.
+
+The proposal checks stream errors and negative reads without EOF. It
+keeps grep's read failure separate from its match result. It also
+affects other users of do_lines if selected in a broader build. Do not
+apply it across other profiles. No patched binary has been built.
+After owner approval for a comparison, regenerate headers for the new
+grep globals, repeat the controls on both variants and check empty input,
+unterminated lines, multiple operands, quiet mode, actual FILE errors and
+output failure. A grep exit fix alone cannot correct Make's conditional.
+Require the caller to distinguish exit 1 from execution errors and to
+discard partial results. Review the patched identity, size, notices and
+native results separately before selection. Origins maintains the proposal
+pending review. No upstream submission has been made. Retire it once an
+approved upstream pin passes these controls without the patch.
+
 ## Verification boundary
 
 Use [owner bindings](../../../../docs/contracts/PACKAGE-TREE.md#owner-environment-and-confinement-seam),

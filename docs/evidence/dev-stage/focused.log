@@ -1,0 +1,34 @@
+test_bad_docs_choice_rejects_before_stage (__main__.PackageDraftTests.test_bad_docs_choice_rejects_before_stage) ... ok
+test_bad_phase_and_arity_have_no_tool_effect (__main__.PackageDraftTests.test_bad_phase_and_arity_have_no_tool_effect) ... ok
+test_dash_configure_keeps_arguments_and_generator_environment (__main__.PackageDraftTests.test_dash_configure_keeps_arguments_and_generator_environment) ... ok
+test_dash_docs_choice_keeps_notices (__main__.PackageDraftTests.test_dash_docs_choice_keeps_notices) ... ok
+test_dev_build_and_stage (__main__.PackageDraftTests.test_dev_build_and_stage) ... ok
+test_dev_dispatch_and_stage_guards (__main__.PackageDraftTests.test_dev_dispatch_and_stage_guards) ... ok
+test_dev_only_grep_and_cut (__main__.PackageDraftTests.test_dev_only_grep_and_cut) ... ok
+test_dev_reference_command_bytes (__main__.PackageDraftTests.test_dev_reference_command_bytes) ... ok
+test_dev_rejects_config_drift (__main__.PackageDraftTests.test_dev_rejects_config_drift) ... ok
+test_dev_requires_empty_private_stage_and_notices (__main__.PackageDraftTests.test_dev_requires_empty_private_stage_and_notices) ... ok
+test_extract_and_target_test_remain_blocked (__main__.PackageDraftTests.test_extract_and_target_test_remain_blocked) ... ok
+test_failed_dash_install_retains_partial_state_and_stops (__main__.PackageDraftTests.test_failed_dash_install_retains_partial_state_and_stops) ... ok
+test_make_bootstrap_without_target_make (__main__.PackageDraftTests.test_make_bootstrap_without_target_make) ... ok
+test_make_requires_toolchain (__main__.PackageDraftTests.test_make_requires_toolchain) ... ok
+test_make_stage_payload (__main__.PackageDraftTests.test_make_stage_payload) ... ok
+test_make_stage_rejects_bad_inputs (__main__.PackageDraftTests.test_make_stage_rejects_bad_inputs) ... ok
+test_missing_binding_cannot_reach_recording_tool (__main__.PackageDraftTests.test_missing_binding_cannot_reach_recording_tool) ... ok
+test_stage_root_and_destination_checks_precede_effects (__main__.PackageDraftTests.test_stage_root_and_destination_checks_precede_effects) ... ok
+test_tool_failure_is_preserved (__main__.PackageDraftTests.test_tool_failure_is_preserved) ... ok
+test_toybox_configure_uses_explicit_config_and_clears_prefix (__main__.PackageDraftTests.test_toybox_configure_uses_explicit_config_and_clears_prefix) ... ok
+test_toybox_parallel_budget_and_unstripped_intent (__main__.PackageDraftTests.test_toybox_parallel_budget_and_unstripped_intent) ... ok
+test_toybox_stage_has_exact_regular_payload_and_notices (__main__.PackageDraftTests.test_toybox_stage_has_exact_regular_payload_and_notices) ... ok
+test_wc_adjusts_only_generated_dispatcher (__main__.PackageDraftTests.test_wc_adjusts_only_generated_dispatcher) ... ok
+test_wc_checks_table_then_stops_before_link_or_stage (__main__.PackageDraftTests.test_wc_checks_table_then_stops_before_link_or_stage) ... ok
+test_wc_rechecks_config_before_generation (__main__.PackageDraftTests.test_wc_rechecks_config_before_generation) ... ok
+test_wc_rejects_config_drift_and_retains_input (__main__.PackageDraftTests.test_wc_rejects_config_drift_and_retains_input) ... ok
+test_wc_rejects_other_tables_and_propagates_compiler_failure (__main__.PackageDraftTests.test_wc_rejects_other_tables_and_propagates_compiler_failure) ... ok
+test_wc_shares_source_and_pins_owner_selection (__main__.PackageDraftTests.test_wc_shares_source_and_pins_owner_selection) ... ok
+test_work_root_must_be_absolute_nonroot (__main__.PackageDraftTests.test_work_root_must_be_absolute_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 5.781s
+
+OK

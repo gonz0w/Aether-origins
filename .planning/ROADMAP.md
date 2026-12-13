@@ -21,7 +21,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
-| B05-07 | Shell and build utilities, grep and cut recipe drafted | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
+| B05-07 | Shell and build utilities, grep and cut cross-linked, use blocked | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
 | B05-08 | pkgconf 3.0.11, host reference checked | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
@@ -39,6 +39,59 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-07 / B02 — Aether development fit and stage
+
+2026-12-13. Cam requested isolated Aether work starting with grep and cut.
+Origins lead Codex on `codex/or04-toybox-stage` from 8fc110d. The public
+[Aether fit](https://github.com/gonz0w/Aether/issues/250) owns the
+independent system build and its bounded checks. Keep installer work,
+image, limits, grants, release pins and upstream bytes unchanged. No
+private inputs in the public tree. Use the existing first-party stage
+draft on disposable copies of the verified unstripped ELF, LICENSE,
+.config and headers. Bind miniconfig, source, dispatch, builder and
+compiler to the fit. No upstream script or binary execution in Origins.
+Require two single-link mode 0555 files, exact content and notices,
+no other files. Reject altered identity, a repeated stage and a stale
+or mismatched consumer. Keep this separate from recipe activation.
+
+Use a fresh private directory under work/or04-dev-tools, 8 MiB maximum
+with over 660 GiB free. Lead retains compact commands, hashes, failures
+and outcomes in Git. Remove only the owned temporary payload after
+inspection. One stage check, 15 s per child, then focused draft checks,
+ordinary suite (300 s), coverage, diff and separate review. Inspect any
+failure before a correction. Stop for actual gaps or repeated unexplained
+failure. Record the tested package boundary and native blockers.
+
+B05-07a scope amendment after the measured failure. The same lead
+will prepare one inert correctness patch for review only, as part of
+this handoff. The reference system build remains unmodified. Check the
+pinned source and one creator revision, require exact patch and source
+hashes, reject drift before applying to two scratch copies, compare full
+output with intended edits and preserve original inputs. Use the same
+scratch and check budget. No upstream execution here, no application
+to any recipe, no public submission or waiver of native tests.
+
+The [stage and host results](../packages/base/toybox-dev/0.8.14/README.md#aether-build-and-private-stage)
+show why a smaller one-file package alone would be insufficient. Even
+one stripped copy exceeds the current two-package allowance and the host
+read controls failed. Reuse the stage draft and keep the unmodified pin.
+No new adapter, alias, patch or installer integration is selected.
+Aether's local b1701fd measured the pair on public 4fc93d5, independently
+of installer PR 251. [System results](https://github.com/gonz0w/Aether/issues/250#issuecomment-7682771342)
+record the tested identities and failed controls. Public main has since
+advanced. Keep that fit separate from release acceptance.
+
+The [proposal](../packages/base/toybox-dev/0.8.14/README.md#review-only-correction)
+is an inert two-file comparison. The first patch hunk failed despite
+matching context. The corrected representation explicitly replaces the
+getdelim line and passed the same full-result hashes. Retain the first
+inputs, result and log. No patched execution or exception was authorized.
+
+| Child | Status and next action |
+| --- | --- |
+| B05-07a | Blocked for use. Resolve the two read-error paths with upstream evidence or review a minimal correctness exception. Verify Make aborts on grep errors and manifest publication stops on cut errors. |
+| B05-07b | Blocked for native admission. Coordinate package identity, allowed arguments, inputs and measured size with Aether. Preserve existing programs, grants and capacities. Repeat both consumers with failure injection on target. |
 
 ### B05-07 / B02 — Toybox development commands
 
@@ -134,7 +187,7 @@ runtime settings unverified) found no blockers on patch SHA-256
 The two private evidence roots together use less than 1 MiB. Retain
 through owner review.
 
-**Next native step is blocked.** Agree on the Toybox source authority
+**Earlier handoff before the isolated build above.** Agree on the Toybox source authority
 and redistribution review, then bind the [existing research intake](../packages/base/wc/0.8.14/README.md)
 to an owner-approved extraction and recipe path. With the Aether SDK
 and launch grants, generate the real two-command table, verify both

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/docs/evidence/dev-stage/review/compare.py.txt", line 63, in <module>
+    completed.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/patch', '-p1', '-F', '0', '-f']' returned non-zero exit status 1.
