@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One-off read-only observation of the host pkg-mgr checksum boundary."""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+if not __debug__:
+    raise SystemExit("checks require assertions")
+base = Path("work/or04-build-tools")
+system = Path(sys.argv[1])
+verifier = Path("pkg-mgr/mk/verify-metadata.sh")
+revision = "0396738c2b26eb53cf03055627f4eb9f7502e51c"
+sha = lambda data: hashlib.sha256(data).hexdigest()
+script = (system / verifier).read_bytes()
+assert script == subprocess.check_output(["git", "-C", system, "show", f"{revision}:{verifier}"])
+# Input identities checked against the references in packages/BUILD-TOOLS.md.
+inputs = [
+    ("make/4.4.1", "make-4.4.1.tar.gz", 2348200,
+     "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3",
+     ["COPYING","README","configure","build.sh","src/main.c"]),
+    ("ninja/1.13.2", "ninja-1.13.2.tar.gz", 292385,
+     "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
+     ["COPYING","README.md","configure.py","CMakeLists.txt"]),
+    ("pkgconf/3.0.11", "pkgconf-3.0.11.tar.xz", 429908,
+     "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
+     ["COPYING","AUTHORS","README.md","configure","Makefile.am"]),
+]
+report = dict(aether=revision, verifier=str(verifier), verifier_sha256=sha(script),
+              operation="sh pkg-mgr/mk/verify-metadata.sh verify-source RECORD ARCHIVE",
+              scope="Offline byte checks only. No extraction, build or authentication.",
+              packages={})
+for package, filename, size, expected, members in inputs:
+    record = Path("packages/base") / package / "source.kv"
+    archive = base / filename
+    raw = archive.read_bytes()
+    assert len(raw) == size and sha(raw) == expected
+    sources = {}
+    with tarfile.open(archive) as tar:
+        for name in members:
+            member = tar.getmember(package.replace("/", "-") + "/" + name)
+            assert member.isfile() and member.size <= 2000000
+            sources[name] = sha(tar.extractfile(member).read())
+    rows = []
+    with tempfile.TemporaryDirectory(dir=base) as tmp:
+        for case, data, label in [
+                ("original", raw, "source-bytes-match"),
+                ("flipped", bytes([raw[0] ^ 1]) + raw[1:], "source-hash-mismatch"),
+                ("truncated", raw[:-1], "source-size-mismatch")]:
+            path = Path(tmp) / case
+            path.write_bytes(data)
+            result = subprocess.run(["sh", system / verifier, "verify-source", record, path],
+                                    capture_output=True, text=True, timeout=20)
+            status = "pass" if case == "original" else "fail"
+            assert result.returncode == (0 if status == "pass" else 1), result
+            assert result.stdout == f"result={status} label={label} target={path}\n", result
+            rows.append(dict(case=case, exit=result.returncode, label=label,
+                             diagnostic=result.stderr.strip()))
+    report["packages"][package] = dict(archive=filename, bytes=size, sha256=expected,
+                                      record_sha256=sha(record.read_bytes()),
+                                      inspected_sha256=sources, checks=rows)
+print(json.dumps(report, indent=2))

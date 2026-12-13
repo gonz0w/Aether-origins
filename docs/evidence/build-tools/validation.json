@@ -1,0 +1,95 @@
+{
+  "base": "995056039b846f2a64757879c1b9d8abcefa8c6c",
+  "start": "2026-12-13T15:22:22.388559-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "618fa0ad0b82d5988b32175368ffa4be091af13c6b02d4e3ff3279eea5cfe443"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "121b23611e9b1d85d2b0f03b27178eeda903c342d7d1c141ecf69294930b307d",
+    "README.md": "33239fc2059e71ceb6276efbb1b6f9e7771ce9ba954744b8517c1c35951d96eb",
+    "docs/PKG-MGR.md": "a8489e9cf7549a8143b284fda73f4541e4d28a032cdb56189ffa7161577e6c17",
+    "docs/development-inventory.json": "d4b38b37e0a476798463bff65b0945ab15dcd2afb38ace1d8245a069ef9b82af",
+    "docs/test-coverage.json": "d2c57aa918d938b7b66b669bce4776b04b95c5748c6a061036167946b55956da",
+    "packages/README.md": "68dd4ea8861defc3e727c3734c4181a13b13e61c2c4dd2bb1b140b45a240a175",
+    "packages/base/wc/0.8.14/README.md": "278d617d9b045213ab6449241116175040fe441786d25402c253fa2f6ca7aba4",
+    "tests/test_import_sources.py": "2ac72b90d5428b5fbaf90f8cac1243029e18e627ea1de03048c01516be0e46a1",
+    "docs/evidence/build-tools/observations.json": "d8f188aef11a174354b0e948e15350c40e5228255fe2449bfaec2b9e26470a33",
+    "docs/evidence/build-tools/verify.py.txt": "56baf068ab34c5b59ead2d69a1f69ab859384ab08c747ea36f63e937d9cc7356",
+    "docs/evidence/build-tools/focused.log": "4bfa205343bdb6092f219d184b11b862f93dc63cb6bca56d97b0645724bdc544",
+    "packages/BUILD-TOOLS.md": "646066423d2c295147159cafedad5d8720aa0007a90897c6bf1b2eaa7f898d77",
+    "packages/base/make/4.4.1/source.kv": "3e7e05c44a6db49858474c536f9c3403157ff9d02d62c2e07a4ebe7f414bd3f3",
+    "packages/base/ninja/1.13.2/source.kv": "ee58e42950af7fd3e279472fe7a92b7fe65ac165c74f6522579f4411fa980860",
+    "packages/base/pkgconf/3.0.11/source.kv": "75b80e5a5e4a44714d73c356f92fbce99adec2dfa25ec3f5ecf630d3d6aa4386"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 7.12,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "0bd12fb30f0302fea1977333c1baf8c37ce2f813214b6c27df544bac81dc37c5"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.04,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "fbd2896aa1ae16d9b7321f71aa8f3a934ff7543b5a14374b093d9aa6d82c208b"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.02,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_check": "python3 -B docs/evidence/build-tools/verify.py.txt AETHER_CHECKOUT",
+  "notes": "Initial sandbox DNS failed for all three hosts. Bounded HTTPS retrieval succeeded with network access. No upstream package execution.",
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

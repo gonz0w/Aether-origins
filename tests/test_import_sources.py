@@ -3,6 +3,7 @@
 import errno
 from functools import wraps
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -34,6 +35,22 @@ def private_fixture(test):
 
 
 class ImportSourcesTests(unittest.TestCase):
+    def test_developer_sources_match_observed_records(self):
+        evidence = ROOT / 'docs/evidence/build-tools/observations.json'
+        records = json.loads(evidence.read_text())['packages']
+        self.assertEqual(set(records), {'make/4.4.1', 'ninja/1.13.2', 'pkgconf/3.0.11'})
+        for package, observed in records.items():
+            with self.subTest(package=package):
+                record = ROOT / 'packages/base' / package / 'source.kv'
+                self.assertEqual(hashlib.sha256(record.read_bytes()).hexdigest(),
+                                 observed['record_sha256'])
+                fields = record.read_text(encoding='ascii').splitlines()
+                self.assertEqual(fields[-4:], [
+                    'source_hash=' + observed['sha256'],
+                    'source_size=' + str(observed['bytes']),
+                    'verification_result=defer',
+                    'result_label=source-authenticity-not-proven'])
+
     def setup_files(self):
         self.out = self.root / 'private output'
         self.out.mkdir(mode=0o700)

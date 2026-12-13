@@ -618,6 +618,28 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-35",
+      "surface": "Developer-tool sources and build order",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/BUILD-TOOLS.md",
+        "packages/README.md",
+        "docs/PKG-MGR.md",
+        "packages/base/make/4.4.1/source.kv",
+        "packages/base/ninja/1.13.2/source.kv",
+        "packages/base/pkgconf/3.0.11/source.kv"
+      ],
+      "evidence": [
+        "docs/evidence/build-tools/observations.json",
+        "docs/evidence/build-tools/focused.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

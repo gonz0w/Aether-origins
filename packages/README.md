@@ -3,9 +3,19 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks six upstream archives. Dash and Toybox supply three **unintegrated recipe drafts**.
-All six still need package admission.
+Origins tracks nine upstream archives. Dash and Toybox supply three **unintegrated recipe drafts**.
+All nine still need Origins package admission.
 Repository checks never download, build or install an upstream package.
+
+## Developer tools
+
+The [native build plan](BUILD-TOOLS.md) starts with a small C program, then
+a Makefile. These three source-only candidates are separate from the five
+inputs to the script trial below.
+
+- [GNU Make 4.4.1](base/make/4.4.1/source.kv) for the package workflow
+- [pkgconf 3.0.11](base/pkgconf/3.0.11/source.kv) for library discovery
+- [Ninja 1.13.2](base/ninja/1.13.2/source.kv) for generated build graphs
 
 ## Prepare the native import sources
 
@@ -95,7 +105,7 @@ owner integration; no text-substitution engine exists.
 - [base/toybox 0.8.14](base/toybox/0.8.14/README.md): six selected applets plus bracket
   alias, concrete miniconfig and regular-file multicall stage proposal.
 - [base/wc 0.8.14](base/wc/0.8.14/README.md) uses the same upstream Toybox
-  archive with a standalone applet check. Native linking remains blocked.
+  archive with a standalone applet check. Aether built it separately. The Origins draft stops before linking.
 
 Inspect metadata as text; never source it or invoke Make to read it. Ordinary
 `sh tests/check.sh` applies ShellCheck and sh -n to the recipe text without executing

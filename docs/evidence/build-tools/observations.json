@@ -1,0 +1,107 @@
+{
+  "aether": "0396738c2b26eb53cf03055627f4eb9f7502e51c",
+  "verifier": "pkg-mgr/mk/verify-metadata.sh",
+  "verifier_sha256": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+  "operation": "sh pkg-mgr/mk/verify-metadata.sh verify-source RECORD ARCHIVE",
+  "scope": "Offline byte checks only. No extraction, build or authentication.",
+  "packages": {
+    "make/4.4.1": {
+      "archive": "make-4.4.1.tar.gz",
+      "bytes": 2348200,
+      "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3",
+      "record_sha256": "3e7e05c44a6db49858474c536f9c3403157ff9d02d62c2e07a4ebe7f414bd3f3",
+      "inspected_sha256": {
+        "COPYING": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b",
+        "README": "21e8a99fb97a6f175d25eafe67d6b8645c11077ba9a7c54d8e37ecea00045004",
+        "configure": "0fd000c85684992cab5d42c05cabb5bdbb4ae0b71cccc7771b55b35109c28776",
+        "build.sh": "21f5b940e68da33ce933cfe11a7778ef40c42a23b331a855931e9495aecee618",
+        "src/main.c": "7f0b8a02a6449507c751cdf3315a11bb0e99f22dc75a33a8b82b9e78c9f0bff0"
+      },
+      "checks": [
+        {
+          "case": "original",
+          "exit": 0,
+          "label": "source-bytes-match",
+          "diagnostic": ""
+        },
+        {
+          "case": "flipped",
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "diagnostic": "SHA-256 mismatch: expected dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3, got 4bc8a3573abb54308b51fd05239ca2e928b6c230bcb6df008ca50af90c94705c"
+        },
+        {
+          "case": "truncated",
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "diagnostic": "size mismatch: expected 2348200 bytes, got 2348199"
+        }
+      ]
+    },
+    "ninja/1.13.2": {
+      "archive": "ninja-1.13.2.tar.gz",
+      "bytes": 292385,
+      "sha256": "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
+      "record_sha256": "ee58e42950af7fd3e279472fe7a92b7fe65ac165c74f6522579f4411fa980860",
+      "inspected_sha256": {
+        "COPYING": "eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea",
+        "README.md": "b31e9700c752fa214773c1b799d90efcbf3330c8062da9f45c6064e023b347b0",
+        "configure.py": "6fc95ecba127c4151e42a896368b035215544da8971022ebfdf70b07004472b1",
+        "CMakeLists.txt": "4cb1d04827f6f1e24e99e746aeef6a3bf0dbea79f73a5894cd6c30644c135332"
+      },
+      "checks": [
+        {
+          "case": "original",
+          "exit": 0,
+          "label": "source-bytes-match",
+          "diagnostic": ""
+        },
+        {
+          "case": "flipped",
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "diagnostic": "SHA-256 mismatch: expected 974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17, got de72d9238135bf9f11b869e6b62b72bead16b1cf7d3fcb2460fc8fb9de7ec530"
+        },
+        {
+          "case": "truncated",
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "diagnostic": "size mismatch: expected 292385 bytes, got 292384"
+        }
+      ]
+    },
+    "pkgconf/3.0.11": {
+      "archive": "pkgconf-3.0.11.tar.xz",
+      "bytes": 429908,
+      "sha256": "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
+      "record_sha256": "75b80e5a5e4a44714d73c356f92fbce99adec2dfa25ec3f5ecf630d3d6aa4386",
+      "inspected_sha256": {
+        "COPYING": "055a265b839672a62f590869b0a1f8e4f5147e8f073c9ba77b17b8d7ad653966",
+        "AUTHORS": "8b3dbc024558bb120b3db6b6d37bf23e38603165a810013ca3539bc7fbdadcd9",
+        "README.md": "f45d26e24a5a3719f8ffc6026c6c394457de9e167c6242e775d9dd42e32f4516",
+        "configure": "92aa3d2c87e96a891297114602ee2b8fcfd317be5e203e503905744a3a46d71e",
+        "Makefile.am": "4a35254cad79ecdc64b43942b05d19e0f7e68af2ae898c8d1927a29b619431c7"
+      },
+      "checks": [
+        {
+          "case": "original",
+          "exit": 0,
+          "label": "source-bytes-match",
+          "diagnostic": ""
+        },
+        {
+          "case": "flipped",
+          "exit": 1,
+          "label": "source-hash-mismatch",
+          "diagnostic": "SHA-256 mismatch: expected d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4, got 0c8a04e79d7186f3f1d4095298ed5ee6e1e14db87cd6eb3cd838ceeced797ab8"
+        },
+        {
+          "case": "truncated",
+          "exit": 1,
+          "label": "source-size-mismatch",
+          "diagnostic": "size mismatch: expected 429908 bytes, got 429907"
+        }
+      ]
+    }
+  }
+}

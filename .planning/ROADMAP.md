@@ -1,5 +1,26 @@
 # Roadmap
 
+## OR-04-B05 — First developer-tool sources
+
+2026-12-13. In progress. Cam prioritizes packages for building software on
+Aether. Origins lead Codex on `codex/or04-build-tools` from 9950560.
+Prepare vanilla GNU Make, Ninja and a pkg-config provider candidate as
+source-only inputs. Identify the host versus Aether build requirements
+and the smallest offline compile, link and run test. Reconcile the wc
+handoff with Aether c63814e. No sibling edits, installation, new grants,
+package execution, release pin changes, provider admission or trust changes.
+
+Accept an existing eight-field source record per measured archive only
+after size and SHA-256 checks against independent pins. Inspect notices
+and build inputs as data. Keep source authentication deferred. Preserve
+the five-input importer. Test changed bytes, inventory, owner metadata
+compatibility, `sh tests/check.sh` (300 s), coverage and diff, then obtain
+separate review before local integration. Keep private inputs and failures
+in ignored `work/or04-build-tools` within 32 MiB through owner review
+(650 GiB free). Retain compact receipts. Stop affected work on drift.
+Reuse the source-only layout to avoid a parallel installer or speculative
+option format. Keep development inputs out of the rescue selection.
+
 ## OR-04-B02 / B05 — Private wc source preparation
 
 2026-12-13. Source preparation complete, Origins lead Codex on `codex/or04-wc-intake`
@@ -44,13 +65,12 @@ staged diff SHA-256
 The committed diff matched. Local main advanced by fast-forward to
 `4b5203cd70f1722de52d5afb195806b8826f2e46` with hooks enabled.
 
-**Blocked for native build and installation.** OR-04 remains open. The
-[wc handoff](../packages/base/wc/0.8.14/README.md#what-the-system-owners-need)
-requires accepted source authentication, licensing and materialization.
-Userland must bind the standalone target to the development SDK and
-measure the ELF. pkg-mgr and sys-init need a second independently verified
-bundle. Userland must support both commands across clean reboot. Resume
-Origins integration against those inputs and the recorded guest cases.
+**System follow-up, 2026-12-13.** [Aether #226](https://github.com/gonz0w/Aether/pull/226)
+merged the standalone wc build and both bundles. See the [handoff](../docs/PKG-MGR.md#second-command-standalone-wc)
+for the separate system builder and pre-rebase guest evidence. The
+Origins recipe remains blocked on authentication, license review,
+materialization and the actual SDK/recipe adapter. Development source
+preparation can proceed independently under B05.
 
 ## OR-04-B02 / B04 — Standalone wc for the second development package
 
@@ -99,9 +119,8 @@ peer-agent `temper_reviewer` (requested Sol/high, runtime settings unverified)
 found no actionable issues on staged diff SHA-256
 `7f6d4dd10b7ab5a83bffb884975d1c85a4597a622e158aae8d7a41850204cb15`.
 The committed diff matched and local main advanced by fast-forward to
-`2d95be6cf47e2249ed14eecd45ba753191cb0391`. Native work remains blocked
-on source and license acceptance, standalone userland providers, distinct
-pkg-mgr records and launch rules, and a second sys-init image input.
+`2d95be6cf47e2249ed14eecd45ba753191cb0391`. At that checkpoint the system inputs were
+pending. See the follow-up above for the later developer image.
 
 ## OR-04-B04 / B02 / B05 — Native package import source set
 

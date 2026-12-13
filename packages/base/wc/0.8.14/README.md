@@ -2,9 +2,9 @@
 
 SPDX-License-Identifier: BSD-2-Clause (first-party recipe and guidance).
 
-The proposed external command is `/pkg/wc -l` with redirected home input.
-Keep `/pkg/bytecount --decimal` available. **No native wc binary or install
-command is available yet.** The draft cannot complete a build.
+The [Aether development image](../../../../docs/PKG-MGR.md#development-image)
+supports `pkg import wc` and `/pkg/wc -l` with redirected home input alongside
+bytecount. Its system builder is separate from this incomplete Origins draft.
 
 ## Inputs and selection
 
@@ -78,6 +78,10 @@ checked all 639 members including the root. This private copy carries no
 execution approval. The owner recipe extract phase remains blocked.
 
 ## What the system owners need
+
+These are the original pre-integration requirements at Aether 7e10276.
+See the [updated results and limits](../../../../docs/PKG-MGR.md#second-command-standalone-wc)
+for the later system build, revised size bounds and remaining Origins work.
 
 1. Resolve [source authentication, updates and license review](../../../../docs/contracts/FIRST-HANDOFF.md#toybox-vanilla-source-and-concrete-selections).
    The [archive inspection](../../../../docs/evidence/wc/observations.json)

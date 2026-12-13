@@ -975,6 +975,26 @@
         }
       ],
       "evidence": "docs/evidence/wc-intake/focused-green.log"
+    },
+    {
+      "id": "BUILD-TOOLS-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Keep the three developer source identities bound to the inspected archives with trust deferred.",
+      "forbidden": "Silent record changes or promotion of checksum evidence to authentication.",
+      "status": "covered-host",
+      "gap": "No builder execution, native admission or signer enrollment.",
+      "family": "Developer tool sources",
+      "layer": "offline metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/BUILD-TOOLS.md",
+      "tests": [
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_developer_sources_match_observed_records"
+        }
+      ],
+      "evidence": "docs/evidence/build-tools/focused.log"
     }
   ]
 }
