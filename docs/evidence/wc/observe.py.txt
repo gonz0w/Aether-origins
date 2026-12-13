@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# One-off host evidence. Run from the Origins root with the specified local inputs.
+from pathlib import Path
+import datetime, gzip, hashlib, io, json, platform, struct, subprocess, tarfile
+
+sha = lambda data: hashlib.sha256(data).hexdigest()
+root = Path('work/or04-wc/replay').resolve()
+root.mkdir(mode=0o700)
+compiler = subprocess.check_output(['xcrun', '--find', 'clang'], text=True).strip()
+source = root / 'source'
+recipe = Path('packages/base/wc/0.8.14').resolve()
+system = '7e1027638d7d82fafde63b9ccf60a156f2592ee8'
+reference = '18ffb671f44d9c2e036c1f535d21ae4ca1af10cb'
+archive = Path('work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz')
+report = dict(system=system, reference=reference, host=platform.platform(), inputs={},
+              commands=[], time=datetime.datetime.now().astimezone().isoformat())
+
+def record(name, data):
+    report['inputs'][name] = dict(size=len(data), sha256=sha(data))
+    return data
+
+def git_file(repo, rev, name):
+    cmd = ['git', '-C', repo, 'show', rev + ':' + name]
+    return record(cmd[-1], subprocess.check_output(cmd, timeout=10))
+
+def run(cmd, env):
+    result = subprocess.run(cmd, cwd=root, env=env, capture_output=True,
+                            timeout=15, text=True)
+    report['commands'].append(dict(argv=cmd, env=env, exit=result.returncode,
+                                   stdout=result.stdout, stderr=result.stderr))
+    return result
+
+try:
+    data = record(str(archive), archive.read_bytes())
+    assert len(data) == 3618474 and sha(data) == '827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0'
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+        expanded = stream.read(16 * 1024 * 1024 + 1)
+    assert len(expanded) <= 16 * 1024 * 1024
+    with tarfile.open(fileobj=io.BytesIO(expanded), mode='r:') as tar:
+        entries = list(tar)
+        report['archive'] = dict(expanded=len(expanded), members=len(entries),
+            regular=sum(x.isfile() for x in entries), directories=sum(x.isdir() for x in entries),
+            pax=tar.pax_headers, links={x.name:x.linkname for x in entries if x.issym()},
+            over_1_MiB={x.name:x.size for x in entries if x.size > 1048576})
+        for name in ('LICENSE','toys/posix/wc.c','scripts/genconfig.sh','scripts/make.sh','tests/wc.test'):
+            member = tar.getmember('toybox-0.8.14/' + name)
+            assert member.isfile() and member.size <= 1048576
+            record(member.name, tar.extractfile(member).read())
+    for path in (recipe / 'phases.sh.in', recipe / 'miniconfig', recipe / 'source.kv',
+                 Path('packages/base/toybox/0.8.14/files/gpl-2.0.txt')):
+        record(str(path), path.read_bytes())
+    fs = 'userland/experiments/filesystem-service/'
+    for path in ['pkg-mgr/development.rs','pkg-mgr/development_bundle.py',
+                 'sys-init/scripts/build-development.py','userland/experiments/package-hash-fit/build.py',
+                 'userland/experiments/toybox-reference/miniconfig-wc'] + [
+                     fs + name for name in ('r1-zsh-source.py','development-store.rs',
+                                            'development.zshrc','fd-hash-env.c','query-files.rs')]:
+        raw = git_file('../Aether/.deps/hash-leaf-work', system, path)
+        if path.endswith('miniconfig-wc'):
+            assert raw == (recipe / 'miniconfig').read_bytes()
+        if path.endswith('development_bundle.py'):
+            assert b"HEADER = struct.Struct('<8s6I32x')" in raw and b'MAX_BYTES = 49152' in raw
+    left = 49152 - struct.calcsize('<8s6I32x') - report['inputs']['toybox-0.8.14/LICENSE']['size']
+    report['bytes_for_elf_and_all_metadata'] = dict(license=left,
+        with_gpl=left - report['inputs']['packages/base/toybox/0.8.14/files/gpl-2.0.txt']['size'])
+    (source / 'generated').mkdir(parents=True, exist_ok=False)
+    base = 'userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/'
+    for name in ('config-before-standalone','source/.config','source/generated/config.h','source/generated/newtoys.h'):
+        raw = git_file('../Aether', reference, base + name)
+        if name == 'source/.config':
+            expected = raw
+        elif name == 'config-before-standalone':
+            (source / '.config').write_bytes(raw)
+        else:
+            assert not any(b'include' in line for line in raw.splitlines() if line.startswith(b'#'))
+            (root / name).write_bytes(raw)
+    # Replace both upstream generators with true. Only preprocess retained text.
+    env = dict(PATH='/usr/bin:/bin', LC_ALL='C', WRKDIR=str(root),
+               ORIGINS_PACKAGE_DIR=str(recipe), BASH_FOR_BUILD='/usr/bin/true',
+               HOSTCC='/uninvoked', CC=compiler, SED='/uninvoked',
+               CFLAGS='', LDFLAGS='', OPTIMIZE='', LDOPTIMIZE='', CPUS='1')
+    for tool in ('sh','true','awk','mv','clang','git'):
+        path = Path('/bin/sh' if tool == 'sh' else '/usr/bin/' + tool)
+        if not path.exists():
+            path = Path('/bin') / tool
+        record(str(path), path.read_bytes())
+    record(compiler, Path(compiler).read_bytes())
+    run([compiler,'--version'],env).check_returncode()
+    cmd = ['/bin/sh',str(recipe / 'phases.sh.in')]
+    run(cmd + ['configure'],env).check_returncode()
+    assert record('adjusted', (source / '.config').read_bytes()) == expected
+    probe = (recipe / 'phases.sh.in').read_text().split("<<'TABLE'\n")[1].split('\nTABLE')[0]
+    (source / 'probe.c').write_text(probe + '\n')
+    probe_result = run([compiler,'-I' + str(source),'-E','-P',str(source / 'probe.c')],env)
+    probe_result.check_returncode()
+    assert probe_result.stdout.strip() == 'APPLET(wc)'
+    result = run(cmd + ['build'],env)
+    assert result.returncode == 2 and result.stderr.startswith('BLOCKED: native wc')
+    report['result'] = 'Reference config matched and wc-only preprocessor check reached the link gate. No target build.'
+finally:
+    (root / 'observations.json').write_text(json.dumps(report, indent=2) + '\n')

@@ -577,6 +577,27 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-33",
+      "surface": "Standalone Toybox wc source recipe and development handoff",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/base/wc/0.8.14/README.md",
+        "packages/README.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/DEVELOPMENT.md",
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [
+        "docs/evidence/wc/observations.json",
+        "docs/evidence/wc/focused-green.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

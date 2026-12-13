@@ -1,0 +1,232 @@
+{
+  "system": "7e1027638d7d82fafde63b9ccf60a156f2592ee8",
+  "reference": "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "inputs": {
+    "work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz": {
+      "size": 3618474,
+      "sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0"
+    },
+    "toybox-0.8.14/LICENSE": {
+      "size": 666,
+      "sha256": "948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d"
+    },
+    "toybox-0.8.14/toys/posix/wc.c": {
+      "size": 3509,
+      "sha256": "7a29091f52c07f9cbd8cfbb2e836c611558f87783f5dea73ccd1a59ac0bdec9a"
+    },
+    "toybox-0.8.14/scripts/genconfig.sh": {
+      "size": 2313,
+      "sha256": "2335420d8c5fd368eca5c1b44a9747aa1eb7ed94978474ab207741b7e8486440"
+    },
+    "toybox-0.8.14/scripts/make.sh": {
+      "size": 9093,
+      "sha256": "a56f72e811ae89fe90e465c71d20a20bcc225c48b3f62c5c8b289131e0900b38"
+    },
+    "toybox-0.8.14/tests/wc.test": {
+      "size": 1849,
+      "sha256": "2fb45e5b72ecb052e5ce14629e406a44ba0a452abb2e1fbe82589c0ed7592978"
+    },
+    "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/phases.sh.in": {
+      "size": 3272,
+      "sha256": "7f4523be6e5b7b7fd7e53dc3cd2c2ca20081b84d1c2d3068173bab4e95e85485"
+    },
+    "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/miniconfig": {
+      "size": 176,
+      "sha256": "9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac"
+    },
+    "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/source.kv": {
+      "size": 306,
+      "sha256": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c"
+    },
+    "packages/base/toybox/0.8.14/files/gpl-2.0.txt": {
+      "size": 17986,
+      "sha256": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:pkg-mgr/development.rs": {
+      "size": 5337,
+      "sha256": "615f61e10b9524e37de151a52c10a1624b0eafe9da7f73f7c016ef1b1a43445e"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:pkg-mgr/development_bundle.py": {
+      "size": 3995,
+      "sha256": "11d81fc24cfe59194bb8b9da0790fc886eb4563e234631197dc60a8fb5413855"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:sys-init/scripts/build-development.py": {
+      "size": 3716,
+      "sha256": "3c3561f7fbd1c0ff8164cd165d64ec124178f7dde827fad9c43982711c533465"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/package-hash-fit/build.py": {
+      "size": 20997,
+      "sha256": "c1cabe8a1366b9fcd04a75a8ac27959b0b70da7884355a7a8f99a2ecd0aa669b"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/toybox-reference/miniconfig-wc": {
+      "size": 176,
+      "sha256": "9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/filesystem-service/r1-zsh-source.py": {
+      "size": 49065,
+      "sha256": "f3f77f09f25ac6718418553f03ecb9ce4b28670821a46c769dfc790139d0d3b7"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/filesystem-service/development-store.rs": {
+      "size": 12700,
+      "sha256": "27561428f9d7ab66675fedef4b10d0986c7b94747baf240188ec0c0b83f6a3ce"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/filesystem-service/development.zshrc": {
+      "size": 938,
+      "sha256": "df63adcda31aff03de440545394f9b3dc2e07a4f59c03d40aa1f9a613e84468c"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/filesystem-service/fd-hash-env.c": {
+      "size": 11280,
+      "sha256": "0de9f2bd1fdab52d4c1da2d29601e00bfcc9749107b2d04ab97a3654c9a394d2"
+    },
+    "7e1027638d7d82fafde63b9ccf60a156f2592ee8:userland/experiments/filesystem-service/query-files.rs": {
+      "size": 57686,
+      "sha256": "c74bec9bfcbd322f5006ff8f12bd0f1c506d4e24f68ce2c295779b55997ac103"
+    },
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/config-before-standalone": {
+      "size": 9742,
+      "sha256": "d6188edde6eac027474d8e91b44a97dd56bc46b0bd1d130722837138d0e6cf88"
+    },
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/.config": {
+      "size": 9753,
+      "sha256": "5d74387315a638c2b33fac4f98e283540d1f644d613f59cd95e48cc4dc35b0b7"
+    },
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/generated/config.h": {
+      "size": 28939,
+      "sha256": "b87a68d325b525ed6b1c2f5d27212a2b63f6057c9a4bb4a5d3e621e96507ad4d"
+    },
+    "18ffb671f44d9c2e036c1f535d21ae4ca1af10cb:userland/docs/evidence/toybox-standalone-2026-09-06/builds/wc/source/generated/newtoys.h": {
+      "size": 26451,
+      "sha256": "db666e6d67311d788cb09a5619885e4cb021da1c5cb11f1e7b50fe6932a7cde9"
+    },
+    "/bin/sh": {
+      "size": 166576,
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "/usr/bin/true": {
+      "size": 133184,
+      "sha256": "99542bd2470d6d0b2436d1648c176cc526a2254b717eb84514d6a77bdd3214bf"
+    },
+    "/usr/bin/awk": {
+      "size": 465408,
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "/bin/mv": {
+      "size": 184784,
+      "sha256": "11799263e37f42c95e26687413561674ee8be702743ecb06d6e834c61e71496b"
+    },
+    "/usr/bin/clang": {
+      "size": 200560,
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "/usr/bin/git": {
+      "size": 200560,
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "adjusted": {
+      "size": 9753,
+      "sha256": "5d74387315a638c2b33fac4f98e283540d1f644d613f59cd95e48cc4dc35b0b7"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/clang",
+        "--version"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "WRKDIR": "/Users/cam/DEV/Aether-origins/work/or04-wc",
+        "ORIGINS_PACKAGE_DIR": "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14",
+        "BASH_FOR_BUILD": "/usr/bin/true",
+        "HOSTCC": "/uninvoked",
+        "CC": "/usr/bin/clang",
+        "SED": "/uninvoked",
+        "CFLAGS": "",
+        "LDFLAGS": "",
+        "OPTIMIZE": "",
+        "LDOPTIMIZE": "",
+        "CPUS": "1"
+      },
+      "exit": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.3.20.102)\nTarget: arm64-apple-darwin27.3.0\nThread model: posix\nInstalledDir: /Applications/Xcode-beta.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": "clang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\n"
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/phases.sh.in",
+        "configure"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "WRKDIR": "/Users/cam/DEV/Aether-origins/work/or04-wc",
+        "ORIGINS_PACKAGE_DIR": "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14",
+        "BASH_FOR_BUILD": "/usr/bin/true",
+        "HOSTCC": "/uninvoked",
+        "CC": "/usr/bin/clang",
+        "SED": "/uninvoked",
+        "CFLAGS": "",
+        "LDFLAGS": "",
+        "OPTIMIZE": "",
+        "LDOPTIMIZE": "",
+        "CPUS": "1"
+      },
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/phases.sh.in",
+        "build"
+      ],
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "WRKDIR": "/Users/cam/DEV/Aether-origins/work/or04-wc",
+        "ORIGINS_PACKAGE_DIR": "/Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14",
+        "BASH_FOR_BUILD": "/usr/bin/true",
+        "HOSTCC": "/uninvoked",
+        "CC": "/usr/bin/clang",
+        "SED": "/uninvoked",
+        "CFLAGS": "",
+        "LDFLAGS": "",
+        "OPTIMIZE": "",
+        "LDOPTIMIZE": "",
+        "CPUS": "1"
+      },
+      "exit": 2,
+      "stdout": "",
+      "stderr": "clang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nBLOCKED: native wc startup, providers and link are unbound\n"
+    }
+  ],
+  "time": "2026-12-13T13:14:16.580687-07:00",
+  "archive": {
+    "expanded": 6973440,
+    "members": 639,
+    "regular": 596,
+    "directories": 37,
+    "pax": {
+      "comment": "b7ec52ac35e075caffca5d330995d44e8dbfc8c3"
+    },
+    "links": {
+      "toybox-0.8.14/tests/sha224sum.test": "sha1sum.test",
+      "toybox-0.8.14/tests/sha256sum.test": "sha1sum.test",
+      "toybox-0.8.14/tests/sha384sum.test": "sha1sum.test",
+      "toybox-0.8.14/tests/sha3sum.test": "sha1sum.test",
+      "toybox-0.8.14/tests/sha512sum.test": "sha1sum.test",
+      "toybox-0.8.14/www/index.html": "about.html"
+    },
+    "over_1_MiB": {
+      "toybox-0.8.14/www/toycans.png": 1273196
+    }
+  },
+  "bytes_for_elf_and_all_metadata": {
+    "license": 48422,
+    "with_gpl": 30436
+  }
+}

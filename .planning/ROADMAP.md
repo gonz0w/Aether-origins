@@ -1,5 +1,46 @@
 # Roadmap
 
+## OR-04-B02 / B04 — Standalone wc for the second development package
+
+2026-12-13. Cam selected wc after bytecount. Origins lead Codex on
+`codex/or04-wc` from 428256f. One delivery covers the unpatched Toybox
+0.8.14 standalone source recipe and handoff for redirected `/pkg/wc -l`.
+Use Aether 7e10276 read-only. Preserve bytecount, the multicall drafts,
+source/release pins and all admission gates. Exclude sibling changes,
+upstream execution, guest or real-prefix changes and binary publication.
+
+Accept the exact userland miniconfig, a single hidden dispatcher adjustment
+in generated config, and only APPLET(wc) in the preprocessed table.
+Test with recording tools, missing/duplicate/conflicting settings, stray
+applets, command failures and rejected roots. No host artifact, link,
+installation or success on unbound phases. Check against retained reference
+config and headers in private copies and account for notices and the current
+bundle limit. Document native providers, launch restrictions and guest
+oracles including errors, persistence and bytecount coexistence.
+
+Run focused controls, ordinary checks (300 s), coverage and diff checks
+and obtain separate candidate review before local integration. Stop on
+input drift or repeated unexplained failures. Lead retains compact hashes,
+logs and failed fixtures, with up to 32 MiB under ignored work/or04-wc
+(671 GiB free at planning). Remove only successful disposable test fixtures.
+
+The [draft](../packages/base/wc/0.8.14/README.md) uses Toybox's existing
+source record and userland's miniconfig. Reusing the multicall binary
+would be simpler but would expose another dispatcher. Reusing the owner's
+generated-config change and table probe avoids a new build system, custom
+wc implementation and source patches. No existing package is retired.
+
+After the expected missing-recipe test, all 19 recipe controls passed.
+The [initial replay](../docs/evidence/wc/observations01.json) reached the
+correct blocked link, but a Clang wrapper temp-directory warning preceded
+the expected diagnostic and failed the assertion. The first script SHA-256
+was `515198a104fab0040ec779ee3e8ab1206cf2242c742bd3f30a865e3556494c6f`.
+The [replay](../docs/evidence/wc/observations.json) with the resolved
+Clang executable and a separate table capture passed. Both used private
+copies of retained reference text and inert generator replacements.
+Command was `python3 docs/evidence/wc/observe.py.txt`. No native ELF was
+created. See the [system handoff](../docs/PKG-MGR.md#second-command-standalone-wc).
+
 ## OR-04-B04 / B02 / B05 — Native package import source set
 
 2026-12-13, offline source preparation complete. Origins lead Codex on `codex/or04-native-package-sources`
@@ -68,7 +109,7 @@ The committed diff matched. Local main advanced by fast-forward to
 
 OR-04 remains open for
 trust, license, consumer and native approval. Proposed system follow-up
-is [standalone wc](../docs/PKG-MGR.md#proposed-next-command), subject to
+is [standalone wc](../docs/PKG-MGR.md#second-command-standalone-wc), subject to
 owner selection and measured fit. No further package work is selected here.
 
 ## OR-18 — Route Temper guidance by development step

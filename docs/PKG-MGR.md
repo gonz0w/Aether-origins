@@ -23,16 +23,19 @@ execution after a clean reboot. Preserve bytecount and its installed record.
 The current [host comparison](evidence/import-sources/observations.json)
 covers only source bytes.
 
-### Proposed next command
+### Second command, standalone wc
 
-Try standalone Toybox `wc -l` first. It adds line counting using the same
+Cam selected [standalone Toybox wc](../packages/base/wc/0.8.14/README.md)
+as the second development candidate. The initial interface is `/pkg/wc -l`. It adds line counting using the same
 redirected input as bytecount and needs no arbitrary path argument. The
 [existing standalone configuration](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/userland/experiments/toybox-reference/miniconfig-wc)
 has SHA-256 `9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac`.
 It uses the same [upstream archive](../packages/base/toybox/0.8.14/source.kv).
 Neither the six-applet draft nor the 19-applet package tool should replace it.
 
-First measure the native ELF with its notices and records. The
+At [Aether 7e10276](https://github.com/gonz0w/Aether/blob/7e1027638d7d82fafde63b9ccf60a156f2592ee8/sys-init/docs/DEVELOPMENT-IMAGE.md)
+the interactive image still binds one bundle. Measure the native ELF with
+its notices and records. The
 [development packer](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/pkg-mgr/development_bundle.py)
 limits the **entire bundle** to 49,152 bytes and fixes the bytecount identity,
 license and paths. A second package needs its own records and owner selection
@@ -44,6 +47,19 @@ repeat after a clean reboot. Empty input must yield `0` and LF. Reject
 extra operands and undeclared options before launch. Read or output errors
 must fail the command. Verify bytecount still counts all 12 bytes. These
 commands require new system support and have not run here.
+
+| Future development image check | Required observation |
+| --- | --- |
+| Import into a disposable system with bytecount already installed | Both records list and verify independently. Existing bytecount bytes and identity stay unchanged. |
+| Redirect an unterminated line, then 4,096 LF bytes in separate files | Exactly `0\n` and `4096\n` with success. Count LF bytes only. |
+| Omit `-l`, use `-w`, append a file, or request another path | Reject before spawning. Grant only the declared descriptors. |
+| Force a short read followed by an error or fail the final output flush | Require failure even if a partial count was printed. |
+| Corrupt wc payload or metadata, or interrupt its import | No execution of incomplete or changed bytes. Preserve evidence and the independent bytecount installation. |
+| Clean shutdown and cold boot from the same disk | Repeat list, verify and both redirected commands without reimport. |
+
+Extend the system's development bundle test, engine checks and first,
+cold and failure boot checks with these cases. Preserve the separate
+failure disk and the current single-command controls.
 
 ## Origins adapter
 

@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-This completes the initial **local authoring layout**, with two real package drafts.
+The **local authoring layout** now includes three package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -17,7 +17,7 @@ needs an explicit reviewed directory mapping; never silently normalize it. No la
 symlink, priority ordering or implicit provider selection. One selected upstream
 version per initial package; later coexistence needs explicit selection.
 
-The two initial recipe directories contain the files below. A source-only
+The initial recipe directories use the files below. A source-only
 candidate may start with just `source.kv` and an entry in the
 [package guide](../../packages/README.md). Such entries have no phase or
 local package mapping. Never infer a recipe or installation from their presence.
@@ -28,11 +28,12 @@ local package mapping. Never infer a recipe or installation from their presence.
 | package.mk.in | Literal proposed pkg-mgr recipe variables, including explicit local name and /usr prefix; trusted code, not a metadata inspection interface |
 | phases.sh.in | POSIX-shell phase draft; .in marks unintegrated code, not an expansion/substitution language |
 | miniconfig | Toybox-only actual upstream configuration, retained as a build input |
-| files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review; upstream notices remain separately required |
+| files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review, shared by reference for wc; upstream notices remain separately required |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
-Repository ID is explicitly `base/dash` or `base/toybox`; proposed local names are
-`dash` and `toybox` in their Make definitions. The consumer must check collisions
+Repository IDs `base/dash`, `base/toybox` and `base/wc` propose the local names
+`dash`, `toybox` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
+shares Toybox's exact source pin and has its own standalone selection. The consumer must check collisions
 across its whole selected closure. A matching basename does not authorize replacement.
 Recipe revision is the selected Git snapshot/object identity; the eventual complete
 source record also carries its existing positive integer revision. No self-hash or
@@ -73,13 +74,15 @@ No recipe is runnable as a standalone Makefile and there is no root build-all ta
 Existing owner phase order remains fetch → verify → extract → patch → configure →
 build → test → stage-install → manifest. Fetch/verify/manifest and all state remain
 pkg-mgr-owned. Each phase invokes `sh phases.sh.in PHASE` in the owner workflow;
-patch lists are empty in these two source drafts. No install, registration, boot or
+patch lists are empty in these source drafts. No install, registration, boot or
 service activation follows merely from stage completion.
 
 These drafts deliberately reject extract and test with exit2: safe archive intake
 and exact target oracles have not been bound. Unknown phases/arguments reject with
-exit64. Configure/build/stage commands are concrete; **real upstream execution
-has not run**. Separate synthetic host controls are described below.
+exit64. The wc draft also blocks native linking and staging pending owner
+bindings. Dash and multicall Toybox have concrete configure/build/stage drafts.
+No upstream code has run through these drafts. Separate synthetic host
+controls are described below.
 The owner must complete extract/test integration before its phase chain can finish;
 there is no environment flag to turn those blocked phases into success.
 
@@ -94,7 +97,7 @@ seam, not a drop-in compatibility claim or permission to change sibling code.
 | --- | --- |
 | WRKDIR/source | Owner-validated extracted source in its private work tree, original source identity already checked; no symlink/host fallback |
 | ORIGINS_PACKAGE_DIR | Absolute stable materialized recipe/input directory; bind every helper/config/license hash |
-| ROOT, STAGEDIR | Owner's checked private root and exactly ROOT/stage/dash or ROOT/stage/toybox; stage install never uses a live prefix |
+| ROOT, STAGEDIR | Owner's checked private root and exactly ROOT/stage/ followed by the chosen local name; stage install never uses a live prefix |
 | MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CC_FOR_BUILD, HOSTCC, SED | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
 | BUILD_TRIPLE, HOST_TRIPLE | Actual agreed build-machine and produced-program conventions; a GNU triple is not a native-runtime support claim |
 | CFLAGS/CPPFLAGS/LDFLAGS and generator flags | Explicit applicable values, possibly empty; exact argv/environment recorded; no host CPU auto-selection |

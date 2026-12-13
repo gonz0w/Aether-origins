@@ -117,10 +117,16 @@ suite budget, ten-second child deadlines). It executes first-party phase drafts
 with a recording program replacing build/configure tools and synthetic payloads in
 private temporary roots. Successful roots are removed; unexpected failure roots,
 commands, explicit fixture environment and outputs are retained. Child timeout
-kills/reaps the owned process group. Required tools are Python, POSIX sh, cp, mkdir
-and chmod; missing tools fail. This is intentional synthetic execution, not metadata
+kills/reaps the owned process group. Required tools are Python, POSIX sh, cp, mkdir,
+chmod, awk and mv; missing tools fail. This is intentional synthetic execution, not metadata
 inspection or upstream compilation. Direct recipe invocation with real sources stays
 gated; no owner/SDK/native acceptance follows from host test results.
+
+The [standalone wc draft](../packages/base/wc/0.8.14/README.md) also
+checks its generated configuration and preprocessor result. The ordinary
+suite records synthetic tool calls only. A separate [reference replay](evidence/wc/observations.json)
+used retained headers in private scratch without running upstream generators.
+It requires the recorded local inputs and a fresh work directory.
 
 ## Dash research preparation
 

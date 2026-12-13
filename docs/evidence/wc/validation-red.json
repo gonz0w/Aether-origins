@@ -1,0 +1,58 @@
+{
+  "head": "428256fcb4dc98a3be2a038e20f4ec50ba62c3cf",
+  "time": "2026-12-13T13:12:16.053039-07:00",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98",
+      "version": null
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "git version 2.54.0 (Apple Git-156)"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe",
+      "version": null
+    },
+    "mv": {
+      "path": "/bin/mv",
+      "sha256": "11799263e37f42c95e26687413561674ee8be702743ecb06d6e834c61e71496b",
+      "version": null
+    },
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "Apple clang version 21.0.0 (clang-2100.3.20.102)"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "653c275a9f9fdeb1a1d58ea843c6855bfb0f140c1101667548073d248286165c",
+    "tests/test_package_drafts.py": "60982e6bdb0fc395baa6e25973499fd8dff31c55e105de41396fb59e6ea350e2"
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/test_package_drafts.py",
+        "PackageDraftTests.test_wc_adjusts_only_generated_dispatcher"
+      ],
+      "exit": 1,
+      "log": "focused-red.log",
+      "sha256": "eac2596042e07df205f77f4e21f797f64d63e8627d58c098f62e9ea99f712c59"
+    }
+  ]
+}

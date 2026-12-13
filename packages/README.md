@@ -3,7 +3,7 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks six upstream archives. Two have **unintegrated recipe drafts**.
+Origins tracks six upstream archives. Dash and Toybox supply three **unintegrated recipe drafts**.
 All six still need package admission.
 Repository checks never download, build or install an upstream package.
 
@@ -94,6 +94,8 @@ owner integration; no text-substitution engine exists.
   arguments and manual payload choice.
 - [base/toybox 0.8.14](base/toybox/0.8.14/README.md): six selected applets plus bracket
   alias, concrete miniconfig and regular-file multicall stage proposal.
+- [base/wc 0.8.14](base/wc/0.8.14/README.md) uses the same upstream Toybox
+  archive with a standalone applet check. Native linking remains blocked.
 
 Inspect metadata as text; never source it or invoke Make to read it. Ordinary
 `sh tests/check.sh` applies ShellCheck and sh -n to the recipe text without executing

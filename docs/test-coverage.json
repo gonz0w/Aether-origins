@@ -899,6 +899,46 @@
         }
       ],
       "evidence": "docs/evidence/import-sources/observations.json"
+    },
+    {
+      "id": "PKG-WC-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Keep shared Toybox input and standalone wc selection. Reject config or applet drift and stop before native link and stage.",
+      "forbidden": "Accept extra applets or privilege, substitute a host artifact, or mask tool failure.",
+      "status": "covered-host",
+      "gap": "Recording tools only. Target code generation, native witnesses, source trust and integration remain open.",
+      "family": "standalone wc draft",
+      "layer": "host shell with synthetic config and table",
+      "stage": "local/before-merge",
+      "contract": "packages/base/wc/0.8.14/README.md",
+      "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_shares_source_and_pins_owner_selection"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_adjusts_only_generated_dispatcher"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_rejects_config_drift_and_retains_input"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_checks_table_then_stops_before_link_or_stage"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_rejects_other_tables_and_propagates_compiler_failure"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_wc_rechecks_config_before_generation"
+        }
+      ],
+      "evidence": "docs/evidence/wc/focused-green.log"
     }
   ]
 }

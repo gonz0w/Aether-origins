@@ -1,0 +1,96 @@
+{
+  "head": "428256fcb4dc98a3be2a038e20f4ec50ba62c3cf",
+  "time": "2026-12-13T13:16:31.706458-07:00",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98",
+      "version": null
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "git version 2.54.0 (Apple Git-156)"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe",
+      "version": null
+    },
+    "mv": {
+      "path": "/bin/mv",
+      "sha256": "11799263e37f42c95e26687413561674ee8be702743ecb06d6e834c61e71496b",
+      "version": null
+    },
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "Apple clang version 21.0.0 (clang-2100.3.20.102)"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "0a72eaab32ecbc21703282025610291b9103a312c4473b009138665340f9bd9b",
+    "README.md": "3b14160c62cf868b2a615e3d70a6d1a09fec6e457bdc4de2ef8c2e26a8b19230",
+    "docs/DEVELOPMENT.md": "1036e44b77ea3596c43007ce0dbe6e7a841d50c31ebaca552a964d867ba2ad65",
+    "docs/PKG-MGR.md": "6bf6c47e54c956bfc1d05d0f6a7c5dc804e3341d57bd12b75952a16ac1ea5b37",
+    "docs/contracts/PACKAGE-TREE.md": "41c3cd7fb2b7721dd8e4dcd1144f93ee0b1891a32179ba7edf95485897dce56e",
+    "docs/development-inventory.json": "51c08ea8d1fc50cd95fb945deebcdb65d90b590d5f65485f3ddeab2f6241f699",
+    "docs/test-coverage.json": "3794a5c02f0a7151839f517fec7dffd011a4597a535bbda06df9ba6f502b13ce",
+    "packages/README.md": "dca2289d3c3cf58ba90a04030fb5c9055ea15008dda7a0e4a8127c3001930c71",
+    "tests/test_package_drafts.py": "60982e6bdb0fc395baa6e25973499fd8dff31c55e105de41396fb59e6ea350e2",
+    "docs/evidence/wc/focused-green.log": "4ecc5369520072566d14305e14705e2b323cc2df26196780b652bb1e6c7d062b",
+    "docs/evidence/wc/focused-red.log": "eac2596042e07df205f77f4e21f797f64d63e8627d58c098f62e9ea99f712c59",
+    "docs/evidence/wc/observations.json": "baba721d1bec02cd65502c1fed299534a039e4dcc34a67ea57506dba49b18628",
+    "docs/evidence/wc/observations01.json": "e65ed211ae981b266a7f26fdef8bc385224df229ab2413f350ab71aa92769c17",
+    "docs/evidence/wc/observe.py.txt": "717ea3d4e2aab0ea885c25af394b13236817f4801a6c994eaa6de9b9543a0e95",
+    "docs/evidence/wc/validation-green.json": "a135d023baf27f5a6c7bf9a110ac75eb7984d09ca6b40e41b952760dfc912cab",
+    "docs/evidence/wc/validation-red.json": "6d6a9296d478ff8e66427e54153185a2addaca90d30ed8c8e081e5663cf1b022",
+    "packages/base/wc/0.8.14/README.md": "1ccebfa8f3acb6df4ffc152cb9cf7d2d84093185c02c6b0b79d482f22aff89e3",
+    "packages/base/wc/0.8.14/miniconfig": "9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac",
+    "packages/base/wc/0.8.14/package.mk.in": "ab2a28f55544f65b59f8017b7dbb4fd29c38b3f560c45ecc0e8062e84fef0988",
+    "packages/base/wc/0.8.14/phases.sh.in": "7f4523be6e5b7b7fd7e53dc3cd2c2ca20081b84d1c2d3068173bab4e95e85485",
+    "packages/base/wc/0.8.14/source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c"
+  },
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "log": "checks01.log",
+      "sha256": "5812091fda0353d2bb0b504b467c5f1989d55dd9f4786b736a4f9b30f942bd15"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "log": "coverage01.log",
+      "sha256": "fcfdf0d664ce87c9cdf4781438fe13954af33962d53fe193808dac81efbf33c9"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "exit": 0,
+      "log": "diff01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

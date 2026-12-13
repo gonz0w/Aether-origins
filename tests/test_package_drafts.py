@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """Synthetic first-party recipe controls; never builds or executes upstream code."""
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,11 +15,16 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {'dash': '0.5.13.5', 'toybox': '0.8.14'}
+PACKAGES = {'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+WC_CONFIG = ('CONFIG_WC=y\nCONFIG_TOYBOX=y\n# CONFIG_TOYBOX_SUID is not set\n'
+             'CONFIG_TOYBOX_HELP=y\nCONFIG_TOYBOX_HELP_DASHDASH=y\n'
+             'CONFIG_TOYBOX_FLOAT=y\nCONFIG_TOYBOX_FORK=y\n')
+STANDALONE = WC_CONFIG.replace('CONFIG_TOYBOX=y', '# CONFIG_TOYBOX is not set')
 RECORD_ENV = ('CC', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'LDFLAGS', 'CFLAGS_FOR_BUILD', 'CPPFLAGS_FOR_BUILD',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
-              'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS')
+              'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
+              'NOBUILD', 'GENDIR')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -26,6 +32,11 @@ with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
 if os.environ.get('FIXTURE_PARTIAL'):
     pathlib.Path(os.environ['FIXTURE_PARTIAL']).write_bytes(b'partial')
+if sys.argv[1:] == ['scripts/genconfig.sh', '-n'] and 'RAW_CONFIG' in os.environ:
+    pathlib.Path('.config').write_text(os.environ['RAW_CONFIG'])
+if '-E' in sys.argv:
+    sys.stdout.write(os.environ['TABLE'])
+    sys.exit(int(os.environ.get('CPP_EXIT', '0')))
 sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 ''' % (RECORD_ENV,)
 
@@ -49,6 +60,8 @@ class PhaseFixture:
         self.tool.chmod(0o700)
         self.stage = self.root / 'stage' / package
         self.recipe = ROOT / 'packages/base' / package / PACKAGES[package]
+        if package == 'wc':
+            (self.source / '.config').write_text(STANDALONE)
         self.env = {'PATH': os.defpath, 'LANG': 'C', 'LC_ALL': 'C',
                     'ROOT': str(self.root), 'WRKDIR': str(self.root / 'work'),
                     'STAGEDIR': str(self.stage),
@@ -119,7 +132,7 @@ def fixture(package):
 class PackageDraftTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        for tool in ('sh', 'cp', 'chmod', 'mkdir'):
+        for tool in ('sh', 'cp', 'chmod', 'mkdir', 'awk', 'mv'):
             if shutil.which(tool) is None:
                 raise RuntimeError('Required host tool missing: ' + tool)
 
@@ -257,8 +270,73 @@ class PackageDraftTests(unittest.TestCase):
             self.assertFalse(any(p.is_symlink() for p in case.stage.rglob('*')))
             self.assertEqual(case.events(), [])
 
+    def test_wc_shares_source_and_pins_owner_selection(self):
+        with fixture('wc') as case:
+            shared = ROOT / 'packages/base/toybox/0.8.14/source.kv'
+            self.assertEqual((case.recipe / 'source.kv').read_bytes(),
+                             shared.read_bytes())
+            config = (case.recipe / 'miniconfig').read_bytes()
+            self.assertEqual(hashlib.sha256(config).hexdigest(),
+                             '9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac')
+
+    def test_wc_adjusts_only_generated_dispatcher(self):
+        with fixture('wc') as case:
+            result = case.run('configure', changes={'RAW_CONFIG': WC_CONFIG,
+                                                    'CROSS_COMPILE': 'bad-'})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            event, = case.events()
+            self.assertEqual(event['argv'], ['scripts/genconfig.sh', '-n'])
+            self.assertEqual(event['environment']['KCONFIG_ALLCONFIG'],
+                             str(case.material / 'miniconfig'))
+            self.assertEqual(event['environment']['CROSS_COMPILE'], '')
+            self.assertEqual((case.source / '.config').read_text(), STANDALONE)
+
+    def test_wc_rejects_config_drift_and_retains_input(self):
+        for text in (STANDALONE, WC_CONFIG + 'CONFIG_TOYBOX=y\n',
+                     WC_CONFIG + '# CONFIG_WC is not set\n',
+                     WC_CONFIG.replace('CONFIG_WC=y\n', ''),
+                     WC_CONFIG.replace('# CONFIG_TOYBOX_SUID is not set',
+                                       'CONFIG_TOYBOX_SUID=y'),
+                     WC_CONFIG + 'CONFIG_CAT=y\n', WC_CONFIG + 'CONFIG_TOYBOX_LIBZ=y\n'):
+            with self.subTest(text=text), fixture('wc') as case:
+                result = case.run('configure', changes={'RAW_CONFIG': text})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual((case.source / '.config').read_text(), text)
+                self.assertFalse(case.stage.exists())
+
+    def test_wc_checks_table_then_stops_before_link_or_stage(self):
+        with fixture('wc') as case:
+            result = case.run('build', changes={'CC': str(case.tool),
+                                                'TABLE': '\nAPPLET(wc)\n\n'})
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn(b'BLOCKED: native', result.stderr)
+            headers, cpp = case.events()
+            self.assertEqual(headers['argv'], ['scripts/make.sh'])
+            self.assertEqual(headers['environment']['NOBUILD'], '1')
+            self.assertEqual(headers['environment']['GENDIR'], 'generated')
+            self.assertEqual(cpp['argv'], ['-I.', '-E', '-P', '-x', 'c', '-'])
+            self.assertEqual(case.run('stage-install').returncode, 2)
+            self.assertFalse(case.stage.exists())
+
+    def test_wc_rejects_other_tables_and_propagates_compiler_failure(self):
+        for table, status in (('', 0), ('APPLET(toybox)\nAPPLET(wc)', 0),
+                              ('APPLET(wc)\nAPPLET(wc)', 0), ('APPLET(wc)', 39)):
+            with self.subTest(table=table, status=status), fixture('wc') as case:
+                result = case.run('build', changes={'CC': str(case.tool),
+                                  'TABLE': table, 'CPP_EXIT': str(status)})
+                self.assertEqual(result.returncode, status or 1)
+                self.assertNotIn(b'BLOCKED: native', result.stderr)
+                self.assertFalse(case.stage.exists())
+
+    def test_wc_rechecks_config_before_generation(self):
+        with fixture('wc') as case:
+            (case.source / '.config').write_text(WC_CONFIG)
+            self.assertNotEqual(case.run('build').returncode, 0)
+            self.assertEqual(case.events(), [])
+
     def test_missing_binding_cannot_reach_recording_tool(self):
         for package, omitted in (('dash', 'CC_FOR_BUILD'),
+                                 ('wc', 'HOSTCC'),
                                  ('toybox', 'HOSTCC')):
             with self.subTest(package=package), fixture(package) as case:
                 result = case.run('configure', omit=(omitted,))

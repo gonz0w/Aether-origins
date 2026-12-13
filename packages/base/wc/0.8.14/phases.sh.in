@@ -1,0 +1,92 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Standalone Toybox wc draft. Only synthetic tools in repository tests.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract|test)
+        printf '%s\n' 'BLOCKED: owner extraction and native tests are unbound' >&2
+        exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+: "${WRKDIR:?private work directory required}" "${ORIGINS_PACKAGE_DIR:?recipe required}"
+for dir in "$WRKDIR" "$ORIGINS_PACKAGE_DIR"; do
+    case $dir in /?*) ;; *) exit 64 ;; esac
+done
+cd "$WRKDIR/source"
+case $1 in
+    patch) exit 0 ;; # No patches.
+    stage-install)
+        : "${ROOT:?private root required}" "${STAGEDIR:?stage required}"
+        case $ROOT in /?*) ;; *) exit 64 ;; esac
+        test "$STAGEDIR" = "$ROOT/stage/wc" || exit 64
+        printf '%s\n' 'BLOCKED: no reviewed native wc payload or record' >&2
+        exit 2 ;;
+esac
+
+: "${BASH_FOR_BUILD:?required}" "${CC:?required}" "${HOSTCC:?required}" "${SED:?required}"
+: "${CFLAGS?required}" "${LDFLAGS?required}" "${OPTIMIZE?required}" "${LDOPTIMIZE?required}"
+case ${CPUS-} in
+    [1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-6]) ;;
+    *) exit 64 ;;
+esac
+export CC HOSTCC SED CFLAGS LDFLAGS OPTIMIZE LDOPTIMIZE CPUS
+export CROSS_COMPILE='' KCONFIG_CONFIG=.config GENDIR=generated
+export KCONFIG_ALLCONFIG="$ORIGINS_PACKAGE_DIR/miniconfig"
+export VERSION=0.8.14 NOBUILD=1 NOSTRIP=1
+
+# Kconfig enables the hidden dispatcher. Match the owner standalone
+# selection and refuse ambiguous settings before replacing generated data.
+check_config() {
+    awk -v phase="$1" '
+        BEGIN {
+            off = "# CONFIG_TOYBOX is not set"
+            expect["CONFIG_TOYBOX"] = phase == "configure" ? "CONFIG_TOYBOX=y" : off
+            expect["CONFIG_TOYBOX_SUID"] = "# CONFIG_TOYBOX_SUID is not set"
+            expect["CONFIG_WC"] = "CONFIG_WC=y"
+            expect["CONFIG_TOYBOX_FLOAT"] = "CONFIG_TOYBOX_FLOAT=y"
+            expect["CONFIG_TOYBOX_HELP"] = "CONFIG_TOYBOX_HELP=y"
+            expect["CONFIG_TOYBOX_HELP_DASHDASH"] = "CONFIG_TOYBOX_HELP_DASHDASH=y"
+        }
+        {
+            key = $0
+            sub(/^# /, "", key)
+            sub(/[= ].*/, "", key)
+            if (key in expect) {
+                if ($0 != expect[key] || seen[key]++) exit 1
+                if (key == "CONFIG_TOYBOX") $0 = off
+            } else if ($0 !~ /^(#|$)/ && $0 !~ /^CONFIG_TOYBOX_(LSM_NONE|FORK)=y$/ &&
+                       $0 !~ /^CONFIG_TOYBOX_UID_(SYS|USR)=[0-9]+$/) exit 1
+            print
+        }
+        END { for (key in expect) if (!seen[key]) exit 1 }
+    ' .config
+}
+
+if test "$1" = configure; then
+    "$BASH_FOR_BUILD" scripts/genconfig.sh -n
+    set -C
+    check_config configure > .config.wc
+    mv .config.wc .config
+    exit 0
+fi
+
+check_config build > /dev/null
+"$BASH_FOR_BUILD" scripts/make.sh
+check_config build > /dev/null
+table=$("$CC" -I. -E -P -x c - <<'TABLE'
+#include "generated/config.h"
+#define NEWTOY(name,...) APPLET(name)
+#define OLDTOY(name,...) APPLET(name)
+#include "generated/newtoys.h"
+TABLE
+)
+printf '%s\n' "$table" | awk '
+    NF && $0 != "APPLET(wc)" { exit 1 }
+    NF { count++ }
+    END { if (count != 1) exit 1 }
+'
+printf '%s\n' 'BLOCKED: native wc startup, providers and link are unbound' >&2
+exit 2

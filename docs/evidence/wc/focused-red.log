@@ -1,0 +1,16 @@
+test_wc_adjusts_only_generated_dispatcher (__main__.PackageDraftTests.test_wc_adjusts_only_generated_dispatcher) ... Retained synthetic recipe fixture: /private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins recipe-_r73odgr
+FAIL
+
+======================================================================
+FAIL: test_wc_adjusts_only_generated_dispatcher (__main__.PackageDraftTests.test_wc_adjusts_only_generated_dispatcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_package_drafts.py", line 286, in test_wc_adjusts_only_generated_dispatcher
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : b'/bin/sh: /Users/cam/DEV/Aether-origins/packages/base/wc/0.8.14/phases.sh.in: No such file or directory\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)
