@@ -122,6 +122,11 @@ chmod, awk and mv; missing tools fail. This is intentional synthetic execution, 
 inspection or upstream compilation. Direct recipe invocation with real sources stays
 gated; no owner/SDK/native acceptance follows from host test results.
 
+The [GNU Make draft](../packages/base/make/4.4.1/README.md) uses the
+same recording tools to check the shell bootstrap, flags and payload.
+The separate [C link check](../packages/BUILD-TOOLS.md#first-c-build)
+requires pinned host tools and stays outside the ordinary gate.
+
 The [standalone wc draft](../packages/base/wc/0.8.14/README.md) also
 checks its generated configuration and preprocessor result. The ordinary
 suite records synthetic tool calls only. A separate [reference replay](evidence/wc/observations.json)

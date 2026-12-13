@@ -1,5 +1,65 @@
 # Roadmap
 
+## OR-04-B05 — Developer package issues
+
+2026-12-13. Cam requested a developer package queue and the first package
+work. Origins owns upstream pins, recipes, options, patches, notices and
+consumer handoffs. Each row is a child of OR-04-B05. Order is by dependency,
+with the offline C build first. "Planned" allows source research within
+[base scope](../docs/BASE-PACKAGES.md). Select a finite delivery before
+implementation. Each package still needs reviewed source and license,
+reproducible offline inputs, a private payload, negative tests and owner
+verification on Aether before counting as available. Keep every recipe
+vanilla by default. Record any necessary patch separately. No installer,
+live-prefix, desktop, service, platform or admission changes follow here.
+
+| Issue | Package and state | Next work, dependencies and acceptance |
+| --- | --- | --- |
+| B05-01 | C build witness, selected | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
+| B05-02 | LLVM source intake, planned | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
+| B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
+| B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
+| B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
+| B05-06 | GNU Make 4.4.1, selected | Draft the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
+| B05-07 | Shell and build utilities, planned | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
+| B05-08 | pkgconf 3.0.11, source pinned | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
+| B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
+| B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
+| B05-11 | Ninja 1.13.2, source pinned | After 09–10, separate host bootstrap from installed Ninja. Rebuild a changed input in a small graph and propagate failed commands. |
+| B05-12 | CMake, planned | After 06 and 09, pin bootstrap dependencies. Configure 01 offline without downloading or probing host libraries and drive a Make or Ninja build. |
+| B05-13 | Meson, planned | After 08, 10 and 11, pin Python requirements. Build 01 with wrap downloads disabled and reject missing dependencies. |
+| B05-14 | Archive, compression and patch tools, planned | Audit actual recipes for tar, gzip, xz, zstd and patch needs. Verify exact extracted content and reject path escapes and stale patch bases. |
+| B05-15 | curl, planned | After 05–08, identify TLS and CA inputs. Check an authorized local transfer and failed certificate validation without enabling recipe downloads. |
+| B05-16 | SSH client, planned | Identify crypto, terminal and key inputs. Require host verification and key-only client checks with an isolated peer. Exclude daemon setup. |
+| B05-17 | Git, conditional | Keep outside the default base unless a required workflow needs it. Evaluate a local repository first and identify optional 15/16 transports. |
+| B05-18 | Rust toolchain, planned | Resolve bootstrap compiler, LLVM, target standard library and C runtime. Compile and run a tiny offline Rust program on Aether. |
+| B05-19 | Cargo, planned | After 18, pin dependencies and test a vendored build with offline and locked resolution. Reject missing crate inputs. |
+| B05-20 | Helix, planned | Extend OR-08-P15 after 19. Package grammar and runtime assets for offline editing without plugins or language servers. |
+| B05-21 | ripgrep, planned | Extend OR-08-P02 after 19. Check recursive matches, ignore rules and optional PCRE2 selection. |
+| B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
+| B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
+| B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-01 / B05-06 — First C witness and GNU Make recipe
+
+In progress. Origins lead Codex on `codex/or04-developer-bootstrap` from
+29d93a6. Prepare the developer SDK handoff, first-party two-file C test
+and GNU Make configure, bootstrap and staging draft. Use the existing
+source pin, package layout and recording fixture. No upstream code runs,
+no sibling changes and no authority to execute target artifacts. Keep
+extraction and target tests blocked. Use a direct host LLVM object/archive
+and static link check with explicit headers and no runtime. Require missing
+header and unresolved-link failures. No host result qualifies a native build.
+Test required variables, rejected options, correct phase commands, notices
+with and without docs, failed tools, confinement and the existing drafts.
+Run focused tests, ShellCheck, coverage, `sh tests/check.sh` within 300 s,
+diff checks and separate review before local integration. Keep compact
+inputs, logs and failures. Lead owns ignored `work/or04-bootstrap` with
+16 MiB for small objects and logs through review (660 GiB free). Preserve
+the prior archives. Stop affected work on drift or repeated unexplained
+failures. Reusing upstream build.sh removes a target Make prerequisite.
+Existing records and synthetic tools avoid a second package builder.
+
 ## OR-04-B05 — First developer-tool sources
 
 2026-12-13. Source-only batch complete. Cam prioritizes packages for building software on

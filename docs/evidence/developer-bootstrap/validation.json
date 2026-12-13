@@ -1,0 +1,111 @@
+{
+  "base": "29d93a69e188276026e9e6a98fc46c2143106f19",
+  "start": "2026-12-13T15:34:23.299299-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "cp": {
+      "path": "/bin/cp",
+      "sha256": "e3240a2dcec45d092db30d84067fabdb494c06d4ff98ba19ffab0d0906a5007d"
+    },
+    "mkdir": {
+      "path": "/bin/mkdir",
+      "sha256": "e0a64a2564feaba94aa5dff48fe146e15811358731e5caf58c8866e2686fec79"
+    },
+    "chmod": {
+      "path": "/bin/chmod",
+      "sha256": "d3c6d48d945413437edbfb2c8732d1d0b3fe36941deacb3a9dfeda5496a75e0f"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "3cf2b82cedf7540f803cc8ca484e8f7cb739a0f49c9e7a45afc1e120b8a68b13",
+    "README.md": "e4681727ec396e49e2aa452f91e918b7945c804ccc7eea933d4da539fa7e43b7",
+    "docs/DEVELOPMENT.md": "9e591daf0b135390b2ebfd2f7004ce2a855dfe7271ea60bdfda748c57bba2539",
+    "docs/contracts/PACKAGE-TREE.md": "5729c2ca6869ad5e025bd4c7cac4e5a2dba3bffc0f7c1ecac6c8b8aaf6991c73",
+    "docs/development-inventory.json": "3d70c89f9d8fcd5bc9aa1d488d25f5a3fbf3c72d2680467e5bb27e0bf74dec12",
+    "docs/test-coverage.json": "d49169bee41b84df43e65c341e80a27dd4cdf11c64485f6c2b79aee478b74280",
+    "packages/BUILD-TOOLS.md": "ba425b80a5f5c0120e17a00c9331c67a26c44c2076bac35fc990f2ad03591f1e",
+    "packages/README.md": "e1ee47e48fe63342aaef150712a8ff2a0d83e8dcfdf4a702696cc0d7f0b0dd63",
+    "tests/test_package_drafts.py": "da59e61c9e097666b346ed0b15242d27b84543afe96ecbd2ebc30d5261e208c4",
+    "docs/evidence/developer-bootstrap/focused.log": "96118c4c082730b85cc0544b7c6959669ee71abb10f73577397276583368dc76",
+    "docs/evidence/developer-bootstrap/observations.json": "cb27af4d3a768a18bb56c43b9ee33fa02b35bf5a23dace2a4540983a25a9a6d9",
+    "docs/evidence/developer-bootstrap/observe.py.txt": "c1c531ed439eebce76719ec4be0fb821edb1e27ee9ac3d9352ebe0aff65e3fa7",
+    "docs/evidence/developer-bootstrap/red.log": "764ac4ec3ae98239bdbb73f80a92c6d918b08ee499166685ac05fed581fd7b4f",
+    "packages/base/make/4.4.1/README.md": "fc581a14861d26f6adddc52db446feebe4b3998e4dc869b7c1b114515c444172",
+    "packages/base/make/4.4.1/package.mk.in": "2a9cdc5c36b6141ec1cfb9dea242b6a62230540a786ab48e5b6e7a3e420a7da1",
+    "packages/base/make/4.4.1/phases.sh.in": "37cc7588fe9c270e363281aa8327de34322a51273a1260f13063ccb05025057c",
+    "tests/fixtures/developer-build/Makefile": "8d64491741999278debba6f76f7691e1ed8d6a0dd579ffe28ac9900ba640cc5e",
+    "tests/fixtures/developer-build/answer.c": "febc365007a50702dd98616fc9dbed111298b9a6027ff43855d0ec676935506e",
+    "tests/fixtures/developer-build/answer.h": "4175ab3c4f560f1e128b52b8bfef94961581511a6c850b20172b78f4158cb15e",
+    "tests/fixtures/developer-build/main.c": "ecf6a08a4389d1b2b370ee0543c06c0f01a5cc87f463cc56ae269b16ce91b7db",
+    "packages/base/make/4.4.1/source.kv": "3e7e05c44a6db49858474c536f9c3403157ff9d02d62c2e07a4ebe7f414bd3f3"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 8.97,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "90a1063c493cd9c3558b9f805ba834eed65a29dcec7c8b7c82b52749c6dc2d59"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.06,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "f63db50af4e19260c3a5580dd2c79790d2bf1f9042c6a6e37b1e95e38673a7ec"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "host_check": "python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash-leaf-work/.deps/source-tools.json",
+  "focused": "TMPDIR=\"$PWD/work/or04-bootstrap\" python3 -B tests/test_package_drafts.py",
+  "red": "TMPDIR=\"$PWD/work/or04-bootstrap\" python3 -B tests/test_package_drafts.py PackageDraftTests.test_make_bootstrap_without_target_make",
+  "notes": "Missing draft failed as expected. Synthetic phases only. Host C link used first-party files, no target execution.",
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

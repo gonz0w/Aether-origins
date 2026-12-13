@@ -640,6 +640,31 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-36",
+      "surface": "GNU Make bootstrap and developer SDK handoff",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/BUILD-TOOLS.md",
+        "packages/README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "packages/base/make/4.4.1/README.md",
+        "packages/base/make/4.4.1/package.mk.in",
+        "packages/base/make/4.4.1/phases.sh.in",
+        "tests/fixtures/developer-build/Makefile"
+      ],
+      "evidence": [
+        "docs/evidence/developer-bootstrap/observations.json",
+        "docs/evidence/developer-bootstrap/focused.log",
+        "docs/evidence/developer-bootstrap/red.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

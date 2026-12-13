@@ -15,7 +15,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+PACKAGES = {'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 WC_CONFIG = ('CONFIG_WC=y\nCONFIG_TOYBOX=y\n# CONFIG_TOYBOX_SUID is not set\n'
              'CONFIG_TOYBOX_HELP=y\nCONFIG_TOYBOX_HELP_DASHDASH=y\n'
              'CONFIG_TOYBOX_FLOAT=y\nCONFIG_TOYBOX_FORK=y\n')
@@ -24,7 +24,7 @@ RECORD_ENV = ('CC', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'LDFLAGS', 'CFLAGS_FOR_BUILD', 'CPPFLAGS_FOR_BUILD',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
-              'NOBUILD', 'GENDIR')
+              'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -70,6 +70,8 @@ class PhaseFixture:
                     'BUILD_SHELL': str(self.tool),
                     'BASH_FOR_BUILD': str(self.tool),
                     'CC': '/uninvoked/target-cc',
+                    'AR': '/uninvoked/target-ar',
+                    'RANLIB': '/uninvoked/target-ranlib',
                     'CC_FOR_BUILD': '/uninvoked/generator-cc',
                     'HOSTCC': '/uninvoked/host-cc', 'SED': '/uninvoked/sed',
                     'BUILD_TRIPLE': 'build-fixture',
@@ -162,6 +164,73 @@ class PackageDraftTests(unittest.TestCase):
                     result = case.run('build', changes={'WRKDIR': path})
                     self.assertEqual(result.returncode, 64)
                 self.assertEqual(case.events(), [])
+
+    def test_make_bootstrap_without_target_make(self):
+        with fixture('make') as case:
+            for phase in ('patch', 'configure', 'build'):
+                result = case.run(phase, omit=('MAKE',),
+                                  changes={'OUTDIR': '/outside', 'CONFIG_SITE': 'ambient'})
+                self.assertEqual(result.returncode, 0, result.stderr)
+            configure, build = case.events()
+            self.assertEqual(configure['argv'], [
+                './configure', '--prefix=/usr', '--build=build-fixture',
+                '--host=target-fixture', '--disable-nls', '--without-guile',
+                '--disable-load', '--disable-dependency-tracking'])
+            self.assertEqual(build['argv'], ['./build.sh'])
+            for event in (configure, build):
+                self.assertEqual(event['cwd'], str(case.source))
+                self.assertIsNone(event['environment']['OUTDIR'])
+                self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                for key in ('CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS'):
+                    self.assertEqual(event['environment'][key], case.env[key])
+
+    def test_make_requires_toolchain(self):
+        with fixture('make') as case:
+            for key in ('CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'BUILD_TRIPLE',
+                        'HOST_TRIPLE', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            self.assertEqual(case.events(), [])
+
+    def test_make_stage_payload(self):
+        for docs in (None, 'yes', 'no'):
+            with self.subTest(docs=docs), fixture('make') as case:
+                (case.source / 'make').write_bytes(b'fixture')
+                if docs != 'no':
+                    (case.source / 'doc').mkdir()
+                    (case.source / 'doc/make.1').write_text('manual')
+                options = {} if docs is None else {'ORIGINS_DOCS': docs}
+                case.stage.mkdir(parents=True)
+                result = case.run('stage-install', changes=options)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                binary = case.stage / 'usr/bin/make'
+                self.assertEqual(binary.read_bytes(), b'fixture')
+                self.assertEqual(binary.stat().st_mode & 0o777, 0o755)
+                share = case.stage / 'usr/share'
+                self.assertEqual((share / 'licenses/make/copying.txt').read_bytes(),
+                                 (case.source / 'COPYING').read_bytes())
+                manual = share / 'man/man1/make.1'
+                if docs == 'no':
+                    self.assertFalse(manual.exists())
+                else:
+                    self.assertEqual(manual.read_text(), 'manual')
+                binary.write_bytes(b'keep')
+                self.assertNotEqual(case.run('stage-install', changes=options).returncode, 0)
+                self.assertEqual(binary.read_bytes(), b'keep')
+                self.assertEqual(case.events(), [])
+
+    def test_make_stage_rejects_bad_inputs(self):
+        with fixture('make') as case:
+            artifact = case.source / 'make'
+            artifact.write_bytes(b'fixture')
+            self.assertEqual(case.run('stage-install',
+                                      changes={'ORIGINS_DOCS': 'maybe'}).returncode, 64)
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            artifact.unlink()
+            artifact.symlink_to(case.source / 'COPYING')
+            self.assertNotEqual(case.run('stage-install',
+                                         changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertFalse(case.stage.exists())
+            self.assertEqual(case.events(), [])
 
     def test_dash_configure_keeps_arguments_and_generator_environment(self):
         with fixture('dash') as case:

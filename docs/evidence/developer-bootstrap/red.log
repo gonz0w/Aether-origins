@@ -1,0 +1,18 @@
+da59e61c9e097666b346ed0b15242d27b84543afe96ecbd2ebc30d5261e208c4  tests/test_package_drafts.py
+test_make_bootstrap_without_target_make (__main__.PackageDraftTests.test_make_bootstrap_without_target_make) ... Retained synthetic recipe fixture: /Users/cam/DEV/Aether-origins/work/or04-bootstrap/origins recipe-u8a0u2hp
+FAIL
+
+======================================================================
+FAIL: test_make_bootstrap_without_target_make (__main__.PackageDraftTests.test_make_bootstrap_without_target_make)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_package_drafts.py", line 173, in test_make_bootstrap_without_target_make
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : b'/bin/sh: /Users/cam/DEV/Aether-origins/packages/base/make/4.4.1/phases.sh.in: No such file or directory\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)
+exit 1

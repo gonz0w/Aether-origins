@@ -9,8 +9,9 @@ separates toolchain problems from shell, process and timestamp problems.
 
 ## First source inputs
 
-These are vanilla source-only candidates for the [development base](../docs/BASE-PACKAGES.md).
-There are no patches, runnable recipes or target binaries for these three tools.
+These are vanilla candidates for the [development base](../docs/BASE-PACKAGES.md).
+GNU Make has a draft recipe. Ninja and pkgconf have source records only.
+None has a patch, integrated build or target binary here.
 Their source records follow the [existing layout](../docs/contracts/PACKAGE-TREE.md).
 The package manager owns build execution, staging and installation.
 
@@ -27,6 +28,51 @@ or a regenerated tag archive as an automatic replacement. No donor recipes,
 patches or binaries were imported. Checksum agreement leaves signer trust,
 license review, update ownership and safe materialization open. Preserve
 upstream notices even for builds without manuals or translations.
+
+## First C build
+
+The [developer queue](../.planning/ROADMAP.md#or-04-b05--developer-package-issues)
+starts with B05-01. Compile [main.c](../tests/fixtures/developer-build/main.c)
+and [answer.c](../tests/fixtures/developer-build/answer.c) separately. Archive
+answer.o and index it, then link main.o against that library. The future
+native program should exit with status 42 and print nothing. A missing
+[header](../tests/fixtures/developer-build/answer.h) must fail compilation.
+Omitting the archive must leave answer unresolved.
+
+Repeat using the [Makefile](../tests/fixtures/developer-build/Makefile)
+and [Make draft](base/make/4.4.1/README.md) in fresh private scratch. Bind
+the target shell, CC, AR, RANLIB and flags explicitly. Run serially with
+built-in rules and variables disabled. Expect no tool calls on the second
+build. Change BUILD_ANSWER to 43 with a newer header timestamp. Both objects,
+the archive and the program must rebuild and the program must exit 43.
+Check that a failed compiler stops the build before linking.
+
+### SDK handoff
+
+The [userland experiment](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/userland/experiments/package-hash-fit/build.py)
+separates host generators from target objects. It provides a comparison for
+these bindings. It does not supply an installable SDK.
+
+| Issue | Observed input | Needed for the installed package |
+| --- | --- | --- |
+| B05-02/03 | Host Clang 21.1.8, explicit x86_64-linux-musl code generation and isolated includes | Reviewed source release, Aether-hosted driver, resource headers and target sysroot. The triple alone says nothing about syscall compatibility. |
+| B05-04 | Host ld.lld, llvm-ar and llvm-ranlib | Native tools and a driver selecting the correct linker and archive index with no host fallback |
+| B05-05 | crt1.o, crti.o, program objects, ABI providers and wraps, libc.a, crtn.o | Matching startup, headers, libc, compiler builtins and audited providers for each actual workload |
+| B05-06/07 | [pkg-mgr phase environment](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/pkg-mgr/mk/pkg.mk) includes CC | Bind the recipe directory, shell, tools, flags, triples and payload choice explicitly before use |
+
+The [host check](../docs/evidence/developer-bootstrap/observations.json)
+verified six tool hashes against a local Aether tool lock, then used only
+the example's header. Both expected failures occurred. The successful
+static link produced x86-64 ELF with no unresolved symbols. The link uses
+main as a placeholder entry, without startup files or libc. **Do not run
+that output.** The Makefile and upstream Make have not run. Reproduce the
+host check from this repository with the same trusted tool lock and a
+private work/or04-bootstrap directory. Compare tool hashes with the receipt
+before using another checkout.
+
+```sh
+python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash-leaf-work/.deps/source-tools.json
+```
 
 ## Build order and acceptance
 

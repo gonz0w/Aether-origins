@@ -3,14 +3,14 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks nine upstream archives. Dash and Toybox supply three **unintegrated recipe drafts**.
+Origins tracks nine upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
 All nine still need Origins package admission.
 Repository checks never download, build or install an upstream package.
 
 ## Developer tools
 
 The [native build plan](BUILD-TOOLS.md) starts with a small C program, then
-a Makefile. These three source-only candidates are separate from the five
+a Makefile. These three developer sources are separate from the five
 inputs to the script trial below.
 
 - [GNU Make 4.4.1](base/make/4.4.1/source.kv) for the package workflow
@@ -100,6 +100,7 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/make 4.4.1](base/make/4.4.1/README.md) bootstraps via the release shell script and stages an optional manual.
 - [base/dash 0.5.13.5](base/dash/0.5.13.5/README.md): small shell, explicit configure
   arguments and manual payload choice.
 - [base/toybox 0.8.14](base/toybox/0.8.14/README.md): six selected applets plus bracket

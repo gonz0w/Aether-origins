@@ -1,0 +1,178 @@
+{
+  "lock": "6490e9ae4127b38683613aed20d7510efd185c477b34ebb39eb0ca41301d2550",
+  "tools": {
+    "clang": {
+      "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+      "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+    },
+    "ar": {
+      "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-ar",
+      "sha256": "0ae5701cb4be028b9906be4fbe9211800d7aa41b4c049bc72a59eb737409d152"
+    },
+    "ranlib": {
+      "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-ranlib",
+      "sha256": "0ae5701cb4be028b9906be4fbe9211800d7aa41b4c049bc72a59eb737409d152"
+    },
+    "lld": {
+      "path": "/opt/homebrew/Cellar/lld@21/21.1.8_1/bin/ld.lld",
+      "sha256": "c2e13eb403e01855c711c3dec8f1df64a725b51435a865650a47558069eeb5f5"
+    },
+    "nm": {
+      "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-nm",
+      "sha256": "2fdfcd6fe14e1f354d252a70275dbc5bd78e93ba4ae0d0449fc5e90de1983da4"
+    },
+    "readelf": {
+      "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-readelf",
+      "sha256": "928d7a8b16ef4e97e10731b1a2ef80a3ff78bbdd2acc9f70162ae640409b38c4"
+    }
+  },
+  "inputs": {
+    "main.c": "ecf6a08a4389d1b2b370ee0543c06c0f01a5cc87f463cc56ae269b16ce91b7db",
+    "answer.h": "4175ab3c4f560f1e128b52b8bfef94961581511a6c850b20172b78f4158cb15e",
+    "answer.c": "febc365007a50702dd98616fc9dbed111298b9a6027ff43855d0ec676935506e"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "--no-default-config",
+        "--target=x86_64-linux-musl",
+        "-nostdinc",
+        "-Oz",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fstack-protector-strong",
+        "-Werror",
+        "-c",
+        "missing/main.c",
+        "-o",
+        "missing/main.o"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "missing/main.c:2:10: fatal error: 'answer.h' file not found\n    2 | #include \"answer.h\"\n      |          ^~~~~~~~~~\n1 error generated.\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "--no-default-config",
+        "--target=x86_64-linux-musl",
+        "-nostdinc",
+        "-Oz",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fstack-protector-strong",
+        "-Werror",
+        "-c",
+        "main.c",
+        "-o",
+        "main.o"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "--no-default-config",
+        "--target=x86_64-linux-musl",
+        "-nostdinc",
+        "-Oz",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fstack-protector-strong",
+        "-Werror",
+        "-c",
+        "answer.c",
+        "-o",
+        "answer.o"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-ar",
+        "rc",
+        "libanswer.a",
+        "answer.o"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-ranlib",
+        "libanswer.a"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/lld@21/21.1.8_1/bin/ld.lld",
+        "-static",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-e",
+        "main",
+        "-o",
+        "missing.elf",
+        "main.o"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "ld.lld: error: undefined symbol: answer\n>>> referenced by main.c\n>>>               main.o:(main)\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/lld@21/21.1.8_1/bin/ld.lld",
+        "-static",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-e",
+        "main",
+        "-o",
+        "link-only.elf",
+        "main.o",
+        "libanswer.a"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-readelf",
+        "-h",
+        "link-only.elf"
+      ],
+      "exit": 0,
+      "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00\n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x201120\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          552 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         4\n  Size of section headers:           64 (bytes)\n  Number of section headers:         6\n  Section header string table index: 4\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/llvm-nm",
+        "-u",
+        "link-only.elf"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "timeout_seconds": 20,
+  "outputs": {
+    "main.o": "2c8ab1cb2347c1bfd618a298bf721804722d1430f01f68b39e9b8e11e5d55730",
+    "answer.o": "1dd12be90ed1c89a4ff2040bae96fe2da5dbe752ebab831875385cca23b20b4d",
+    "libanswer.a": "9ebe36920e544323996c17ddb6da2f0383ce2d109c5fd56863a25347068d3167",
+    "link-only.elf": "4cb983efdcee0d11b50ff733c923c3acf07695168d2a04445e77c015d8a2a568"
+  }
+}

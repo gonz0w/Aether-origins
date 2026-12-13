@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One-off host observation. Never execute the link-only output."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+os.umask(0o077)
+root = Path(tempfile.mkdtemp(dir='work/or04-bootstrap')).resolve()
+lock = Path(sys.argv[1])
+tools = json.loads(lock.read_bytes())['tools']
+src = Path('tests/fixtures/developer-build')
+report = dict(lock=digest(lock), tools={}, inputs={}, runs=[], timeout_seconds=20)
+for name in ('clang', 'ar', 'ranlib', 'lld', 'nm', 'readelf'):
+    tool = tools[name]
+    if digest(Path(tool['path'])) != tool['sha256']:
+        sys.exit('changed tool: ' + name)
+    report['tools'][name] = tool
+for name in ('main.c', 'answer.h', 'answer.c'):
+    (root / name).write_bytes((src / name).read_bytes())
+    report['inputs'][name] = digest(root / name)
+
+def run(name, *args, failure=None):
+    cmd = [tools[name]['path'], *args]
+    result = subprocess.run(cmd, cwd=root, timeout=20, capture_output=True,
+                            env={'LC_ALL': 'C', 'TMPDIR': str(root)})
+    report['runs'].append(dict(argv=cmd, exit=result.returncode,
+                               stdout=result.stdout.decode(), stderr=result.stderr.decode()))
+    (root / 'receipt.json').write_text(json.dumps(report, indent=2) + '\n')
+    if failure is None:
+        result.check_returncode()
+    elif result.returncode <= 0 or failure not in result.stderr:
+        sys.exit('missing expected failure: ' + str(cmd))
+    return result.stdout
+
+flags = ('--no-default-config', '--target=x86_64-linux-musl', '-nostdinc',
+         '-Oz', '-ffreestanding', '-fno-builtin', '-fstack-protector-strong', '-Werror')
+(root / 'missing').mkdir()
+(root / 'missing/main.c').write_bytes((root / 'main.c').read_bytes())
+run('clang', *flags, '-c', 'missing/main.c', '-o', 'missing/main.o',
+    failure=b"'answer.h' file not found")
+for unit in ('main', 'answer'):
+    run('clang', *flags, '-c', unit + '.c', '-o', unit + '.o')
+run('ar', 'rc', 'libanswer.a', 'answer.o')
+run('ranlib', 'libanswer.a')
+link = ('-static', '--no-undefined', '-z', 'noexecstack', '-e', 'main')
+run('lld', *link, '-o', 'missing.elf', 'main.o', failure=b'undefined symbol: answer')
+run('lld', *link, '-o', 'link-only.elf', 'main.o', 'libanswer.a')
+header = run('readelf', '-h', 'link-only.elf')
+if b'ELF64' not in header or b'X86-64' not in header or run('nm', '-u', 'link-only.elf'):
+    sys.exit('unexpected ELF header or unresolved symbol')
+report['outputs'] = {p: digest(root / p) for p in
+                     ('main.o', 'answer.o', 'libanswer.a', 'link-only.elf')}
+print(json.dumps(report, indent=2))

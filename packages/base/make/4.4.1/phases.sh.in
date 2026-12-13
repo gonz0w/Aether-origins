@@ -1,0 +1,67 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for synthetic checks only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # No patches.
+    configure|build)
+        : "${BUILD_SHELL:?pinned shell required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-nls --without-guile --disable-load --disable-dependency-tracking
+        else
+            # Reads the configure-generated build.cfg in this same source tree.
+            "$BUILD_SHELL" ./build.sh
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/make" || exit 64
+        test ! -L "$STAGEDIR" || exit 64
+        case ${ORIGINS_DOCS-yes} in
+            yes) set -- make COPYING doc/make.1 ;;
+            no) set -- make COPYING ;;
+            *) exit 64 ;;
+        esac
+        for file do
+            test -f "$file" && test ! -L "$file" || exit 64
+        done
+        mkdir -p "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir "$usr" # Exclusive, never merge into an existing payload.
+        mkdir -p "$usr/bin" "$usr/share/licenses/make"
+        cp make "$usr/bin/make"
+        chmod 0755 "$usr/bin/make"
+        cp COPYING "$usr/share/licenses/make/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp doc/make.1 "$usr/share/man/man1/make.1"
+        fi ;;
+esac

@@ -995,6 +995,38 @@
         }
       ],
       "evidence": "docs/evidence/build-tools/focused.log"
+    },
+    {
+      "id": "BUILD-TOOLS-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bootstrap GNU Make with a pinned shell and stage a private payload with required notices.",
+      "forbidden": "Implicit target Make dependency, missing tool inputs, lost license or overwriting a prior payload.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. Source execution, SDK integration and native builds remain open.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase execution",
+      "stage": "local/before-merge",
+      "contract": "packages/base/make/4.4.1/README.md",
+      "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_make_bootstrap_without_target_make"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_make_requires_toolchain"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_make_stage_payload"
+        },
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_make_stage_rejects_bad_inputs"
+        }
+      ],
+      "evidence": "docs/evidence/developer-bootstrap/focused.log"
     }
   ]
 }

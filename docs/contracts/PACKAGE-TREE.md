@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes three package drafts.
+The **local authoring layout** now includes four package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -31,8 +31,8 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review, shared by reference for wc; upstream notices remain separately required |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
-Repository IDs `base/dash`, `base/toybox` and `base/wc` propose the local names
-`dash`, `toybox` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
+Repository IDs `base/make`, `base/dash`, `base/toybox` and `base/wc` propose the local names
+`make`, `dash`, `toybox` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
 shares Toybox's exact source pin and has its own standalone selection. The consumer must check collisions
 across its whole selected closure. A matching basename does not authorize replacement.
 Recipe revision is the selected Git snapshot/object identity; the eventual complete
@@ -80,7 +80,7 @@ service activation follows merely from stage completion.
 These drafts deliberately reject extract and test with exit2: safe archive intake
 and exact target oracles have not been bound. Unknown phases/arguments reject with
 exit64. The wc draft also blocks native linking and staging pending owner
-bindings. Dash and multicall Toybox have concrete configure/build/stage drafts.
+bindings. GNU Make, dash and multicall Toybox have concrete configure/build/stage drafts.
 No upstream code has run through these drafts. Separate synthetic host
 controls are described below.
 The owner must complete extract/test integration before its phase chain can finish;
@@ -98,7 +98,7 @@ seam, not a drop-in compatibility claim or permission to change sibling code.
 | WRKDIR/source | Owner-validated extracted source in its private work tree, original source identity already checked; no symlink/host fallback |
 | ORIGINS_PACKAGE_DIR | Absolute stable materialized recipe/input directory; bind every helper/config/license hash |
 | ROOT, STAGEDIR | Owner's checked private root and exactly ROOT/stage/ followed by the chosen local name; stage install never uses a live prefix |
-| MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CC_FOR_BUILD, HOSTCC, SED | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
+| MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CC_FOR_BUILD, HOSTCC, SED, AR, RANLIB | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
 | BUILD_TRIPLE, HOST_TRIPLE | Actual agreed build-machine and produced-program conventions; a GNU triple is not a native-runtime support claim |
 | CFLAGS/CPPFLAGS/LDFLAGS and generator flags | Explicit applicable values, possibly empty; exact argv/environment recorded; no host CPU auto-selection |
 | OPTIMIZE, LDOPTIMIZE, CPUS | Toybox requires explicit target policy and parallel budget 1..256; preserve unstripped artifact with NOSTRIP=1 |
@@ -122,6 +122,8 @@ README tables identify fixed, selectable and unsupported choices. No USE/EAPI/Po
 DSL is imported. Unknown requested features must be rejected by the future consumer;
 this tree offers no general option CLI that silently ignores them.
 
+[GNU Make](../../packages/base/make/4.4.1/README.md) selects its man page with
+ORIGINS_DOCS=yes (default) or no. COPYING remains mandatory.
 Dash implements one narrow payload choice in its stage draft: ORIGINS_DOCS=yes
 (default) or no, controlling install-data independently of install-exec. Legal
 notices are always staged. Toybox uses its committed miniconfig and keeps uncompressed
