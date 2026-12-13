@@ -16,7 +16,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
 | B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
-| B05-02 | LLVM source intake, selected | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
+| B05-02 | LLVM source intake, partial | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
@@ -42,7 +42,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 
 ### B05-02 — LLVM release and source limits
 
-In progress, 2026-12-13. Origins lead Codex on `codex/or04-llvm-intake`
+First eight records integrated, 2026-12-13. Origins lead Codex on `codex/or04-llvm-intake`
 from 078ab8b. Compare the official 21.1.8 assets with the six host tools
 used by B05-01. Determine exact sizes, digests, authentication options and
 the smallest matched inputs for 03–05 and 09. Check actual consumer limits.
@@ -57,6 +57,29 @@ in Git and private inputs in lead-owned ignored `work/or04-llvm` through
 review, 64 MiB aggregate budget (660 GiB free). Stop on drift or repeated
 unexplained failures. Run targeted checks, ordinary suite (300 s), coverage,
 diff checks and separate review before local integration.
+
+The [LLVM review](../packages/LLVM.md) records eight unchanged source
+archives and three oversized metadata-only entries. All eight signatures
+matched the downloaded key bundle. All changed copies failed. The host
+verifier also rejected truncated copies. The store returned exact bytes.
+The [evidence](../docs/evidence/llvm/validation.json) includes the initial
+DNS failure and successful retry, missing-evidence test failures and final
+checks. All 67 host tests passed, with 108 tests mapped. The lead checked
+23 staged input hashes and three logs. Separate Codex peer-agent
+`temper_reviewer` (Sol/high requested, actual runtime and client version
+unverified) found no blockers on staged SHA-256
+`95e8e260fa8568e18937bbc2079256fe8ac1c2d9ab01d4c53970a7e2712be615`.
+The first commit subject exceeded the 72-character hook limit. Shortening
+it left the reviewed patch unchanged. Local main advanced by fast-forward
+to `0b1cc8fc5a24bfbb4e8dc74e30a5bd0c656fa5db`. Private inputs and
+store remain in the recorded scratch root (20 MiB).
+
+**B05-02 remains open.** Owner review is needed before increasing the
+16 MiB object limit. Consider 80 MiB for the separate LLVM and Clang
+archives, with storage, consumer and failure checks first. No change
+approved here. Signer approval, license review, safe xz extraction and
+target qualification remain open. **Next ready work is B05-07**, mapping
+GNU Make's bootstrap and pkg-mgr commands to shell and utility providers.
 
 ### B05-01 / B05-06 — First C witness and GNU Make recipe
 
@@ -91,7 +114,7 @@ unverified) found no blockers on staged SHA-256
 The committed patch matched. Local main advanced by fast-forward to
 `4f3de7b200ca0209a2e647d823d83daedd789c13`.
 
-**Next is B05-02.** Size the LLVM source inputs and identify release
+**At the C handoff**, B05-02 was next to size LLVM inputs and identify release
 authentication evidence before proposing any large-object intake.
 B05-01 and B05-06 remain open for native testing after the toolchain,
 runtime and shell bindings. Source trust, license review, safe extraction
