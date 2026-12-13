@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Inspect inert inputs, then query the pinned host reference in private scratch."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+if not __debug__ or len(sys.argv) != 2:
+    raise SystemExit('usage: python3 -B observe.py.txt AETHER_CHECKOUT (assertions required)')
+os.umask(0o077)
+work = Path(tempfile.mkdtemp(dir='work/or04-headless-fit')).resolve()
+report = dict(scope='Static inspection + host pkgconf 3.0.7 reference only', inputs={}, queries=[])
+sha = lambda data: hashlib.sha256(data).hexdigest()
+
+
+def record(name, data):
+    report['inputs'][str(name)] = sha(data)
+    return data
+
+
+def inspect(name, version, path, members):
+    pin = Path('packages/base') / name / version / 'source.kv'
+    attrs = dict(line.split('=', 1) for line in record(pin, pin.read_bytes()).decode().splitlines())
+    assert path.stat().st_size == int(attrs['source_size'])
+    assert sha(record(path, path.read_bytes())) == attrs['source_hash']
+    assert attrs['verification_result'] == 'defer'
+    contents = {}
+    with tarfile.open(path) as archive:
+        for filename in members:
+            entry = archive.getmember(f'{name}-{version}/{filename}')
+            assert entry.isfile() and entry.size <= 1048576
+            contents[filename] = record(entry.name, archive.extractfile(entry).read()).decode()
+    return contents
+
+
+toy = inspect('toybox', '0.8.14',
+              Path('work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz'),
+              ['lib/dirtree.c', 'lib/portability.c', 'lib/lib.c', 'toys/posix/du.c',
+               'toys/posix/ps.c', 'toys/posix/df.c', 'toys/posix/grep.c', 'toys/posix/cut.c',
+               'toys/other/stat.c', 'toys/other/free.c', 'toys/other/uptime.c'])
+pkg = inspect('pkgconf', '3.0.11', Path('work/or04-build-tools/pkgconf-3.0.11.tar.xz'),
+              ['COPYING', 'AUTHORS', 'configure.ac', 'configure', 'Makefile.am', 'Makefile.in',
+               'libpkgconf/client.c', 'libpkgconf/personality.c', 'cli/main.c'])
+old = Path('docs/evidence/llvm-core/inspection.json')
+baseline = json.loads(record(old, old.read_bytes()))
+rev = report['system_revision'] = baseline['system_revision']
+owner = {}
+for part in ('package-hash-fit/miniconfig-state-import', 'package-hash-fit/build.py',
+             'filesystem-service/r1-zsh-source.py', 'filesystem-service/fd-hash-native.c',
+             'filesystem-service/fd-query-native.inc'):
+    path = 'userland/experiments/' + part
+    data = subprocess.check_output(['git', '-C', sys.argv[1], 'show', rev + ':' + path], timeout=10)
+    if path in baseline['system_sha256']:
+        assert sha(data) == baseline['system_sha256'][path]
+    owner[part] = record(rev + ':' + path, data).decode()
+
+report['diagnostics'] = {}
+selection = owner['package-hash-fit/miniconfig-state-import'].splitlines()
+for applet in ('du', 'stat', 'df', 'free', 'uptime', 'ps', 'top'):
+    symbol = applet.upper()
+    source, = [p for p, text in toy.items() if f'USE_{symbol}(NEWTOY({applet},' in text]
+    selected = f'CONFIG_{symbol}=y' in selection
+    assert selected == (applet == 'stat')
+    report['diagnostics'][applet] = dict(source=source, symbol=symbol, import_trial=selected)
+metadata = owner['filesystem-service/fd-hash-native.c']
+assert 'struct stat value = {0}' in metadata and 'value.st_size =' in metadata
+for field in ('st_blocks', 'st_blksize'):
+    assert field not in metadata
+    assert field in toy['toys/other/stat.c']
+assert 'st_blocks' in toy['toys/posix/du.c']
+assert 'pkgconf_DEPENDENCIES = libpkgconf.la' in pkg['Makefile.in']
+assert 'PKG_CONFIG_LIBDIR' in pkg['libpkgconf/client.c']
+assert 'removed in pkgconf 3.1' in pkg['configure.ac']
+
+# Use the existing host tool only. Never source upstream scripts, .pc data or query output.
+root = Path('/opt/homebrew/Cellar/pkgconf/3.0.7')
+tool = root / 'bin/pkgconf'
+assert sha(record(tool, tool.read_bytes())) == '3e34713ec59ec2c654de4331db876f708d7ce8a3495e4a9adbf7be9a37e75a55'
+lib = root / 'lib/libpkgconf.8.dylib'
+assert sha(record(lib, lib.read_bytes())) == '0a9523a6472907d7c1a11a937b5826502fe5b7d1e4a573d93ba044a111ca3fdb'
+fixtures = Path('tests/fixtures/developer-build/pkgconf')
+target, missing, ambient = (work / d for d in ('target', 'missing', 'ambient'))
+for folder in (target, missing, ambient):
+    folder.mkdir()
+name = 'origins-answer'
+for stem in (name, 'origins-detail'):
+    path = fixtures / (stem + '.pc')
+    data = record(path, path.read_bytes())
+    (target / path.name).write_bytes(data)
+    if stem == name:
+        (missing / path.name).write_bytes(data)
+        (ambient / path.name).write_bytes(data.replace(b'1.4.0', b'99.0.0'))
+    else:
+        (ambient / path.name).write_bytes(data)
+
+
+def query(args, expected, *, directory=target, code=0, conflict=False):
+    env = dict(LC_ALL='C', PATH='/usr/bin:/bin', HOME=str(work), PKG_CONFIG_LIBDIR=str(directory))
+    if conflict:
+        env['PKG_CONFIG_PATH'] = str(ambient)
+    cmd = [str(tool), *args]
+    r = subprocess.run(cmd, cwd=work, env=env, timeout=10, capture_output=True, text=True)
+    report['queries'].append(dict(argv=cmd, environment=env, exit=r.returncode,
+                                  stdout=r.stdout, stderr=r.stderr))
+    (work / 'receipt.json').write_text(json.dumps(report, indent=2) + '\n')
+    assert (r.returncode, r.stdout.split()) == (code, expected), report['queries'][-1]
+    if not code:
+        assert not r.stderr
+
+
+query(['--version'], ['3.0.7'])
+query(['--modversion', name], ['99.0.0'], conflict=True)
+query(['--modversion', name], ['1.4.0'])
+query(['--exists', name + ' >= 1.4.0'], [])
+query(['--exists', name + ' >= 1.4.1'], [], code=1)
+query(['--cflags', name], ['-I/target/include/answer'])
+query(['--libs', name], ['-L/target/lib', '-lanswer'])
+query(['--static', '--libs', name], ['-L/target/lib', '-lanswer', '-ldetail'])
+query(['--static', '--exists', name], [], directory=missing, code=1)
+print(json.dumps(report, indent=2))

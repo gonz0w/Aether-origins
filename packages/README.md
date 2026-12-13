@@ -7,6 +7,9 @@ Origins tracks 19 upstream archives. GNU Make, dash and Toybox supply five **uni
 All 19 still need Origins package admission.
 Repository checks never download, build or install an upstream package.
 
+See [headless tools](HEADLESS.md) for the development pair, proposed
+disk and process diagnostics and isolated library discovery tests.
+
 ## Developer tools
 
 The [native build plan](BUILD-TOOLS.md) starts with a small C program, then

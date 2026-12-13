@@ -1091,6 +1091,26 @@
         }
       ],
       "evidence": "docs/evidence/dev-tools/focused.log"
+    },
+    {
+      "id": "BUILD-TOOLS-05",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind seven diagnostic candidates and pkgconf search observations to archived input records and private fixtures.",
+      "forbidden": "Silent fixture drift, additional import commands or ambient search in isolated observations.",
+      "status": "covered-host",
+      "gap": "Recorded host results only. Owner data providers and native pkgconf remain unqualified.",
+      "family": "Developer tools",
+      "layer": "offline metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/HEADLESS.md",
+      "tests": [
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_headless_reference_inputs"
+        }
+      ],
+      "evidence": "docs/evidence/headless-fit/focused.log"
     }
   ]
 }

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: BSD-2-Clause
+prefix=/target
+
+Name: origins-detail
+Description: Offline private link dependency fixture
+Version: 2.1.0
+Libs: -L${prefix}/lib -ldetail

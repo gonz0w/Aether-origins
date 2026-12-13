@@ -22,7 +22,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
 | B05-07 | Shell and build utilities, grep and cut recipe drafted | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
-| B05-08 | pkgconf 3.0.11, source pinned | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
+| B05-08 | pkgconf 3.0.11, host reference checked | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
 | B05-11 | Ninja 1.13.2, source pinned | After 09–10, separate host bootstrap from installed Ninja. Rebuild a changed input in a small graph and propagate failed commands. |
@@ -72,6 +72,57 @@ paths. Two regular copies avoid a new link policy or a second source
 provider at the cost of duplicate bytes. No existing path can retire
 before the native consumer checks. Retain the late-read failure cases
 for both commands before accepting any generated header or manifest.
+
+**Integrated locally** as `d8c4541f5a38512af256eb694c77469460c51c9f`.
+[Validation](../docs/evidence/dev-tools/validation.json) records the
+initial missing-draft failure, 29 focused passes, Clang declaration
+replay, ordinary suite, coverage and diff checks. Lead verified staged
+input hashes, log digests and the committed patch. Separate peer agent
+`temper_reviewer` (Sol/high requested, runtime settings unverified)
+found no blockers on SHA-256
+`e8dfbc40f656b067c983fbf5b985bd73b9f759990def8bcf3980dc3167e3076c`.
+Its sandbox denied a redundant tree write during identity inspection.
+The reviewer verified the diff instead. The lead verified both identities.
+B05-07 remains open for the source, extraction, shell and SDK gates above.
+
+### B04 / B05-08 — Headless tool compatibility
+
+2026-12-13. Cam requested continued progress on administration and
+development packages. After the pair, Origins lead Codex from d8c4541 on
+`codex/or04-headless-fit`. Check seven read-only diagnostics (du, stat,
+df, free, uptime, ps and top) against the existing Toybox pin and the
+specific Aether state-import provider sources. Identify usable operations,
+false successes and required native evidence. Do not extend the allowlist.
+For pkgconf, audit 3.0.11 configuration and minimum payload as text.
+Provide a reusable private .pc fixture for existing host pkgconf as a
+reference ahead of B05-05–07. No package execution during inspection,
+new recipes before their dependencies, program installation, platform
+changes, activation, trust decisions or sibling writes.
+
+Require pinned archive and owner input identities. Test known version
+and too-new constraints, public versus static private flags, a missing
+dependency and isolation from conflicting ambient search paths. Never
+evaluate returned flags. Use a clean environment with a single private
+search directory. Check exact tokens and successful versus rejected
+queries. Keep first-party fixtures, script, tool identities, output and
+failures in Git and ignored lead-owned work/or04-headless-fit through
+review (16 MiB with 671 GiB free). Run one inspection and host witness
+with 10 s per query, ordinary suite within 300 s, coverage, diff and
+separate review before integration. Stop on drift or repeated unexplained
+failure. Identify the next action the owners must take to qualify each
+tool. Keep base and release selections unchanged.
+
+[Tool findings](../packages/HEADLESS.md) give these B04 follow-ups.
+The existing stat mode operation is smaller than importing all diagnostic
+applets. Its provider cannot report allocated blocks. Keep the narrow
+test and avoid another suite or compatibility filesystem. The two .pc
+files exercise real lookup and link ordering without a new resolver.
+
+| Child | Status and continuation |
+| --- | --- |
+| B04-01 | File metadata and disk usage blocked on userland. Test stat mode/length and du apparent bytes privately. Require allocated blocks, complete walks and mount statistics for stat, du and df. |
+| B04-02 | Resource and process tools blocked on native measurement and visibility contracts. Verify free and uptime counts, ps process filtering and top samples before choosing providers. |
+| B05-08 | Host 3.0.7 reference passed nine checks. Repeat on the 3.0.11 candidate after 05–07. No alias or host path fallback. |
 
 ### B05-02 / B05-07 — Compiler archives and Make command audit
 
@@ -126,7 +177,7 @@ The committed diff matched and local main fast-forwarded to
 `f56428426d2bba3403275e9ca27017ad30535ae8`. Retain private source
 inputs and comparison files (about 331 MiB) through owner review.
 
-**Next ready work is B05-07.** Prepare a separate Toybox development
+**Original B05-07 handoff, now drafted above.** Prepare a separate Toybox development
 selection for [grep and cut](../packages/base/make/4.4.1/README.md#bootstrap-utilities)
 and byte-level tests for generated headers and tab-separated paths.
 Keep the six-applet draft and import experiment intact. Check actual

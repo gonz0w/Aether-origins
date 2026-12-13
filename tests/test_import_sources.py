@@ -51,6 +51,27 @@ class ImportSourcesTests(unittest.TestCase):
                     'verification_result=defer',
                     'result_label=source-authenticity-not-proven'])
 
+    def test_headless_reference_inputs(self):
+        report = json.loads((ROOT / 'docs/evidence/headless-fit/observations.json').read_text())
+        for name in ('packages/base/toybox/0.8.14/source.kv',
+                     'packages/base/pkgconf/3.0.11/source.kv',
+                     'docs/evidence/llvm-core/inspection.json',
+                     'tests/fixtures/developer-build/pkgconf/origins-answer.pc',
+                     'tests/fixtures/developer-build/pkgconf/origins-detail.pc'):
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(),
+                                 report['inputs'][name])
+        applets = report['diagnostics']
+        self.assertEqual(set(applets), {'stat', 'df', 'du', 'uptime', 'free', 'ps', 'top'})
+        self.assertEqual([name for name, row in applets.items() if row['import_trial']], ['stat'])
+        queries = report['queries']
+        self.assertEqual([q['exit'] for q in queries], [0, 0, 0, 0, 1, 0, 0, 0, 1])
+        self.assertEqual([q['stdout'].split() for q in queries], [
+            ['3.0.7'], ['99.0.0'], ['1.4.0'], [], [], ['-I/target/include/answer'],
+            ['-L/target/lib', '-lanswer'], ['-L/target/lib', '-lanswer', '-ldetail'], []])
+        self.assertEqual([i for i, q in enumerate(queries)
+                          if 'PKG_CONFIG_PATH' in q['environment']], [1])
+
     def test_llvm_release_inputs(self):
         evidence = ROOT / 'docs/evidence/llvm/observations.json'
         report = json.loads(evidence.read_text())

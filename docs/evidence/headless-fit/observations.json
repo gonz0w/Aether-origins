@@ -1,0 +1,225 @@
+{
+  "scope": "Static inspection + host pkgconf 3.0.7 reference only",
+  "inputs": {
+    "packages/base/toybox/0.8.14/source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+    "work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+    "toybox-0.8.14/lib/dirtree.c": "3b07f0367f385c19c3355ae627585bd9368df7c844d559838ef826755e7aeb2e",
+    "toybox-0.8.14/lib/portability.c": "aa266e98470c5be9e37471d78db0a9a537f2075c73a17dbd02053daa07242a62",
+    "toybox-0.8.14/lib/lib.c": "b01c3ff78efe2b7d3e9501949229e8088bbdf9d5fade3c2abaa7fc25fc316579",
+    "toybox-0.8.14/toys/posix/du.c": "d418be206c9d05d70b4f78571713d6abb397509c2e615191ce72eabb26317aa5",
+    "toybox-0.8.14/toys/posix/ps.c": "beb3ec4ff39e121963feec0e9924c0a75c257ee1c7ff0f6bd01fa0510ef8dded",
+    "toybox-0.8.14/toys/posix/df.c": "26366e4a6bf142a4757c3018d444a1da7f0e66db81ffa208c7a4c99a53091291",
+    "toybox-0.8.14/toys/posix/grep.c": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6",
+    "toybox-0.8.14/toys/posix/cut.c": "b1923482477932533586ff61f3e6485f30f3415a1ab74c98ed21a41b81f2f0c0",
+    "toybox-0.8.14/toys/other/stat.c": "a2904edfefe6094a6ad255cc27a60e25dc80ac746150550905f3fe8689b8c9b9",
+    "toybox-0.8.14/toys/other/free.c": "e6e6a0602a97ef83d335374ee73b5a662d7ca211e07e6388042ba583450fd53a",
+    "toybox-0.8.14/toys/other/uptime.c": "9d65dd7e26dabcdee5fa8d58b98cc438ef47ae440117ffb124f7830838c4bc4e",
+    "packages/base/pkgconf/3.0.11/source.kv": "75b80e5a5e4a44714d73c356f92fbce99adec2dfa25ec3f5ecf630d3d6aa4386",
+    "work/or04-build-tools/pkgconf-3.0.11.tar.xz": "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
+    "pkgconf-3.0.11/COPYING": "055a265b839672a62f590869b0a1f8e4f5147e8f073c9ba77b17b8d7ad653966",
+    "pkgconf-3.0.11/AUTHORS": "8b3dbc024558bb120b3db6b6d37bf23e38603165a810013ca3539bc7fbdadcd9",
+    "pkgconf-3.0.11/configure.ac": "d4d83d593701497f3fa59586f28f086507fb84ec049534159aae4f055446562b",
+    "pkgconf-3.0.11/configure": "92aa3d2c87e96a891297114602ee2b8fcfd317be5e203e503905744a3a46d71e",
+    "pkgconf-3.0.11/Makefile.am": "4a35254cad79ecdc64b43942b05d19e0f7e68af2ae898c8d1927a29b619431c7",
+    "pkgconf-3.0.11/Makefile.in": "dc206f14eed67ae9110a35d66c64284fd58190fde3b5a0342dc855a57cdf8a8f",
+    "pkgconf-3.0.11/libpkgconf/client.c": "3eb2a6b6f99755bf3b9714c6c69a3632b7138d5b7a1de84c5d07d78346af1994",
+    "pkgconf-3.0.11/libpkgconf/personality.c": "5a7957996ffd9db9552c46821ecd376d022d853601c212da9c7fb9a4984c9816",
+    "pkgconf-3.0.11/cli/main.c": "d54897f3f3e89604f3ff30141b005f606531c9f485ba2d8cbc3918ffea5d790f",
+    "docs/evidence/llvm-core/inspection.json": "6ebf5874de239841b79ce07a136ec05dfd22336bbc84ab6226981cdc3bb1ce17",
+    "b46c1bb921b07675b62d8b12ed5a258eb3650151:userland/experiments/package-hash-fit/miniconfig-state-import": "bc6bdf2364bb274c2e0eb8de3c8720cf8f55f90a6779d76449060a22d6ee3953",
+    "b46c1bb921b07675b62d8b12ed5a258eb3650151:userland/experiments/package-hash-fit/build.py": "7f1ac932f3633a74793c1b1c765d197233af9c8db974200d59f3e4536274d24c",
+    "b46c1bb921b07675b62d8b12ed5a258eb3650151:userland/experiments/filesystem-service/r1-zsh-source.py": "f3f77f09f25ac6718418553f03ecb9ce4b28670821a46c769dfc790139d0d3b7",
+    "b46c1bb921b07675b62d8b12ed5a258eb3650151:userland/experiments/filesystem-service/fd-hash-native.c": "49f4c37dda35bb33fa0e75005535229093047b97a2eddc5f02aae2ee1346c0d9",
+    "b46c1bb921b07675b62d8b12ed5a258eb3650151:userland/experiments/filesystem-service/fd-query-native.inc": "e6db371eec724924c0de079f3f0bb8f183d0d202020a8abf14a3fe457cb5e1ef",
+    "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf": "3e34713ec59ec2c654de4331db876f708d7ce8a3495e4a9adbf7be9a37e75a55",
+    "/opt/homebrew/Cellar/pkgconf/3.0.7/lib/libpkgconf.8.dylib": "0a9523a6472907d7c1a11a937b5826502fe5b7d1e4a573d93ba044a111ca3fdb",
+    "tests/fixtures/developer-build/pkgconf/origins-answer.pc": "60ba18bad5b1677f8e5ba788e14e99f1e9ea7db970c83633dabc75c4dd407128",
+    "tests/fixtures/developer-build/pkgconf/origins-detail.pc": "afcb41e4fbc2a3e2fb9d977b08a4ce39a9b29467b28a807bcf93aa42f466a396"
+  },
+  "queries": [
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--version"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "3.0.7\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--modversion",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target",
+        "PKG_CONFIG_PATH": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/ambient"
+      },
+      "exit": 0,
+      "stdout": "99.0.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--modversion",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "1.4.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--exists",
+        "origins-answer >= 1.4.0"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--exists",
+        "origins-answer >= 1.4.1"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--cflags",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "-I/target/include/answer\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--libs",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "-L/target/lib -lanswer\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--static",
+        "--libs",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/target"
+      },
+      "exit": 0,
+      "stdout": "-L/target/lib -lanswer -ldetail\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/pkgconf/3.0.7/bin/pkgconf",
+        "--static",
+        "--exists",
+        "origins-answer"
+      ],
+      "environment": {
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "HOME": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro",
+        "PKG_CONFIG_LIBDIR": "/Users/cam/DEV/Aether-origins/work/or04-headless-fit/tmpewlhc8ro/missing"
+      },
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "system_revision": "b46c1bb921b07675b62d8b12ed5a258eb3650151",
+  "diagnostics": {
+    "du": {
+      "source": "toys/posix/du.c",
+      "symbol": "DU",
+      "import_trial": false
+    },
+    "stat": {
+      "source": "toys/other/stat.c",
+      "symbol": "STAT",
+      "import_trial": true
+    },
+    "df": {
+      "source": "toys/posix/df.c",
+      "symbol": "DF",
+      "import_trial": false
+    },
+    "free": {
+      "source": "toys/other/free.c",
+      "symbol": "FREE",
+      "import_trial": false
+    },
+    "uptime": {
+      "source": "toys/other/uptime.c",
+      "symbol": "UPTIME",
+      "import_trial": false
+    },
+    "ps": {
+      "source": "toys/posix/ps.c",
+      "symbol": "PS",
+      "import_trial": false
+    },
+    "top": {
+      "source": "toys/posix/ps.c",
+      "symbol": "TOP",
+      "import_trial": false
+    }
+  }
+}

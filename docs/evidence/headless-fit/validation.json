@@ -1,0 +1,102 @@
+{
+  "base": "d8c4541f5a38512af256eb694c77469460c51c9f",
+  "start": "2026-12-13T16:17:24.014676-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "grep": {
+      "path": "/usr/bin/grep",
+      "sha256": "fe7e97c39997ee8856ce9fc9256acdf7a27e6dca980666bcfe8bbab4ec22a32f"
+    },
+    "cut": {
+      "path": "/usr/bin/cut",
+      "sha256": "765de18abbf34084a705b760fd7319cddf035d9724cc1523559b6fc290a7daad"
+    },
+    "sed": {
+      "path": "/usr/bin/sed",
+      "sha256": "62508265deb0e262549e534591d488cc85b07e79f90cb6a28eb381f05880fdaf"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "51c89de2f7f328f17f6774de29c824abcc970da1073573c7f244194d0e9dc88a",
+    "docs/BASE-PACKAGES.md": "cc49195ab8654d8aa0a1c392b1904778ce439624c3a14f48737bfab325035bbc",
+    "docs/development-inventory.json": "b38dc1830766105cdf4d02c11f3cf156843d1953c447018b8730c160f41ba4ff",
+    "docs/test-coverage.json": "afcf69e4649dee80e714c37cc9e81238a61c2d2441c8d6cd03abfb8c92816968",
+    "packages/BUILD-TOOLS.md": "f529d78fceb46ee39425661f46d3a8a2f3561fb14517e9ecabc2806137a820f4",
+    "packages/README.md": "9285b0d7f5e22dab227ee0a6e7c707d52204a972b0d62339a074c235b2ae1c09",
+    "tests/test_import_sources.py": "633ef73eae8f79db7949fe556cbdf9f39f2e38bfa825f0f92668a6b940d0b272",
+    "docs/evidence/headless-fit/focused.log": "f1a3cf81addef9fe1a6afa04bf2c1cf4df24592ca4dd86c6555ee89144e41b97",
+    "docs/evidence/headless-fit/observations.json": "41853bd1a7fe65a26da012326c54ccf4acfaecd6aea2f84dc5370c89e1bd013b",
+    "docs/evidence/headless-fit/observe.py.txt": "dad5b256b4a3a1890bcfa9da36fbdca5485414722691a700eda79268d0862441",
+    "packages/HEADLESS.md": "226f120acb1025cdce04d1e4774fa5cb24639549f4d11bc3b5e80fa666d6ce2e",
+    "tests/fixtures/developer-build/pkgconf/origins-answer.pc": "60ba18bad5b1677f8e5ba788e14e99f1e9ea7db970c83633dabc75c4dd407128",
+    "tests/fixtures/developer-build/pkgconf/origins-detail.pc": "afcb41e4fbc2a3e2fb9d977b08a4ce39a9b29467b28a807bcf93aa42f466a396"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 8.59,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "2250b078e5429fb2a6afad16bace88c6a2d80fe1399e06857cd6582a28186e82"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "e85266a4d354d122594dbd8ba1ec1d629772cd5be54ed446a5c217152041b219"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.02,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_check": "python3 -B docs/evidence/headless-fit/observe.py.txt ../Aether/.deps/hash-leaf-work",
+  "focused": "python3 -B tests/test_import_sources.py -v",
+  "notes": "Inert archive and provider inspection. Host pkgconf 3.0.7 only. No upstream build or native execution.",
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

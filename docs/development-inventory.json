@@ -750,6 +750,29 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-40",
+      "surface": "Seven headless diagnostic candidates and pkgconf library search",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/BASE-PACKAGES.md",
+        "packages/README.md",
+        "packages/BUILD-TOOLS.md",
+        "packages/HEADLESS.md",
+        "tests/fixtures/developer-build/pkgconf/origins-answer.pc",
+        "tests/fixtures/developer-build/pkgconf/origins-detail.pc"
+      ],
+      "evidence": [
+        "docs/evidence/headless-fit/observations.json",
+        "docs/evidence/headless-fit/observe.py.txt",
+        "docs/evidence/headless-fit/focused.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

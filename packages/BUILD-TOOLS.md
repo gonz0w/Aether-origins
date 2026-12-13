@@ -96,7 +96,8 @@ python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash
    GPL-3.0-or-later and bundled components. Review the [utility gaps](base/make/4.4.1/README.md#bootstrap-utilities).
    Test quoting, environment,
    shell and child exit status, no-op rebuilds and a failed compile.
-3. **pkgconf.** Evaluate it as a provider of the `pkg-config` interface.
+3. **pkgconf.** Use the [offline fixture and build choices](HEADLESS.md#library-discovery).
+   Evaluate it as a provider of the `pkg-config` interface.
    Build from the release configure script with the C toolchain and Make.
    Bind `--with-pkg-config-dir` to approved target directories. Record
    libpkgconf linkage and keep the extra tools listed in Makefile.am out

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: BSD-2-Clause
+prefix=/target
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: origins-answer
+Description: Offline public library metadata fixture
+Version: 1.4.0
+Requires.private: origins-detail >= 2.0
+Libs: -L${libdir} -lanswer
+Cflags: -I${includedir}/answer
