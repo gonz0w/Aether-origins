@@ -1,0 +1,24 @@
+python3 tests/test_import_sources.py
+3a63e8367951c96a5fe0c8936cff885d12a404757cd94aef5c364814f2b55752 tests/test_import_sources.py
+be0d24f2c3fedda25d35d2b14e1a2155fdce22561d7b4b9f33a40b977bf4278e tools/prepare_import_sources.py
+cca78e5fab3e248640a2c852c0f6d1eded9bb7428d36a32e9d9efb29c72241b6 tools/source_store.py
+exit 0
+test_cli_distinguishes_usage_and_missing_file (__main__.ImportSourcesTests.test_cli_distinguishes_usage_and_missing_file) ... ok
+test_exact_set_private_bytes_and_repeat (__main__.ImportSourcesTests.test_exact_set_private_bytes_and_repeat) ... ok
+test_failed_write_retains_incomplete_output (__main__.ImportSourcesTests.test_failed_write_retains_incomplete_output) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmpmo6ps18p/private output/import-c484c47324ed5d1e'
+ok
+test_missing_and_linked_inputs (__main__.ImportSourcesTests.test_missing_and_linked_inputs) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmp_2e3ubs4/private output/import-f4716d697fa6b82e'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmp_2e3ubs4/private output/import-5a188e8932d89c45'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmp_2e3ubs4/private output/import-3fdb1b2526330f19'
+ok
+test_parent_and_destination_conflict (__main__.ImportSourcesTests.test_parent_and_destination_conflict) ... ok
+test_pinned_selection_and_archive_names (__main__.ImportSourcesTests.test_pinned_selection_and_archive_names) ... ok
+test_record_drift_fails_before_copy (__main__.ImportSourcesTests.test_record_drift_fails_before_copy) ... ok
+test_truncated_or_same_size_corrupt_last_input (__main__.ImportSourcesTests.test_truncated_or_same_size_corrupt_last_input) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmpm2ogo3e6/private output/import-28b80ef27b0d5993'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/tmpm2ogo3e6/private output/import-a8a7287313766436'
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.129s
+
+OK

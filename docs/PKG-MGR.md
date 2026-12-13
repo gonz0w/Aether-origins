@@ -1,5 +1,52 @@
 # Package-manager compatibility plan
 
+## Development image
+
+At [Aether 31c58e0](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/sys-init/docs/DEVELOPMENT-IMAGE.md),
+the serial development image accepts one bundled `bytecount` program. In a fresh
+disposable guest, `pkg import`, `pkg list` and `pkg verify` operate on that bundle.
+The external command is fixed to `/pkg/bytecount --decimal` with home input
+redirection. The launcher runs without networking. The separate private QEMU
+TCP exercise does not supply package fetching to this image.
+
+The [script import trial](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/sys-init/docs/PACKAGE-IMPORT-FIT.md)
+uses Zsh, mawk and Toybox to run package scripts with its own 19 inputs.
+Origins can [prepare the five upstream archives](../packages/README.md#prepare-the-native-import-sources)
+used to build these tools. The interactive bundle and the trial's staged
+package records have different layouts. Neither accepts source archives at
+the guest prompt.
+
+For a second program, the system owners need to select its source and native
+provider bindings, admit a distinct bundle and command with limited arguments
+and descriptors, and verify import, denied access, corruption rejection and
+execution after a clean reboot. Preserve bytecount and its installed record.
+The current [host comparison](evidence/import-sources/observations.json)
+covers only source bytes.
+
+### Proposed next command
+
+Try standalone Toybox `wc -l` first. It adds line counting using the same
+redirected input as bytecount and needs no arbitrary path argument. The
+[existing standalone configuration](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/userland/experiments/toybox-reference/miniconfig-wc)
+has SHA-256 `9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac`.
+It uses the same [upstream archive](../packages/base/toybox/0.8.14/source.kv).
+Neither the six-applet draft nor the 19-applet package tool should replace it.
+
+First measure the native ELF with its notices and records. The
+[development packer](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/pkg-mgr/development_bundle.py)
+limits the **entire bundle** to 49,152 bytes and fixes the bytecount identity,
+license and paths. A second package needs its own records and owner selection
+even if it fits. Do not relabel a binary or raise limits on this evidence.
+
+For a future guest test, redirect `one\ntwo\ntail` (two LF bytes and an
+unterminated final line) into `/pkg/wc -l`. Expect exactly `2` and LF, then
+repeat after a clean reboot. Empty input must yield `0` and LF. Reject
+extra operands and undeclared options before launch. Read or output errors
+must fail the command. Verify bytecount still counts all 12 bytes. These
+commands require new system support and have not run here.
+
+## Origins adapter
+
 Design target, not a working origins adapter. pkg-mgr remains the implementation
 owner. The [input receipt](evidence/setup/input-identities.json) identifies reviewed
 local contracts; sibling links are navigation, not build dependencies.

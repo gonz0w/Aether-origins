@@ -557,6 +557,26 @@
       "evidence": [],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-32",
+      "surface": "Offline source preparation for the native package import trial",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [
+        "docs/evidence/import-sources/observations.json",
+        "docs/evidence/import-sources/focused.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

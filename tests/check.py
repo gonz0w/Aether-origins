@@ -44,6 +44,8 @@ def main():
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_dash_intake.py'],
                    check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, 'tests/test_import_sources.py'],
+                   check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/check_coverage.py'],
                    check=True, timeout=60, cwd=ROOT)
     for stem in ('standards', 'experience', 'distribution'):

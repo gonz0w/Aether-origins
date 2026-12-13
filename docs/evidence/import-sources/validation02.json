@@ -1,0 +1,86 @@
+{
+  "head": "ba5fe59b3e2ba2968f6e59b5609a33ea205943fd",
+  "time": "2026-12-13T12:43:36.969524-07:00",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+      "version": "Python 3.14.7"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98",
+      "version": null
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "git version 2.54.0 (Apple Git-156)"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020",
+      "version": "ShellCheck - shell script analysis tool"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "c91c72f47b2027d4c32e801b011001e71f2569671159246b2c8c1d48cdaba660",
+    "README.md": "eb686f757da8d97f98a9087f8e693102af62808c3f52467d1b81bc3b0b7b525a",
+    "docs/BASE-PACKAGES.md": "cd3dc9c131e4e0485d41300e2b7b65d42c831f9c293071f6f53236c0eb2507fc",
+    "docs/DEVELOPMENT.md": "a6cad928bf26d89f7831ee1c080c5df9c5dcca9fe4492548e1727d2788596215",
+    "docs/PKG-MGR.md": "35759db27ff0b389af79820132f60a24013881647343d38f8252f60592adbca3",
+    "docs/contracts/PACKAGE-TREE.md": "20fc7275b3be040ea16968e944889d82702ae85c3262e2b1d867a92e8bc373e5",
+    "docs/development-inventory.json": "d5e0cc722e1e2ec46c9bb5f1c78dc8aecd550afbe90dae9ec0c0d8777521e304",
+    "docs/evidence/import-sources/checks01.log": "2bb9df89b43d9f67ce9c6508e57a6d599a5d6bb2929cba024ebb96a30013cf61",
+    "docs/evidence/import-sources/coverage01.log": "969dae9b185d850f92bc18b794c984ae8f41fb95700df2cfc5d48faed54e6e79",
+    "docs/evidence/import-sources/diff01.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/import-sources/focused.log": "3e974c471f514473d74d8fd4b1d51d2bff9cbcea42b64717962a2e7a7b557f1e",
+    "docs/evidence/import-sources/observations.json": "1a63fcbe8f0f28ec41ac433ed71caaf74dad6ca29e139fa7a2ecaef31dae9c90",
+    "docs/evidence/import-sources/observe.py.txt": "ed7d7bbb5e26f85f1f49dc2525bd691946ca4a467c084473c1f788bd685c1a53",
+    "docs/evidence/import-sources/red.log": "41864f883066b94f790598f3191092668ee931f024a4df98adb26bd045608b06",
+    "docs/evidence/import-sources/validation01.json": "8347595720d6cdb4cee90b711580e9a0b4f6c523273c8369c1ea02280799403a",
+    "docs/test-coverage.json": "80c580dce58a21f09033ca6ed98ae19c575369781d76a62520d206c6db88f730",
+    "packages/README.md": "07e534b6ae82d5b31f72d41a708a2884cd3120597cf6181bd43b9f118e49bc65",
+    "packages/base/mawk/1.3.4-20260302/source.kv": "531a92ce2fd2a4bfe4496c6362a721b94d8d3f34a72bf1c57aa3177f851667b6",
+    "packages/base/musl/1.2.6/source.kv": "47fbd6cbba86c80c5624c7bde67ab1f33d25f11443ecbb843405c15429e95d1f",
+    "packages/base/ncurses/6.6/source.kv": "a9cd62c83b799febb9c5483a192f0b92f9be18a83492b258c780d733b437ce09",
+    "packages/base/zsh/5.9.2/source.kv": "9cd3e2cd4bc0684ace62057915b725d41939c0d76dff9babdbd4dec7cad34687",
+    "tests/check.py": "6e930c21b9baf979d12f2d02a16b70cc2da25d95ddbb1cb660f736ead9365a45",
+    "tests/check_coverage.py": "16a4c93409deb6abf9f74fcd35a9cc79fac9711c9f907e1939449404df0fa25d",
+    "tests/test_import_sources.py": "8a9c2ed5b2320fac3134297ba6882cde9688afa48973eae7c89a2b6e417f474d",
+    "tools/prepare_import_sources.py": "be0d24f2c3fedda25d35d2b14e1a2155fdce22561d7b4b9f33a40b977bf4278e",
+    "docs/evidence/import-sources/retention.log": "e501bb190e31da1d156f98e66efa4a90890d26da1d8a50027ef7712f36316e67"
+  },
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "log": "checks02.log",
+      "sha256": "deae8c3e1fe1bde96230d6644174203a8599dc202817e74707595bfe94961d56"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "log": "coverage02.log",
+      "sha256": "969dae9b185d850f92bc18b794c984ae8f41fb95700df2cfc5d48faed54e6e79"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "exit": 0,
+      "log": "diff02.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

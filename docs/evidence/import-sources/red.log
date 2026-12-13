@@ -1,0 +1,8 @@
+python3 tests/test_import_sources.py
+sha256 3a63e8367951c96a5fe0c8936cff885d12a404757cd94aef5c364814f2b55752
+python3 sha256 87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634
+exit 1
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_import_sources.py", line 15, in <module>
+    import prepare_import_sources as intake
+ModuleNotFoundError: No module named 'prepare_import_sources'

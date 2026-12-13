@@ -1,0 +1,249 @@
+{
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "time": "2026-12-13T12:39:52.757433-07:00",
+  "system_revision": "31c58e0b79f7969680620d04fd85778c89141d67",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C"
+  },
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "gpg": {
+      "path": "/opt/homebrew/bin/gpg",
+      "sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac"
+    },
+    "gpgv": {
+      "path": "/opt/homebrew/bin/gpgv",
+      "sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "wc": {
+      "path": "/usr/bin/wc",
+      "sha256": "9587df2292b22b2cbe23e75b43f5861b57aa9e9e7a12e9bb90cc5074a9788442"
+    },
+    "tr": {
+      "path": "/usr/bin/tr",
+      "sha256": "5dfff828d1e2ae2a0e491d24a4e69e6995590312209311a0b7e0ef4b0d5ac972"
+    },
+    "dirname": {
+      "path": "/usr/bin/dirname",
+      "sha256": "d937f1dec54e85fa1c01af5c6e793da199e05ccb86fb4383d69128f10c5003b6"
+    }
+  },
+  "sources": {
+    "tools/prepare_import_sources.py": "be0d24f2c3fedda25d35d2b14e1a2155fdce22561d7b4b9f33a40b977bf4278e",
+    "tools/source_store.py": "cca78e5fab3e248640a2c852c0f6d1eded9bb7428d36a32e9d9efb29c72241b6",
+    "/Users/cam/DEV/Aether-origins/work/or04-import/observe.py": "ed7d7bbb5e26f85f1f49dc2525bd691946ca4a467c084473c1f788bd685c1a53",
+    "sys-init/docs/DEVELOPMENT-IMAGE.md": "124bfccb6057969703c4ad72e839a0e3cce0e710df3502ac63808789bedae947",
+    "sys-init/docs/PACKAGE-IMPORT-FIT.md": "8517e4723d5004aeb86e5d47bc7ab02b622ab2e39d642533a42408430cd7ce82",
+    "sys-init/scripts/fetch-r1-zsh-sources.py": "a1d01ba5ebd1bdb89971569b1e4f4763f37b03832464ed4c9743c33108696f26",
+    "userland/experiments/native-c/build.py": "e2ddd60d8d3c7370ef4075772b2a07c85e35ddfd46aa4c615a0c628c798acd42",
+    "userland/experiments/filesystem-service/r1-zsh-source.py": "f3f77f09f25ac6718418553f03ecb9ce4b28670821a46c769dfc790139d0d3b7",
+    "userland/experiments/awk-reference/build-native.py": "f429a9c16d9ee3d80de38792a54d345fbb6e42bbc9eedfa40cbd9660537eb417",
+    "userland/experiments/package-hash-fit/build.py": "c1cabe8a1366b9fcd04a75a8ac27959b0b70da7884355a7a8f99a2ecd0aa669b",
+    "userland/experiments/package-hash-fit/miniconfig-state-import": "bc6bdf2364bb274c2e0eb8de3c8720cf8f55f90a6779d76449060a22d6ee3953",
+    "userland/docs/zsh-consumer-v1.json": "f9adace439553deffa42e94b1bfa3eafe1eabc0095ab0866505747f7e2a02ffb",
+    "userland/experiments/awk-reference/source.lock.json": "5a2a007dd8ec749009940563f6cbfc87c7c28d492b72efc723704fc41580b365",
+    "userland/experiments/toybox-reference/source.lock.json": "4b2758129bad37a538fc4d57d5afe4bbdb2feffcb85d45f86a5cf2cb849c468c",
+    "userland/docs/research/musl-1.2.6-evidence.json": "d8ff67770c11b6fe7b1fc49e21739b806d2710b83cd1d36304b2cedb15b37152",
+    "pkg-mgr/mk/verify-metadata.sh": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+    "packages/base/zsh/5.9.2/source.kv": "9cd3e2cd4bc0684ace62057915b725d41939c0d76dff9babdbd4dec7cad34687",
+    "packages/base/ncurses/6.6/source.kv": "a9cd62c83b799febb9c5483a192f0b92f9be18a83492b258c780d733b437ce09",
+    "packages/base/mawk/1.3.4-20260302/source.kv": "531a92ce2fd2a4bfe4496c6362a721b94d8d3f34a72bf1c57aa3177f851667b6",
+    "packages/base/toybox/0.8.14/source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+    "packages/base/musl/1.2.6/source.kv": "47fbd6cbba86c80c5624c7bde67ab1f33d25f11443ecbb843405c15429e95d1f",
+    "zsh-keyring.asc": "b6333e75a019034d2869333adb56387a56bbec8ffb2056f7f3b721b2fc7acc2e",
+    "zsh-5.9.2.tar.xz.asc": "34cf9126224befeacf9cbd654f75362bd2c0afd5c4e08672b7eafee81173592d",
+    "dickey-rsa3072.asc": "eec7eccb51a27ae633784d1b1ef42eb775130c782ea51a6c47fa7a901484d6db",
+    "ncurses-6.6.tar.gz.asc": "67546d9b3fda4ed6e23acbc116b690e5033b1ef4f53a24908d638ef6402561a8"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "tools/prepare_import_sources.py",
+        "/Users/cam/DEV/Aether/.deps/hash-leaf-work/.deps/source-inputs",
+        "/Users/cam/DEV/Aether/userland/docs/evidence/mawk-musl-2026-09-06/mawk-1.3.4-20260302.tgz",
+        "/Users/cam/DEV/Aether-origins/work/or04-import"
+      ],
+      "exit": 0,
+      "stdout": "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/zsh/5.9.2/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/zsh-5.9.2.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/zsh-5.9.2.tar.xz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/ncurses/6.6/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/ncurses-6.6.tar.gz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/ncurses-6.6.tar.gz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/mawk/1.3.4-20260302/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/mawk-1.3.4-20260302.tgz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/mawk-1.3.4-20260302.tgz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/mawk/1.3.4-20260302/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mutated.tgz"
+      ],
+      "exit": 1,
+      "stdout": "result=fail label=source-hash-mismatch target=/Users/cam/DEV/Aether-origins/work/or04-import/mutated.tgz\n",
+      "stderr": "SHA-256 mismatch: expected e2c08a77d0a84a01f9be454d1ca3872d4f103f9ada683d075198b0c6e965633d, got 8783ca29a61bc50b3ef696585f5cc578adfa59140cb28c6d138ce1910bdea225\n"
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/toybox/0.8.14/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/toybox-0.8.14.tar.gz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/bin/sh",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/musl/1.2.6/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/musl-1.2.6.tar.gz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/musl-1.2.6.tar.gz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gpg",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg",
+        "--batch",
+        "--no-options",
+        "--no-autostart",
+        "--dearmor",
+        "--output",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg/zsh.gpg",
+        "/Users/cam/DEV/Aether/.deps/hash-leaf-work/.deps/source-inputs/zsh-keyring.asc"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg/zsh.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether/.deps/hash-leaf-work/.deps/source-inputs/zsh-5.9.2.tar.xz.asc",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/zsh-5.9.2.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4 0\n[GNUPG:] SIG_ID tw++50etm6Nsk5T1uZVTqEIJFX4 2026-07-12 1783881804\n[GNUPG:] GOODSIG ACF8146CAE8CBBC4 dana <dana@dana.is>\n[GNUPG:] VALIDSIG 7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4 2026-07-12 1783881804 0 4 0 1 8 00 7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4\n",
+      "stderr": "gpgv: Signature made Sun Jul 12 12:43:24 2026 MDT\ngpgv:                using RSA key 7CA7ECAAF06216B90F894146ACF8146CAE8CBBC4\ngpgv: Good signature from \"dana <dana@dana.is>\"\n"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gpg",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg",
+        "--batch",
+        "--no-options",
+        "--no-autostart",
+        "--dearmor",
+        "--output",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg/ncurses.gpg",
+        "/Users/cam/DEV/Aether/.deps/hash-leaf-work/.deps/source-inputs/dickey-rsa3072.asc"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/gnupg/ncurses.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether/.deps/hash-leaf-work/.deps/source-inputs/ncurses-6.6.tar.gz.asc",
+        "/Users/cam/DEV/Aether-origins/work/or04-import/import-ddef03641582e02a/sources/ncurses-6.6.tar.gz"
+      ],
+      "exit": 0,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 19882D92DDA4C400C22C0D56CC2AF4472167BE03 0\n[GNUPG:] SIG_ID igNi6Wa9ut/yJmfZiiwPbcYVdNQ 2025-12-31 1767174573\n[GNUPG:] GOODSIG CC2AF4472167BE03 Thomas E. Dickey (self-signed w/o SHA1) <dickey@invisible-island.net>\n[GNUPG:] VALIDSIG 19882D92DDA4C400C22C0D56CC2AF4472167BE03 2025-12-31 1767174573 0 4 0 1 10 00 19882D92DDA4C400C22C0D56CC2AF4472167BE03\n",
+      "stderr": "gpgv: Signature made Wed Dec 31 02:49:33 2025 MST\ngpgv:                using RSA key 19882D92DDA4C400C22C0D56CC2AF4472167BE03\ngpgv: Good signature from \"Thomas E. Dickey (self-signed w/o SHA1) <dickey@invisible-island.net>\"\ngpgv:                 aka \"Thomas E. Dickey (use for email) <dickey@his.com>\"\n"
+    }
+  ],
+  "archives": {
+    "zsh-5.9.2.tar.xz": {
+      "bytes": 3439480,
+      "sha256": "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
+    },
+    "ncurses-6.6.tar.gz": {
+      "bytes": 3791150,
+      "sha256": "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
+    },
+    "mawk-1.3.4-20260302.tgz": {
+      "bytes": 438318,
+      "sha256": "e2c08a77d0a84a01f9be454d1ca3872d4f103f9ada683d075198b0c6e965633d"
+    },
+    "toybox-0.8.14.tar.gz": {
+      "bytes": 3618474,
+      "sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0"
+    },
+    "musl-1.2.6.tar.gz": {
+      "bytes": 1082499,
+      "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+    }
+  },
+  "result": "byte identity only, signer observations without trust enrollment"
+}

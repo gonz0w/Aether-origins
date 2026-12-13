@@ -1,5 +1,71 @@
 # Roadmap
 
+## OR-04-B04 / B02 / B05 — Native package import source set
+
+2026-12-13, in review. Origins lead Codex on `codex/or04-native-package-sources`
+from ba5fe59. Cam requested progress toward installable packages on the bootable
+system. One delivery covers the five upstream archives consumed by Aether's
+package script trial at `31c58e0b79f7969680620d04fd85778c89141d67`.
+Use its source locks, scripts and existing local archive copies read-only.
+Keep the boot image's single bytecount import separate from the script trial.
+Dash B01 retains its signer and owner gates. Exclude sibling edits, guest
+execution, new package admission, build, binary distribution, trust changes,
+service activation, desktop work and network access.
+
+Accept four additional source-only records alongside Toybox and one offline
+host command producing a fresh private directory of exact upstream bytes for
+musl, ncurses, Zsh, mawk and Toybox. Retain original filenames. Document
+the owner build paths, applets, required adaptations and remaining install gap.
+No implicit fetching, metadata evaluation, overwrite or partial success.
+Check known-good files and exact real source hashes, malformed/drifting pins,
+missing, truncated, same-size corrupt and linked inputs, unsafe roots, collision
+and write failure. Keep IO errors distinct from rejection. Use Python host
+tests, ordinary gate (300 s), coverage, diff and separate reviewer before
+local main integration. Stop on repeated unexplained failure or pin drift.
+
+Compare the archive copies against owner locks, then implement and exercise
+the handoff. Bound this to one local five-archive pass and focused
+corrections. Lead owns private work under ignored work/ (64 MiB handoff budget,
+675 GiB free at planning), normal disposable test roots and compact retained
+logs and input hashes. Keep real output through consumer review, preserve
+failures for diagnosis and remove only successful disposable test fixtures.
+
+The five archive SHA-256 values match. Check the exact eight-field source
+records against a frozen private copy of the system's `verify-metadata.sh`
+from the revision above (SHA-256
+`e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9`).
+Only its inspected `verify-source` operation may run in this explicit host
+check. Expect five source-bytes-match results and source-hash-mismatch for a
+same-size mutation. Keep it outside ordinary checks. No sibling checkout
+execution or writes. Check detached Zsh and ncurses signatures offline with
+isolated public keys against the system manifest without enrolling trust.
+
+All five copies and the tamper control matched the expected verifier results.
+Both detached signatures matched their system fingerprints. See
+[host observations](../docs/evidence/import-sources/observations.json)
+and the [package guide](../packages/README.md). The retained local handoff
+and supporting files occupy 12 MiB under `work/or04-import`. The eight
+focused controls passed after the expected missing-module run.
+
+The simpler alternative was manual copying. It leaves partial sets under
+final names and requires separate digest checks. Reusing store descriptors
+and byte checks avoids a second storage engine or general metadata parser.
+No existing path can be retired because dash intake also extracts its archive.
+
+Separate peer-agent review by `temper_reviewer` (requested Sol/high, runtime
+settings unverified) of staged diff SHA-256
+`66c443392c03a1b63bfc052ec717fd684b4918667fca7855e7160eb055ae226d`
+found unconditional test cleanup on unexpected failure. The test fixture
+now removes only successful cases. A [controlled failure](../docs/evidence/import-sources/retention.log)
+propagated and retained its private files for review. The helper and real
+inputs are unchanged, so the original byte and signature evidence still
+applies. Refresh the ordinary gate and separate review for the correction.
+
+OR-04 remains open for
+trust, license, consumer and native approval. Proposed system follow-up
+is [standalone wc](../docs/PKG-MGR.md#proposed-next-command), subject to
+owner selection and measured fit. No further package work is selected here.
+
 ## OR-18 — Route Temper guidance by development step
 
 State: planned. Triage owner: Cam. Implementation lead: unassigned.

@@ -20,8 +20,9 @@ base candidates and later explicitly selected basics. A package website is optio
 
 **Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
 production TUF verifier, integrated package recipe, deployment or native package support is implemented.
-The [package tree](packages/README.md) now contains source pins and unintegrated dash/Toybox
-recipe drafts under the [local v1 authoring contract](docs/contracts/PACKAGE-TREE.md).
+The [package tree](packages/README.md) contains six source pins and draft recipes
+for dash and Toybox. [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
+for Aether's native package tools or [see what the development image can install](docs/PKG-MGR.md#development-image).
 No binaries are distributed by this project in the initial scope.
 
 Start with [project policy and Agent Temper adoption](PROJECT.md),
@@ -49,7 +50,7 @@ With Python 3.10+, ShellCheck and a POSIX shell, run `sh tests/check.sh` from th
 Checks use vendored standards without network or sibling checkouts. They verify
 scaffold integrity/reference cases and host object-storage behavior, not authenticated
 distribution security or deployment.
-There is no usable package workflow tutorial yet; OR-04 supplies the first one.
+Installing an Origins package from the network remains open under OR-04/05.
 Original work is [BSD-2-Clause](LICENSE); upstream packages retain their own terms.
 See [security reporting status](SECURITY.md) before publication.
 

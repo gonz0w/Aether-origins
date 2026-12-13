@@ -1,0 +1,75 @@
+from pathlib import Path
+import hashlib, json, os, subprocess, shutil, platform, datetime
+sha=lambda b:hashlib.sha256(b).hexdigest()
+base=Path('work/or04-import').resolve()
+system=Path('../Aether/.deps/hash-leaf-work').resolve()
+offline=system/'.deps/source-inputs'
+mawk=Path('../Aether/userland/docs/evidence/mawk-musl-2026-09-06/mawk-1.3.4-20260302.tgz').resolve()
+revision='31c58e0b79f7969680620d04fd85778c89141d67'
+env={'PATH':'/usr/bin:/bin','LC_ALL':'C'}
+log=base/'observations.json'
+report=dict(platform=platform.platform(),time=datetime.datetime.now().astimezone().isoformat(),system_revision=revision,environment=env,tools={},sources={},commands=[])
+def save():
+ log.write_text(json.dumps(report,indent=2)+'\n')
+def run(cmd,code=0):
+ cmd=list(map(str,cmd))
+ proc=subprocess.run(cmd,capture_output=True,text=True,env=env,timeout=25)
+ report['commands'].append(dict(argv=cmd,exit=proc.returncode,stdout=proc.stdout,stderr=proc.stderr))
+ save()
+ if proc.returncode!=code:raise RuntimeError(report['commands'][-1])
+ return proc.stdout
+def read(name):
+ b=subprocess.check_output(['git','-C',str(system),'show',revision+':'+name],timeout=10)
+ report['sources'][name]=sha(b)
+ return b
+for tool in ['python3','sh','git','gpg','gpgv','shasum','wc','tr','dirname']:
+ path=shutil.which(tool,path=env['PATH'] if tool in ['sh','shasum','wc','tr','dirname'] else None)
+ report['tools'][tool]=dict(path=path,sha256=sha(Path(path).read_bytes()))
+for name in ['tools/prepare_import_sources.py','tools/source_store.py',__file__]:
+ report['sources'][name]=sha(Path(name).read_bytes())
+for name in ['sys-init/docs/DEVELOPMENT-IMAGE.md','sys-init/docs/PACKAGE-IMPORT-FIT.md','sys-init/scripts/fetch-r1-zsh-sources.py','userland/experiments/native-c/build.py','userland/experiments/filesystem-service/r1-zsh-source.py','userland/experiments/awk-reference/build-native.py','userland/experiments/package-hash-fit/build.py','userland/experiments/package-hash-fit/miniconfig-state-import']:
+ read(name)
+pins=json.loads(read('userland/docs/zsh-consumer-v1.json'))['sources']
+expected={s['name']:s['sha256'] for s in pins}
+expected['mawk']=json.loads(read('userland/experiments/awk-reference/source.lock.json'))['mawk']['sha256']
+expected['toybox']=json.loads(read('userland/experiments/toybox-reference/source.lock.json'))['sha256']
+expected['musl']=json.loads(read('userland/docs/research/musl-1.2.6-evidence.json'))['sha256']
+script=read('pkg-mgr/mk/verify-metadata.sh')
+assert sha(script)=='e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9'
+verifier=base/'mk/verify-metadata.sh'
+verifier.parent.mkdir(mode=0o700)
+verifier.write_bytes(script)
+out=Path(run([shutil.which('python3'),'tools/prepare_import_sources.py',offline,mawk,base]).strip())
+assert out.parent.parent==base and out.name=='sources' and len(list(out.iterdir()))==5
+report['archives']={}
+for name,digest in expected.items():
+ source,=out.glob(name+'-*')
+ record,=Path('packages/base',name).glob('*/source.kv')
+ report['sources'][str(record)]=sha(record.read_bytes())
+ original=mawk if name=='mawk' else offline/source.name
+ assert source.read_bytes()==original.read_bytes() and sha(source.read_bytes())==digest
+ report['archives'][source.name]=dict(bytes=source.stat().st_size,sha256=digest)
+ cmd=['/bin/sh',verifier,'verify-source',record]
+ assert run(cmd+[source])==f'result=pass label=source-bytes-match target={source}\n'
+ if name=='mawk':
+  changed=base/'mutated.tgz'
+  data=bytearray(source.read_bytes())
+  data[0]^=1
+  changed.write_bytes(data)
+  assert run(cmd+[changed],1)==f'result=fail label=source-hash-mismatch target={changed}\n'
+  changed.unlink()
+home=base/'gnupg'
+home.mkdir(mode=0o700)
+for entry in pins:
+ name=entry['name']
+ key=offline/('zsh-keyring.asc' if name=='zsh' else 'dickey-rsa3072.asc')
+ archive=out/Path(entry['archive']).name
+ sig=offline/(archive.name+'.asc')
+ ring=home/(name+'.gpg')
+ for f in [key,sig]:report['sources'][f.name]=sha(f.read_bytes())
+ run([shutil.which('gpg'),'--homedir',home,'--batch','--no-options','--no-autostart','--dearmor','--output',ring,key])
+ status=run([shutil.which('gpgv'),'--homedir',home,'--keyring',ring,'--status-fd','1',sig,archive])
+ assert [s.split()[-1] for s in status.splitlines() if s.startswith('[GNUPG:] VALIDSIG ')]==[entry['primary_signer']]
+report['result']='byte identity only, signer observations without trust enrollment'
+save()
+print(out,report['archives'])

@@ -851,6 +851,54 @@
         }
       ],
       "evidence": "docs/evidence/dash-intake/RESULTS.md"
+    },
+    {
+      "id": "IMPORT-SOURCES-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Prepare five fixed native import archives offline from pinned records. Publish a fresh private directory only after exact byte checks.",
+      "forbidden": "Publish incomplete input, evaluate metadata, follow links, overwrite existing output or confer execution authority.",
+      "status": "covered-host",
+      "gap": "No production authentication, native import or build acceptance. The real owner verifier runs separately.",
+      "family": "native import sources",
+      "layer": "host process and synthetic private files",
+      "stage": "local/before-merge",
+      "contract": "packages/README.md",
+      "tests": [
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_pinned_selection_and_archive_names"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_record_drift_fails_before_copy"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_exact_set_private_bytes_and_repeat"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_truncated_or_same_size_corrupt_last_input"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_missing_and_linked_inputs"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_parent_and_destination_conflict"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_failed_write_retains_incomplete_output"
+        },
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_cli_distinguishes_usage_and_missing_file"
+        }
+      ],
+      "evidence": "docs/evidence/import-sources/observations.json"
     }
   ]
 }

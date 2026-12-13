@@ -130,3 +130,15 @@ and source-trust/SDK gates. The ordinary gate runs tests/test_dash_intake.py usi
 inert synthetic archives; no sibling/archive download or package-code execution.
 The actual pinned archive round trip is separately retained in dash-intake evidence.
 No source-store API, native recipe extract/test gate or published pin is changed.
+
+## Native import source preparation
+
+Follow the [offline procedure](../packages/README.md#prepare-the-native-import-sources).
+The ordinary gate runs `python3 tests/test_import_sources.py` (60 seconds).
+It exercises the five local records and synthetic file copies. The
+[separate host observation](evidence/import-sources/observations.json) used
+real offline inputs, an inspected frozen pkg-mgr verifier and isolated GnuPG
+keyrings. It adds no sibling, archive or GnuPG dependency to ordinary checks.
+When pins change, review the whole records and upstream notices against the
+selected system revision before changing the exact record hashes. Refresh
+the real byte comparison, signature observations and consumer controls.

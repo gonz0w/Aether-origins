@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline controls for the native import source set. No archive code runs."""
+import errno
+from functools import wraps
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import prepare_import_sources as intake
+
+
+def private_fixture(test):
+    @wraps(test)
+    def run_case(self):
+        self.root = Path(tempfile.mkdtemp(prefix='origins-import-')).resolve()
+        try:
+            self.setup_files()
+            test(self)
+        except BaseException:
+            print('Retained import fixture: ' + ascii(str(self.root)),
+                  file=sys.stderr)
+            raise
+        else:
+            shutil.rmtree(self.root)
+    return run_case
+
+
+class ImportSourcesTests(unittest.TestCase):
+    def setup_files(self):
+        self.out = self.root / 'private output'
+        self.out.mkdir(mode=0o700)
+        self.files = {'example.tar.gz': b'one', 'extra.tgz': b'two'}
+        for name, data in self.files.items():
+            (self.root / name).write_bytes(data)
+        self.plan = [(str(self.root / name), name,
+                      hashlib.sha256(data).hexdigest(), len(data))
+                     for name, data in self.files.items()]
+
+    def prepare(self):
+        return Path(intake.materialize(self.plan, str(self.out)))
+
+    def incomplete(self):
+        self.assertFalse(list(self.out.glob('*/sources')))
+
+    def test_pinned_selection_and_archive_names(self):
+        plan = intake.inputs('/offline', '/other/awk.tgz')
+        self.assertEqual({(path, name) for path, name, _, _ in plan}, {
+            ('/offline/musl-1.2.6.tar.gz', 'musl-1.2.6.tar.gz'),
+            ('/offline/ncurses-6.6.tar.gz', 'ncurses-6.6.tar.gz'),
+            ('/offline/zsh-5.9.2.tar.xz', 'zsh-5.9.2.tar.xz'),
+            ('/offline/toybox-0.8.14.tar.gz', 'toybox-0.8.14.tar.gz'),
+            ('/other/awk.tgz', 'mawk-1.3.4-20260302.tgz')})
+        self.assertEqual(len(plan), 5)
+
+    @private_fixture
+    def test_record_drift_fails_before_copy(self):
+        record = ROOT / 'packages/base/toybox/0.8.14/source.kv'
+        expected = hashlib.sha256(record.read_bytes()).hexdigest()
+        changed = self.root / 'source.kv'
+        for suffix in (b'source_size=3\n', b'$(touch secret)\n', b'x'*8193):
+            changed.write_bytes(record.read_bytes() + suffix)
+            with self.assertRaisesRegex(ValueError, 'record'):
+                intake.identity(str(changed), expected)
+        self.assertEqual(list(self.out.iterdir()), [])
+
+    @private_fixture
+    def test_exact_set_private_bytes_and_repeat(self):
+        first, second = self.prepare(), self.prepare()
+        self.assertNotEqual(first, second)
+        for directory in (first, second):
+            self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+            self.assertEqual({p.name: p.read_bytes() for p in directory.iterdir()},
+                             self.files)
+            for p in directory.iterdir():
+                self.assertEqual(p.stat().st_mode & 0o777, 0o600)
+
+    @private_fixture
+    def test_truncated_or_same_size_corrupt_last_input(self):
+        for data in (b'tw', b'twx'):
+            (self.root / 'extra.tgz').write_bytes(data)
+            with self.assertRaises(intake.store.StoreError) as error:
+                self.prepare()
+            self.assertEqual(error.exception.code, 'IDENTITY-MISMATCH')
+            self.incomplete()
+
+    @private_fixture
+    def test_missing_and_linked_inputs(self):
+        other = self.root / 'extra.tgz'
+        other.unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.prepare()
+        other.symlink_to('example.tar.gz')
+        with self.assertRaises(OSError) as error:
+            self.prepare()
+        self.assertEqual(error.exception.errno, errno.ELOOP)
+        other.unlink()
+        os.link(self.root / 'example.tar.gz', other)
+        with self.assertRaises(intake.store.StoreError) as error:
+            self.prepare()
+        self.assertEqual(error.exception.code, 'TYPE-INVALID')
+        self.incomplete()
+
+    @private_fixture
+    def test_parent_and_destination_conflict(self):
+        self.out.chmod(0o755)
+        with self.assertRaises(intake.store.StoreError) as error:
+            self.prepare()
+        self.assertEqual(error.exception.code, 'ROOT-INVALID')
+        self.out.chmod(0o700)
+        with patch.object(intake.secrets, 'token_hex', return_value='fixed'):
+            first = self.prepare()
+            with self.assertRaises(FileExistsError):
+                self.prepare()
+        self.assertEqual((first / 'extra.tgz').read_bytes(), b'two')
+
+    @private_fixture
+    def test_failed_write_retains_incomplete_output(self):
+        with patch.object(intake.store, 'write_all',
+                          side_effect=OSError(errno.ENOSPC, 'full')):
+            with self.assertRaises(OSError) as error:
+                self.prepare()
+        self.assertEqual(error.exception.errno, errno.ENOSPC)
+        self.incomplete()
+        self.assertEqual(len(list(self.out.glob('*/pending'))), 1)
+
+    @private_fixture
+    def test_cli_distinguishes_usage_and_missing_file(self):
+        for args, status in [([], 64), (['--help'], 0), (['--version'], 0),
+                             ([str(self.root), '/missing', str(self.out)], 1)]:
+            result = subprocess.run([sys.executable, intake.__file__, *args],
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, status, result.stderr)
+            if status:
+                self.assertEqual(result.stdout, b'')
+        self.incomplete()
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

@@ -107,8 +107,12 @@ review only; builds will not read a moving sibling checkout.
 Userland's BASE-PROGRAMS matrix owns exact commands and builtins versus external
 utilities. Command names are not necessarily separate source packages. Toybox
 awk/stty/tr are excluded from its first candidate selection. Additional editor,
-pager, login or other basics remain open. Bytecount/zlib/zpipe are pkg-mgr host
-fixtures, not implicitly admitted base members or the initial origins package list.
+pager, login or other basics remain open. Bytecount now also ships in the
+[development image](PKG-MGR.md#development-image). Its inclusion there and
+the zlib/zpipe host fixtures leave base admission open. The
+[import trial](../packages/README.md#prepare-the-native-import-sources)
+uses mawk and a separate Toybox profile including tr for package scripts.
+General awk and tr provider selection remains open.
 
 For each admission retain owner-selected role, exact source digest/revision,
 license/redistribution review, recipe/patches, options/applet list, dependency/SDK

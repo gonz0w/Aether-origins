@@ -17,7 +17,10 @@ needs an explicit reviewed directory mapping; never silently normalize it. No la
 symlink, priority ordering or implicit provider selection. One selected upstream
 version per initial package; later coexistence needs explicit selection.
 
-Each initial directory contains:
+The two initial recipe directories contain the files below. A source-only
+candidate may start with just `source.kv` and an entry in the
+[package guide](../../packages/README.md). Such entries have no phase or
+local package mapping. Never infer a recipe or installation from their presence.
 
 | File | Responsibility |
 | --- | --- |

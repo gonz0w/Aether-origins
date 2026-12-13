@@ -1,0 +1,3 @@
+python3 stdin, tests/test_import_sources.py SHA-256 8a9c2ed5b2320fac3134297ba6882cde9688afa48973eae7c89a2b6e417f474d
+Controlled assertion inside @private_fixture propagated. Checked retained path diagnostic and extra.tgz bytes equal two.
+Retained import fixture: '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-ow9dt92w'
