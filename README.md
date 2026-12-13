@@ -20,7 +20,7 @@ base candidates and later explicitly selected basics. A package website is optio
 
 **Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
 production TUF verifier, integrated package recipe, deployment or native package support is implemented.
-The [package tree](packages/README.md) tracks 17 archives, including [developer tools](packages/BUILD-TOOLS.md), and draft recipes
+The [package tree](packages/README.md) tracks 19 archives, including [developer tools](packages/BUILD-TOOLS.md), and draft recipes
 for [GNU Make](packages/base/make/4.4.1/README.md), dash, Toybox and [standalone wc](packages/base/wc/0.8.14/README.md). [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
 for Aether's native package tools or [see what the development image can install](docs/PKG-MGR.md#development-image).
 No binaries are distributed by this project in the initial scope.

@@ -1,0 +1,22 @@
+test_cli_distinguishes_usage_and_missing_file (__main__.ImportSourcesTests.test_cli_distinguishes_usage_and_missing_file) ... ok
+test_developer_sources_match_observed_records (__main__.ImportSourcesTests.test_developer_sources_match_observed_records) ... ok
+test_exact_set_private_bytes_and_repeat (__main__.ImportSourcesTests.test_exact_set_private_bytes_and_repeat) ... ok
+test_failed_write_retains_incomplete_output (__main__.ImportSourcesTests.test_failed_write_retains_incomplete_output) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-fk3c2tk4/private output/import-ee6adde2abb11817'
+ok
+test_llvm_oversize_is_metadata_only (__main__.ImportSourcesTests.test_llvm_oversize_is_metadata_only) ... ok
+test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs) ... ok
+test_missing_and_linked_inputs (__main__.ImportSourcesTests.test_missing_and_linked_inputs) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rulmygy_/private output/import-e9b6db8a97ef5e95'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rulmygy_/private output/import-1cf1b9011c61587e'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-rulmygy_/private output/import-0564d560565fe268'
+ok
+test_parent_and_destination_conflict (__main__.ImportSourcesTests.test_parent_and_destination_conflict) ... ok
+test_pinned_selection_and_archive_names (__main__.ImportSourcesTests.test_pinned_selection_and_archive_names) ... ok
+test_record_drift_fails_before_copy (__main__.ImportSourcesTests.test_record_drift_fails_before_copy) ... ok
+test_truncated_or_same_size_corrupt_last_input (__main__.ImportSourcesTests.test_truncated_or_same_size_corrupt_last_input) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-ds7v8l1s/private output/import-34c8fa63cefa6d35'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-ds7v8l1s/private output/import-3f921ba33ecceaf4'
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.168s
+
+OK

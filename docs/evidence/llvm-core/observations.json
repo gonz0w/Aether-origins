@@ -1,0 +1,295 @@
+{
+  "measured": {
+    "llvm": {
+      "archive": "llvm-21.1.8.src.tar.xz",
+      "bytes": 77744808,
+      "sha256": "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+      "signature_sha256": "4978962652c59050f06de3c8ee5776835af8f80ada573087ad110acb7c858019",
+      "record_sha256": "c4dd4390a9215d1670e3384a7ce47d0325eb74f8ce5b41bd79113e7aefd8f82f",
+      "readback_sha256": "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21"
+    },
+    "clang": {
+      "archive": "clang-21.1.8.src.tar.xz",
+      "bytes": 27016228,
+      "sha256": "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+      "signature_sha256": "349b2a08774d8e23ed4428eeb9440afd69abf50f4ba1f12f5160acc855bbd4f5",
+      "record_sha256": "98403e0fcce80ba0ceaa52f357fc971531f6fa965d6769a99e13a8aa39ab4d2b",
+      "readback_sha256": "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62"
+    }
+  },
+  "runs": [
+    {
+      "argv": [
+        "gpg",
+        "--no-options",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu",
+        "--batch",
+        "--dearmor",
+        "--output",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/llvm.gpg",
+        "work/or04-llvm/release-keys.asc"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "init",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store"
+      ],
+      "exit": 0,
+      "stdout": "[OK] init: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/llvm.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz.sig",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0\n[GNUPG:] SIG_ID ZnxEiSyW15vd8q2nr/bZytuL3WA 2025-12-16 1765883387\n[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>\n[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883387 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5\n",
+      "stderr": "gpgv: Signature made Tue Dec 16 11:09:47 2025 UTC\ngpgv:                using EDDSA key FFB3368980F3E6BB5737145A316C56D064CACBA5\ngpgv: Good signature from \"Douglas Yung <douglas.yung@sony.com>\"\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/llvm/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/llvm.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz.sig",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0\n[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>\n",
+      "stderr": "gpgv: Signature made Tue Dec 16 11:09:47 2025 UTC\ngpgv:                using EDDSA key FFB3368980F3E6BB5737145A316C56D064CACBA5\ngpgv: BAD signature from \"Douglas Yung <douglas.yung@sony.com>\"\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/llvm/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "result=fail label=source-hash-mismatch target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered\n",
+      "stderr": "SHA-256 mismatch: expected d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21, got 044db93eaace30cf7a4f0c8002e2fb48d280a24eac5432dcce53c44dd8b58e1e\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/llvm/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "result=fail label=source-size-mismatch target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered\n",
+      "stderr": "size mismatch: expected 77744808 bytes, got 77744807\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+        "77744808",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[OK] put: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+        "77744808",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/llvm-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[OK] put: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "verify",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+        "77744808"
+      ],
+      "exit": 0,
+      "stdout": "[OK] verify: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "get",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+        "77744808"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/llvm.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz.sig",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0\n[GNUPG:] SIG_ID 5UGYI+3uLyvYQN9lffqAQN2yNEs 2025-12-16 1765883345\n[GNUPG:] GOODSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>\n[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883345 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5\n",
+      "stderr": "gpgv: Signature made Tue Dec 16 11:09:05 2025 UTC\ngpgv:                using EDDSA key FFB3368980F3E6BB5737145A316C56D064CACBA5\ngpgv: Good signature from \"Douglas Yung <douglas.yung@sony.com>\"\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/clang/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "result=pass label=source-bytes-match target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gpgv",
+        "--homedir",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu",
+        "--keyring",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/llvm.gpg",
+        "--status-fd",
+        "1",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz.sig",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED FFB3368980F3E6BB5737145A316C56D064CACBA5 0\n[GNUPG:] BADSIG 316C56D064CACBA5 Douglas Yung <douglas.yung@sony.com>\n",
+      "stderr": "gpgv: Signature made Tue Dec 16 11:09:05 2025 UTC\ngpgv:                using EDDSA key FFB3368980F3E6BB5737145A316C56D064CACBA5\ngpgv: BAD signature from \"Douglas Yung <douglas.yung@sony.com>\"\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/clang/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "result=fail label=source-hash-mismatch target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered\n",
+      "stderr": "SHA-256 mismatch: expected 6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62, got 81e66b29a9998c23aa7e8b9e09837f02a61e5deb611333984717788b208599cc\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "../Aether/pkg-mgr/mk/verify-metadata.sh",
+        "verify-source",
+        "packages/base/clang/21.1.8/source.kv",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered"
+      ],
+      "exit": 1,
+      "stdout": "result=fail label=source-size-mismatch target=/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/altered\n",
+      "stderr": "size mismatch: expected 27016228 bytes, got 27016227\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+        "27016228",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[OK] put: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "put",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+        "27016228",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/clang-21.1.8.src.tar.xz"
+      ],
+      "exit": 0,
+      "stdout": "[OK] put: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "verify",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+        "27016228"
+      ],
+      "exit": 0,
+      "stdout": "[OK] verify: '/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store'\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "tools/source-store.sh",
+        "get",
+        "/Users/cam/DEV/Aether-origins/work/or04-llvm-core/tmpr_y2ofxu/store",
+        "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+        "27016228"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "previous_sha256": "b646eb8cccbe988e04bb6feae99411f082a5456f6e63b99cdd099bfffb56636d",
+  "observed_fingerprint": "FFB3368980F3E6BB5737145A316C56D064CACBA5"
+}

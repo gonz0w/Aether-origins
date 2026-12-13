@@ -1,0 +1,53 @@
+{
+  "system_revision": "b46c1bb921b07675b62d8b12ed5a258eb3650151",
+  "system_sha256": {
+    "userland/experiments/package-hash-fit/miniconfig-state-import": "bc6bdf2364bb274c2e0eb8de3c8720cf8f55f90a6779d76449060a22d6ee3953",
+    "pkg-mgr/docs/NATIVE-PACKAGE-PREREQUISITES.md": "7101acfa288f3985a859553fa23286eb786e92a78744a7f45871f71cd18c5345",
+    "pkg-mgr/mk/check-root.sh": "2e091950260b2b57558c9b0fcf677d95e7e30bc06b63df59c1b32e2e471dac53",
+    "pkg-mgr/mk/binary.sh": "40cf2d62114a205f6c85960a9327bbf095e28aa39b5e4ca3b5e91c80b9b45238",
+    "pkg-mgr/mk/phase.sh": "3bd2bd04b890033863a72f2374b2561bd1f386e4763ea6897c0564cacc6b8a40",
+    "pkg-mgr/mk/verify-metadata.sh": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+    "pkg-mgr/mk/pkg.mk": "ea8c9666bcbb78f478c4ea89cf023ba35f5ed1d9e9ceb6c57246a55e083d4480"
+  },
+  "selected_applets": [
+    "basename",
+    "cat",
+    "chmod",
+    "cmp",
+    "cp",
+    "dirname",
+    "find",
+    "id",
+    "ls",
+    "mkdir",
+    "mktemp",
+    "mv",
+    "rm",
+    "sed",
+    "sha256sum",
+    "sort",
+    "stat",
+    "tr",
+    "wc"
+  ],
+  "upstream_members_sha256": {
+    "make": {
+      "configure": "0fd000c85684992cab5d42c05cabb5bdbb4ae0b71cccc7771b55b35109c28776",
+      "build.cfg.in": "6cc60744c060d88591b6b4442043c3ef9a8e87d85272ee1ab2b746961c47b235",
+      "build.sh": "21f5b940e68da33ce933cfe11a7778ef40c42a23b331a855931e9495aecee618"
+    },
+    "toybox": {
+      "toys/posix/grep.c": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6",
+      "toys/posix/cut.c": "b1923482477932533586ff61f3e6485f30f3415a1ab74c98ed21a41b81f2f0c0",
+      "toys/posix/sed.c": "4c0c88181a9df675174942fd0a39f61c777230fd65c3c3b8a4ecc9772e10b1d1",
+      "toys/pending/tr.c": "7303af9368dc755d3be3ae519a67661388c82a6db0eefd77de863677b2cc09fc"
+    }
+  },
+  "xz_index": [
+    "name\twork/or04-llvm-core/clang-21.1.8.src.tar.xz",
+    "file\t1\t16\t27016228\t380241920\t0.071\tCRC64\t0",
+    "name\twork/or04-llvm-core/llvm-21.1.8.src.tar.xz",
+    "file\t1\t47\t77744808\t1180579840\t0.066\tCRC64\t0",
+    "totals\t2\t63\t104761036\t1560821760\t0.067\tCRC64\t0\t2"
+  ]
+}

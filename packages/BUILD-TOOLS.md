@@ -7,8 +7,8 @@ small C program **on Aether, offline**. Start with the compiler and linker
 directly. Repeat with a Makefile and rebuild after a header changes. That
 separates toolchain problems from shell, process and timestamp problems.
 
-[LLVM 21.1.8](LLVM.md) has eight measured source inputs. LLVM core and
-Clang exceed the current per-object limit. Native compilation remains open.
+[LLVM 21.1.8](LLVM.md) has ten measured source inputs including LLVM core
+and Clang. Native compilation remains open.
 
 ## First source inputs
 
@@ -93,7 +93,8 @@ python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash
    compiler, archive tools and the associated utilities. Start with
    `--without-guile --disable-load --disable-nls` and one job. Keep a
    separate choice for translations and docs. Preserve COPYING and review
-   GPL-3.0-or-later and bundled components. Test quoting, environment,
+   GPL-3.0-or-later and bundled components. Review the [utility gaps](base/make/4.4.1/README.md#bootstrap-utilities).
+   Test quoting, environment,
    shell and child exit status, no-op rebuilds and a failed compile.
 3. **pkgconf.** Evaluate it as a provider of the `pkg-config` interface.
    Build from the release configure script with the C toolchain and Make.
@@ -113,8 +114,8 @@ python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash
 
 The persistent development profile also selects Python, CMake, Meson and
 Rust/Cargo. Keep the compiler stacks and build systems out of rescue.
-Version and size the larger archives separately before any intake. This
-batch leaves the existing 16 MiB per-object limit unchanged.
+Check larger archives against the [80 MiB object limit](../docs/contracts/LOCAL-STORE.md)
+and budget for safe extraction separately.
 
 The [current guest](../docs/PKG-MGR.md#development-image) admits two fixed
 commands. It still needs scoped access to a writable project tree, target

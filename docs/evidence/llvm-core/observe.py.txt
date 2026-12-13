@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Compare two original LLVM assets with the earlier remote-only receipt."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+if not __debug__:
+    sys.exit('assertions required')
+os.umask(0o077)
+base = Path('work/or04-llvm-core').resolve()
+previous = Path('docs/evidence/llvm/observations.json')
+report = json.loads(previous.read_bytes())
+keys = Path('work/or04-llvm/release-keys.asc')
+verifier = Path(sys.argv[1]) / 'pkg-mgr/mk/verify-metadata.sh'
+home = Path(tempfile.mkdtemp(dir=base))
+store = home / 'store'
+ring = home / 'llvm.gpg'
+receipt = dict(measured={}, runs=[])
+
+def digest(path):
+    checksum = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(65536), b''):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+def run(*cmd, code=0, token=None, output=None):
+    args = [str(arg) for arg in cmd]
+    result = subprocess.run(args, timeout=30, stdout=output or subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=dict(os.environ, LC_ALL='C', TZ='UTC'))
+    stdout = (result.stdout or b'').decode()
+    receipt['runs'].append(dict(argv=args, exit=result.returncode, stdout=stdout,
+                                stderr=result.stderr.decode()))
+    (home / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    assert result.returncode == code and (not token or token in stdout), result
+
+assert digest(keys) == report['key_bundle_sha256']
+assert digest(verifier) == report['verifier_sha256']
+receipt['previous_sha256'] = digest(previous)
+receipt['observed_fingerprint'] = key = report['observed_fingerprint']
+run('gpg', '--no-options', '--homedir', home, '--batch', '--dearmor', '--output', ring, keys)
+run('sh', 'tools/source-store.sh', 'init', store)
+for package in ('llvm', 'clang'):
+    row = report['remote_only'][package]
+    for entry in (row, row['signature']):
+        path = base / entry['archive']
+        assert path.stat().st_size == entry['bytes'] <= 83886080
+        assert digest(path) == entry['sha256']
+    archive = base / row['archive']
+    record = Path('packages/base') / package / '21.1.8/source.kv'
+    signature = base / row['signature']['archive']
+    changed = home / 'altered'
+    shutil.copyfile(archive, changed)
+    with changed.open('r+b') as stream:
+        stream.seek(-1, 2)
+        last = stream.read(1)
+        stream.seek(-1, 2)
+        stream.write(bytes([last[0] ^ 1]))
+    for path, code, token, label in [
+            (archive, 0, 'VALIDSIG ' + key + ' ', 'source-bytes-match'),
+            (changed, 1, 'BADSIG ' + key[-16:] + ' ', 'source-hash-mismatch')]:
+        run('gpgv', '--homedir', home, '--keyring', ring, '--status-fd', '1',
+            signature, path, code=code, token='[GNUPG:] ' + token)
+        run('sh', verifier, 'verify-source', record, path, code=code, token='label=' + label + ' ')
+    os.truncate(changed, row['bytes'] - 1)
+    run('sh', verifier, 'verify-source', record, changed, code=1, token='label=source-size-mismatch ')
+    identity = row['sha256'], row['bytes']
+    for _ in range(2):
+        run('sh', 'tools/source-store.sh', 'put', store, *identity, archive)
+    run('sh', 'tools/source-store.sh', 'verify', store, *identity)
+    exported = home / package
+    with exported.open('xb') as output:
+        run('sh', 'tools/source-store.sh', 'get', store, *identity, output=output)
+    assert (digest(exported), exported.stat().st_size) == identity
+    assert not list((store / 'tmp').iterdir())
+    receipt['measured'][package] = dict(archive=row['archive'], bytes=archive.stat().st_size,
+                                       sha256=digest(archive), signature_sha256=digest(signature),
+                                       record_sha256=digest(record), readback_sha256=digest(exported))
+print(json.dumps(receipt, indent=2))

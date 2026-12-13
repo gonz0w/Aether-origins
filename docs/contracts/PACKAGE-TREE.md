@@ -55,7 +55,7 @@ Split only at the first equals sign; no expansion, quoting language or evaluatio
 Require each of record_type, source_uri, source_kind, source_hash_alg, source_hash,
 source_size, verification_result and result_label exactly once; reject unknown or
 duplicate keys. These initial records use record_type=source, source_kind=release-archive, source_hash_alg=sha256, 64 lowercase
-hex digits and decimal source_size within the existing 16 MiB byte-handoff cap.
+hex digits and decimal source_size within the 80 MiB private store cap.
 The URI is a bounded opaque provenance string, not a selected transport policy.
 This narrows the existing owner format for these drafts; it does not amend that
 format's parser or authorize a generic key/value loader. Its eight existing fields retain

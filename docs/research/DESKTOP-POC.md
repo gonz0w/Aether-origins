@@ -94,8 +94,8 @@ GLib, Pango, Cairo, libxml2, libpng, utf8proc, libffi, expat, libevent, libuv,
 LuaJIT/luv, tree-sitter grammars, SQLite, zlib, regex libraries, ICU, NSS/NSPR, fonts,
 Rust crates and Go modules need expansion into exact source records after provider
 and feature selection. Their presence in an outline does not complete the source,
-license, build or bootstrap closure. The current source-store fixture also caps
-objects at 16 MiB: do not raise that cap or split archives implicitly to accommodate
+license, build or bootstrap closure. The [store limit](../contracts/LOCAL-STORE.md)
+applies independently. Do not raise it or split archives implicitly to accommodate
 large browser/Qt archives. A reviewed intake/storage change would be separate work.
 
 ## No-X policy

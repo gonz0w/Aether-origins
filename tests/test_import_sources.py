@@ -57,7 +57,14 @@ class ImportSourcesTests(unittest.TestCase):
         expected = {'lld', 'compiler-rt', 'libcxx', 'libcxxabi', 'libunwind',
                     'llvm-cmake', 'llvm-runtimes', 'llvm-third-party'}
         self.assertEqual(set(report['measured']), expected)
-        for package, item in report['measured'].items():
+        core = ROOT / 'docs/evidence/llvm-core/observations.json'
+        compiler = json.loads(core.read_text())['measured']
+        self.assertEqual(set(compiler), {'llvm', 'clang'})
+        for package, item in compiler.items():
+            original = report['remote_only'][package]
+            for key in ('archive', 'bytes', 'sha256'):
+                self.assertEqual(item[key], original[key])
+        for package, item in (report['measured'] | compiler).items():
             with self.subTest(package=package):
                 record = ROOT / 'packages/base' / package / '21.1.8/source.kv'
                 archive = package.removeprefix('llvm-') + '-21.1.8.src.tar.xz'
@@ -76,17 +83,12 @@ class ImportSourcesTests(unittest.TestCase):
         evidence = ROOT / 'docs/evidence/llvm/observations.json'
         blocked = json.loads(evidence.read_text())['remote_only']
         self.assertEqual(set(blocked), {'llvm', 'clang', 'llvm-project'})
-        digest = '0' * 64
-        self.assertEqual(intake.store.identity(digest, '16777216'), 16777216)
-        for package, item in list(blocked.items()) + [
-                ('boundary', {'sha256': digest, 'bytes': 16777217})]:
-            with self.subTest(package=package):
-                with self.assertRaises(intake.store.StoreError) as caught:
-                    intake.store.identity(item['sha256'], str(item['bytes']))
-                self.assertEqual(caught.exception.code, 'LIMIT-EXCEEDED')
-                if package != 'boundary':
-                    record = ROOT / 'packages/base' / package / '21.1.8/source.kv'
-                    self.assertFalse(record.exists())
+        item = blocked['llvm-project']
+        with self.assertRaises(intake.store.StoreError) as caught:
+            intake.store.identity(item['sha256'], str(item['bytes']))
+        self.assertEqual(caught.exception.code, 'LIMIT-EXCEEDED')
+        record = ROOT / 'packages/base/llvm-project/21.1.8/source.kv'
+        self.assertFalse(record.exists())
 
     def setup_files(self):
         self.out = self.root / 'private output'

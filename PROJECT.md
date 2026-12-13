@@ -125,6 +125,12 @@ See the canonical [routing policy](docs/policy/routing.md#codex-routing-selectio
 
 See the canonical [routing policy](docs/policy/routing.md#terra-product-routing-update--2026-10-27).
 
+## Source object budget
+
+Cam approved an 80 MiB per-object cap for private source storage and package
+records on 2026-12-13 (OR-04-B05-02). This leaves the restricted TUF download
+and archive extraction policies unchanged. See [local store](docs/contracts/LOCAL-STORE.md).
+
 ## Artifact retention
 
 Follow the adopted [artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md).

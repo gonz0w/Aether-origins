@@ -31,8 +31,7 @@ approved source-release record or an independently authenticated trust root.
 
 Firefox's published, **unverified here**, source SHA-256 is
 `7548acd4788d4d0dce7ef9e14e62f7041df8746d9cfe4c05e923747954370d13`.
-The directory displays 774M, not an exact byte count. It exceeds the current 16 MiB
-object fixture; no archive import, splitting or size-limit change is authorized.
+The directory displays 774M, not an exact byte count. It exceeds the [store limit](../contracts/LOCAL-STORE.md); no archive import, splitting or size-limit change is authorized.
 Mozilla's product-details snapshot also lists ESR channels (140.15.0esr and
 153.2.0esr in distinct fields). This study examines rapid-release 155.0.1 only;
 ESR versus rapid and actual maintained version selection remain D01/D02 decisions.

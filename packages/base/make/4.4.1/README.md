@@ -38,6 +38,33 @@ including build.cfg.in, build.sh, configure options and payload paths.
 Authenticate the release and bind extraction before executing upstream.
 Both extraction and target testing stop explicitly today.
 
+## Bootstrap utilities
+
+The [command audit](../../../../docs/evidence/llvm-core/inspection.json)
+compares this release with Aether's
+[19-applet import selection](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/userland/experiments/package-hash-fit/miniconfig-state-import).
+That selection belongs to a separate experiment. The [Origins Toybox draft](../../toybox/0.8.14/README.md)
+selects only six applets. Neither currently supplies **grep** or **cut**.
+Both exist in the pinned vanilla Toybox source. Test those two applets in
+a development selection before introducing another provider.
+
+| Step | Bindings and checks |
+| --- | --- |
+| Bootstrap shell | Qualify [dash](../../dash/0.5.13.5/README.md) for shell functions, dot loading, command substitution, positional parameters, redirection and child failures. The import experiment used Zsh. Test both the configured shell and the interpreter selected by generated config.status. |
+| GNU build.sh | Requires sed, tr, grep, mkdir, mv, CC and AR. The 19 applets include the four file/text tools other than grep. Check multiline sed branching, reading an include file, tr ranges and substitutions, mkdir -p and mv -f. Verify that a missing grep fails preflight. Its use in a conditional can otherwise treat an execution error like a non-match. |
+| Configure and generated files | Audit the actual configured path separately. The release script contains probes or branches using awk, grep with extended patterns, expr, ln, rmdir, sleep, touch and uname. Check whether each branch runs before adding commands. Confirm the resulting headers, build.cfg, paths and compiler identities. |
+| Stage | The draft uses mkdir, cp and chmod. Test fresh directories, exact mode, retained notices and failed writes. |
+| [pkg-mgr phases](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/pkg-mgr/mk/phase.sh) | The manifest phase uses cut -f3 on tab-separated hash rows. Require exact paths including spaces, failure on unreadable input and no published manifest on failure. GNU Make is still needed to orchestrate these phases. |
+| [Root and manifest checks](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/pkg-mgr/mk/verify-metadata.sh) | Bind [mawk](../../mawk/1.3.4-20260302/source.kv) for awk and test the selected basename, dirname, cat, id, ls, find, wc, tr, mktemp, sed, sort, sha256sum, mv and rm. Check physical paths, numeric ownership, find -exec batching, byte counts, C-locale order, hash read errors and failed publication. |
+
+The [native import path](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/pkg-mgr/mk/binary.sh)
+compares target records directly. Its host fallback uses uname. Keep host
+probes out of native identity decisions. The [script trial](../../../README.md#match-the-aether-build)
+also needs cmp and stat and applies two system-owned Toybox adaptations.
+Keep those separate from vanilla sources. The audit covers static inputs
+only. A native run must still demonstrate the actual utility closure,
+including configure and config.status, with ambient host tools unavailable.
+
 ## Native acceptance
 
 Run the [two-file C example](../../../BUILD-TOOLS.md#first-c-build) offline.

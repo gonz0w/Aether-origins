@@ -1,0 +1,23 @@
+11570824e2c7f83306badd58ddd838d4f6aad533dbe13fe79ec53aa4df4e94a6  tests/test_import_sources.py
+test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs) ... ERROR
+
+======================================================================
+ERROR: test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_import_sources.py", line 61, in test_llvm_release_inputs
+    compiler = json.loads(core.read_text())['measured']
+                          ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cam/DEV/Aether-origins/docs/evidence/llvm-core/observations.json'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+exit 1

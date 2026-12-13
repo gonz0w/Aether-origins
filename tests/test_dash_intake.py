@@ -149,7 +149,8 @@ class DashIntakeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='origins-intake-') as temp:
             parent = Path(temp).resolve()
             unsafe = parent / 'unsafe'
-            unsafe.mkdir(mode=0o755)
+            unsafe.mkdir()
+            unsafe.chmod(0o755)  # Exercise rejection even under a private umask.
             with self.assertRaises(intake.store.StoreError):
                 intake.materialize(plan, str(unsafe))
             self.assertEqual(list(unsafe.iterdir()), [])

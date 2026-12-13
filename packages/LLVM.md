@@ -10,13 +10,15 @@ binaries or establish that this release should ship.
 
 ## Measured archives
 
-These eight unchanged archives total 10,156,408 bytes. Each link opens
+These ten unchanged archives total 114,917,444 bytes. Each link opens
 a source record. The local names distinguish shared LLVM build inputs
 from the CMake program and other independent packages. No patches or
 executable recipes accompany these records.
 
 | Source | Archive bytes | Use |
 | --- | ---: | --- |
+| [llvm](base/llvm/21.1.8/source.kv) | 77,744,808 | Core libraries, llvm-ar, llvm-ranlib and inspection tools |
+| [clang](base/clang/21.1.8/source.kv) | 27,016,228 | C and C++ front ends and resource headers |
 | [llvm-cmake](base/llvm-cmake/21.1.8/source.kv) | 8,980 | Shared LLVM build modules including version and policy settings |
 | [lld](base/lld/21.1.8/source.kv) | 1,772,380 | Linker sources for B05-04 |
 | [compiler-rt](base/compiler-rt/21.1.8/source.kv) | 2,642,260 | Target compiler builtins for B05-05, with other runtime selections still open |
@@ -36,28 +38,22 @@ B05-01 before including C++ runtimes in the installed toolchain. Keep the
 requirements separate. A complete source layout and bootstrap are still
 unproven.
 
-## Missing compiler sources
+## Storage and extraction
 
-The [release metadata](https://api.github.com/repos/llvm/llvm-project/releases/tags/llvmorg-21.1.8)
-lists the following assets and detached signatures. Only their published
-metadata was recorded. These files exceed the [local store limit](../docs/contracts/LOCAL-STORE.md)
-of 16,777,216 bytes per object.
+The [local store](../docs/contracts/LOCAL-STORE.md) and [package records](../docs/contracts/PACKAGE-TREE.md)
+allow 83,886,080 bytes (80 MiB) per original archive. The split release
+fits without repacking. The [release manifest](https://api.github.com/repos/llvm/llvm-project/releases/tags/llvmorg-21.1.8)
+lists the combined llvm-project archive at 158,958,576 bytes. Its metadata
+remains in the historical receipt. No combined file was fetched or pinned.
+The [restricted TUF fixture](../docs/contracts/TUF-TOP-LEVEL-PROFILE.md)
+retains its 16 MiB signed target cap, so it cannot deliver the two large
+sources. Local storage does not enable authenticated distribution.
 
-| Upstream asset | Reported bytes | Role |
-| --- | ---: | --- |
-| llvm-21.1.8.src.tar.xz | 77,744,808 | Core libraries and tools including llvm-ar and llvm-ranlib |
-| clang-21.1.8.src.tar.xz | 27,016,228 | Front end and resource headers |
-| llvm-project-21.1.8.src.tar.xz | 158,958,576 | Alternative combined tree containing both projects |
-
-Prefer the separate upstream archives. The largest required object would
-be 77,744,808 bytes. An 80 MiB ceiling would fit both individually and
-keep the combined tree out. This is a proposal for owner review. Keep
-the current limit until the store, [package contract](../docs/contracts/PACKAGE-TREE.md),
-consumer and storage budgets have been reviewed together. The 1 GiB
-[source record proposal](../docs/contracts/SOURCE-RECORDS.md) grants no
-additional capacity. Preserve original signatures and bytes without
-splitting or repacking. Test boundary sizes, interruption, corrupt input,
-temporary space and readback before accepting larger files.
+The [xz indexes](../docs/evidence/llvm-core/inspection.json) report
+1,180,579,840 bytes for the LLVM tar stream and 380,241,920 for Clang.
+These are declared sizes, not measured extraction costs. Neither compiler
+archive has been unpacked. Review a separate bounded extraction plan before
+materializing either source tree.
 
 Archive admission and safe extraction need separate decisions. The
 [research intake](../tools/research_intake.py) only handles fixed dash
@@ -70,7 +66,27 @@ Preserve each project's notices, including the separate benchmark and
 GoogleTest terms. Review the shared modules against the parent project's
 [license](https://github.com/llvm/llvm-project/blob/llvmorg-21.1.8/LICENSE.TXT).
 
-## What was verified
+## Compiler archive verification
+
+The [compiler check](../docs/evidence/llvm-core/observations.json) matched
+both archives and detached signatures against the previously recorded
+release metadata. Both signatures verified against the same observed
+fingerprint as the smaller inputs. Flipping the last byte broke each
+signature and checksum. The pkg-mgr verifier rejected shortened copies.
+Both originals passed put, identical retry, verify and full readback.
+No release signer was enrolled. Both records retain deferred trust.
+
+Repeat from the checkout with these two original archive and .sig pairs
+in private work/or04-llvm-core, the original work/or04-llvm/release-keys.asc
+and the matching pkg-mgr verifier. Budget 512 MiB for an isolated run
+including the originals, working copies and retained store. A repeat
+creates another private store. Preserve failure output before retrying.
+
+```sh
+python3 -B docs/evidence/llvm-core/observe.py.txt /absolute/path/to/Aether
+```
+
+## Earlier eight component checks
 
 On 2026-12-13 the [observation](../docs/evidence/llvm/observations.json)
 matched sizes and SHA-256 values for eight archives and eight .sig files.
@@ -101,5 +117,5 @@ python3 -B docs/evidence/llvm/store.py.txt
 ```
 
 The second command creates a new private store. The ordinary offline suite
-needs neither downloads nor a sibling checkout. It checks the eight records
+needs neither downloads nor a sibling checkout. It checks all ten records
 and the size boundary against the retained evidence.

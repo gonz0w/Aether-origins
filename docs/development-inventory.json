@@ -693,6 +693,34 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-38",
+      "surface": "80 MiB private store, compiler archive checks and GNU Make utility audit",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "PROJECT.md",
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+        "docs/man/man1/source-store.1",
+        "packages/LLVM.md",
+        "packages/BUILD-TOOLS.md",
+        "packages/base/clang/21.1.8/source.kv",
+        "packages/base/llvm/21.1.8/source.kv",
+        "packages/base/make/4.4.1/README.md"
+      ],
+      "evidence": [
+        "docs/evidence/llvm-core/observations.json",
+        "docs/evidence/llvm-core/inspection.json",
+        "docs/evidence/llvm-core/import-tests.log",
+        "docs/evidence/llvm-core/store-tests.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

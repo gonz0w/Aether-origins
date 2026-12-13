@@ -1,0 +1,71 @@
+{
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": {
+    "gpg": {
+      "path": "/opt/homebrew/bin/gpg",
+      "sha256": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac",
+      "version": "gpg (GnuPG) 2.5.21"
+    },
+    "gpgv": {
+      "path": "/opt/homebrew/bin/gpgv",
+      "sha256": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4",
+      "version": "gpgv (GnuPG) 2.5.21"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "618fa0ad0b82d5988b32175368ffa4be091af13c6b02d4e3ff3279eea5cfe443",
+      "version": "curl 8.14.1 (x86_64-apple-darwin26.0) libcurl/8.14.1 LibreSSL/3.3.6 (SecureTransport) zlib/1.2.12 nghttp2/1.69.0"
+    },
+    "xz": {
+      "path": "/opt/homebrew/bin/xz",
+      "sha256": "2f4914fe7d39269b0baf8ea3b4e3045c7496b9a607a0903605cd28275d608ba6",
+      "version": "xz (XZ Utils) 5.8.4"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df",
+      "version": "git version 2.54.0 (Apple Git-156)"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    }
+  },
+  "commands": {
+    "download": "set -eu\numask 077\ncd work/or04-llvm-core\nfor name in llvm clang; do\n    for suffix in .sig ''; do\n        file=\"$name-21.1.8.src.tar.xz$suffix\"\n        case \"$file\" in *.sig) max=119 ;; llvm-*) max=77744808 ;; clang-*) max=27016228 ;; esac\n        echo \"$file\"\n        curl -q -fsSL --proto '=https' --max-time 120 --max-filesize \"$max\" \"https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/$file\" -o \"$file\"\n    done\ndone",
+    "download_result": "Sandbox DNS failed (curl 6). Authorized retry succeeded with the same command.",
+    "boundary-red": "python3 -B tests/test_source_store.py StoreTests.test_empty_and_exact_limit StoreTests.test_over_limit_and_invalid_identity",
+    "records-red": "python3 -B tests/test_import_sources.py ImportSourcesTests.test_llvm_release_inputs",
+    "store-tests": "python3 -B tests/test_source_store.py",
+    "import-tests": "python3 -B tests/test_import_sources.py",
+    "observations": "python3 -B docs/evidence/llvm-core/observe.py.txt ../Aether",
+    "inspection": "xz --robot --list on both compiler archives, Python tarfile member hashes and git show at the identified system revision. The main sibling checkout lacked the older import profile. Used the pinned hash-leaf-work checkout instead.",
+    "dash-077 and dash-022": "Under each umask, python3 -B tests/test_dash_intake.py DashIntakeTests.test_parent_mode_and_links_reject_without_output",
+    "manual": "umask 077 then python3 docs/evidence/source-store-manual/run-validation.py, attempts 04 to 06",
+    "coverage": "python3 docs/evidence/coverage/run-validation.py"
+  },
+  "logs": {
+    "boundary-red.log": "ffc2cd24c5ef27c91b9ce2837e8605d97b0ff21692ab9f94edb18eda48837d26",
+    "dash-022.log": "03f908065e3fe5f4ef46b823b8b720dbdc6b16c224a67b3a51f78a1d05277792",
+    "dash-077.log": "03f908065e3fe5f4ef46b823b8b720dbdc6b16c224a67b3a51f78a1d05277792",
+    "import-tests.log": "4349e462fef88afc1309a885381ec602245519efac386ec0b312f71589a59105",
+    "inspection.json": "6ebf5874de239841b79ce07a136ec05dfd22336bbc84ab6226981cdc3bb1ce17",
+    "observations.json": "fc94fb3d20947d46a4ac0a7e4c96574af1bce940b0ec596b241e12bf8f3669f1",
+    "observe.py.txt": "3f07055cf749adecad84a6072c8be533ec501c5836ef8a05fc5c35cacf96fb80",
+    "records-red.log": "d4a51b6c01c020a363150d6a062a95841d725753315225f926be66f06db97647",
+    "store-tests.log": "fb8e04f7a770645dc767c08337b35cc9623b36d3bf9b5acd72301b9de17ad47c"
+  }
+}

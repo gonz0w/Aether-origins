@@ -16,7 +16,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
 | B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
-| B05-02 | LLVM source intake, partial | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
+| B05-02 | LLVM source intake, partial | Size and authenticate one matched upstream release for 03–05 and 09. Apply the approved 80 MiB archive limit and verify LLVM and Clang separately. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
@@ -39,6 +39,40 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-02 / B05-07 — Compiler archives and Make command audit
+
+2026-12-13. Cam approved the **80 MiB source-object ceiling** for the
+separate upstream LLVM and Clang archives and asked to continue. Origins
+lead Codex on `codex/or04-llvm-core` from 735c44d. Update the private
+store, package handoff and manual. Keep the TUF download profile, extraction
+limits, five-file trial, released pins, signer policy and siblings unchanged.
+Use the previous manifest and key snapshot. Match signed original archives,
+reject corruption and truncation, round-trip both through the store and
+check pkg-mgr's host verifier. Keep the monorepo out. Audit build.sh and
+the package workflow against known utility selections as data only.
+No upstream execution, native build, package approval or installation.
+
+Accept exactly 83,886,080 bytes and reject one more before I/O. Check
+streaming, retry, interrupted publication, disk-full behavior, stale object
+refusal and no output on mismatch. Run focused tests, extended storage,
+TUF compatibility, manual and ordinary gates, coverage, diff checks and
+separate review before local integration. Use existing chunked I/O and
+eight-field records, avoiding a new large-file protocol or repacking.
+Keep logs and failures in evidence and lead-owned private downloads and
+store under ignored `work/or04-llvm-core` through owner review. Allow
+1 GiB aggregate including temporary test roots (664 GiB free). Preserve
+earlier snapshots. Stop on input drift or repeated unexplained failures.
+
+Manual attempt 04 passed rendering and examples. Its nested project gate
+failed when umask 077 turned the dash test's requested 0755 directory
+into an accepted 0700 parent. Repair only that fixture with explicit
+chmod in its private temp tree and check both masks. Production extraction
+checks and policy remain unchanged. Preserve attempt 04.
+Attempt 05 passed the fixture and found a Markdown fragment in ignored
+scratch. Its relative links belong to the published Make recipe guide.
+Keep the matching fragment as scratch text, verify the complete local
+link set, then repeat the assembled gate. Retain attempt 05 too.
 
 ### B05-02 — LLVM release and source limits
 
@@ -1127,7 +1161,7 @@ new formats or execution need explicit affected-owner acceptance before implemen
 | OR-08-D04 | Feature-definition handoff to pkg-mgr; OR-02 | Owner agrees supported option types, defaults/overrides/constraints and inspection output; unknown/conflicting choices reject; maps current recipe phases and record gaps; no imported USE/EAPI/Ports DSL or new origins resolver |
 | OR-08-D05 | Selected conditional source closure; D02/D04 | Exact host/build/runtime/test roles, feature reasons and provider identities resolved; missing sources and bootstrap cycles closed; feature OFF removes only its edge, dependencies required elsewhere remain explained; no hidden fetch or automatic library detection |
 | OR-08-D06 | Evidence and variant/update handoff; D03–D05, OR-04/07 | pkg-mgr agrees feature/patch/SDK identity binding and changed-option preflight; incompatible output reuse and forbidden overlay replacement reject; no automatic uninstall or service action; current record versions preserved until reviewed extension |
-| OR-08-D07 | Bootstrap and offline build preparation; D01/D05 | SDK and host generators/compiler/runtime closure pinned, target execution separated, no-network strategy defined; large archives get separately reviewed intake/storage policy before use; existing 16 MiB fixture unchanged |
+| OR-08-D07 | Bootstrap and offline build preparation; D01/D05 | SDK and host generators/compiler/runtime closure pinned, target execution separated, no-network strategy defined; large archives get separately reviewed intake/storage policy before use; no implicit change to the store limit |
 | OR-08-D08 | Strict initial Wayland profile; D04/D05 | Required features kept, optional X11/Xwayland/libX11/libxcb target paths forbidden; audit configuration, transitive inputs, linked objects, plugins/helpers and test/PGO paths; mandatory X requirement blocks candidate; optional desktop/media integrations explicitly dispositioned |
 | OR-08-D09 | Small session data/support closure; D01/D02/D05 | Pin licensed monospace/sans fonts and needed glyphs/locales, foot terminfo, userland shell, launch/teardown flow and native device grants; no auto-activation; fontconfig/FreeType/HarfBuzz bootstrap addressed |
 | OR-08-D10 | Online browser prerequisites; D01/D05 | Native sockets/DNS/TLS/time/entropy/root-store and update ownership, renderer/JIT/IPC containment agreed; local-page witness distinguished from HTTPS browsing; sandbox-disable build cannot pass online POC |

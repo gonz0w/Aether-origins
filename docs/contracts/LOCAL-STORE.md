@@ -26,11 +26,16 @@ Ancestors must be stable and trusted. The marker is exactly `origins-private-sto
 plus LF; it is a format marker, not an ownership or cryptographic credential.
 
 SHA256 is exactly 64 lowercase hex characters. SIZE is canonical unsigned decimal,
-0..16,777,216 bytes inclusive, a deliberately smaller fixture budget than the 1 GiB
+0..83,886,080 bytes inclusive (80 MiB), a deliberately smaller fixture budget than the 1 GiB
 record proposal. Input files must be regular and have one link. Reads are streamed
 in chunks at most 64 KiB; at most expected size plus one byte is read before a size
 rejection. No metadata/recipe code is run and no archive is extracted. Objects use
 a flat digest directory; sharding from the storage design is deferred.
+
+Allow one object of temporary space per concurrent put or get, in addition to
+the input, stored files, exported copies and retained attempts. Verify streams
+without a temporary copy. The [TUF experiment](TUF-TOP-LEVEL-PROFILE.md)
+retains its independent 16 MiB download limit. Extraction budgets are separate.
 
 Stored objects must be regular files. Multiple links are permitted there because
 an interrupted publication can retain a second name in `tmp`; exact bytes are always

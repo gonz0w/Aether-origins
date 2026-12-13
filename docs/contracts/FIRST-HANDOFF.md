@@ -12,7 +12,7 @@ therefore uses the existing archive only to exercise source preservation.
 
 The reviewed source lock identifies SHA-256
 `40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d`.
-The local archive is 261,540 bytes, within OR-03's 16 MiB cap. Its trust label is
+The local archive is 261,540 bytes, within OR-03's original 16 MiB cap. Its trust label is
 not-authenticated: HTTP source with matching HTTPS packaging digest; UL-016 open.
 No network verification was performed here. These are observations of the pinned
 local owner records, not current upstream release recommendations.

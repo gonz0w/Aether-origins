@@ -98,7 +98,7 @@ The 33-case host suite covers these checks; it does not close those authority ga
 
 ## Store-compatible target boundary
 
-The restricted host profile now requires signed target length <=16,777,216 bytes
+The private store can accept 80 MiB. This narrower download policy still requires signed target length <=16,777,216 bytes
 and a canonical 64-character lowercase SHA-256 identity before downloading payload.
 PROFILE-TARGET-LIMIT and PROFILE-TARGET-SHA256-REQUIRED are distinct preconditions.
 Other TUF-supported hashes do not silently select a different origins object layout.

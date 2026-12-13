@@ -1,5 +1,5 @@
 .\" SPDX-License-Identifier: BSD-2-Clause
-.Dd September 6, 2026
+.Dd December 13, 2026
 .Dt SOURCE-STORE 1
 .Os Aether-origins 0.1.0
 .Sh NAME
@@ -78,10 +78,13 @@ Input must be a regular file with exactly one hard link.
 .It Ar SHA256
 Exactly 64 lowercase hexadecimal characters specifying the expected digest.
 .It Ar SIZE
-Expected byte count as canonical unsigned decimal, from 0 through 16777216
-inclusive (16 MiB); no sign or leading zeros except the value 0.
+Expected byte count as canonical unsigned decimal, from 0 through 83886080
+inclusive (80 MiB).
+Use no sign or leading zeros except the value 0.
 .El
 .Pp
+Allow up to one additional object of temporary space for each active
+put or get, plus input, stored objects, exported files and retained failures.
 Reads use chunks of at most 64 KiB.
 Before size rejection, at most the expected size plus one byte is read.
 Stored objects must be regular files; multiple links are allowed because an

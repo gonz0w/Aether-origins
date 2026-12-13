@@ -3,16 +3,15 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks 17 upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
-All 17 still need Origins package admission.
+Origins tracks 19 upstream archives. GNU Make, dash and Toybox supply four **unintegrated recipe drafts**.
+All 19 still need Origins package admission.
 Repository checks never download, build or install an upstream package.
 
 ## Developer tools
 
 The [native build plan](BUILD-TOOLS.md) starts with a small C program, then
-a Makefile. The [LLVM 21.1.8 source review](LLVM.md) covers eight
-additional build and runtime inputs. LLVM core and Clang still exceed
-the current size limit. Developer sources stay separate from the five
+a Makefile. The [LLVM 21.1.8 source review](LLVM.md) covers ten
+compiler, linker and runtime inputs including LLVM core and Clang. Developer sources stay separate from the five
 inputs to the script trial below.
 
 - [GNU Make 4.4.1](base/make/4.4.1/source.kv) for the package workflow
@@ -62,7 +61,7 @@ cannot build the full image or install a program.
 The helper requires the exact five pinned records before reading their
 digest and size fields. It reads single-link regular files through the
 [store's path and byte checks](../docs/contracts/LOCAL-STORE.md) with the
-same 16 MiB per-file cap. It creates a fresh 0700 child, copies into 0600
+80 MiB per-object cap. It creates a fresh 0700 child, copies into 0600
 files in `pending`, then renames that directory to `sources` after all five
 copies verify and close. Allow 13 MiB per attempt. It never runs recipes,
 unpacks, downloads or removes data. Assume stable ancestors and no competing

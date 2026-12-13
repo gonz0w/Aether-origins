@@ -161,7 +161,7 @@ Each roadmap package row inherits all of these requirements:
    ABI/runtime/render/input/IPC/network/security gate from the original matrix, then
    obtain source/consumer acceptance. Before this, research only. No candidate builds
    (including CLI packages) are authorized. Archive intake/extraction needs its own
-   reviewed policy; the existing 16 MiB store limit is unchanged.
+   reviewed policy; the [store limit](LOCAL-STORE.md) grants no desktop intake approval.
 5. **Future witnesses:** after those gates, use pkg-mgr's accepted phases in an explicit
    private root. Run the original row's native positive and negative witness. Exercise
    each supported option both ways, constrained pairs and representative combined
