@@ -40,7 +40,7 @@ policy meaning, approval, event expiry, conformance and execution need review.
 ## Adopted method and settled choices
 
 Adopt the [Agent Temper method](.agent-temper/METHOD.md) at revision
-`38582d6f08504a82b5990ce83a1aad30357828cb`. The ten upstream files retain their
+`94c09a95c1915c4cf07f81e98971f60e7767a2d2`. The ten upstream files retain their
 original paths and BSD-3-Clause [license](.agent-temper/LICENSE);
 [SOURCE](.agent-temper/SOURCE.md) and [SHA256SUMS](.agent-temper/SHA256SUMS)
 identify the offline copy. **Selected profile: [Codex](.agent-temper/profiles/codex.md).** The local routing

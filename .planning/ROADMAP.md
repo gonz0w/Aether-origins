@@ -1047,3 +1047,28 @@ The initial host source checks passed. Final check and review evidence belongs
 to the private OR-19 receipt tied to the integrated tree. No runtime, native or
 release acceptance follows. This item completes when the reviewed candidate
 passes its gates and lands on the named target. Until then it remains in review.
+
+## OR-20 — Adopt Temper Phase 2 guidance
+
+Cam selected this update on 2026-12-13. The Temper lead owns this item.
+Target local `main` from `ba12164b123f1c6e7afb1c996fa56372821a1116`.
+Replace `38582d6f08504a82b5990ce83a1aad30357828cb` with
+`94c09a95c1915c4cf07f81e98971f60e7767a2d2` in the retained bundle.
+
+Refresh the workflow, verification and extension references, provenance,
+manifest and any live policy pin. Reuse investigation findings, check affected
+callers and preserve earlier behavior through follow-up work. Local decisions,
+active tasks, Codex roles, retry limits and required gates stay in force.
+This documentation update grants no execution, release or publication rights.
+
+Check both inventories and manifests against the immutable sources. Follow
+links from the agent entry point to this record and the governing policies.
+Require `sh tests/check.sh`, applicable hooks and separate review.
+Stop on source drift, missing authority or failed checks. Restore the previous
+pin through the normal reviewed change process if a rollback is necessary.
+
+The Temper integration lead reviews the exact candidate as a separate agent.
+Keep actual checks, findings, reviewer and accepted commit in the private
+OR-20 receipt under `temper-94c09a9`. This item closes only when the checks
+and review pass and the accepted commit lands on the named local target.
+No runtime or native qualification follows.
