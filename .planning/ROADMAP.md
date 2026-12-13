@@ -15,12 +15,12 @@ live-prefix, desktop, service, platform or admission changes follow here.
 
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
-| B05-01 | C build witness, selected | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
+| B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
 | B05-02 | LLVM source intake, planned | Size and authenticate one matched upstream release for 03–05 and 09. Review large-object handling before intake. Keep the existing 16 MiB limit. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
-| B05-06 | GNU Make 4.4.1, selected | Draft the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
+| B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
 | B05-07 | Shell and build utilities, planned | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
 | B05-08 | pkgconf 3.0.11, source pinned | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
@@ -42,7 +42,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 
 ### B05-01 / B05-06 — First C witness and GNU Make recipe
 
-In progress. Origins lead Codex on `codex/or04-developer-bootstrap` from
+Initial handoff complete. Origins lead Codex on `codex/or04-developer-bootstrap` from
 29d93a6. Prepare the developer SDK handoff, first-party two-file C test
 and GNU Make configure, bootstrap and staging draft. Use the existing
 source pin, package layout and recording fixture. No upstream code runs,
@@ -59,6 +59,26 @@ inputs, logs and failures. Lead owns ignored `work/or04-bootstrap` with
 the prior archives. Stop affected work on drift or repeated unexplained
 failures. Reusing upstream build.sh removes a target Make prerequisite.
 Existing records and synthetic tools avoid a second package builder.
+
+The [GNU Make draft](../packages/base/make/4.4.1/README.md) passed synthetic
+phase checks after the expected missing-draft failure. The [C link](../packages/BUILD-TOOLS.md#first-c-build)
+produced identical receipts in two fresh directories, including missing-header
+and unresolved-symbol failures. No target program or upstream code ran.
+The [validation record](../docs/evidence/developer-bootstrap/validation.json)
+covers 65 passing host tests, 106 mapped tests and diff checks. The lead
+verified all 21 input hashes and the command logs. Separate Codex peer-agent
+`temper_reviewer` (Sol/high requested, client version and actual settings
+unverified) found no blockers on staged SHA-256
+`4422a4af4bdf141004e5757198cf227cf50cd8a054e2fbc370947713ed21eb8d`.
+The committed patch matched. Local main advanced by fast-forward to
+`4f3de7b200ca0209a2e647d823d83daedd789c13`.
+
+**Next is B05-02.** Size the LLVM source inputs and identify release
+authentication evidence before proposing any large-object intake.
+B05-01 and B05-06 remain open for native testing after the toolchain,
+runtime and shell bindings. Source trust, license review, safe extraction
+and owner acceptance still gate the Make build. B05-07 can proceed
+independently with a command inventory for the bootstrap.
 
 ## OR-04-B05 — First developer-tool sources
 
@@ -93,7 +113,7 @@ found no blockers on SHA-256
 The committed patch matched and local main advanced by fast-forward to
 `b49fada2d77f494d4cc34f644ffd2e8a8a957514`.
 
-**B05 remains open.** Next map the matching Aether-native Clang, LLD,
+**At source intake.** The next step was to map the matching Aether-native Clang, LLD,
 archive tools, resource headers and runtime inputs to an offline two-file
 C build. Review large source intake separately. Then draft GNU Make's
 bootstrap and test with the same program. Source authentication, license
