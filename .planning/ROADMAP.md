@@ -124,6 +124,26 @@ files exercise real lookup and link ordering without a new resolver.
 | B04-02 | Resource and process tools blocked on native measurement and visibility contracts. Verify free and uptime counts, ps process filtering and top samples before choosing providers. |
 | B05-08 | Host 3.0.7 reference passed nine checks. Repeat on the 3.0.11 candidate after 05–07. No alias or host path fallback. |
 
+**Assessment integrated locally** as `8a851e288dce3aac9707e0f083b2ef22fea42044`.
+The lead verified all 34 [inspection inputs](../docs/evidence/headless-fit/observations.json),
+staged files, run digests and committed diff. [Checks](../docs/evidence/headless-fit/validation.json)
+passed including the 12 focused tests, 74 ordinary tests, coverage, pins
+and links. Separate peer agent `temper_reviewer` (Sol/high requested,
+runtime settings unverified) found no blockers on patch SHA-256
+`b06cf4b6410059e592f1a2747d9a7bc04a639037cc79b7e782ccb6fd891a1d37`.
+The two private evidence roots together use less than 1 MiB. Retain
+through owner review.
+
+**Next native step is blocked.** Agree on the Toybox source authority
+and redistribution review, then bind the [existing research intake](../packages/base/wc/0.8.14/README.md)
+to an owner-approved extraction and recipe path. With the Aether SDK
+and launch grants, generate the real two-command table, verify both
+names, measure the two copies and exercise Make and manifest failures.
+The [current image](../docs/PKG-MGR.md#development-image) accepts only
+bytecount and wc. No new record, grant or capacity is assumed here.
+B04-01 can first check stat mode and logical size in the system trial.
+The table above records the remaining diagnostics and pkgconf dependencies.
+
 ### B05-02 / B05-07 — Compiler archives and Make command audit
 
 2026-12-13. Cam approved the **80 MiB source-object ceiling** for the
