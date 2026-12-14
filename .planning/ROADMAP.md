@@ -76,8 +76,11 @@ settings unverified) found no blockers on diff SHA-256
 The lead confirmed the [input and log hashes](../docs/evidence/dev-handoff/validation.json),
 patch drift checks, 75 ordinary tests, coverage, whitespace and exact
 tree `ab4943c6fe31420dedd8682cb04953de08f10a1f` on local main.
-Origins has no configured remote. Keep the collection private pending
-the destination. Source admission and build-caller qualification remain
+On 2026-12-13 Cam selected [private GitHub hosting](https://github.com/gonz0w/Aether-origins)
+for development and deferred local hosting until release planning.
+Codex replaced the unused Forgejo URL with this GitHub origin and pushed
+only `main`. The initial remote head and tree matched local `b82100a`.
+The local roadmap remains the tracker. Source admission and build-caller qualification remain
 open under B05-07. The Aether delivery is tracked in
 [#250](https://github.com/gonz0w/Aether/issues/250) and
 [#253](https://github.com/gonz0w/Aether/issues/253).
