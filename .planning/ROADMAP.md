@@ -85,6 +85,17 @@ fit the development storage ledger even alone. A single verified
 payload removes duplicate storage without links or a general dispatcher.
 The opt-in comparison reuses the same builder and leaves wc separate.
 
+**Comparison and design integrated locally** as
+`54b90404acc153da883279b7303a60b29fbd2e5a`. The separate
+`temper_reviewer` peer agent (Sol/high requested, runtime settings
+unverified) found no actionable findings on Origins diff SHA-256
+`414d9fe17e9d825af13ce190c0ef293bcfb457ad71127197826f08c7481a8478`.
+The lead verified the [inputs and logs](../docs/evidence/dev-compare/validation.json),
+tool identities, deterministic sizing replay, retained receipts and
+committed tree. All 74 ordinary tests, coverage and diff checks passed.
+The two decisions above remain open. No recipe exception or resource
+increase was adopted.
+
 ### B05-07 / B02 — Aether development fit and stage
 
 2026-12-13. Cam requested isolated Aether work starting with grep and cut.
