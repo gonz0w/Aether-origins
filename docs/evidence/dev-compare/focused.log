@@ -1,0 +1,6 @@
+PASS planning boundaries, exact command set, absent/extra records and one-byte overflow
+vanilla copies 1 frame 199644 aggregate 339109 reference pages 83 owner pages at max code 173 writes 49 five-write batches 10 mutations 51 with existing 90
+vanilla copies 2 frame 376540 aggregate 516005 reference pages 126 owner pages at max code 216 writes 92 five-write batches 19 mutations 94 with existing 133
+corrected copies 1 frame 199900 aggregate 339365 reference pages 83 owner pages at max code 173 writes 49 five-write batches 10 mutations 51 with existing 90
+corrected copies 2 frame 377052 aggregate 516517 reference pages 127 owner pages at max code 217 writes 93 five-write batches 19 mutations 95 with existing 134
+PASS preserved host outcomes and sizing only. No native admission or install.

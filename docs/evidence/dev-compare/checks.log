@@ -1,0 +1,115 @@
+test_actual_interruption_before_and_after_link (__main__.StoreTests.test_actual_interruption_before_and_after_link) ... ok
+test_concurrent_puts (__main__.StoreTests.test_concurrent_puts) ... ok
+test_corruption_no_overwrite_or_output (__main__.StoreTests.test_corruption_no_overwrite_or_output) ... ok
+test_empty_and_exact_limit (__main__.StoreTests.test_empty_and_exact_limit) ... ok
+test_exact_bytes_retry_verify_get (__main__.StoreTests.test_exact_bytes_retry_verify_get) ... ok
+test_fifo_directory_and_input_hardlink (__main__.StoreTests.test_fifo_directory_and_input_hardlink) ... ok
+test_hash_and_size_mismatch (__main__.StoreTests.test_hash_and_size_mismatch) ... ok
+test_help_version_usage_and_missing_python (__main__.StoreTests.test_help_version_usage_and_missing_python) ... ok
+test_input_changes_during_copy (__main__.StoreTests.test_input_changes_during_copy) ... ok
+test_missing_object (__main__.StoreTests.test_missing_object) ... ok
+test_object_directory_and_scratch_symlink (__main__.StoreTests.test_object_directory_and_scratch_symlink) ... ok
+test_over_limit_and_invalid_identity (__main__.StoreTests.test_over_limit_and_invalid_identity) ... ok
+test_paths_and_root_reuse (__main__.StoreTests.test_paths_and_root_reuse) ... ok
+test_publish_failure_preserves_prior_objects (__main__.StoreTests.test_publish_failure_preserves_prior_objects) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_short_writes_and_full_storage (__main__.StoreTests.test_short_writes_and_full_storage) ... [FAILED] ORIGINS-IO-ERROR: '[Errno 28] fixture disk full'; retained state may need inspection. See LOCAL-STORE.md.
+ok
+test_symlink_root_ancestor_input_and_object (__main__.StoreTests.test_symlink_root_ancestor_input_and_object) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.153s
+
+OK
+test_bad_docs_choice_rejects_before_stage (__main__.PackageDraftTests.test_bad_docs_choice_rejects_before_stage) ... ok
+test_bad_phase_and_arity_have_no_tool_effect (__main__.PackageDraftTests.test_bad_phase_and_arity_have_no_tool_effect) ... ok
+test_dash_configure_keeps_arguments_and_generator_environment (__main__.PackageDraftTests.test_dash_configure_keeps_arguments_and_generator_environment) ... ok
+test_dash_docs_choice_keeps_notices (__main__.PackageDraftTests.test_dash_docs_choice_keeps_notices) ... ok
+test_dev_build_and_stage (__main__.PackageDraftTests.test_dev_build_and_stage) ... ok
+test_dev_dispatch_and_stage_guards (__main__.PackageDraftTests.test_dev_dispatch_and_stage_guards) ... ok
+test_dev_only_grep_and_cut (__main__.PackageDraftTests.test_dev_only_grep_and_cut) ... ok
+test_dev_reference_command_bytes (__main__.PackageDraftTests.test_dev_reference_command_bytes) ... ok
+test_dev_rejects_config_drift (__main__.PackageDraftTests.test_dev_rejects_config_drift) ... ok
+test_dev_requires_empty_private_stage_and_notices (__main__.PackageDraftTests.test_dev_requires_empty_private_stage_and_notices) ... ok
+test_extract_and_target_test_remain_blocked (__main__.PackageDraftTests.test_extract_and_target_test_remain_blocked) ... ok
+test_failed_dash_install_retains_partial_state_and_stops (__main__.PackageDraftTests.test_failed_dash_install_retains_partial_state_and_stops) ... ok
+test_make_bootstrap_without_target_make (__main__.PackageDraftTests.test_make_bootstrap_without_target_make) ... ok
+test_make_requires_toolchain (__main__.PackageDraftTests.test_make_requires_toolchain) ... ok
+test_make_stage_payload (__main__.PackageDraftTests.test_make_stage_payload) ... ok
+test_make_stage_rejects_bad_inputs (__main__.PackageDraftTests.test_make_stage_rejects_bad_inputs) ... ok
+test_missing_binding_cannot_reach_recording_tool (__main__.PackageDraftTests.test_missing_binding_cannot_reach_recording_tool) ... ok
+test_stage_root_and_destination_checks_precede_effects (__main__.PackageDraftTests.test_stage_root_and_destination_checks_precede_effects) ... ok
+test_tool_failure_is_preserved (__main__.PackageDraftTests.test_tool_failure_is_preserved) ... ok
+test_toybox_configure_uses_explicit_config_and_clears_prefix (__main__.PackageDraftTests.test_toybox_configure_uses_explicit_config_and_clears_prefix) ... ok
+test_toybox_parallel_budget_and_unstripped_intent (__main__.PackageDraftTests.test_toybox_parallel_budget_and_unstripped_intent) ... ok
+test_toybox_stage_has_exact_regular_payload_and_notices (__main__.PackageDraftTests.test_toybox_stage_has_exact_regular_payload_and_notices) ... ok
+test_wc_adjusts_only_generated_dispatcher (__main__.PackageDraftTests.test_wc_adjusts_only_generated_dispatcher) ... ok
+test_wc_checks_table_then_stops_before_link_or_stage (__main__.PackageDraftTests.test_wc_checks_table_then_stops_before_link_or_stage) ... ok
+test_wc_rechecks_config_before_generation (__main__.PackageDraftTests.test_wc_rechecks_config_before_generation) ... ok
+test_wc_rejects_config_drift_and_retains_input (__main__.PackageDraftTests.test_wc_rejects_config_drift_and_retains_input) ... ok
+test_wc_rejects_other_tables_and_propagates_compiler_failure (__main__.PackageDraftTests.test_wc_rejects_other_tables_and_propagates_compiler_failure) ... ok
+test_wc_shares_source_and_pins_owner_selection (__main__.PackageDraftTests.test_wc_shares_source_and_pins_owner_selection) ... ok
+test_work_root_must_be_absolute_nonroot (__main__.PackageDraftTests.test_work_root_must_be_absolute_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 7.250s
+
+OK
+test_bad_formats_extended_metadata_and_trailing_data_reject (__main__.DashIntakeTests.test_bad_formats_extended_metadata_and_trailing_data_reject) ... ok
+test_cli_help_version_usage_and_missing_input (__main__.DashIntakeTests.test_cli_help_version_usage_and_missing_input) ... ok
+test_duplicate_case_collision_and_file_ancestor_reject (__main__.DashIntakeTests.test_duplicate_case_collision_and_file_ancestor_reject) ... ok
+test_exact_bytes_private_modes_and_research_receipt (__main__.DashIntakeTests.test_exact_bytes_private_modes_and_research_receipt) ... ok
+test_existing_destination_never_overwritten (__main__.DashIntakeTests.test_existing_destination_never_overwritten) ... ok
+test_failed_publication_retains_pending_not_complete_receipt (__main__.DashIntakeTests.test_failed_publication_retains_pending_not_complete_receipt) ... ok
+test_failed_write_retains_partial_without_receipt (__main__.DashIntakeTests.test_failed_write_retains_partial_without_receipt) ... ok
+test_links_special_types_and_special_bits_reject (__main__.DashIntakeTests.test_links_special_types_and_special_bits_reject) ... ok
+test_member_file_and_expansion_budgets (__main__.DashIntakeTests.test_member_file_and_expansion_budgets) ... ok
+test_parent_mode_and_links_reject_without_output (__main__.DashIntakeTests.test_parent_mode_and_links_reject_without_output) ... ok
+test_unsafe_paths_reject_before_materialization (__main__.DashIntakeTests.test_unsafe_paths_reject_before_materialization) ... ok
+test_wrong_source_identity_and_link_input_reject (__main__.DashIntakeTests.test_wrong_source_identity_and_link_input_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.293s
+
+OK
+test_exact_links_and_private_source_receipt (__main__.ToyboxIntakeTests.test_exact_links_and_private_source_receipt) ... ok
+test_link_creation_failure_retains_files_without_receipt (__main__.ToyboxIntakeTests.test_link_creation_failure_retains_files_without_receipt) ... ok
+test_link_target_set_and_ancestors_are_fixed (__main__.ToyboxIntakeTests.test_link_target_set_and_ancestors_are_fixed) ... ok
+test_metadata_and_png_exception_are_narrow (__main__.ToyboxIntakeTests.test_metadata_and_png_exception_are_narrow) ... ok
+test_wrong_bytes_reject_before_private_output (__main__.ToyboxIntakeTests.test_wrong_bytes_reject_before_private_output) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.076s
+
+OK
+test_cli_distinguishes_usage_and_missing_file (__main__.ImportSourcesTests.test_cli_distinguishes_usage_and_missing_file) ... ok
+test_developer_sources_match_observed_records (__main__.ImportSourcesTests.test_developer_sources_match_observed_records) ... ok
+test_exact_set_private_bytes_and_repeat (__main__.ImportSourcesTests.test_exact_set_private_bytes_and_repeat) ... ok
+test_failed_write_retains_incomplete_output (__main__.ImportSourcesTests.test_failed_write_retains_incomplete_output) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-gwwcem47/private output/import-260cfde99541b900'
+ok
+test_headless_reference_inputs (__main__.ImportSourcesTests.test_headless_reference_inputs) ... ok
+test_llvm_oversize_is_metadata_only (__main__.ImportSourcesTests.test_llvm_oversize_is_metadata_only) ... ok
+test_llvm_release_inputs (__main__.ImportSourcesTests.test_llvm_release_inputs) ... ok
+test_missing_and_linked_inputs (__main__.ImportSourcesTests.test_missing_and_linked_inputs) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-o6q2lrkg/private output/import-9dc675a705920fbe'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-o6q2lrkg/private output/import-3bdb5e23bad1a66b'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-o6q2lrkg/private output/import-3679bc88e4c1752b'
+ok
+test_parent_and_destination_conflict (__main__.ImportSourcesTests.test_parent_and_destination_conflict) ... ok
+test_pinned_selection_and_archive_names (__main__.ImportSourcesTests.test_pinned_selection_and_archive_names) ... ok
+test_record_drift_fails_before_copy (__main__.ImportSourcesTests.test_record_drift_fails_before_copy) ... ok
+test_truncated_or_same_size_corrupt_last_input (__main__.ImportSourcesTests.test_truncated_or_same_size_corrupt_last_input) ... [RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-cnlb325b/private output/import-52acd844602bea51'
+[RETAINED] '/private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins-import-cnlb325b/private output/import-3692a93844cc9c34'
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.208s
+
+OK
+PASS: 41 requirements/gaps map 115 discovered tests; semantic review remains separate
+25 foundation release files, source snapshots and local links verified; implementation conformance is separate
+Hearth dark: all text roles >= 4.5:1; minimum 5.90:1
+Hearth light: all text roles >= 4.5:1; minimum 4.73:1
+14 release files verified; implementation conformance is separate
+30 offline descriptor/graph/trust/measurement cases pass; no native runtime or cryptographic enforcement claim
+PASS: offline pins, reference cases, approval bytes, inventory and local file links
+NOT RUN: authenticated trust, deployment, native integration, independent review

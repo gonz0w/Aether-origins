@@ -53,6 +53,16 @@ found that grep can report a read error as a match or a non-match.
 Require a truthful command status and a caller that checks it before
 trusting any generated header.
 
+The [isolated comparison](../../toybox-dev/0.8.14/README.md#isolated-comparison)
+tested the decision in a shell model. In build.sh the grep command
+followed by && return 0 skips a disabled header on a match. A read
+error falls through to the same branch as a miss. Even the corrected
+grep cannot prevent generation in that branch. Accept 0 for skip and
+1 for generate. Propagate every other status out of the entire bootstrap
+before writing a header. Test the real function and its callers with a
+present template, prior good header and failed input before accepting
+any change. No Make source or recipe exception is selected.
+
 | Step | Bindings and checks |
 | --- | --- |
 | Bootstrap shell | Qualify [dash](../../dash/0.5.13.5/README.md) for shell functions, dot loading, command substitution, positional parameters, redirection and child failures. The import experiment used Zsh. Test both the configured shell and the interpreter selected by generated config.status. |

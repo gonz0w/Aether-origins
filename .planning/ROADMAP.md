@@ -21,7 +21,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
-| B05-07 | Shell and build utilities, grep and cut cross-linked, use blocked | Map 06 and pkg-mgr commands to the existing dash, mawk and Toybox inputs. Fill shell, text and file tool gaps. Prove quoting, exit status and usable generated headers. |
+| B05-07 | Shell and build utilities, grep and cut compared, use blocked | Resolve the [caller and capacity decisions](#b05-07a-and-b05-07b--read-errors-and-package-capacity). Prove quoting, exit status and usable generated headers with the existing dash, mawk and Toybox inputs. |
 | B05-08 | pkgconf 3.0.11, host reference checked | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
@@ -39,6 +39,51 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-07a and B05-07b — Read errors and package capacity
+
+2026-12-13. Cam approved an isolated comparison, followed by capacity
+design. Codex leads from 69d5409 on `codex/or04-read-comparison`.
+[Aether #250](https://github.com/gonz0w/Aether/issues/250#issuecomment-7682948796)
+owns the guarded SDK, fresh vanilla and opt-in target fits, wc control
+and host controls on a separate branch. Require exact patch inputs and
+outputs, unchanged selection, ordinary output, grep status 2 and cut
+status 1 on late reads. Preserve failed controls. Check whether callers
+stop on errors and keep failed manifests private. Compare single and
+duplicate payloads against current framed, aggregate and execution
+bounds. No installer, runtime, grant, limit, patch adoption or release
+change. No package code execution here.
+
+Retain compact inputs, calculations, commands and logs under
+docs/evidence/dev-compare (8 MiB budget, over 650 GiB available).
+Run focused calculations, ordinary checks (300 s), coverage and diff,
+inspect failures before one correction, stop on unexplained repetition.
+Separate review and lead verification of the exact candidate precede
+local integration. Record blockers and owner decisions here.
+
+The [comparison](../packages/base/toybox-dev/0.8.14/README.md#isolated-comparison)
+and [capacity proposal](../docs/PKG-MGR.md#capacity-for-two-commands-in-one-package)
+supersede the earlier request to try the correction. The local
+[system checkpoint](https://github.com/gonz0w/Aether/issues/250#issuecomment-7683126909)
+is 4d48bc5 on the isolated worktree, with a separate review. Public
+main moved through storage #252 independently. Compare against current
+main again before integration. Only the generated config time differed
+between fits. The initial host recorder shadowed its results path.
+Both failed attempts and corrected receipts remain in the worktree.
+The [one-time capture](../docs/evidence/dev-compare/capture.py.txt)
+checked retained inputs before generated trees were retired. Replay
+the calculations from the root with
+`python3 -B docs/evidence/dev-compare/capacity.py.txt`.
+
+| Child | Current result and next decision |
+| --- | --- |
+| B05-07a | Corrected host statuses and real fixture publication passed. The Make header branch still permits an error. Review the Toybox exception separately and select a fail-closed bootstrap approach with B05-06 before testing the actual bootstrap. Keep vanilla recipes. |
+| B05-07b | One shared stripped object with two exact bindings fits the proposed Owner page budget on paper. Cam decides on the representation and development-only resource proposal. Require exact serialization, native caller inputs, grants, fault, interruption and cold checks before admission. |
+
+The simpler two-copy stage remains appropriate for Origins. It cannot
+fit the development storage ledger even alone. A single verified
+payload removes duplicate storage without links or a general dispatcher.
+The opt-in comparison reuses the same builder and leaves wc separate.
 
 ### B05-07 / B02 — Aether development fit and stage
 
@@ -88,7 +133,7 @@ matching context. The corrected representation explicitly replaces the
 getdelim line and passed the same full-result hashes. Retain the first
 inputs, result and log. No patched execution or exception was authorized.
 
-| Child | Status and next action |
+| Child | At the preceding stage checkpoint |
 | --- | --- |
 | B05-07a | Blocked for use. Resolve the two read-error paths with upstream evidence or review a minimal correctness exception. Verify Make aborts on grep errors and manifest publication stops on cut errors. |
 | B05-07b | Blocked for native admission. Coordinate package identity, allowed arguments, inputs and measured size with Aether. Preserve existing programs, grants and capacities. Repeat both consumers with failure injection on target. |
@@ -101,9 +146,9 @@ and 74 ordinary tests, coverage and diff checks passed. Separate
 `temper_reviewer` peer agent (Sol/high requested, runtime settings
 unverified) found no actionable findings on patch SHA-256
 `3a4575fb6649a5a3e3f513552af71fa5c0a8757da1f32cf5686bf238c9a5313a`.
-The three failing host read-error cases remain open. Cam decides whether
-to try the isolated correctness exception before any adoption. No change
-to either image or the public system branch follows from this review.
+The three host read-error cases failed at this checkpoint. The later
+comparison above covers the authorized trial. No image or public
+system branch changed as a result of this review.
 
 ### B05-07 / B02 — Toybox development commands
 

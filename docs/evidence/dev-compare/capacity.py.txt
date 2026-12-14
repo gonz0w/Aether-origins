@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline design arithmetic and preserved host outcomes. Produces no bundle."""
+import json
+from pathlib import Path
+
+if not __debug__:
+    raise SystemExit('assertions required')
+here = Path(__file__).parent
+fits = json.loads((here / 'observations.json').read_text())['fits']
+payload = json.loads((here.parent / 'dev-stage/observations.json').read_text())['payload']
+notices = [payload['usr/share/licenses/toybox-dev/' + p]['bytes']
+           for p in ('license.txt', 'gpl-2.0.txt')]
+assert notices == [666, 17986]
+wc = fits['wc']['frame']
+assert wc['member_sizes'] == [97472, 666, 409, 1245, 259, 63]
+assert wc['envelope_bytes'] == 64 + sum(wc['member_sizes']) == 100178
+assert 64 + sum(wc['member_sizes'][2:]) == 2040
+# Previously measured aggregate in docs/PKG-MGR.md. Only wc rebuilt here.
+pair = 139465
+existing = (pair - wc['envelope_bytes'], wc['envelope_bytes'])
+page = 4096
+pages = lambda size: (size + page - 1) // page
+mutations = lambda size: 2 + pages(size - 64)
+assert sum(map(mutations, existing)) == 39
+assert pair < 148 * 1024 and 148 * 1024 - pair == 12087
+# Proposed bounds only, never a relaxed test of current acceptance.
+limits = (48 * 1024, 100 * 1024, 196 * 1024)
+aggregate = 344 * 1024
+cache = 176 * 1024
+assert sum(limits) == aggregate
+assert 33 + 4 + 9 + pages(aggregate) + pages(cache) == 176 < 208
+assert 0x9c0000 + cache + page <= 0xa00000
+assert pages(aggregate) > 72
+
+
+def within_plan(sizes, executable, commands=('cut', 'grep')):
+    return (commands == ('cut', 'grep') and len(sizes) == 3
+            and all(64 < n <= limit for n, limit in zip(sizes, limits))
+            and sum(sizes) <= aggregate and 64 <= executable <= cache
+            and executable + sum(notices) + 64 <= sizes[-1])
+
+
+assert within_plan(limits, cache)
+for i in range(3):
+    over = list(limits)
+    over[i] += 1
+    over[(i + 1) % 3] -= 1
+    assert not within_plan(over, cache)
+assert not within_plan(limits, cache + 1)
+assert not within_plan(existing, cache)
+assert not within_plan((*limits, 65), cache)
+for commands in [('grep',), ('cut', 'cut'), ('cut', 'grep', 'toybox')]:
+    assert not within_plan(limits, cache, commands)
+print('PASS planning boundaries, exact command set, absent/extra records and one-byte overflow')
+for name in ('vanilla', 'corrected'):
+    row = fits[name]
+    changed = name == 'corrected'
+    cases = row['cases']
+    callers = row['callers']
+    assert [x['exit'] for x in cases] == (
+        [0, 1, 0, 2, 0, 1, 1, 0, 0, 0]
+        + ([2, 2, 2, 1] if changed else [0, 1, 0, 0]) * 2 + [-13, -13])
+    assert [x['published'] for x in callers[1:4]] == [
+        'a\nb\n', *(['previous\n'] if changed else ['a\n']) * 2]
+    assert [c['exit'] for c in callers[2:4]] == [int(changed)] * 2
+    if changed:
+        assert all(c['stdout'] == 'generate\n' and c['exit'] == 0 for c in callers[6:8])
+        assert all(c['stdout'] == '' and c['exit'] == 2 for c in callers[-2:])
+    assert len(row['blockers']) == (0 if changed else 12)
+    elf = row['stripped']['bytes']
+    assert elf > 148 * 1024 and pair + elf > 72 * page
+    for copies in (1, 2):
+        # Reserve a page for framing and metadata, including the header.
+        frame = copies * elf + sum(notices) + page
+        total = pair + frame
+        writes = pages(frame - 64)
+        owner = 33 + 4 + 9 + pages(total) + pages(elf)
+        assert within_plan((*existing, frame), elf) == (copies == 1)
+        assert (owner <= 208) == (copies == 1)
+        assert 39 + mutations(frame) > 80
+        assert (mutations(frame) <= 80) == (copies == 1)
+        print(name, 'copies', copies, 'frame', frame, 'aggregate', total,
+              'reference pages', pages(total), 'owner pages at max code', owner,
+              'writes', writes, 'five-write batches', (writes + 4) // 5,
+              'mutations', mutations(frame), 'with existing', 39 + mutations(frame))
+assert mutations(limits[2]) == 51
+assert sum(map(mutations, limits)) == 92
+print('PASS preserved host outcomes and sizing only. No native admission or install.')

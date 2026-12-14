@@ -800,6 +800,28 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-42",
+      "surface": "Isolated Toybox line-read comparison, consumer outcomes and development package capacity",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/base/toybox-dev/0.8.14/README.md",
+        "packages/base/make/4.4.1/README.md",
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [
+        "docs/evidence/dev-compare/capture.py.txt",
+        "docs/evidence/dev-compare/capture.log",
+        "docs/evidence/dev-compare/observations.json",
+        "docs/evidence/dev-compare/capacity.py.txt",
+        "docs/evidence/dev-compare/focused.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

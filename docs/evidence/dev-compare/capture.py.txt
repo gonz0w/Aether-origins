@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One-time input check on the fresh, private #250 fits before their cleanup."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+if not __debug__ or len(sys.argv) != 2:
+    raise SystemExit('usage: python3 -B capture.py.txt AETHER_WORKTREE (assertions required)')
+root = Path(sys.argv[1]).resolve()
+work = root / 'userland/build/grep-cut250-compare'
+out = Path(__file__).parent
+draft = Path('packages/base/toybox-dev/0.8.14')
+review = out.parent / 'dev-stage/review'
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+pins = {
+    'vanilla': ('22fc8d0f6344e5a9d31b47ac8dbe96989a4e369ff20051dd315d2e4385ec7f1f',
+                '0ee25932636b319fb6141686f5c504b9db9e1cc3b8d9bdab83a1fb8130106044'),
+    'corrected': ('e2e38d376e02b7d36c1cd25b851def99d1792c6e632fc3265fa8319e2a8cf55c',
+                  'cd85c9b182ce50fcdd0656e8e0eeaa45efbc4b85516f1a2840da09551a36c98f'),
+    'wc': ('c08aaeb99b4abdb8829cbbb1c859865f733de5e079431882064a0eb6bd7b065c', None),
+}
+prior = json.loads((out.parent / 'dev-stage/observations.json').read_text())
+patch = json.loads((review / 'compare.json').read_text())
+assert patch['patch'] == sha(review / 'line-read.patch')
+fields = dict(row.split('=', 1) for row in (draft / 'source.kv').read_text().splitlines())
+assert fields['verification_result'] == 'defer'
+system = [
+    'userland/experiments/package-hash-fit/' + f for f in
+    ('build.py', 'check-grep-cut-host.py', 'line-fault.c', 'miniconfig-grep-cut')
+] + [
+    'pkg-mgr/development_bundle.py', 'pkg-mgr/development.rs',
+    'pkg-mgr/mk/phase.sh', 'pkg-mgr/mk/check-root.sh', 'pkg-mgr/mk/verify-metadata.sh',
+    'kernel/native_fs_package_import.zig', 'kernel/native_fs_session.zig',
+    'kernel/arch/x86_64/native_import_roles.zig', 'kernel/arch/x86_64/native_c.zig',
+    'sys-init/scripts/build-persistent-zsh.py',
+    'sys-init/prototypes/native-filesystem-session/native_owner_control.rs',
+    'userland/experiments/filesystem-service/development-engine-policy.rs',
+    'userland/experiments/filesystem-service/owner.rs',
+]
+result = dict(scope='x86_64 target link and loader, macOS host commands only',
+              system={p: sha(root / p) for p in system},
+              sdk=sha(work / 'sdk/sdk.json'), fits={})
+for variant, (receipt, host) in pins.items():
+    folder = work / variant
+    assert sha(folder / 'receipt.json') == receipt
+    fit = json.loads((folder / 'receipt.json').read_text())
+    assert fit['sdk_receipt_sha256'] == result['sdk']
+    assert fit['builder_sha256'] == result['system'][system[0]]
+    assert fit['source']['sha256'] == fields['source_hash']
+    changed = variant == 'corrected'
+    assert fit['source']['patches'] == ([patch['patch']] if changed else [])
+    assert all(step['status'] == 'passed' for step in fit['commands'])
+    key = 'wc' if variant == 'wc' else 'grep-cut'
+    assert list(fit['candidates']) == [key]
+    row = fit['candidates'][key]
+    assert row['undefined_symbols'] == [] and row['syscall_instruction_sites'] == 0
+    for suffix, obj in [('.elf', row), ('.stripped.elf', row['stripped'])]:
+        path = folder / key / (key + suffix)
+        assert path.stat().st_size == obj['bytes'] and sha(path) == obj['sha256']
+    obs = dict(receipt=receipt, source=fit['source'], profile=fit['provider_profile'],
+               elf=row['bytes'], digest=row['sha256'], stripped=row['stripped'],
+               geometry=row['geometry'], compiler=fit['tools']['clang'])
+    result['fits'][variant] = obs
+    if variant == 'wc':
+        obs['frame'] = fit['wc_package']
+        continue
+    assert fit['miniconfig_sha256'] == prior['miniconfig'] == sha(draft / 'miniconfig')
+    assert row['effective_table'] == 'APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)'
+    tree = folder / key / 'toybox-0.8.14'
+    for name, digest in patch['after' if changed else 'before'].items():
+        assert sha(tree / name) == digest
+    if not changed:
+        assert row['sha256'] == prior['candidate']['sha256']
+        assert row['stripped'] == prior['candidate']['stripped']
+    assert ('read_error' in (tree / 'generated/globals.h').read_text()) == changed
+    assert sha(tree / '.config') == row['config_sha256']
+    config = (tree / '.config').read_bytes().split(b'\n', 1)[1]
+    if changed:
+        assert config == vanilla
+    else:
+        vanilla = config
+    controls = folder / 'host-reference/results.json'
+    assert sha(controls) == host
+    test = json.loads(controls.read_text())
+    assert test['fit'] == receipt and test['compiler'] == obs['compiler']
+    for name, digest in test['inputs'].items():
+        assert sha(root / name) == digest
+    prefix = str(folder / 'host-reference') + '/'
+    def compact(rows):
+        return [dict(r, argv=[a.removeprefix(prefix).removeprefix(str(root) + '/')
+                              for a in r['argv']]) for r in rows]
+    obs.update(host=host, cases=compact(test['cases']), callers=compact(test['callers']),
+               blockers=test['blockers'], miniconfig=fit['miniconfig_sha256'],
+               selection=fit['selection'], globals_sha256=sha(tree / 'generated/globals.h'))
+    assert sha(tree / 'LICENSE') == prior['payload']['usr/share/licenses/toybox-dev/license.txt']['sha256']
+assert sha(draft / 'files/gpl-2.0.txt') == prior['payload']['usr/share/licenses/toybox-dev/gpl-2.0.txt']['sha256']
+(out / 'observations.json').write_text(json.dumps(result, indent=2) + '\n')
+print('PASS three fits, patch, ELF identities, dispatch, config except timestamp, notices and host inputs')

@@ -1,0 +1,91 @@
+{
+  "base": "69d54097395cc301f2184ba66f837a328b09432c",
+  "start": "2026-12-13T17:05:10.364241-07:00",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tools": {
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "618fa0ad0b82d5988b32175368ffa4be091af13c6b02d4e3ff3279eea5cfe443"
+    },
+    "shasum": {
+      "path": "/usr/bin/shasum",
+      "sha256": "0812595f981a26f813d98dc380af14d4af427626c9339eda29eb849ae13de1e3"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "13903019a87b1f1e318fda0bc39555676bc30cf8d8a2d9d03ef501ce79c3e5e6",
+    "docs/PKG-MGR.md": "43416332e952aa474d115c0a0ccca9f9d7564aa48b573347f928868a75c9572f",
+    "docs/development-inventory.json": "9f07b1e33a7dbbeb6ed5871fdb7f7244ddd78d830f8ee698396f8c57c9619aec",
+    "packages/base/make/4.4.1/README.md": "ffbadeee9bb9b781f728a9dbc6d9ead75ff4a80274fb72867954ae95ad30e1e3",
+    "packages/base/toybox-dev/0.8.14/README.md": "d67cb6557cd3642cde6380c5b05128d5eb116a49169a2fae5a9d3fbabba43d21",
+    "docs/evidence/dev-compare/capacity.py.txt": "ffc71e179855c5b2a5af4cd1176cccd20c5047d0150fd9091defa79aaddbb1f7",
+    "docs/evidence/dev-compare/capture.log": "00c694557aea9449cf4675ae5011145e68219e330fdf9ca84eabcfefff450aaf",
+    "docs/evidence/dev-compare/capture.py.txt": "07bdc949cfdd4485adc779fa4f1a4891f42d89d056843bf5dc77fc2316bec3ee",
+    "docs/evidence/dev-compare/focused.log": "11e140d7d97ba850f401189dd1ef74b7c66b20390703737dadf25ce0f4d4c623",
+    "docs/evidence/dev-compare/observations.json": "6e3aa34ee73afc616065e65d6f76a983782e931c4e1dbfe8e545891a48aabc81"
+  },
+  "runs": [
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "seconds": 12.48,
+      "timeout": 300,
+      "log": "checks.log",
+      "sha256": "b4f3fe1b2b76253fd9bd588bfd45a3531fe12d97102f2682421546e8ec590037"
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "timeout": 60,
+      "log": "coverage.log",
+      "sha256": "e85266a4d354d122594dbd8ba1ec1d629772cd5be54ed446a5c217152041b219"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.03,
+      "timeout": 60,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_check": "python3 -B docs/evidence/dev-compare/capture.py.txt AETHER_WORKTREE",
+  "focus": "python3 -B docs/evidence/dev-compare/capacity.py.txt",
+  "notes": "Captured exact system inputs before cleanup. Host controls and loader only. No package code executed by Origins.",
+  "versions": [
+    "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git version 2.54.0 (Apple Git-156)",
+    "version: 0.11.0"
+  ]
+}

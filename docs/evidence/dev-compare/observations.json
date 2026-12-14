@@ -1,0 +1,1033 @@
+{
+  "scope": "x86_64 target link and loader, macOS host commands only",
+  "system": {
+    "userland/experiments/package-hash-fit/build.py": "042bdd6163abc1565a92f1a00b7e2805c4cd548c12d40755320e3c4ebbf352e5",
+    "userland/experiments/package-hash-fit/check-grep-cut-host.py": "52f0faea11116c91dde4606fcccc0c7e57fd9e68e954b99618768e053439bdaf",
+    "userland/experiments/package-hash-fit/line-fault.c": "7e36f024c3e013c5fc9009a1e40da025343ae93c83391b805652be410fc49728",
+    "userland/experiments/package-hash-fit/miniconfig-grep-cut": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+    "pkg-mgr/development_bundle.py": "e2808141d0a2c3d528533495343f8f0d4af6169b9ace0ec94ef79eac46f68953",
+    "pkg-mgr/development.rs": "b9870e50cbdeb7de9bd79d7db678e595cb63975a579f2a074deda75e3f0530f0",
+    "pkg-mgr/mk/phase.sh": "3bd2bd04b890033863a72f2374b2561bd1f386e4763ea6897c0564cacc6b8a40",
+    "pkg-mgr/mk/check-root.sh": "2e091950260b2b57558c9b0fcf677d95e7e30bc06b63df59c1b32e2e471dac53",
+    "pkg-mgr/mk/verify-metadata.sh": "e58ecb22378f751caf98f59bcf2a358da8064f83385e59c6624247e0188351f9",
+    "kernel/native_fs_package_import.zig": "3d031b92384c416527c5974b667ceb09d20eebd668e37189f55250b4451d7389",
+    "kernel/native_fs_session.zig": "52eb61b46deb64d53d17d7e80aaf34f08547c1df8df397d6011aadf62f1ccd50",
+    "kernel/arch/x86_64/native_import_roles.zig": "82874d0510c0584011e4d5ebb74cbccafdfc9598440ddca7dd05d43e99a783b1",
+    "kernel/arch/x86_64/native_c.zig": "c8cde4106113fb4065e6418fd28cca9fdcaee4ff2091c1bb03364db105948401",
+    "sys-init/scripts/build-persistent-zsh.py": "594ed44c0f17787774eccb138e96555d98c660311ec6c3dd8e5ec91ba718b95a",
+    "sys-init/prototypes/native-filesystem-session/native_owner_control.rs": "8a62974ec970cd787e7e00d4512eab45e1d0691ee92cc12543580719a3472c04",
+    "userland/experiments/filesystem-service/development-engine-policy.rs": "442e8c6347cf568d7dfb7a7b6172c479fea50f7863477a688989a90aa18bc0a3",
+    "userland/experiments/filesystem-service/owner.rs": "0f7378ff7eb8a0f1475548bc5ccc5bebcfc1482516f64dfc654a1538e84244b8"
+  },
+  "sdk": "80de91c4b35b7f778885595ac35b283842da8089a161a61f96cec41727878d46",
+  "fits": {
+    "vanilla": {
+      "receipt": "22fc8d0f6344e5a9d31b47ac8dbe96989a4e369ff20051dd315d2e4385ec7f1f",
+      "source": {
+        "version": "0.8.14",
+        "archive": "build/toybox-0.8.14.tar.gz",
+        "sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+        "url": "https://landley.net/toybox/downloads/toybox-0.8.14.tar.gz",
+        "trust": "HTTPS acquisition and local byte pin; independent signature/authenticity and security-fix review pending UL-016",
+        "patches": []
+      },
+      "profile": "development-grep-cut",
+      "elf": 209784,
+      "digest": "2cb14580a90262607d7758433a1be0543af5682ed5133fcb9b211bb137f54c14",
+      "stripped": {
+        "bytes": 176896,
+        "sha256": "a17f8379943763ac4b04fd4d2772aa162897e75d5ca827c28e45cb1c783a9dbb",
+        "intake_48k_fits": false,
+        "intake_96k_fits": false,
+        "program_headers_identical": true,
+        "tls_bytes_identical": true,
+        "load_byte_changes_only_section_metadata_at": [
+          40,
+          41,
+          42,
+          60,
+          62
+        ]
+      },
+      "geometry": {
+        "backing_pages": 67,
+        "segments": 4,
+        "stack_bytes": 65536
+      },
+      "compiler": {
+        "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+      },
+      "host": "0ee25932636b319fb6141686f5c504b9db9e1cc3b8d9bdab83a1fb8130106044",
+      "cases": [
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "-q",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "pattern",
+            "absent"
+          ],
+          "fault": "",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "grep: absent: No such file or directory\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "usr/bin/grep\nusr/share/a b\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "absent"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "cut: absent: No such file or directory\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "pattern",
+            "empty"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "empty"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "last"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "\nend\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "end",
+            "last"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "x\ty\tend\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "EIO",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "x\ty\tend\n",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "usr/bin/grep\n",
+          "stderr": "line control: EIO\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "stream",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "x\ty\tend\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "usr/bin/grep\n",
+          "stderr": "line control: stream\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "closed_pipe": true,
+          "exit": -13,
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "closed_pipe": true,
+          "exit": -13,
+          "stderr": ""
+        }
+      ],
+      "callers": [
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/check-root.sh",
+            "init"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "published": "a\nb\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "line control: EIO\n",
+          "published": "a\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "line control: stream\n",
+          "published": "a\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n",
+          "observed_only": true
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n",
+          "observed_only": true
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        }
+      ],
+      "blockers": [
+        [
+          "grep",
+          [
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "EIO"
+        ],
+        [
+          "grep",
+          [
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "EIO"
+        ],
+        [
+          "grep",
+          [
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "EIO"
+        ],
+        [
+          "cut",
+          [
+            "-f3",
+            "manifest rows"
+          ],
+          "EIO"
+        ],
+        [
+          "grep",
+          [
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "stream"
+        ],
+        [
+          "grep",
+          [
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "stream"
+        ],
+        [
+          "grep",
+          [
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "stream"
+        ],
+        [
+          "cut",
+          [
+            "-f3",
+            "manifest rows"
+          ],
+          "stream"
+        ],
+        [
+          "manifest",
+          "EIO"
+        ],
+        [
+          "manifest",
+          "stream"
+        ],
+        [
+          "checked",
+          "GENERATE_STDIO_H_FALSE\"]=\"\"",
+          "EIO"
+        ],
+        [
+          "checked",
+          "GENERATE_STDINT_H_FALSE\"]=\"\"",
+          "stream"
+        ]
+      ],
+      "miniconfig": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+      "selection": {
+        "active_config": [
+          "CONFIG_CUT=y",
+          "CONFIG_GREP=y",
+          "CONFIG_TOYBOX=y",
+          "CONFIG_TOYBOX_LSM_NONE=y",
+          "CONFIG_TOYBOX_HELP=y",
+          "CONFIG_TOYBOX_HELP_DASHDASH=y",
+          "CONFIG_TOYBOX_FORK=y"
+        ],
+        "effective_table": "APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)",
+        "config_sha256": "f5c818d455077ff14f348591aad359146cb4a4ef8053c5848b83fbf66153b6dc"
+      },
+      "globals_sha256": "6bee3c9aeb7bc12a5078cb8cd0c5c24226ad787dc9aa63acee8a09dce33fd192"
+    },
+    "corrected": {
+      "receipt": "e2e38d376e02b7d36c1cd25b851def99d1792c6e632fc3265fa8319e2a8cf55c",
+      "source": {
+        "version": "0.8.14",
+        "archive": "build/toybox-0.8.14.tar.gz",
+        "sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+        "url": "https://landley.net/toybox/downloads/toybox-0.8.14.tar.gz",
+        "trust": "HTTPS acquisition and local byte pin; independent signature/authenticity and security-fix review pending UL-016",
+        "patches": [
+          "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462"
+        ]
+      },
+      "profile": "development-grep-cut",
+      "elf": 210152,
+      "digest": "2015338b58dc8b05e32f2e4349d20b7bd7118228ec308bb6344db3da33a92892",
+      "stripped": {
+        "bytes": 177152,
+        "sha256": "216c03aed9d36aa5ee3dc9ac14c97c05348d4be3e43d71ecd3ed021a3b06c680",
+        "intake_48k_fits": false,
+        "intake_96k_fits": false,
+        "program_headers_identical": true,
+        "tls_bytes_identical": true,
+        "load_byte_changes_only_section_metadata_at": [
+          40,
+          41,
+          42,
+          60,
+          62
+        ]
+      },
+      "geometry": {
+        "backing_pages": 67,
+        "segments": 4,
+        "stack_bytes": 65536
+      },
+      "compiler": {
+        "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+      },
+      "host": "cd85c9b182ce50fcdd0656e8e0eeaa45efbc4b85516f1a2840da09551a36c98f",
+      "cases": [
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "-q",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "pattern",
+            "absent"
+          ],
+          "fault": "",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "grep: absent: No such file or directory\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "usr/bin/grep\nusr/share/a b\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "absent"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "cut: absent: No such file or directory\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "pattern",
+            "empty"
+          ],
+          "fault": "",
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "empty"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "last"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "\nend\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "end",
+            "last"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "x\ty\tend\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "EIO",
+          "exit": 2,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "EIO",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "fault": "EIO",
+          "exit": 2,
+          "stdout": "x\ty\tend\n",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "EIO",
+          "exit": 1,
+          "stdout": "usr/bin/grep\n",
+          "stderr": "line control: EIO\ncut: read: Input/output error\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "stream",
+          "exit": 2,
+          "stdout": "S[\"GENERATE_STDIO_H_FALSE\"]=\"\"\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDINT_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "fault": "stream",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "-h",
+            "end",
+            "config.status",
+            "last"
+          ],
+          "fault": "stream",
+          "exit": 2,
+          "stdout": "x\ty\tend\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "fault": "stream",
+          "exit": 1,
+          "stdout": "usr/bin/grep\n",
+          "stderr": "line control: stream\ncut: read: Bad file descriptor\n"
+        },
+        {
+          "argv": [
+            "grep",
+            "GENERATE_STDIO_H_FALSE\"]=\"\"",
+            "config.status"
+          ],
+          "closed_pipe": true,
+          "exit": -13,
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "cut",
+            "-f3",
+            "manifest rows"
+          ],
+          "closed_pipe": true,
+          "exit": -13,
+          "stderr": ""
+        }
+      ],
+      "callers": [
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/check-root.sh",
+            "init"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "published": "a\nb\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "EIO",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "line control: EIO\ncut: read: Input/output error\n",
+          "published": "previous\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "pkg-mgr/mk/phase.sh",
+            "manifest"
+          ],
+          "fault": "stream",
+          "exit": 1,
+          "stdout": "",
+          "stderr": "line control: stream\ncut: read: Bad file descriptor\n",
+          "published": "previous\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "EIO",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n",
+          "observed_only": true
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\necho generate",
+            "conditional",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "stream",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n",
+          "observed_only": true
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "",
+          "exit": 0,
+          "stdout": "generate\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDIO_H_FALSE\"]=\"\""
+          ],
+          "fault": "EIO",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "line control: EIO\ngrep: config.status: Input/output error\n"
+        },
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "grep \"$1\" config.status >/dev/null && exit 0\nrc=$?; test \"$rc\" = 1 || exit \"$rc\"\necho generate",
+            "checked",
+            "GENERATE_STDINT_H_FALSE\"]=\"\""
+          ],
+          "fault": "stream",
+          "exit": 2,
+          "stdout": "",
+          "stderr": "line control: stream\ngrep: config.status: Bad file descriptor\n"
+        }
+      ],
+      "blockers": [],
+      "miniconfig": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+      "selection": {
+        "active_config": [
+          "CONFIG_CUT=y",
+          "CONFIG_GREP=y",
+          "CONFIG_TOYBOX=y",
+          "CONFIG_TOYBOX_LSM_NONE=y",
+          "CONFIG_TOYBOX_HELP=y",
+          "CONFIG_TOYBOX_HELP_DASHDASH=y",
+          "CONFIG_TOYBOX_FORK=y"
+        ],
+        "effective_table": "APPLET(toybox)\nAPPLET(cut)\nAPPLET(grep)",
+        "config_sha256": "983b90dbd6a47d560c6a56db28b8134408b45512bae1c54ef778d2611ea662ba"
+      },
+      "globals_sha256": "409fb69a29adc7c60e746724dc670f5d2d349a7f646a739d72108ecdcab9b1a2"
+    },
+    "wc": {
+      "receipt": "c08aaeb99b4abdb8829cbbb1c859865f733de5e079431882064a0eb6bd7b065c",
+      "source": {
+        "version": "0.8.14",
+        "archive": "build/toybox-0.8.14.tar.gz",
+        "sha256": "827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0",
+        "url": "https://landley.net/toybox/downloads/toybox-0.8.14.tar.gz",
+        "trust": "HTTPS acquisition and local byte pin; independent signature/authenticity and security-fix review pending UL-016",
+        "patches": []
+      },
+      "profile": "development-wc",
+      "elf": 124232,
+      "digest": "e2b45aae4591ebe23e9d393ac4e7c17a9083525f54afb91536fff94af01de763",
+      "stripped": {
+        "bytes": 97472,
+        "sha256": "0d55a405c1900c1a800834ed7af37ea1a8f414c56ebe70f2ccf1f5f5cfcc1891",
+        "intake_48k_fits": false,
+        "intake_96k_fits": true,
+        "program_headers_identical": true,
+        "tls_bytes_identical": true,
+        "load_byte_changes_only_section_metadata_at": [
+          40,
+          41,
+          60,
+          62
+        ]
+      },
+      "geometry": {
+        "backing_pages": 47,
+        "segments": 4,
+        "stack_bytes": 65536
+      },
+      "compiler": {
+        "path": "/opt/homebrew/Cellar/llvm@21/21.1.8/bin/clang",
+        "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+      },
+      "frame": {
+        "member_sizes": [
+          97472,
+          666,
+          409,
+          1245,
+          259,
+          63
+        ],
+        "envelope_bytes": 100178,
+        "record_sha256": "3bc6cdcfe70083f9fa857f02a9d376938fe8c228adc01f114cf3fc8475a5c7fd"
+      }
+    }
+  }
+}

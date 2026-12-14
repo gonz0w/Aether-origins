@@ -104,16 +104,38 @@ with zero fuzz and unchanged expected outputs.
 The proposal checks stream errors and negative reads without EOF. It
 keeps grep's read failure separate from its match result. It also
 affects other users of do_lines if selected in a broader build. Do not
-apply it across other profiles. No patched binary has been built.
-After owner approval for a comparison, regenerate headers for the new
-grep globals, repeat the controls on both variants and check empty input,
-unterminated lines, multiple operands, quiet mode, actual FILE errors and
-output failure. A grep exit fix alone cannot correct Make's conditional.
-Require the caller to distinguish exit 1 from execution errors and to
-discard partial results. Review the patched identity, size, notices and
-native results separately before selection. Origins maintains the proposal
-pending review. No upstream submission has been made. Retire it once an
-approved upstream pin passes these controls without the patch.
+apply it across other profiles. Origins maintains the proposal pending
+review. No upstream submission has been made. Retire it once an approved
+upstream pin passes these controls without the patch.
+
+### Isolated comparison
+
+Cam approved testing the single diff with no recipe change.
+[Aether #250](https://github.com/gonz0w/Aether/issues/250#issuecomment-7683126909)
+rebuilt vanilla, an opt-in variant and standalone wc on the same guarded
+SDK. The [input and result record](../../../../docs/evidence/dev-compare/observations.json)
+includes the two host runs. The vanilla ELF hashes repeated. The
+corrected target grew from 209,784 to 210,152 bytes or from 176,896 to
+177,152 stripped. Generated globals changed as intended. Apart from
+the generated timestamp, config bytes agreed. The loader still measured
+four segments and 67 backing pages. No Aether command ran in a guest.
+
+Both macOS references covered empty and unterminated lines, paths with
+spaces, missing inputs, quiet match and closed output pipes. For the
+second read, one control returned EIO without setting the stream error
+flag. The other forced a libc stream error with a write-only descriptor.
+In each mode vanilla grep returned 0 after a match, 1 after a miss and
+0 with a later matching operand. The corrected build returned 2 in all
+three cases. Vanilla cut returned 0 and the actual disposable pkg-mgr
+helper published only the first path. Corrected cut returned 1 and the
+helper kept the previous manifest. Both tools can emit data before a
+failure. The consumer must wait for successful completion.
+
+The [Make decision](../../make/4.4.1/README.md#bootstrap-utilities)
+remains unsafe even with the correction. Also require native evidence,
+review of shared-reader scope, explicit exception approval and a
+[package capacity decision](../../../../docs/PKG-MGR.md#capacity-for-two-commands-in-one-package).
+Keep both variants unavailable for build and manifest use.
 
 ## Verification boundary
 
