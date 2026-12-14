@@ -359,6 +359,26 @@ class PackageDraftTests(unittest.TestCase):
             self.assertFalse(any(p.is_symlink() for p in case.stage.rglob('*')))
             self.assertEqual(case.events(), [])
 
+    def test_dev_patch_is_opt_in(self):
+        with fixture('toybox-dev') as case:
+            patch = case.recipe / 'files/line-read.patch'
+            self.assertTrue(patch.is_file() and not patch.is_symlink())
+            reviewed = ROOT / 'docs/evidence/dev-stage/review/compare.json'
+            self.assertEqual(hashlib.sha256(patch.read_bytes()).hexdigest(),
+                             json.loads(reviewed.read_bytes())['patch'])
+            shutil.copyfile(patch, case.material / 'files/line-read.patch')
+            originals = {}
+            for name in ('lib/lib.c', 'toys/posix/grep.c'):
+                path = case.source / name
+                path.parent.mkdir(parents=True)
+                originals[path] = b'synthetic vanilla input\n'
+                path.write_bytes(originals[path])
+            result = case.run('patch')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(case.events(), [])
+            for path, content in originals.items():
+                self.assertEqual(path.read_bytes(), content)
+
     def test_dev_only_grep_and_cut(self):
         with fixture('toybox-dev') as case:
             base = ROOT / 'packages/base/toybox/0.8.14'

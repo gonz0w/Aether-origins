@@ -4,7 +4,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 This draft supplies two proposed command paths for the offline package
 workflow. It reuses the [Toybox archive](../../toybox/0.8.14/source.kv)
-and upstream configuration controls, with no patches. The separate name
+and upstream configuration controls. The default selects no patches. The separate name
 keeps the six-applet recipe, [standalone wc](../../wc/0.8.14/README.md)
 and the system import trial unchanged. Do not combine their configurations
 or assume that a matching basename authorizes replacement.
@@ -31,9 +31,8 @@ building and again before staging. Preprocess the generated declarations
 with the target CC wrapper. Require exactly toybox, cut and grep in that
 order. Stage two mode 0555 regular copies of the same executable. Upstream
 main.c dispatches on argv[0]. This costs two full payloads and avoids
-links, wrappers and a public toybox path. Verify the launch name on
-Aether. Reject collisions and keep the package out of the boot image
-pending owner review. Always retain LICENSE (0BSD) and the
+links, wrappers and a public toybox path. Reject collisions and keep the two-file draft out of the
+base image pending owner review. Always retain LICENSE (0BSD) and the
 [GPL text](files/gpl-2.0.txt) for separate kconfig terms. Preserve
 per-file notices and review source obligations before redistribution.
 
@@ -62,10 +61,39 @@ A repeat stage returned 64. No package was registered.
 | One stripped executable | 176,896 |
 | Two stripped copies before notices and packaging | 353,792 |
 
-The [development image](../../../../docs/PKG-MGR.md#development-image)
-has 148 KiB combined for bytecount and wc. A new package needs a reviewed
-layout, measured total and launch policy. Do not silently replace the two
-copies with a link or grant arbitrary multicall dispatch.
+The original two-package image had a 148 KiB combined cap. The
+[development image](../../../../docs/PKG-MGR.md#development-image)
+now uses a single shared executable with two fixed launch names.
+Keep the two regular files in this staging draft.
+
+## Development build inputs
+
+| Build | Ordered patch list | Scope |
+| --- | --- | --- |
+| Vanilla | Empty | Default recipe and comparison build |
+| Aether development image | [line-read.patch](files/line-read.patch) | Only toybox-dev 0.8.14 with this [miniconfig](miniconfig) |
+
+The correction makes late reads fail so a caller can discard partial
+results. It changes a shared line reader. Never apply it implicitly to
+wc, the six-applet package or an unrelated Toybox build. Keep the
+[archive](source.kv) unchanged and distinguish the patched build in
+the build record and cache key. The package patch SHA-256 is
+`15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462`.
+
+For the Aether fit, set `ORIGINS` to this checkout's absolute root.
+Use `userland/experiments/package-hash-fit/build.py` in Aether with
+`--profile development-grep-cut` and add
+`--line-read-patch "$ORIGINS/packages/base/toybox-dev/0.8.14/files/line-read.patch"`
+before configuration. Omit that argument for the vanilla comparison.
+The development image builder selects its own identical copy. The Origins draft
+does not execute the patch or install anything.
+
+Check the [recorded inputs](../../../../docs/evidence/dev-handoff/inputs.json)
+against a fresh source tree. Require both original hashes, the pinned
+patch and tool, zero fuzz and both result hashes before regenerating
+configuration and globals. Keep both notices. Check late reads, match,
+miss, empty input and output errors on any replacement. Retire the
+patch when an approved upstream version passes without it.
 
 ### Failed read controls
 
@@ -89,9 +117,8 @@ at 6a0c0ef still shows [grep's final status assignment](https://github.com/landl
 and [cut's shared line reader](https://github.com/landley/toybox/blob/6a0c0ef5eeb2c43e4feef9781398c1718b8bddcb/lib/lib.c#L1430-L1447).
 No switch in the inspected selection changes those paths.
 
-The [single proposed diff](../../../../docs/evidence/dev-stage/review/line-read.patch)
-has **no recipe binding**. It is an Origins proposal for toybox-dev
-0.8.14 only. Original changes use BSD-2-Clause. Preserve the upstream
+The [original comparison](../../../../docs/evidence/dev-stage/review/line-read.patch)
+predates the development selection. Its bytes match the package patch. Original changes use BSD-2-Clause. Preserve the upstream
 0BSD terms and notices. The [comparison receipt](../../../../docs/evidence/dev-stage/review/compare.json)
 binds the only patch, both original files and both proposed results.
 The [check](../../../../docs/evidence/dev-stage/review/compare.py.txt)
@@ -104,9 +131,8 @@ with zero fuzz and unchanged expected outputs.
 The proposal checks stream errors and negative reads without EOF. It
 keeps grep's read failure separate from its match result. It also
 affects other users of do_lines if selected in a broader build. Do not
-apply it across other profiles. Origins maintains the proposal pending
-review. No upstream submission has been made. Retire it once an approved
-upstream pin passes these controls without the patch.
+apply it across other profiles. Origins maintains the scoped correction.
+No upstream submission has been made.
 
 ### Isolated comparison
 
@@ -132,10 +158,10 @@ helper kept the previous manifest. Both tools can emit data before a
 failure. The consumer must wait for successful completion.
 
 The [Make decision](../../make/4.4.1/README.md#bootstrap-utilities)
-remains unsafe even with the correction. Also require native evidence,
-review of shared-reader scope, explicit exception approval and a
-[package capacity decision](../../../../docs/PKG-MGR.md#capacity-for-two-commands-in-one-package).
-Keep both variants unavailable for build and manifest use.
+remains unsafe even with the correction. The
+[system checks](../../../../docs/PKG-MGR.md#development-image) cover
+redirected home inputs. Keep both variants unavailable to the actual
+build and manifest callers until their error paths are verified.
 
 ## Verification boundary
 

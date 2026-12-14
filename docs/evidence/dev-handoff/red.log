@@ -1,0 +1,16 @@
+test_dev_patch_is_opt_in (__main__.PackageDraftTests.test_dev_patch_is_opt_in) ... Retained synthetic recipe fixture: /private/var/folders/2k/hbwvd2qn4cb988kpjk1wcn800000gn/T/origins recipe-81ahl8h_
+FAIL
+
+======================================================================
+FAIL: test_dev_patch_is_opt_in (__main__.PackageDraftTests.test_dev_patch_is_opt_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cam/DEV/Aether-origins/tests/test_package_drafts.py", line 365, in test_dev_patch_is_opt_in
+    self.assertTrue(patch.is_file() and not patch.is_symlink())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

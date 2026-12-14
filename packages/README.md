@@ -111,6 +111,8 @@ owner integration; no text-substitution engine exists.
   alias, concrete miniconfig and regular-file multicall stage proposal.
 - [base/toybox-dev 0.8.14](base/toybox-dev/0.8.14/README.md) selects grep and cut
   for generated headers and package manifests using the same archive.
+  The [development build](base/toybox-dev/0.8.14/README.md#development-build-inputs)
+  takes one explicit correctness patch. The default stays vanilla.
 - [base/wc 0.8.14](base/wc/0.8.14/README.md) uses the same upstream Toybox
   archive with a standalone applet check. Aether built it separately. The Origins draft stops before linking.
 

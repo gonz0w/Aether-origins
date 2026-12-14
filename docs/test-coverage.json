@@ -1056,8 +1056,8 @@
       "id": "BUILD-TOOLS-04",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Select grep and cut only, verify generated declarations and stage private copies with notices. Check Make and manifest examples.",
-      "forbidden": "Alias, privilege or config drift, stale stage, links or missing notice accepted.",
+      "requirement": "Pin the optional development patch while leaving the default source untouched. Select grep and cut only, verify generated declarations and stage private copies with notices. Check Make and manifest examples.",
+      "forbidden": "Implicit or changed patch, alias, privilege or config drift, stale stage, links or missing notice accepted.",
       "status": "covered-host",
       "gap": "Synthetic build and host references only. Native read and output errors, actual generator and SDK remain open.",
       "family": "Developer tools",
@@ -1065,6 +1065,10 @@
       "stage": "local/before-merge",
       "contract": "packages/base/toybox-dev/0.8.14/README.md",
       "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_dev_patch_is_opt_in"
+        },
         {
           "path": "tests/test_package_drafts.py",
           "id": "PackageDraftTests.test_dev_only_grep_and_cut"

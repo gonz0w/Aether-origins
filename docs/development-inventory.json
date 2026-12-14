@@ -822,6 +822,31 @@
       ],
       "reviewer": null,
       "exclusion": null
+    },
+    {
+      "id": "DOC-43",
+      "surface": "Toybox development patch selection, package inputs and native command limits",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "packages/README.md",
+        "packages/base/toybox-dev/0.8.14/README.md",
+        "packages/base/toybox-dev/0.8.14/files/line-read.patch",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/PKG-MGR.md"
+      ],
+      "evidence": [
+        "docs/evidence/dev-handoff/compare.py.txt",
+        "docs/evidence/dev-handoff/inputs.json",
+        "docs/evidence/dev-handoff/patch.log",
+        "docs/evidence/dev-handoff/red.log",
+        "docs/evidence/dev-handoff/green.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
     }
   ]
 }

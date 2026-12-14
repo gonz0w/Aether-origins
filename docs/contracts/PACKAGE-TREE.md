@@ -29,6 +29,7 @@ local package mapping. Never infer a recipe or installation from their presence.
 | phases.sh.in | POSIX-shell phase draft; .in marks unintegrated code, not an expansion/substitution language |
 | miniconfig | Toybox-only actual upstream configuration, retained as a build input |
 | files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review, shared by reference for wc; upstream notices remain separately required |
+| files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
 Repository IDs `base/make`, `base/dash`, `base/toybox`, `base/toybox-dev` and `base/wc` propose the local names
@@ -147,7 +148,9 @@ multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
 
 ## Vanilla patches and overlays
 
-Keep original source archives unchanged. No patches are selected for these drafts.
+Keep original source archives unchanged. All default drafts remain vanilla.
+The [toybox-dev development build](../../packages/base/toybox-dev/0.8.14/README.md#development-build-inputs)
+has a separate approved correction. Presence under files/ never selects it.
 Necessary native/correctness/security exceptions need exact licensed ordered patches,
 reason, tests, owner/upstream/removal path and explicit patched identity. User feature
 patches follow the existing exact-base overlay contract, not copied baseline trees.

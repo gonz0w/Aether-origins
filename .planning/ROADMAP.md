@@ -21,7 +21,7 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
 | B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
 | B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
-| B05-07 | Shell and build utilities, grep and cut compared, use blocked | Resolve the [caller and capacity decisions](#b05-07a-and-b05-07b--read-errors-and-package-capacity). Prove quoting, exit status and usable generated headers with the existing dash, mawk and Toybox inputs. |
+| B05-07 | Shell and build utilities, grep and cut tested on home input | Follow the [native handoff](#b05-07c--toybox-package-inputs-and-native-handoff). Require fail-closed Make and manifest callers before build use. Prove quoting, exit status and usable generated headers with the existing dash, mawk and Toybox inputs. |
 | B05-08 | pkgconf 3.0.11, host reference checked | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
 | B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
@@ -39,6 +39,35 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
 | B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
 | B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+
+### B05-07c — Toybox package inputs and native handoff
+
+2026-12-13. Cam approved the scoped Toybox read correction and single
+object with two launch names under the proposed development limits,
+then requested integration. Codex leads the Origins side from 3f77079
+on `codex/or04-toybox-handoff`. Keep the package tree usable as the
+source of build inputs. Stage the exact reviewed patch beside the recipe,
+record how to select it for the development image only and reconcile
+the [system results](https://github.com/gonz0w/Aether/issues/253)
+with the vanilla baseline. No new recipe engine, upstream execution,
+installer, release, source admission or general command access.
+
+Check the version, archive, patch, preimages, results, miniconfig and
+notices against the system build. Reject changed patch or source bytes.
+The synthetic default patch phase must leave source unchanged even
+with the optional patch present. Keep evidence in docs/evidence/dev-handoff
+(8 MiB limit, over 650 GiB available). Use private disposable copies for
+the patch check. Retain identities, logs and failures. Allow 300 s for
+the ordinary gate and coverage, inspect any failures before one correction
+and stop on repeated uncertainty. Require a separate review of the exact
+diff, lead verification and local integration. External publication of
+Origins needs a confirmed destination. Aether owns its own PR and CI.
+
+Reuse the system builder's existing flag. A link into old test evidence
+alone would leave a package checkout without its correction. The single
+package file and a digest check avoid a new option parser or installer.
+Aether still needs native read and write fault checks and a safe Make
+caller before these tools can support the actual build workflow.
 
 ### B05-07a and B05-07b — Read errors and package capacity
 
@@ -75,7 +104,7 @@ checked retained inputs before generated trees were retired. Replay
 the calculations from the root with
 `python3 -B docs/evidence/dev-compare/capacity.py.txt`.
 
-| Child | Current result and next decision |
+| Child | At the comparison checkpoint |
 | --- | --- |
 | B05-07a | Corrected host statuses and real fixture publication passed. The Make header branch still permits an error. Review the Toybox exception separately and select a fail-closed bootstrap approach with B05-06 before testing the actual bootstrap. Keep vanilla recipes. |
 | B05-07b | One shared stripped object with two exact bindings fits the proposed Owner page budget on paper. Cam decides on the representation and development-only resource proposal. Require exact serialization, native caller inputs, grants, fault, interruption and cold checks before admission. |
@@ -93,8 +122,7 @@ unverified) found no actionable findings on Origins diff SHA-256
 The lead verified the [inputs and logs](../docs/evidence/dev-compare/validation.json),
 tool identities, deterministic sizing replay, retained receipts and
 committed tree. All 74 ordinary tests, coverage and diff checks passed.
-The two decisions above remain open. No recipe exception or resource
-increase was adopted.
+The decisions were open at that checkpoint. See [B05-07c](#b05-07c--toybox-package-inputs-and-native-handoff) for the subsequent approvals.
 
 ### B05-07 / B02 — Aether development fit and stage
 
@@ -142,7 +170,7 @@ The [proposal](../packages/base/toybox-dev/0.8.14/README.md#review-only-correcti
 is an inert two-file comparison. The first patch hunk failed despite
 matching context. The corrected representation explicitly replaces the
 getdelim line and passed the same full-result hashes. Retain the first
-inputs, result and log. No patched execution or exception was authorized.
+inputs, result and log. No patched execution or exception was authorized at that stage.
 
 | Child | At the preceding stage checkpoint |
 | --- | --- |

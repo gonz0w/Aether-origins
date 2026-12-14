@@ -14,9 +14,11 @@ release pins, upstream source and historical evidence. This organizational chang
 is not native acceptance or release qualification.
 
 
-Source packages and distribution for Aether, hosted on the maintainer's Proxmox
-homelab with Forgejo for Git. Initial membership is limited to the userland-defined
-base candidates and later explicitly selected basics. A package website is optional.
+Origins is Aether's source package collection. Start in the
+[package tree](packages/README.md) to find upstream sources, build options,
+patches, recipes, tests and staging instructions. Aether's pkg-mgr runs
+the builds and manages installed packages. Forgejo on the maintainer's
+Proxmox homelab is the planned home for the collection.
 
 **Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
 production TUF verifier, integrated package recipe, deployment or native package support is implemented.

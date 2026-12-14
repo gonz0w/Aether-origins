@@ -2,13 +2,34 @@
 
 ## Development image
 
-[Aether c63814e](https://github.com/gonz0w/Aether/blob/c63814e5da2108587d0a0360ee35cda9b638ade1/sys-init/docs/DEVELOPMENT-IMAGE.md)
-supports two local bundles. Use `pkg import` for bytecount, `pkg import wc`
-for wc, then `pkg list`, `pkg verify` and `pkg verify wc`. Each program reads a
-redirected home file. The allowed commands are `/pkg/bytecount --decimal` and
-`/pkg/wc -l`. This image does not fetch packages or accept general compiler
-commands. [Developer-tool sources](../packages/BUILD-TOOLS.md) are a separate
-Origins workstream.
+The [Aether development build](https://github.com/gonz0w/Aether/issues/253#issuecomment-7683879521)
+has three local packages and four fixed commands. Aether builds these
+from pinned inputs. It does not run the Origins draft recipes or fetch
+packages at the prompt.
+
+1. On a fresh disposable disk import bytecount with `pkg import` and
+   wc with `pkg import wc`. Exit cleanly and wait for the stopped export.
+2. Reopen that disk with the same ISO. Run `pkg import toybox-dev` early
+   in this session. All three imports together exceed the 80 mutation
+   attempts available per boot.
+3. Use `pkg list`, `pkg verify`, `pkg verify wc` and
+   `pkg verify toybox-dev`. After another clean restart, repeat the
+   checks without importing again.
+
+The two new commands accept these exact forms on readable home files.
+The example uses the rows and conf files from the system check.
+
+```sh
+/pkg/cut -f3 < /home/rows
+/pkg/grep 'GENERATE_STDIO_H_FALSE"]=""' < /home/conf
+```
+
+The existing commands remain `/pkg/bytecount --decimal` and `/pkg/wc -l`
+with redirected input. These checks establish neither general search
+nor access to build directories. The
+[package inputs](../packages/base/toybox-dev/0.8.14/README.md#development-build-inputs)
+record the exact read correction. The Make bootstrap still treats a grep
+error as a miss. The real manifest writer must reject partial output.
 
 The [script import trial](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/sys-init/docs/PACKAGE-IMPORT-FIT.md)
 uses Zsh, mawk and Toybox to run package scripts with its own 19 inputs.
@@ -17,36 +38,36 @@ used to build these tools. The interactive bundle and the trial's staged
 package records have different layouts. Neither accepts source archives at
 the guest prompt.
 
-### Development pair under evaluation
-
-The [Toybox grep and cut build](../packages/base/toybox-dev/0.8.14/README.md#aether-build-and-private-stage)
-passed the Aether loader and a private Origins stage. The image has no
-record or execution rights for this pair. A single stripped copy exceeds
-the current combined intake. A host fault control also showed that cut
-can exit successfully with only the first manifest path. Require a
-nonzero status and rejection of partial output before relying on cut.
-
 ### Capacity for two commands in one package
 
-**Proposal only.** Keep bytecount and wc independent. Give toybox-dev
-one identity, one installed object and two exact launch names. The
-[Origins draft](../packages/base/toybox-dev/0.8.14/README.md) keeps its
-two regular files. A future Aether packer must check both are identical
-in digest, mode and bytes before representing them once. Bind both
-logical paths, modes, program digest, source, recipe, patch selection,
-tools, config, both notices and permitted entry points in the pinned
-record. Reconstruct and verify both logical entries on inspection.
-No links, replacement of a core tool or public toybox entry point.
+The [development fit](evidence/dev-handoff/inputs.json) has one
+177,152-byte stripped executable in a 198,803-byte record. The three
+records total 338,268 bytes. Cam approved development limits of
+196 KiB for toybox-dev, 344 KiB combined and a single 176 KiB execution
+buffer. Bytecount and wc retain their 48 and 100 KiB limits. The
+[system check](https://github.com/gonz0w/Aether/issues/253#issuecomment-7683879521)
+used 167 of 208 Owner pages and kept the 64 MiB pool.
 
-The existing [system pair](#second-command-standalone-wc) leaves 12,087
+The package has one identity, one installed object and two exact launch
+names. The [Origins draft](../packages/base/toybox-dev/0.8.14/README.md)
+keeps its two regular files. A future packer consuming this stage must
+check both are identical in digest, mode and bytes before representing
+them once. Bind both logical paths, modes, program digest, source,
+recipe, patch selection, tools, config, both notices and permitted entry
+points in the pinned record. No links, core tool replacement or public
+toybox entry point.
+
+#### Original sizing comparison
+
+The original [system pair](#second-command-standalone-wc) left 12,087
 bytes of combined intake. The [measurements](evidence/dev-compare/observations.json)
 use the local Aether experiment at `4d48bc54e4efabaffc7f9c4d65e0dfe103f6d94c`.
 Use stripped ELF lengths only for this estimate. Retain both 666 and
 17,986 byte notices and reserve one 4,096 byte page per new record for
 all framing, modes, evidence and dispatch metadata, including a 64-byte
 header. For comparison wc uses 2,040 bytes for framing and records.
-The new record has **not** been serialized. Measure it before accepting
-any cap. A larger record must fail closed and return for sizing.
+These estimates predate serialization. The measured sizes above
+govern the tested development build.
 
 | Design | ELF copies | Estimated new bytes | With existing 139,465 | Reference pages | Install mutations |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -64,9 +85,9 @@ and another installation transaction. It couples both commands for
 update, verify, recovery and eventual removal. No new repository service
 or general alias mechanism is needed.
 
-#### Decisions for Aether
+#### Development constraints and remaining checks
 
-* **Bytes.** Keep 48 and 100 KiB caps. Consider 196 KiB for the new
+* **Bytes.** Keep 48 and 100 KiB caps. Allow 196 KiB for the new
   record (804 bytes above the corrected estimate), 344 KiB combined
   and a single 176 KiB execution buffer. A separate development format
   must preserve the existing ordered pair, reject old/new confusion
@@ -95,7 +116,7 @@ or general alias mechanism is needed.
   names, cross-publication, interrupted staging, failed final readback,
   cold verification and recovery without replacing a good object.
 * **Commands.** Bind an explicit package and applet at the Owner,
-  then supply the approved argv[0]. Initially consider only the exact
+  then supply the approved argv[0]. Allow only the exact
   header-pattern query and cut -f3 against bounded caller-provided
   input. No arbitrary pathname, options, aliases or dispatcher access.
   Define how the actual callers hand over config.status and validated
@@ -120,8 +141,8 @@ Neither the six-applet draft nor the 19-applet package tool should replace it.
 
 The [system results](https://github.com/gonz0w/Aether/issues/222#issuecomment-7680742710)
 report a 97,472-byte stripped wc executable and 100,178-byte wc bundle.
-The pair used 139,465 bytes with one shared execution buffer. Development
-caps are 48 KiB for bytecount, 100 KiB for wc and 148 KiB combined. First
+The pair used 139,465 bytes with one shared execution buffer. The original
+caps were 48 KiB for bytecount, 100 KiB for wc and 148 KiB combined. First
 and cold boots on the same disk verified both and produced 6 bytes, 2 lines,
 0 lines and 6 bytes without reinstalling on cold boot. The [merge record](https://github.com/gonz0w/Aether/issues/222)
 distinguishes those pre-rebase guest runs from hosted checks. The system

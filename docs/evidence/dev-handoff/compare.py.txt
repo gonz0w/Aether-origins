@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Compare inert Origins inputs with the retained Aether development fit."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+if not __debug__:
+    raise SystemExit('assertions required')
+fit = Path(sys.argv[1])
+pkg = Path('packages/base/toybox-dev/0.8.14')
+review = json.loads(Path('docs/evidence/dev-stage/review/compare.json').read_bytes())
+data = json.loads((fit / 'image/pair-fit/receipt.json').read_bytes())
+plan = json.loads((fit / 'review-inputs.json').read_bytes())
+patch = data['line_read_patch']
+source = data['source']
+metadata = dict(row.split('=', 1) for row in (pkg / 'source.kv').read_text().splitlines())
+assert source['version'] == pkg.name
+assert source['url'] == metadata['source_uri']
+assert source['sha256'] == metadata['source_hash']
+assert source['patches'] == [review['patch']] == [patch['sha256']]
+assert patch['before_after'] == {name: [digest, review['after'][name]]
+                                 for name, digest in review['before'].items()}
+assert patch['tool_sha256'] == review['tool']
+assert plan['inputs']['userland/experiments/package-hash-fit/line-read.patch'] == review['patch']
+assert plan['inputs']['userland/experiments/package-hash-fit/miniconfig-grep-cut'] == data['miniconfig_sha256']
+for name, digest in [('files/line-read.patch', review['patch']),
+                     ('miniconfig', data['miniconfig_sha256']),
+                     ('files/gpl-2.0.txt', plan['inputs']['pkg-mgr/recipes/toybox-dev/gpl-2.0.txt'])]:
+    assert hashlib.sha256((pkg / name).read_bytes()).hexdigest() == digest, name
+notice = '948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d'
+upstream = Path('work/or04-wc/toybox-intake-165693f4f9caddb4/source')
+assert hashlib.sha256((upstream / 'LICENSE').read_bytes()).hexdigest() == notice
+assert hashlib.sha256((fit.parents[2] / 'pkg-mgr/recipes/wc/LICENSE').read_bytes()).hexdigest() == notice
+print(json.dumps(dict(base=plan['head'], diff=plan['diff'], iso=plan['iso'],
+                      notice=notice, source=source, correction=patch, config=data['miniconfig_sha256'],
+                      frame=plan['frames'][2]), indent=2))

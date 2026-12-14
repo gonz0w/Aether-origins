@@ -1,0 +1,141 @@
+{
+  "base": "3f7707990cd3499631c830d921d76266b4f88e35",
+  "host": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "date": "2026-12-13 17:57:13.009245-07:00",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "tools": {
+    "sh": {
+      "path": "/bin/sh",
+      "sha256": "d09e51b2e41734a435d4f0a884c346aca9b2971a04430a5ff88cbe6aec362d98"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "python3": {
+      "path": "/opt/homebrew/bin/python3",
+      "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+    },
+    "shellcheck": {
+      "path": "/opt/homebrew/bin/shellcheck",
+      "sha256": "29dca91c54b8bb41ad841bff1c941a9d5dec714242c3ab69ca05594bd69a9020"
+    },
+    "awk": {
+      "path": "/usr/bin/awk",
+      "sha256": "4a75df8e15c67c17103349f33769d829eb38b33b7f3577e1e8bae78da3bd60fe"
+    },
+    "patch": {
+      "path": "/usr/bin/patch",
+      "sha256": "66cbc7f30b7bd9469e1b7297c8423e78d3e2af7ca81e6a9bfc1bd65e4cbd9ce7"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "618fa0ad0b82d5988b32175368ffa4be091af13c6b02d4e3ff3279eea5cfe443"
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "sha256": "19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df"
+    },
+    "sed": {
+      "path": "/usr/bin/sed",
+      "sha256": "62508265deb0e262549e534591d488cc85b07e79f90cb6a28eb381f05880fdaf"
+    }
+  },
+  "inputs": {
+    ".planning/ROADMAP.md": "7d5c00ae63e7386a7d1e7dc3e71a610081f18270179daecc33cfafc0e52413bf",
+    "README.md": "34342b00ba3bdf9db4beda13447cd5d570b985afbf637fb9e7d10281281607ce",
+    "docs/PKG-MGR.md": "b5ad851094ffe5584626c9bac86920704114e463eab7349478dce82f246898ba",
+    "docs/contracts/PACKAGE-TREE.md": "fab0090ca922b7049e47b795b58894eb0f72a6df50fbbd68c829982d9182567b",
+    "docs/development-inventory.json": "84afc902a6f2345d32088e4c9be1caedb4ec21cdf7223062f91308071b9ff16c",
+    "docs/test-coverage.json": "5e4ba234f31b7bce5172c39458ebbbc77884b7cae2831dc40dc0b65f52039351",
+    "packages/README.md": "ec23919dd423f48f416b4674da69e9da75071a3a5b79f54f55afc601d914bf85",
+    "packages/base/toybox-dev/0.8.14/README.md": "9bffafe632873e3f4d56fc277b5dde166eb4134d611b9b883902007a7d469cbf",
+    "tests/test_package_drafts.py": "57d8ae667e75787caf840fbfa583485fb1bcea8a15a63d6ab5b1140592af75d8",
+    "docs/evidence/dev-handoff/compare.py.txt": "461b30506819bd7bda4420fd0ed99f32ce37d518f9c3c36fb85edf53455687a3",
+    "docs/evidence/dev-handoff/green.log": "3e257ffa0f1c3fd25a401ccc3ff682f86debf3ffd90d27682f6889f414d3965c",
+    "docs/evidence/dev-handoff/inputs.json": "699bf94fe5a8d6513a467c4bc993b767db8c54ca1c52b8e0ebbd25205f0f7c82",
+    "docs/evidence/dev-handoff/patch.log": "37c862c5b41bafc4527d1a0a1288abf2af635fd0fdd971f5db8bdb268274721c",
+    "docs/evidence/dev-handoff/red.log": "4eeda4b86b45b05e3614a27175eaead6933aabdd42272c017004f73f1ce05345",
+    "packages/base/toybox-dev/0.8.14/files/line-read.patch": "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462"
+  },
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/test_package_drafts.py",
+        "PackageDraftTests.test_dev_patch_is_opt_in"
+      ],
+      "exit": 1,
+      "log": "red.log",
+      "sha256": "4eeda4b86b45b05e3614a27175eaead6933aabdd42272c017004f73f1ce05345"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/test_package_drafts.py",
+        "PackageDraftTests.test_dev_patch_is_opt_in"
+      ],
+      "exit": 0,
+      "log": "green.log",
+      "sha256": "3e257ffa0f1c3fd25a401ccc3ff682f86debf3ffd90d27682f6889f414d3965c"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/evidence/dev-handoff/compare.py.txt",
+        "/Users/cam/.codex/worktrees/origins-grep-cut/Aether/userland/build/gc253-integration"
+      ],
+      "exit": 0,
+      "log": "inputs.json",
+      "sha256": "699bf94fe5a8d6513a467c4bc993b767db8c54ca1c52b8e0ebbd25205f0f7c82"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/evidence/dev-stage/review/compare.py.txt"
+      ],
+      "exit": 0,
+      "log": "patch.log",
+      "sha256": "37c862c5b41bafc4527d1a0a1288abf2af635fd0fdd971f5db8bdb268274721c"
+    },
+    {
+      "argv": [
+        "sh",
+        "tests/check.sh"
+      ],
+      "exit": 0,
+      "log": "checks.log",
+      "sha256": "0e3dbcf16d9ca4951c6810fe5cfe0786082c1cc8fec9fcb7d9d6f8f4a436a9d7",
+      "seconds": 11.03025837498717,
+      "timeout": 240
+    },
+    {
+      "argv": [
+        "python3",
+        "tests/check_coverage.py"
+      ],
+      "exit": 0,
+      "log": "coverage.log",
+      "sha256": "36fee7d2440d9e7d8b0a39d8b7f974d5e3ef572a825409f2be9f0a7256caf4b9",
+      "seconds": 0.07195479102665558,
+      "timeout": 60
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "log": "diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.036539875029120594,
+      "timeout": 20
+    }
+  ],
+  "note": "Private offline host checks only. The corrected development image was built independently by Aether. No Origins upstream execution or source admission."
+}

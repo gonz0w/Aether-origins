@@ -1,0 +1,6 @@
+test_dev_patch_is_opt_in (__main__.PackageDraftTests.test_dev_patch_is_opt_in) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK

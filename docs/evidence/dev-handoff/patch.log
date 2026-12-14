@@ -1,0 +1,28 @@
+{
+  "scope": "inert review, no recipe or build",
+  "before": {
+    "lib/lib.c": "b01c3ff78efe2b7d3e9501949229e8088bbdf9d5fade3c2abaa7fc25fc316579",
+    "toys/posix/grep.c": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6"
+  },
+  "after": {
+    "lib/lib.c": "9a70f75a17c3e039252e272252f080d1d2c26e9a4b7db6c663c2585b7e9e8540",
+    "toys/posix/grep.c": "fe629a74b356333c03d092f828041a700458ae43d1646d0b477c13b995d7ac29"
+  },
+  "patch": "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462",
+  "tool": "66cbc7f30b7bd9469e1b7297c8423e78d3e2af7ca81e6a9bfc1bd65e4cbd9ce7",
+  "command": [
+    "/usr/bin/patch",
+    "-p1",
+    "-F",
+    "0",
+    "-f"
+  ],
+  "rejected": [
+    "patch",
+    "lib/lib.c",
+    "toys/posix/grep.c"
+  ],
+  "exit": 0,
+  "stdout": "patching file 'lib/lib.c'\npatching file 'toys/posix/grep.c'\n",
+  "stderr": ""
+}
