@@ -69,6 +69,19 @@ package file and a digest check avoid a new option parser or installer.
 Aether still needs native read and write fault checks and a safe Make
 caller before these tools can support the actual build workflow.
 
+**Integrated locally** at `bba8e730a430d4dbc2ca33753ad4efad158c7029`.
+The separate `temper_reviewer` peer agent (Sol/high requested, runtime
+settings unverified) found no blockers on diff SHA-256
+`3f68be4426cfb376a6e81856801434c28bcdbfecbd7581afdd0fb455f2439c1f`.
+The lead confirmed the [input and log hashes](../docs/evidence/dev-handoff/validation.json),
+patch drift checks, 75 ordinary tests, coverage, whitespace and exact
+tree `ab4943c6fe31420dedd8682cb04953de08f10a1f` on local main.
+Origins has no configured remote. Keep the collection private pending
+the destination. Source admission and build-caller qualification remain
+open under B05-07. The Aether delivery is tracked in
+[#250](https://github.com/gonz0w/Aether/issues/250) and
+[#253](https://github.com/gonz0w/Aether/issues/253).
+
 ### B05-07a and B05-07b — Read errors and package capacity
 
 2026-12-13. Cam approved an isolated comparison, followed by capacity
