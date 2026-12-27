@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes seven package drafts.
+The **local authoring layout** now includes eleven package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -33,6 +33,8 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
+The bzip2, gzip, xz and zstd drafts use their directory names as local
+package names. Only the bzip2 recover option adds a second command.
 The `base/lz4` and `base/xxhash` drafts propose local names `lz4` and `xxhash`.
 Repository IDs `base/make`, `base/dash`, `base/toybox`, `base/toybox-dev` and `base/wc` propose the local names
 `make`, `dash`, `toybox`, `toybox-dev` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
@@ -123,7 +125,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the seven drafts to the
+[local catalog](../../packages/choices.json) binds the eleven drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -132,7 +134,14 @@ ORIGINS_DOCS and respectively ORIGINS_THREADS or ORIGINS_DISPATCH.
 Each uses a single absolute CC wrapper that owns compiler, SDK, flags
 and link policy. Bind its identity and options separately from the preview.
 Use a fresh source and stage per selection. Never reuse a prior binary.
-It has no dependency resolver. Consumer validation remains required.
+The preview has no dependency resolver. Consumer validation remains required.
+
+The [compression choices](../../packages/CHOICES.md#available-flags) also
+control the bzip2 recovery command, XZ small mode and XZ or Zstandard
+threading. bzip2 and Zstandard use the same wrapper contract.
+gzip and XZ need a pinned build shell, Make, target toolchain and explicit
+build and host triples. Configure probes and generated files need review
+before target use. No draft runs an upstream install target into a live prefix.
 
 [GNU Make](../../packages/base/make/4.4.1/README.md) selects its man page with
 ORIGINS_DOCS=yes (default) or no. COPYING remains mandatory. The private

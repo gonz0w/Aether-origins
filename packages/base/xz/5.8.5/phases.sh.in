@@ -1,0 +1,102 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+case ${ORIGINS_THREADS-no} in yes|no) ;; *) exit 64 ;; esac
+case ${ORIGINS_SMALL-no} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            private_path "$CC"
+            private_path "$AR"
+            private_path "$RANLIB"
+            regular_file configure
+            case ${ORIGINS_THREADS-no} in
+                yes) threads=posix ;;
+                no) threads=no ;;
+            esac
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-dependency-tracking --disable-shared --enable-static \
+                --disable-nls --disable-scripts --disable-xzdec --disable-lzmadec \
+                --disable-lzmainfo --disable-lzma-links --disable-doc \
+                --enable-threads="$threads" --enable-small="${ORIGINS_SMALL-no}"
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            regular_file Makefile
+            test -d src && test ! -L src || exit 64
+            test -d src/xz && test ! -L src/xz || exit 64
+            test ! -e src/xz/xz && test ! -L src/xz/xz || exit 64
+            "$MAKE" -j1 all
+            regular_file src/xz/xz
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/xz" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        test -d src && test ! -L src || exit 64
+        test -d src/xz && test ! -L src/xz || exit 64
+        for file in src/xz/xz COPYING COPYING.0BSD COPYING.GPLv2 COPYING.GPLv3 COPYING.LGPLv2.1; do
+            regular_file "$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file src/xz/xz.1; fi
+        mkdir -p "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir "$usr" # Exclusive, never merge into an existing payload.
+        mkdir -p "$usr/bin" "$usr/share/licenses/xz"
+        cp src/xz/xz "$usr/bin/xz"
+        chmod 0755 "$usr/bin/xz"
+        cp COPYING "$usr/share/licenses/xz/copying.txt"
+        cp COPYING.0BSD "$usr/share/licenses/xz/copying.0bsd.txt"
+        cp COPYING.GPLv2 "$usr/share/licenses/xz/copying.gplv2.txt"
+        cp COPYING.GPLv3 "$usr/share/licenses/xz/copying.gplv3.txt"
+        cp COPYING.LGPLv2.1 "$usr/share/licenses/xz/copying.lgplv2.1.txt"
+        chmod 0644 "$usr/share/licenses/xz/"*.txt
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp src/xz/xz.1 "$usr/share/man/man1/xz.1"
+            chmod 0644 "$usr/share/man/man1/xz.1"
+        fi ;;
+esac

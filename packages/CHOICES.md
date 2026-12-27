@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/bzip2 --use=+recover
+python3 -B tools/package_choices.py base/gzip --profile lean
+python3 -B tools/package_choices.py base/xz --use=+small,-threads,-docs
+python3 -B tools/package_choices.py base/zstd --use=+threads
 python3 -B tools/package_choices.py base/lz4 --profile lean --use=+threads
 python3 -B tools/package_choices.py base/xxhash --use=+dispatch,-docs
 python3 -B tools/package_choices.py base/make
@@ -24,6 +28,10 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/bzip2](base/bzip2/1.0.8/README.md) | +docs, -recover | +recover adds bzip2recover. -docs omits bzip2.1. |
+| [base/gzip](base/gzip/1.15/README.md) | +docs | -docs omits gzip.1. The command stays enabled. |
+| [base/xz](base/xz/5.8.5/README.md) | +docs, -threads, -small | +small favors library size over speed. +threads requests POSIX threads. -docs omits xz.1. |
+| [base/zstd](base/zstd/1.6.0/README.md) | +docs, -threads | +threads requests pthread workers. -docs omits zstd.1. |
 | [base/lz4](base/lz4/1.11.1/README.md) | +docs, -threads | +threads requests pthread workers. -docs omits lz4.1. |
 | [base/xxhash](base/xxhash/0.8.4/README.md) | +docs, -dispatch | +dispatch requests x86 runtime dispatch. -docs omits xxhsum.1. |
 | [base/dash](base/dash/0.5.13.5/README.md) | +docs | -docs skips install-data and keeps install-exec and both notices. |
@@ -38,8 +46,10 @@ flags override the profile. Use one comma-separated `--use=` argument
 `+` or `-`. Unknown, repeated or contradictory flags fail. No ambient USE,
 ORIGINS_DOCS, compiler variables or host library probes influence the plan.
 Manual choices map to ORIGINS_DOCS=yes or no in existing stage
-drafts. LZ4 maps threads to ORIGINS_THREADS and xxHash maps dispatch
-to ORIGINS_DISPATCH. Both accept yes or no. The owner must separately
+drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
+The other feature switches are ORIGINS_DISPATCH for xxHash,
+ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
+All accept yes or no. The owner must separately
 verify target support before building. Lean never removes legal notices.
 The corrections are separate research selections. A vanilla preview
 does not waive correctness requirements for a supported image. Keep the
