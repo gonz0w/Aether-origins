@@ -1,0 +1,143 @@
+{
+  "candidate": {
+    "as_of": null,
+    "builds": "not-assessed",
+    "confidence": "corroborated",
+    "creator": "unknown",
+    "decision": "hold",
+    "gap_reviewed": false,
+    "gates": {
+      "advisories": false,
+      "closure": false,
+      "generated": false,
+      "license": false,
+      "ownership": false,
+      "selection": false,
+      "support": false,
+      "tree": false,
+      "withdrawal": false
+    },
+    "holds": [
+      "trusted-time",
+      "independent-provenance",
+      "tree",
+      "generated",
+      "ownership",
+      "support",
+      "license",
+      "closure",
+      "advisories",
+      "withdrawal",
+      "selection"
+    ],
+    "observations": [
+      {
+        "authority": null,
+        "controller": "gentoo",
+        "derivation": "upstream-archive",
+        "evidence": "2837e8e957f05a66d38c05615dca3201a8c098f95a99bf155c20d3d1004e6d7e",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/dash",
+          "0.5.13.6",
+          "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+          "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+        ]
+      },
+      {
+        "authority": null,
+        "controller": "buildroot",
+        "derivation": "upstream-archive",
+        "evidence": "a88ab55eebff33aa38fc648eb07ba6841dc849d22a37882135c43eee85a82c50",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/dash",
+          "0.5.13.6",
+          "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+          "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+        ]
+      }
+    ],
+    "route": null,
+    "subject": [
+      "base/dash",
+      "0.5.13.6",
+      "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+      "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+    ]
+  },
+  "comparison": {
+    "changed": [
+      "configure",
+      "configure.ac",
+      "src/expand.c"
+    ],
+    "git_only": [
+      ".gitignore",
+      "ChangeLog.O",
+      "autogen.sh",
+      "src/.gitignore",
+      "src/TOUR",
+      "src/bltin/echo.1",
+      "src/bltin/printf.1",
+      "src/bltin/test.1",
+      "src/funcs/cmv",
+      "src/funcs/dirs",
+      "src/funcs/kill",
+      "src/funcs/login",
+      "src/funcs/newgrp",
+      "src/funcs/popd",
+      "src/funcs/pushd",
+      "src/funcs/suspend"
+    ],
+    "identical": 76,
+    "release_only": [
+      "INSTALL",
+      "Makefile.in",
+      "aclocal.m4",
+      "compile",
+      "config.h.in",
+      "configure",
+      "depcomp",
+      "install-sh",
+      "missing",
+      "src/Makefile.in"
+    ],
+    "roots": {
+      "037bbdfd330017c368caf6242f977974123239b5": "a4c44c673810492f94904a8ac0ed3aab97eb385c",
+      "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4": "6994f4c1343ad894b0ef3752942660e79396f762",
+      "a0a277974f168817cf38c44e88d407262eb74437": "112eaa22c67e4439dfe3d39ddd5931c367d8420c"
+    },
+    "shared": 69
+  },
+  "decision": "hold-both",
+  "pinned_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+  "published_records": {
+    "CVE-2026-102473": {
+      "debian_open_ranges": [
+        "Debian:12",
+        "Debian:13",
+        "Debian:14"
+      ],
+      "fedora_update": "FEDORA-2026-864af60e88",
+      "origins_applicability": "unresolved",
+      "osv_modified": "2026-12-05T17:07:59.360790666Z"
+    },
+    "CVE-2026-102474": {
+      "debian_open_ranges": [
+        "Debian:12",
+        "Debian:13",
+        "Debian:14"
+      ],
+      "fedora_update": "FEDORA-2026-864af60e88",
+      "origins_applicability": "unresolved",
+      "osv_modified": "2026-12-05T17:07:59.224869479Z"
+    }
+  }
+}

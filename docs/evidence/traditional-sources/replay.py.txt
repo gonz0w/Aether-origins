@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Replay the active rule for the reviewed Dash subject. No new route."""
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'tools'))
+from package_choices import read, require
+from source_confidence import GATES, assess
+
+
+def report():
+    candidate = json.loads(read(HERE.parent / 'dash-versions/report.json', 8192,
+        'e4e09beee9f58ca89dda63617fbfd86aa8b96573cd0802f9b5a457e74f13981a'))['candidate']
+    later = json.loads(read(HERE.parent / 'dash-disposition/report.json', 8192,
+        '53b96c39b0d4e82757b22e44b6d85f6972c87e59293addce8253e2451553f8ca'))
+    subject = ('base/dash', '0.5.13.6', later['review']['archive_sha256'], later['review']['revision'])
+    require(tuple(candidate['subject']) == subject and later['review']['authenticated_mappings'] == 0
+            and later['checksum']['reject_sha1'] == 'no-usable-key', 'Unexpected evidence')
+    # Retain the two original byte-only rows. Additional mirror and key copies
+    # cannot upgrade them. Do not manufacture a revision claim for the signer.
+    rows = [dict(row, subject=tuple(row['subject'])) for row in candidate['observations']]
+    result = assess(subject, rows, dict.fromkeys(GATES, False), None, 'legacy')
+    require(result['decision'] == 'hold' and result['confidence'] == 'corroborated'
+            and result['route'] is None and 'creator-gap-review' in result['holds']
+            and 'independent-provenance' in result['holds'], 'Review boundary changed')
+    return {key: result[key] for key in ('subject', 'confidence', 'creator', 'route', 'holds', 'decision')}
+
+
+if __name__ == '__main__':
+    print(json.dumps(report(), indent=2, sort_keys=True))

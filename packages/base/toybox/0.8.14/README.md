@@ -11,7 +11,8 @@ native admission remain open; donor versions are not promoted to release pins.
 miniconfig deliberately selects cat, wc, printf, test, true and false, plus the
 upstream dependent bracket alias. It starts from allnoconfig using genconfig.sh -n.
 No pending applets, Toybox shell/init/login, network or setuid provider is added.
-The broader 33-command mapping is evaluation work, not an enabled allowlist.
+The [provider proposal](../../../SHELL-CORE.md#command-map) narrows the
+earlier 33-name comparison. It does not expand this miniconfig.
 
 | Concern | This draft | Other choices / limits |
 | --- | --- | --- |
@@ -23,10 +24,10 @@ The broader 33-command mapping is evaluation work, not an enabled allowlist.
 | Payload | /usr/bin/toybox plus notices, embedded help | No symlinks or automatic replacement of existing commands. External cat/test/etc require an explicit link or standalone delivery choice before complete-base acceptance |
 | Performance | Explicit CFLAGS/LDFLAGS/OPTIMIZE/LDOPTIMIZE; CPUS 1..256; unstripped | No auto CPU optimization, cache service, whole-package reuse or claimed size/speed gain |
 
-Host/bootstrap inputs: pinned Bash, compatible GNU sed and required text/file tools
-from a complete owner-selected host environment; no network acquisition or airlock
-fallback. Bash is an actual build dependency, not a change to selected dash/Zsh
-user shells. HOSTCC/host SDK build kconfig/mkflags; install/help variants may add the
+Host bootstrap requires pinned Bash, compatible GNU sed and text and file tools
+from an owner-selected host environment. See the [host source candidates](../../../README.md#toybox-build-host).
+No network acquisition or airlock fallback is allowed. The system shell
+decision remains open and Zsh retains its interactive role. HOSTCC/host SDK build kconfig/mkflags; install/help variants may add the
 install helper and other tools. This noninteractive draft does not build legacy
 kconfig's curses menu and does not require target-generator execution.
 

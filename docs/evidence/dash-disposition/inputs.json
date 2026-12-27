@@ -1,0 +1,162 @@
+{
+  "br": {
+    "bytes": 1411,
+    "sha256": "8a15896ade556c6d5110110e40633f64ec9946fd4bd4cb8478b5df8d9d75ce9a",
+    "url": "https://raw.githubusercontent.com/buildroot/buildroot/master/package/dash/dash.mk"
+  },
+  "brhash": {
+    "bytes": 442,
+    "sha256": "14fefd0964f9eb97728a9ffb2f7b5b0ba622887bad39f331b341ea8f409195ad",
+    "url": "https://raw.githubusercontent.com/buildroot/buildroot/master/package/dash/dash.hash"
+  },
+  "buildrootgit": {
+    "bytes": 8514,
+    "sha256": "21cb848b08a9db61eac0726049bb0bdd2acecb8fb49c7f069f78f0bfc3370d1d",
+    "url": "https://api.github.com/repos/buildroot/buildroot/commits?path=package/dash/dash.hash&per_page=2"
+  },
+  "changes": {
+    "bytes": 9605,
+    "sha256": "acbc3652e97d270a6a3154d3fc47ce92f414c697417ad8373d1f3d849b454028",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash/dash.changes?rev=35"
+  },
+  "fedbugs": {
+    "bytes": 1294,
+    "sha256": "aac3ea3a19f067108b26a2f164dab3337bc276aaa934e3bac06814a240c49aeb",
+    "url": "https://bugzilla.redhat.com/rest/bug?id=2543012,2543013,2543014,2543015,2543238&include_fields=id,status,resolution,version,product,cf_fixed_in"
+  },
+  "freebsd": {
+    "bytes": 157,
+    "sha256": "fafae8554e9c4466e47033f696630f9e447ea7e7628aa05ab35c70ec9d6accf9",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/shells/dash/distinfo"
+  },
+  "gentcommit": {
+    "bytes": 9510,
+    "sha256": "5307aa64c5414e6157c7c89db46efd8377134d433b414f7252278f8977a94a80",
+    "url": "https://api.github.com/repos/gentoo/gentoo/commits/993ef141d25cd987f34f6d4ff12a5a7404683b2f"
+  },
+  "gentmanifest": {
+    "bytes": 610,
+    "sha256": "2837e8e957f05a66d38c05615dca3201a8c098f95a99bf155c20d3d1004e6d7e",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/993ef141d25cd987f34f6d4ff12a5a7404683b2f/app-shells/dash/Manifest"
+  },
+  "gentoofile": {
+    "bytes": 1458,
+    "sha256": "c5e293accfe9f042c2806593a7e0a63834f769c2237d6dba68791104fe3c949c",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/993ef141d25cd987f34f6d4ff12a5a7404683b2f/app-shells/dash/dash-0.5.13.6.ebuild"
+  },
+  "gitref": {
+    "bytes": 96,
+    "sha256": "2e1a36cf264e53277af8642bbf14e401c2c212977d407a46e967a971f81e1936",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs/tags/v0.5.13.6?format=JSON"
+  },
+  "keyfile": {
+    "bytes": 12408,
+    "sha256": "3d79f41836591250f027590005086d9d5129d99a44a22244f54cb75b81ee9989",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+/refs/heads/master/keys/C7271D0A49B18BA7.asc?format=TEXT"
+  },
+  "keyhead": {
+    "bytes": 94,
+    "sha256": "5d910818d5e49319573a7b92b0ba4dc28ebfaa575601ccaf0d1a306caab85e9e",
+    "url": "https://kernel.googlesource.com/pub/scm/docs/kernel/pgpkeys/+refs/heads/master?format=JSON"
+  },
+  "master": {
+    "bytes": 94,
+    "sha256": "bc8721e80710f5223b3585ffbb7c79954a59edbd3946e01a3749ac68a8601d61",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs/heads/master?format=JSON"
+  },
+  "nix": {
+    "bytes": 2000,
+    "sha256": "b82b273b7039a2e091fc30f089d0630b2818564e378e3036645f7761e3e1f2e9",
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/by-name/da/dash/package.nix"
+  },
+  "nvd73": {
+    "bytes": 2028,
+    "sha256": "2d7944a80b32e695dc0b0f4f73317458aa47ccb54e7d0b64d994f7e0bd168207",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-102473"
+  },
+  "nvd74": {
+    "bytes": 2060,
+    "sha256": "dea039ef91cfb4c42697d4dc503e0c6a20b7177342b0881ffc3304d808cd709d",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-102474"
+  },
+  "oe": {
+    "bytes": 925,
+    "sha256": "31cee65e908eeaa2b48ea0444961b1baa902c461ff62cec7008c0a598d433885",
+    "url": "https://raw.githubusercontent.com/openembedded/meta-openembedded/master/meta-oe/recipes-shells/dash/dash_0.5.13.6.bb"
+  },
+  "oerev": {
+    "bytes": 5730,
+    "sha256": "2a87c9791dbe7f3f65748bf86dd5721bef12d29d13c568e8dd5c826d67da2b44",
+    "url": "https://api.github.com/repos/openembedded/meta-openembedded/commits/2b801d7804"
+  },
+  "port": {
+    "bytes": 877,
+    "sha256": "4ea73fe31c615b0df2f38d070ada26da2d8e63a3954c311aecc0faee5e147f8b",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/shells/dash/Makefile"
+  },
+  "request": {
+    "bytes": 2506,
+    "sha256": "09405a0e65196aa76fc1f144a57726ac257be63aea06d5103f6e2a6ce9b7e041",
+    "url": "https://api.opensuse.org/public/request/1398984"
+  },
+  "rh73": {
+    "bytes": 2582,
+    "sha256": "59dee70fce976171684285911a9ab83e8cca5429f9e5056aa09254ab5a457da2",
+    "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-102473.json"
+  },
+  "rh74": {
+    "bytes": 2701,
+    "sha256": "6cb3f774152bb9e03f7f5607e39b80c154730a68059a4e22015b3ed0299a1145",
+    "url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-102474.json"
+  },
+  "spec": {
+    "bytes": 2132,
+    "sha256": "a9cbf69b0891f254ab91178bcaf946475bf42d3c0c2d5129aa4ee6ab0dacb133",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash/dash.spec?rev=35"
+  },
+  "sum": {
+    "bytes": 1039,
+    "sha256": "7775b5de59fdaebef09c25ea9db8a9a2d57053cc5634f7d4ee641e072afd95b4",
+    "url": "http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.6.tar.gz.sha512sum"
+  },
+  "suse": {
+    "bytes": 516,
+    "sha256": "8ace940a9feb5bac1cdd2bd03d13446395ede8ed8bc7992e102dab7df21cb684",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash"
+  },
+  "suse6": {
+    "bytes": 261553,
+    "sha256": "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash/dash-0.5.13.6.tar.gz?rev=35"
+  },
+  "suse73": {
+    "bytes": 166335,
+    "sha256": "bd941bfddbf57fcd77a48e6471335ae51e0d6a2efdb8b3e7c28df319e04095ce",
+    "url": "https://www.suse.com/security/cve/CVE-2026-102473.html"
+  },
+  "suse74": {
+    "bytes": 166854,
+    "sha256": "17f449b9bce1a753785b6eae9d00e4d86733a7b4b23e18705bf331a5886355fd",
+    "url": "https://www.suse.com/security/cve/CVE-2026-102474.html"
+  },
+  "susehist": {
+    "bytes": 2725,
+    "sha256": "fdeb0469a67b9118321f7063574fbf84777ecf6d91081ae313b5a38d66dfe19a",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash/_history?limit=4"
+  },
+  "susepatch": {
+    "bytes": 416,
+    "sha256": "bfbb522d51d81daac3de57ba989dc20b00eb9b98b6b3e2e9ffe7211bcfb946a4",
+    "url": "https://api.opensuse.org/public/source/openSUSE:Factory/dash/CVE-2026-102474.patch?rev=35"
+  },
+  "ubuntu73": {
+    "bytes": 86525,
+    "sha256": "22f4a2b0dabbcdedb837b5760247c2d5c08733af96b97cbc340884f20f8b436d",
+    "url": "https://ubuntu.com/security/CVE-2026-102473"
+  },
+  "ubuntu74": {
+    "bytes": 86556,
+    "sha256": "7b6d569679741fc3fb893743e590f49af0f56864d4d9a21c65a0793aca2f2bf6",
+    "url": "https://ubuntu.com/security/CVE-2026-102474"
+  }
+}

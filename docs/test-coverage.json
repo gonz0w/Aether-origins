@@ -4,10 +4,42 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "RECOVERY-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Require independent recording before advance, bounded time and separate recovery quorum.",
+      "forbidden": "Extend twice, accept conflicting history, replay a repair or count duplicate custodians.",
+      "status": "partial",
+      "gap": "Fixed synthetic facts only. No authenticated inputs, durable state, device or consumer evidence.",
+      "family": "recovery",
+      "layer": "host model",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/ROLLBACK-RECOVERY.md",
+      "tests": [
+        {
+          "path": "tests/test_recovery_policy.py",
+          "id": "RecoveryExamples.test_platform_and_interval"
+        },
+        {
+          "path": "tests/test_recovery_policy.py",
+          "id": "RecoveryExamples.test_interrupted_advance"
+        },
+        {
+          "path": "tests/test_recovery_policy.py",
+          "id": "RecoveryExamples.test_confirmation"
+        },
+        {
+          "path": "tests/test_recovery_policy.py",
+          "id": "RecoveryExamples.test_replacement"
+        }
+      ],
+      "evidence": "tests/test_recovery_policy.py"
+    },
+    {
       "id": "STORE-01",
       "owner": "Aether-origins",
       "milestone": "OR-03",
-      "requirement": "Preserve complete binary, empty and exact-80-MiB inputs; retry keeps inode, get returns exact bytes; ordinary success removes owned scratch.",
+      "requirement": "Preserve binary and empty inputs, stream past 80 MiB and accept the exact 1 GiB size declaration. Retry keeps the inode, get returns exact bytes and success removes owned scratch.",
       "forbidden": "Changed bytes, overwrite on identical retry, executable payload effects or human text in get stdout.",
       "status": "covered-host",
       "gap": "Host fixture only; no native or independent acceptance.",
@@ -527,15 +559,23 @@
       "id": "TUF-13",
       "owner": "Aether-origins",
       "milestone": "OR-05",
-      "requirement": "Oversized signed length or absent SHA256 rejects before target fetch; exact cap reaches payload verification; metadata cap raises length exception.",
+      "requirement": "Reject signed lengths above 1 GiB and missing SHA-256 before target fetch. Verify a full 1 GiB stream through store admission. Reject truncated and excess transfers and enforce the metadata cap.",
       "forbidden": "Unbounded target transfer or full-size positive TUF claim from deliberately short content.",
       "status": "partial",
-      "gap": "Exact cap is a payload-rejection boundary control, not full-size TUF success.",
+      "gap": "Synthetic offline stream only. Network resource budgets and native client acceptance remain open.",
       "family": "bounds",
       "layer": "host synthetic signatures/profile",
       "stage": "affected-OR-05/before-merge",
       "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
       "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_full_gib_to_store"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_excess_payload_rejected"
+        },
         {
           "path": "tests/test_tuf_fixture.py",
           "id": "SignatureTests.test_profile_oversized_signed_target_not_fetched"
@@ -554,6 +594,74 @@
         }
       ],
       "evidence": "docs/evidence/coverage/RESULTS.md"
+    },
+    {
+      "id": "TUF-14",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Under a consistent root, resolve versioned metadata and the hash-prefixed target. Require HTTP 404 when only the plain target exists.",
+      "forbidden": "Plain target fallback or target file creation on a missing prefixed object.",
+      "status": "partial",
+      "gap": "Reader fixture only. Publisher ordering and production root policy remain open.",
+      "family": "consistency",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-EVALUATION.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_consistent_snapshot"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_profile_no_unprefixed_fallback"
+        }
+      ],
+      "evidence": "docs/contracts/TUF-EVALUATION.md"
+    },
+    {
+      "id": "TUF-15",
+      "owner": "Aether-origins",
+      "milestone": "OR-05",
+      "requirement": "Bound independent metadata requests, role maxima and total reservations for one consistent offline refresh.",
+      "forbidden": "Dispatch oversized signed roles, allow plain paths, reuse staging or retry a charged request.",
+      "status": "partial",
+      "gap": "Private host fixture only. No network enforcement, durable accounting or native eligibility.",
+      "family": "resource limits",
+      "layer": "host synthetic signatures/profile",
+      "stage": "affected-OR-05/before-merge",
+      "contract": "docs/contracts/TUF-TOP-LEVEL-PROFILE.md",
+      "tests": [
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_reference_rotation"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_reference_rotation_disables_consistency"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_reference_plain_and_exhausted"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_reference_signed_role_overflow"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_reference_targets_overflow"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_transfer_reservations"
+        },
+        {
+          "path": "tests/test_tuf_fixture.py",
+          "id": "SignatureTests.test_transfer_scope"
+        }
+      ],
+      "evidence": "docs/contracts/TUF-EVALUATION.md"
     },
     {
       "id": "EXT-01",
@@ -789,6 +897,24 @@
       "evidence": "docs/evidence/recipe-controls/RESULTS.md"
     },
     {
+      "id": "MAKE-INTAKE-01",
+      "evidence": "docs/evidence/make-disk/RESULTS.md",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Match the complete Make source record used in the Aether disk trial, bind the archive and materialize only a no-link private research tree.",
+      "forbidden": "Changed record or archive bytes, links or escapes accepted or a rejected plan writes a tree.",
+      "status": "covered-host",
+      "gap": "Inert archives exercise host intake only. Signer authority, build and native installation are separate.",
+      "family": "Developer tools",
+      "layer": "host intake",
+      "stage": "local/before-merge",
+      "contract": "packages/base/make/4.4.1/README.md",
+      "tests": [
+        {"path": "tests/test_make_intake.py", "id": "MakeIntakeTests.test_archive_and_recipe_match"},
+        {"path": "tests/test_make_intake.py", "id": "MakeIntakeTests.test_no_links_or_escape"}
+      ]
+    },
+    {
       "id": "DASH-INTAKE-01",
       "owner": "Aether-origins",
       "milestone": "OR-04",
@@ -977,6 +1103,82 @@
       "evidence": "docs/evidence/wc-intake/focused-green.log"
     },
     {
+      "id": "PUFF-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Check the selected vanilla puff or bin-writer files and notices in both pinned archives and match the guest recipe to the consumer.",
+      "forbidden": "Execute code, write extracted files, substitute a linked or changed archive, or accept changed inputs, boundaries or recipe.",
+      "status": "partial",
+      "gap": "Synthetic archives only in this suite. Separate puff and bin-writer trials verified installed copies after cold boots. Neither grants admission.",
+      "family": "Native development source handoff",
+      "layer": "host filesystem and metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/base/zlib/1.4/README.md",
+      "tests": [
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_order_and_notice"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_duplicate_and_escape"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_wrong_archive_and_link"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_payload_and_notice_drift"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_cli_rejects_invalid_inputs"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_writer_selection"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_writer_recipe_and_cli"
+        },
+        {
+          "path": "tests/test_puff.py",
+          "id": "PuffTests.test_recipe_drift"
+        }
+      ],
+      "evidence": "tests/test_puff.py"
+    },
+    {
+      "id": "TOYBOX-INTAKE-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Prepare only the explicit Aether comm overlay with the reviewed recipe and notices. Keep vanilla unchanged.",
+      "forbidden": "Implicit port selection, altered base, archive, patch, recipe, license or C output, shared or linked output parent.",
+      "status": "partial",
+      "gap": "Host checks stay inert. The recorded comm build and cold boot used separate private inputs and one-time authority outside this suite.",
+      "family": "Toybox research preparation",
+      "layer": "host filesystem and metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/overlays/aether-comm/README.md",
+      "tests": [
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_comm_overlay_and_recipe"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_comm_rejects_wrong_archive_and_result"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "ToyboxIntakeTests.test_comm_requires_private_parent"
+        }
+      ],
+      "evidence": "docs/evidence/comm/RESULTS.md"
+    },
+    {
       "id": "BUILD-TOOLS-01",
       "owner": "Aether-origins",
       "milestone": "OR-04",
@@ -1003,7 +1205,7 @@
       "requirement": "Bootstrap GNU Make with a pinned shell and stage a private payload with required notices.",
       "forbidden": "Implicit target Make dependency, missing tool inputs, lost license or overwriting a prior payload.",
       "status": "covered-host",
-      "gap": "Synthetic tools only. Source execution, SDK integration and native builds remain open.",
+      "gap": "Synthetic gate. Separate isolated host and cross-link observations do not establish native execution.",
       "family": "Developer tool recipes",
       "layer": "synthetic phase execution",
       "stage": "local/before-merge",
@@ -1026,14 +1228,14 @@
           "id": "PackageDraftTests.test_make_stage_rejects_bad_inputs"
         }
       ],
-      "evidence": "docs/evidence/developer-bootstrap/focused.log"
+      "evidence": "docs/evidence/make-bootstrap/phase-green.log"
     },
     {
       "id": "BUILD-TOOLS-03",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Match ten LLVM component sources to measured bytes and keep the oversized combined archive metadata-only.",
-      "forbidden": "Silent identity drift, trust promotion or accepting an oversized object.",
+      "requirement": "Match ten LLVM component sources to measured bytes and keep the historical combined 21.1.8 archive metadata-only.",
+      "forbidden": "Silent identity drift, trust promotion or selecting the prior combined archive.",
       "status": "covered-host",
       "gap": "No signer approval, extraction or native qualification.",
       "family": "Developer tool sources",
@@ -1047,7 +1249,7 @@
         },
         {
           "path": "tests/test_import_sources.py",
-          "id": "ImportSourcesTests.test_llvm_oversize_is_metadata_only"
+          "id": "ImportSourcesTests.test_llvm_prior_combined_archive_stays_unselected"
         }
       ],
       "evidence": "docs/evidence/llvm-core/import-tests.log"
@@ -1115,6 +1317,830 @@
         }
       ],
       "evidence": "docs/evidence/headless-fit/focused.log"
+    },
+    {
+      "id": "BUILD-TOOLS-06",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Keep the two C inputs and header bound to the host observation and the compiler-image example restricted to the four reviewed commands.",
+      "forbidden": "Changed source bytes, omitted header grants, an archive index or extra commands in the compiler-image example.",
+      "status": "partial",
+      "gap": "The automated gate checks inert inputs. A separate TinyCC guest trial covered direct and Make builds, failure cases and incremental rebuilds on one image. The indexed LLVM build remains host-only.",
+      "family": "Developer tools",
+      "layer": "offline metadata",
+      "stage": "local/before-merge",
+      "contract": "packages/BUILD-TOOLS.md",
+      "tests": [
+        {
+          "path": "tests/test_import_sources.py",
+          "id": "ImportSourcesTests.test_compiler_image_fixture"
+        }
+      ],
+      "evidence": "docs/evidence/offline-c/RESULTS.md"
+    },
+    {
+      "id": "CHOICES-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04-B02a",
+      "requirement": "Preview explicit flags, fixed settings and vanilla defaults. Verify manual stage effects and exact named corrections.",
+      "forbidden": "Ambient or conflicting selection, unsupported options, missing notices or implicit patches.",
+      "status": "covered-host",
+      "gap": "Local authoring only. No consumer eligibility, patch execution or native installation.",
+      "family": "Package choices",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_vanilla_and_identity"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_docs_profile_and_override_reach_stage"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_named_corrections_are_scoped"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_reject_choices"
+        }
+      ],
+      "evidence": "docs/evidence/choices/RESULTS.md"
+    },
+    {
+      "id": "CHOICES-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-07-B01a",
+      "requirement": "Pin one ordered overlay to an exact base and preserve original inputs.",
+      "forbidden": "Stale, reordered, linked, oversized, repeated or missing inputs, automatic composition or recipe execution.",
+      "status": "covered-host",
+      "gap": "Local authoring only. No consumer eligibility, patch execution or native installation.",
+      "family": "Package choices",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_documented_series_and_profile"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_exact_order_and_no_composition"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_reject_bad_series"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_no_links_or_oversized_patches"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_changed_recipe_is_never_run"
+        }
+      ],
+      "evidence": "docs/evidence/choices/RESULTS.md"
+    },
+    {
+      "id": "INVENTORY-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #5",
+      "requirement": "Report the pinned catalog, Rust LLVM source and evidence gaps without changing toolchain selections. Report the frozen installed desktop only on explicit request and reject ledger or source membership drift.",
+      "forbidden": "Implicit approval, silent missing inputs, metadata drift, recipe execution or partial JSON on rejected inputs.",
+      "status": "covered-host",
+      "gap": "No archive authentication, advisory data, complete dependency closure or admission.",
+      "family": "Source inventory",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/DEVELOPMENT.md",
+      "tests": [
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_snapshot"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_command"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_inert_and_invalid"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_index_and_path_drift"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_installed_desktop"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_desktop_receipt"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_desktop_drift"
+        }
+      ],
+      "evidence": "docs/evidence/catalog-03/observations.json"
+    },
+    {
+      "id": "QUARANTINE-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #6",
+      "requirement": "Preserve bounded originals, compare synthetic identity evidence and archive trees, and finish with a hold receipt.",
+      "forbidden": "Automatic trust, recipe execution, overwrite, missing differences or completed receipt on incomplete intake.",
+      "status": "covered-host",
+      "gap": "Synthetic verification evidence only. No real signer, authenticated retrieval, trusted time or admission.",
+      "family": "Source quarantine",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/QUARANTINE.md",
+      "tests": [
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_command"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_preserve_and_retry"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_release_changes"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_identity_holds"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_substitution_and_bounds"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_reviewed_release_pin"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_invalid_inputs"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_source_record_and_link"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_changed_observed_control"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_interrupt_before_receipt_link"
+        },
+        {
+          "path": "tests/test_quarantine.py",
+          "id": "QuarantineTests.test_interruption"
+        }
+      ],
+      "evidence": "tests/test_quarantine.py"
+    },
+    {
+      "id": "FEEDS-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #7",
+      "requirement": "Preserve provider evidence and expose stale, incomplete, conflicting or missing synthetic snapshots.",
+      "forbidden": "Refetch resetting age, partial coverage passing, inventory export or advisory clearance.",
+      "status": "covered-host",
+      "gap": "Inert summaries only. No real provider authentication, clock, package matching or admission.",
+      "family": "Advisory snapshots",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/ADVISORY-SNAPSHOTS.md",
+      "tests": [
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_consistent"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_watermarks"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_gaps"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_withdrawal_conflict"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_missing_changed_linked_and_malformed"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_command"
+        },
+        {
+          "path": "tests/test_advisory_snapshots.py",
+          "id": "FeedTests.test_bad_manifest"
+        }
+      ],
+      "evidence": "tests/test_advisory_snapshots.py"
+    },
+    {
+      "id": "CONSUMERS-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #8",
+      "requirement": "Retain pinned source relationships including the Rust LLVM fork, distinguish optional build libraries and administration inputs and review fictional coverage with scoped, expiring evidence.",
+      "forbidden": "Checksum history as dependencies, dropped consumers, duplicate identities, unscoped exclusions, stale clearance or approval.",
+      "status": "covered-host",
+      "gap": "No live matching, provider trust, target selection, complete vendor inventory or build claims.",
+      "family": "Source coverage",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/SOURCE-COVERAGE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_catalog"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_review_boundaries_and_aliases"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_missing_identity_and_decisions"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_conflicts_and_missing_feed"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_exclusion"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_rejected_inputs"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_identity_collision_and_missing_row"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_explicit_git_and_multiple_affected_inputs"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_exclusion_scope_cannot_be_reused"
+        },
+        {
+          "path": "tests/test_source_coverage.py",
+          "id": "CoverageTests.test_commands"
+        }
+      ],
+      "evidence": "tests/test_source_coverage.py"
+    },
+    {
+      "id": "VERSIONS-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #9",
+      "requirement": "Explain a fictional recommendation using supported branches, provenance, observed age and dependency coverage.",
+      "forbidden": "Never promote, silently change branches or override missing evidence for urgency.",
+      "status": "covered-host",
+      "gap": "No live timing, exception policy or package changes.",
+      "family": "Fictional release comparison and retained evidence",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/VERSION-REVIEW.md",
+      "tests": [
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_supported_line_and_dependencies"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_integrity_and_freshness"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_urgency_is_only_priority"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_replacement_and_downgrade"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_no_implicit_evidence"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_subject_and_dependency_scope"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_vanilla_and_unchanged_selection"
+        },
+        {
+          "path": "tests/test_version_review.py",
+          "id": "VersionTests.test_commands"
+        }
+      ],
+      "evidence": "tests/test_version_review.py"
+    },
+    {
+      "id": "DECISION-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #10",
+      "requirement": "Rehearse a prior review against exact fictional inputs, current evidence and previous state.",
+      "forbidden": "No inherited authority, stale decisions, implicit replacement or promotion.",
+      "status": "covered-host",
+      "gap": "Agreement covers one offline example. Live human authority, trusted time and persistent trust state remain outstanding.",
+      "family": "Decision draft and synthetic review examples",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/DECISION-DRAFT.md",
+      "tests": [
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_exact_match_and_expiry"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_consumer_selection"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_changed_selection"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_missing_or_stale_evidence"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_replay_and_mutation"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_exclusion_expires"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_incomplete_record"
+        },
+        {
+          "path": "tests/test_decision_draft.py",
+          "id": "DecisionTests.test_derived_selection"
+        }
+      ],
+      "evidence": "tests/test_decision_draft.py"
+    },
+    {
+      "id": "WITHDRAWAL-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #11",
+      "requirement": "Trace a fictional withdrawal through build receipts and compare a separately reviewed replacement.",
+      "forbidden": "No promotion, silent removal, reset of history or replay of withdrawn decisions.",
+      "status": "covered-host",
+      "gap": "Independent reporter delivery, real build evidence, authenticated distribution and durable client recovery remain outstanding.",
+      "family": "Offline withdrawal and recovery rehearsal",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/WITHDRAWAL.md",
+      "tests": [
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_tool_window_and_later_reuse"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_source_withdrawal_and_refresh"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_omitted_output_or_hidden_edge"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_missing_history"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_unknown_or_inconsistent_times"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_delayed_client_and_reviewed_replacement"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_replay_and_substitution"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_missing_evidence_or_incomplete_trace"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_recalled_input_cannot_return"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_missing_replacement_leaf_or_old_snapshot"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_review_cannot_substitute_other_bytes"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_same_selection_or_regressed_clock"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_report_is_a_snapshot"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_limits_and_unknowns"
+        },
+        {
+          "path": "tests/test_withdrawal.py",
+          "id": "WithdrawalTests.test_review_must_follow_withdrawal"
+        }
+      ],
+      "evidence": "tests/test_withdrawal.py"
+    },
+    {
+      "id": "BATCH-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #12",
+      "requirement": "Compare two synthetic receipts and independent file measurements with a pinned plan, dependencies, options and bill of materials.",
+      "forbidden": "Never accept missing or substituted inputs, network dependence, failed isolation or unexplained differences. All outcomes hold.",
+      "status": "covered-host",
+      "gap": "Real inputs, trusted workers, enforced isolation, an audited SDK and two actual builds are outstanding.",
+      "family": "Offline build evidence rehearsal",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/BUILD-EVIDENCE.md",
+      "tests": [
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_matching_inert_outputs"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_network_isolation_and_exit"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_two_distinct_receipts"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_observations_do_not_define_the_plan"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_expired_review_and_missing_leaf"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_receipt_or_plan_substitution"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_output_difference_preserves_both_identities"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_extra_missing_and_linked_output"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_both_receipts_omit_same_output"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_worker_input_evidence"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_output_links_and_size"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_both_workers_cannot_change_settings"
+        },
+        {
+          "path": "tests/test_build_evidence.py",
+          "id": "BatchTests.test_source_drift_after_plan"
+        }
+      ],
+      "evidence": "tests/test_build_evidence.py"
+    },
+    {
+      "id": "CONFIDENCE-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #15",
+      "requirement": "Separate byte agreement from independently supported provenance and owner review for one exact source.",
+      "forbidden": "No voting away conflicts, missing gates, stale time or common control. Never issue authority.",
+      "status": "covered-host",
+      "gap": "Group assignments, authenticated provenance, actual source decisions and real builds require separate evidence.",
+      "family": "Source admission confidence",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/SOURCE-CONFIDENCE.md",
+      "tests": [
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_creator_pair_only_recommends"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_independent_distribution_route"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_control_derivation_authority_or_proof_overlap"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_custody_does_not_bind_revision"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_bad_news_overrides_matching_pair"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_wrong_subject_even_on_unused_record"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_time_and_unverified_paths"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_no_missing_gate_can_be_outvoted"
+        },
+        {
+          "path": "tests/test_source_confidence.py",
+          "id": "ConfidenceTests.test_shape_types_and_bounds"
+        }
+      ],
+      "evidence": "tests/test_source_confidence.py"
+    },
+    {
+      "id": "RECONSTRUCTION-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #20",
+      "requirement": "Match pinned archive bytes and Git tree identity, preserve modes and report every path difference on hold.",
+      "forbidden": "No execution or extraction, silent path or mode changes, partial or over-budget streams, implicit authentication or admission.",
+      "status": "covered-host",
+      "gap": "Private c-ares and zlib replays are separate. The general reader rejects the zlib GNU header. Signer authority and compressed reproduction remain open.",
+      "family": "Source reconstruction",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/SOURCE-CONFIDENCE.md",
+      "tests": [
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_tree_object_order_and_modes"
+        },
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_report_preserves_differences_and_hold"
+        },
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_wrong_archive_commit_or_tree"
+        },
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_unexpected_names_and_links"
+        },
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_no_silent_tar_name_normalization"
+        },
+        {
+          "path": "tests/test_reconstruction.py",
+          "id": "ReconstructionTests.test_limits_and_ambiguous_streams"
+        }
+      ],
+      "evidence": "tests/test_reconstruction.py"
+    },
+    {
+      "id": "RECONSTRUCTION-02",
+      "owner": "Aether-origins",
+      "milestone": "OR-02 / #30",
+      "requirement": "Derive the CPython 3.14.11 tar from pinned Git contents with exact news, checkout, modes and packaging rules. Report a hold.",
+      "forbidden": "No unpinned input, link traversal, package execution, hidden mode or path drift, admission or trust grant.",
+      "status": "covered-host",
+      "gap": "Full replay requires private pinned snapshots. Independent authority, compressed reproduction and admission remain open.",
+      "family": "Source reconstruction",
+      "layer": "host process",
+      "stage": "local/before-merge",
+      "contract": "docs/contracts/SOURCE-CONFIDENCE.md",
+      "tests": [
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_archive_pin_before_parsing"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_single_bounded_gzip"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_export_path_mode_and_link_policy"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_exact_link_without_following"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_github_export_revision"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_tree_and_checkout"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_news_generation"
+        },
+        {
+          "path": "tests/test_verify_cpython.py",
+          "id": "PythonSourceTests.test_normalized_release"
+        }
+      ],
+      "evidence": "tests/test_verify_cpython.py"
+    },
+    {
+      "id": "DESKTOP-03",
+      "owner": "Aether-origins",
+      "milestone": "#54",
+      "requirement": "Compare exact visible and frozen receipt bindings offline and retain all holds.",
+      "forbidden": "Report with missing, altered, symlinked or stale evidence, or an implied admission.",
+      "status": "partial",
+      "gap": "Expected identities only. No payload, signer or installation verification.",
+      "family": "desktop",
+      "layer": "offline inputs",
+      "stage": "local/before-merge",
+      "contract": "docs/DEVELOPMENT.md",
+      "tests": [
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_visible_comparison"
+        },
+        {
+          "path": "tests/test_source_review.py",
+          "id": "ReviewTests.test_visible_drift"
+        }
+      ],
+      "evidence": "docs/evidence/desktop-payloads/installed-visible.json"
+    },
+    {
+      "id": "DESKTOP-01",
+      "owner": "Aether-origins",
+      "milestone": "#53",
+      "requirement": "Check desktop archive records, paths, role dependencies, profile deltas and notices.",
+      "forbidden": "Accepting missing or changed inputs, mixed profiles or diskless substitution.",
+      "status": "partial",
+      "gap": "Host metadata only. No installation or source authentication.",
+      "family": "desktop",
+      "layer": "offline inputs",
+      "stage": "local/before-merge",
+      "contract": "packages/desktop/README.md",
+      "tests": [
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_record_agreement"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_record_mismatch_and_missing"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_membership_and_duplicates"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_metadata_rejections"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_inventory_record_bytes_differ"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_desktop_paths_and_hashes"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_missing_changed_size_digest_and_symlink"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_live_keeps_base_and_counts_overlay_notices"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_live_missing_notice_rejects"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_live_changed_dependency_rejects"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_live_changed_receipt_rejects"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_live_source_selection_rejects"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_display_selection"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_vt_selection_requires_terminal_six_and_original_menu"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_menu_refuses_dual_components"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_dual_selection_rejects_single_window_roles"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_pty_profile_rejects_scripted_components"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_zsh_selection_changes_only_the_owner"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "DesktopInputs.test_standalone_module_selection"
+        }
+      ],
+      "evidence": "tests/test_desktop_inputs.py"
+    },
+    {
+      "id": "DESKTOP-02",
+      "owner": "Aether-origins",
+      "milestone": "#53",
+      "requirement": "Keep headless and visible ledgers distinct and require exact manager argv bytes.",
+      "forbidden": "Accepting missing or changed inputs, mixed profiles or diskless substitution.",
+      "status": "partial",
+      "gap": "Host metadata only. No installation or source authentication.",
+      "family": "desktop",
+      "layer": "offline inputs",
+      "stage": "local/before-merge",
+      "contract": "packages/desktop/README.md",
+      "tests": [
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_installed_selection"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_installed_visible_selection"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_installed_visible_requires_exact_argv"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_installed_visible_rejects_mixed_inputs"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_reject_diskless_substitution"
+        }
+      ],
+      "evidence": "tests/test_desktop_inputs.py"
     }
   ]
 }

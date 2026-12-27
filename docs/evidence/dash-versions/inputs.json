@@ -1,0 +1,130 @@
+{
+  "arch": {
+    "bytes": 1159,
+    "sha256": "a66f3e69f853c0f831d8dec9f9509f87b7ee8738186c546f5d570fa17d24dc06",
+    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/dash/-/raw/main/PKGBUILD"
+  },
+  "buildroot": {
+    "bytes": 261553,
+    "sha256": "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+    "url": "https://sources.buildroot.net/dash/dash-0.5.13.6.tar.gz"
+  },
+  "changes": {
+    "bytes": 1951,
+    "sha256": "e84df7c90024daf003424c6ee1df35323f62e520325fbe41e67c00e770ff049d",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+log/037bbdfd330017c368caf6242f977974123239b5..0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4?format=JSON&n=50"
+  },
+  "commit": {
+    "bytes": 328,
+    "sha256": "19c113a27e5cc14ec2947dbc9acf79ced22a627d17d845717748b6f70e8e551f",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4?format=TEXT"
+  },
+  "cve73": {
+    "bytes": 3215,
+    "sha256": "68a3818c786c0f831d59a7530566e7427ffc69e3d2ac025ae187727ed98a6b3e",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-102473"
+  },
+  "cve74": {
+    "bytes": 3306,
+    "sha256": "56dca656b675b224a7f677aa9835c0ad73a3031477352d72579bf9b751693047",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-102474"
+  },
+  "deb-plain": {
+    "bytes": 1203,
+    "sha256": "371ed96b0cdd8543313779ce79013420964dfac1821c11167a64e56d53e31fec"
+  },
+  "deb-status": {
+    "bytes": 380,
+    "sha256": "3875e83e02ca85a3a4aa03bd834a5fa4cb2408b4985fb5e368c0a18cf081d57d"
+  },
+  "deb73": {
+    "bytes": 4200,
+    "sha256": "c281b8690e2de9f9cfb82e884bc9719c1e6284e582042e647569d5f6fb6b94bb",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-102473"
+  },
+  "deb74": {
+    "bytes": 4028,
+    "sha256": "2b5d0f4f2026f8f5d2c910cc6928526b1f89bfd6feee1a4d1a18ba1c977a4b14",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-102474"
+  },
+  "debian": {
+    "bytes": 12676,
+    "sha256": "3e9cc15ec6ae0324241047ac4e6366986d839758d4729f4a05bc89977a4da7f3",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/"
+  },
+  "delta2": {
+    "bytes": 42052,
+    "sha256": "9c14d239015112ba52cc86809ccf9d9a4342d76af8710e48b12ae11599d245ab",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-2.debian.tar.xz"
+  },
+  "dsc2": {
+    "bytes": 1480,
+    "sha256": "ef923cb432aa96e43c957ab22ac10e00a0edb2723fc4d622ef978b734dc8d5d6",
+    "url": "https://deb.debian.org/debian/pool/main/d/dash/dash_0.5.13.5-2.dsc"
+  },
+  "export6": {
+    "bytes": 180824,
+    "sha256": "abb025ce6d4884a4cb8c17313a7ccf5780124d99df9352575a2f0b8e331389b3",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+archive/0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4.tar.gz"
+  },
+  "fedora": {
+    "bytes": 161,
+    "sha256": "df28555bd063914a9c90244f8c6b5a90f9f098815903a044efdefe398a3dda9e",
+    "url": "https://src.fedoraproject.org/rpms/dash/raw/rawhide/f/sources"
+  },
+  "gentoo": {
+    "bytes": 610,
+    "sha256": "2837e8e957f05a66d38c05615dca3201a8c098f95a99bf155c20d3d1004e6d7e",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/app-shells/dash/Manifest"
+  },
+  "gentoo6": {
+    "bytes": 261553,
+    "sha256": "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+    "url": "https://distfiles.gentoo.org/distfiles/d0/dash-0.5.13.6.tar.gz"
+  },
+  "osv73": {
+    "bytes": 2210,
+    "sha256": "04ef29e229ecc5fb6d87e43506012833993a6cc08847300198a20d3929920aba",
+    "url": "https://api.osv.dev/v1/vulns/DEBIAN-CVE-2026-102473"
+  },
+  "osv74": {
+    "bytes": 2243,
+    "sha256": "3761d080e8527acd524e496199324e8bbab96e66e0676f5c2b067350ec73268f",
+    "url": "https://api.osv.dev/v1/vulns/DEBIAN-CVE-2026-102474"
+  },
+  "parent": {
+    "bytes": 1312,
+    "sha256": "7279f06ad789a0ff8a6388cf4e382c590e6f3225ab474f51520cf0ae2ac66407",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/a0a277974f168817cf38c44e88d407262eb74437?format=TEXT"
+  },
+  "pkgsrc": {
+    "bytes": 499,
+    "sha256": "0a71e7bb642b46598d618720d30e40cd16fec42bc0ca60180c9709da2adc48bc",
+    "url": "https://raw.githubusercontent.com/NetBSD/pkgsrc/trunk/shells/dash/distinfo"
+  },
+  "proposal": {
+    "bytes": 5095,
+    "sha256": "a88ab55eebff33aa38fc648eb07ba6841dc849d22a37882135c43eee85a82c50",
+    "url": "https://lists.busybox.net/pipermail/buildroot/2026-November/816709.html"
+  },
+  "refs": {
+    "bytes": 2775,
+    "sha256": "31aea87d0da5a78b57cf7e3802e85cb2339c5674a8977e59f25ee19e50606d6c",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+refs?format=JSON"
+  },
+  "spec": {
+    "bytes": 1212,
+    "sha256": "aebe76b8a10e155408069f25141e893ec1e2a29547095d8005caee43e8b19997",
+    "url": "https://src.fedoraproject.org/rpms/dash/raw/rawhide/f/dash.spec"
+  },
+  "taginfo": {
+    "bytes": 787,
+    "sha256": "6fe3da4976d1317d482efb79b8148d532e513639bf4762fbc94211bf6f7a1b95",
+    "url": "https://kernel.googlesource.com/pub/scm/utils/dash/dash/+/v0.5.13.4?format=JSON"
+  },
+  "update": {
+    "bytes": 37824,
+    "sha256": "211ad423a93604892888175e06099c2f93980ff103e0c5c5a35e5e56fa40a6da",
+    "url": "https://bodhi.fedoraproject.org/updates/FEDORA-2026-864af60e88?format=json"
+  }
+}

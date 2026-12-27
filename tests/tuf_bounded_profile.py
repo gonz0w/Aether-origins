@@ -10,8 +10,63 @@ from tuf.ngclient import Updater
 from tuf.ngclient.config import UpdaterConfig
 
 
+MAX_TARGET_BYTES = 1 << 30
+
+
 class ProfileRejected(Exception):
     """Named profile precondition, distinct from upstream trust failures."""
+
+
+class TransferBudget:
+    """One offline Updater session. Charge maxima before calling the fixture."""
+    def __init__(self, source):
+        self.source = source
+        self.requests = set()
+        self.roots = 0
+        self.reserved = 0
+        self.target_requested = False
+
+    def download_bytes(self, url, max_length):
+        match = re.fullmatch(
+            r'https://fixture\.invalid/metadata/(timestamp|[1-9][0-9]*\.(root|snapshot|targets))\.json',
+            url)
+        if not match:
+            raise ProfileRejected('PROFILE-CONSISTENT-ROLE')
+        role = match[2] or 'timestamp'
+        limit = 16384 if role == 'timestamp' else 1 << 20
+        if type(max_length) is not int or not 0 < max_length <= limit:
+            raise ProfileRejected('PROFILE-ROLE-LIMIT')
+        if (self.target_requested or url in self.requests or len(self.requests) >= 7
+                or (role == 'root' and self.roots >= 4)):
+            raise ProfileRejected('PROFILE-REQUEST-LIMIT')
+        if self.reserved + max_length > 6 << 20:
+            raise ProfileRejected('PROFILE-METADATA-TOTAL')
+        self.requests.add(url)
+        self.roots += int(role == 'root')
+        self.reserved += max_length
+        return self.source.download_bytes(url, max_length)
+
+    def download_file(self, url, max_length):
+        if (self.target_requested or type(max_length) is not int
+                or not 0 <= max_length <= MAX_TARGET_BYTES
+                or not re.fullmatch(r'https://fixture\.invalid/targets/[0-9a-f]{64}\.fixture\.txt', url)):
+            raise ProfileRejected('PROFILE-TARGET-REQUEST')
+        self.target_requested = True
+        return self.source.download_file(url, max_length)
+
+
+def download_reference(bootstrap, cache, targets, source, name, *, time_window,
+                       previous_time_floor):
+    """Selected reference. Each invocation needs new, private staging."""
+    if name != 'fixture.txt' or any(Path(cache).iterdir()) or any(Path(targets).iterdir()):
+        raise ProfileRejected('PROFILE-STAGING')
+    if len(bootstrap) > 1 << 20:
+        raise ProfileRejected('PROFILE-METADATA-LIMIT')
+    if not Metadata.from_bytes(bootstrap).signed.consistent_snapshot:
+        raise ProfileRejected('PROFILE-CONSISTENT-ROOT')
+    return download_top_level(bootstrap, cache, targets, TransferBudget(source), name,
+                              root_budget=4, time_window=time_window,
+                              previous_time_floor=previous_time_floor)
 
 
 def read_metadata(path, limit):
@@ -54,13 +109,15 @@ def download_top_level(bootstrap, cache, targets, fetcher, name, root_budget=2,
     if len(bootstrap) > limit:
         raise ProfileRejected('PROFILE-METADATA-LIMIT')
     initial = Metadata.from_bytes(bootstrap).signed.version
+    reference = isinstance(fetcher, TransferBudget)
+    caps = dict(timestamp_max_length=16384, snapshot_max_length=limit) if reference else {}
     client = Updater(str(cache), 'https://fixture.invalid/metadata/',
                      target_dir=str(targets),
                      target_base_url='https://fixture.invalid/targets/',
                      bootstrap=bootstrap, fetcher=fetcher,
                      config=UpdaterConfig(max_root_rotations=root_budget,
                          max_delegations=0, root_max_length=limit,
-                         targets_max_length=limit))
+                         targets_max_length=limit, **caps))
     client.refresh()
     current = read_metadata(Path(cache) / 'root.json', limit).signed.version
     if current - initial >= root_budget:
@@ -76,7 +133,7 @@ def download_top_level(bootstrap, cache, targets, fetcher, name, root_budget=2,
     info = client.get_targetinfo(name)
     if info is None:
         raise ProfileRejected('PROFILE-TARGET-ABSENT')
-    if info.length > 16777216:
+    if type(info.length) is not int or not 0 <= info.length <= MAX_TARGET_BYTES:
         raise ProfileRejected('PROFILE-TARGET-LIMIT')
     if not re.fullmatch('[0-9a-f]{64}', info.hashes.get('sha256', '')):
         raise ProfileRejected('PROFILE-TARGET-SHA256-REQUIRED')

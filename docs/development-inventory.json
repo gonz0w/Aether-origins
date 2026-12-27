@@ -28,7 +28,9 @@
       "documents": [
         "docs/DEVELOPMENT.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "tests/test_markdown_links.py"
+      ],
       "reviewer": null,
       "exclusion": null
     },
@@ -48,15 +50,20 @@
     },
     {
       "id": "DOC-04",
-      "surface": "Source storage",
+      "surface": "Source storage, signed inventory sizing, consumer resource decisions and recovery rehearsal",
       "kind": "subsystem",
       "owner": "Aether-origins",
       "status": "draft",
       "revision": null,
       "documents": [
-        "docs/STORAGE.md"
+        "docs/STORAGE.md",
+        "docs/contracts/LOCAL-STORE.md",
+        "docs/contracts/WITHDRAWAL.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "tools/source_review.py",
+        "docs/evidence/catalog-03/observations.json"
+      ],
       "reviewer": null,
       "exclusion": null
     },
@@ -148,13 +155,14 @@
     },
     {
       "id": "DOC-11",
-      "surface": "Proposed trust, time, recovery and overlay contract",
+      "surface": "Origins trust policy, disconnected advances, proposed TPM recovery mechanism and overlays",
       "kind": "protocol",
       "owner": "Aether-origins",
       "status": "draft",
       "revision": null,
       "documents": [
-        "docs/contracts/TRUST-OVERLAYS.md"
+        "docs/contracts/TRUST-OVERLAYS.md",
+        "docs/contracts/ROLLBACK-RECOVERY.md"
       ],
       "evidence": [
         "docs/evidence/or-02/PLAN.md"
@@ -216,7 +224,7 @@
     },
     {
       "id": "DOC-15",
-      "surface": "TUF dependency evaluation and real-signature experiment gates",
+      "surface": "TUF verifier evaluation, consistent snapshot controls and consumer limits",
       "kind": "subsystem",
       "owner": "Aether-origins",
       "status": "draft",
@@ -225,7 +233,9 @@
         "docs/contracts/TUF-EVALUATION.md"
       ],
       "evidence": [
-        "docs/evidence/or-05/PLAN.md"
+        "docs/evidence/or-05/PLAN.md",
+        "docs/evidence/or-05/verified-wheels.json",
+        "tests/test_tuf_fixture.py"
       ],
       "reviewer": null,
       "exclusion": null
@@ -252,7 +262,7 @@
     },
     {
       "id": "DOC-17",
-      "surface": "Conservative top-level TUF consumer-profile probe",
+      "surface": "Offline TUF reference, transfer reservations and cached metadata limits",
       "kind": "protocol",
       "owner": "Aether-origins",
       "status": "draft",
@@ -263,7 +273,9 @@
       "evidence": [
         "docs/evidence/or-05/signatures-04.txt",
         "docs/evidence/or-05/signatures-06.txt",
-        "docs/evidence/or-05/signatures-07.txt"
+        "docs/evidence/or-05/signatures-07.txt",
+        "tests/tuf_bounded_profile.py",
+        "tests/test_tuf_fixture.py"
       ],
       "reviewer": null,
       "exclusion": null
@@ -480,6 +492,8 @@
         "packages/README.md",
         "packages/base/dash/0.5.13.5/README.md",
         "packages/base/toybox/0.8.14/README.md",
+        "packages/base/bash/5.3/source.kv",
+        "packages/base/coreutils/9.12/source.kv",
         "docs/DEVELOPMENT.md"
       ],
       "evidence": [
@@ -533,7 +547,7 @@
     },
     {
       "id": "DOC-31",
-      "surface": "Pinned Agent Temper workflow, local work authority and reviewed local integration and selected developer Codex roles",
+      "surface": "Pinned Agent Temper workflow, GitHub Issues, reviewed local integration and selected developer Codex roles",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -621,7 +635,7 @@
     },
     {
       "id": "DOC-35",
-      "surface": "Developer-tool sources and build order",
+      "surface": "Headless and developer-tool sources and build order",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -632,10 +646,153 @@
         "docs/PKG-MGR.md",
         "packages/base/make/4.4.1/source.kv",
         "packages/base/ninja/1.13.2/source.kv",
-        "packages/base/pkgconf/3.0.11/source.kv"
+        "packages/base/pkgconf/3.0.11/source.kv",
+        "packages/base/bat/0.26.1/source.kv",
+        "packages/base/brotli/1.2.1/source.kv",
+        "packages/base/bzip2/1.0.8/source.kv",
+        "packages/base/cmake/4.5.1/source.kv",
+        "packages/base/curl/8.24.0/source.kv",
+        "packages/base/expat/2.11.0/source.kv",
+        "packages/base/fd/10.5.0/source.kv",
+        "packages/base/fzf/0.74.3/source.kv",
+        "packages/base/gettext/1.0/source.kv",
+        "packages/base/gzip/1.15/source.kv",
+        "packages/base/helix/25.07.1/source.kv",
+        "packages/base/less/692/source.kv",
+        "packages/base/libarchive/3.8.11/source.kv",
+        "packages/base/libedit/20260512-3.1/source.kv",
+        "packages/base/libffi/3.8.3/source.kv",
+        "packages/base/libiconv/1.19.1/source.kv",
+        "packages/base/lz4/1.11.1/source.kv",
+        "packages/base/meson/1.12.1/source.kv",
+        "packages/base/nghttp2/1.71.0/source.kv",
+        "packages/base/opendoas/6.8.2/source.kv",
+        "packages/base/openssh/10.6p2/source.kv",
+        "packages/base/openssl/3.5.10/source.kv",
+        "packages/base/patch/2.8.1/source.kv",
+        "packages/base/pcre2/10.49/source.kv",
+        "packages/base/python/3.14.11/source.kv",
+        "packages/base/ripgrep/15.2.0/source.kv",
+        "packages/base/sqlite/3.55.0/source.kv",
+        "packages/base/tar/1.35/source.kv",
+        "packages/base/xz/5.8.5/source.kv",
+        "packages/base/zlib/1.4/source.kv",
+        "packages/base/zstd/1.6.0/source.kv",
+        "packages/base/gdbm/1.26/source.kv",
+        "packages/base/gnutls/3.8.14/source.kv",
+        "packages/base/hwdata/0.414/source.kv",
+        "packages/base/libcbor/0.15.2/source.kv",
+        "packages/base/libfido2/1.17.0/source.kv",
+        "packages/base/libgcrypt/1.12.5/source.kv",
+        "packages/base/libgpg-error/1.62/source.kv",
+        "packages/base/librelp/1.15.0/source.kv",
+        "packages/base/libtasn1/4.21.0/source.kv",
+        "packages/base/libzip/1.12.1/source.kv",
+        "packages/base/nettle/4.0/source.kv",
+        "packages/base/tzcode/2026f/source.kv",
+        "packages/base/tzdata/2026f/source.kv",
+        "packages/HEADLESS-CATALOG.md",
+        "docs/evidence/admin-inputs/observations.json",
+        "packages/base/dhcpcd/10.5.3/source.kv",
+        "packages/base/iperf3/3.22.2/source.kv",
+        "packages/base/ldns/1.9.2/source.kv",
+        "packages/base/ngtcp2/1.27.0/source.kv",
+        "packages/base/p11-kit/0.26.6/source.kv",
+        "packages/base/wpa_supplicant/2.12.2/source.kv",
+        "docs/evidence/network-inputs/observations.json",
+        "packages/base/openzfs/2.4.4/source.kv",
+        "docs/evidence/base-originals/RESULTS.md",
+        "packages/base/acl/2.4.0/source.kv",
+        "packages/base/attr/2.6.0/source.kv",
+        "packages/base/autoconf/2.73/source.kv",
+        "packages/base/automake/1.20/source.kv",
+        "packages/base/bc/1.08.2/source.kv",
+        "packages/base/bison/3.8.2/source.kv",
+        "packages/base/bottom/0.15.0/source.kv",
+        "packages/base/btop/1.4.8/source.kv",
+        "packages/base/chrony/4.9/source.kv",
+        "packages/base/cronie/1.7.2/source.kv",
+        "packages/base/diffutils/3.12/source.kv",
+        "packages/base/direnv/2.38.2/source.kv",
+        "packages/base/dnsmasq/2.93/source.kv",
+        "packages/base/duf/0.9.1/source.kv",
+        "packages/base/dust/1.2.8/source.kv",
+        "packages/base/eza/0.23.5/source.kv",
+        "packages/base/findutils/4.11.0/source.kv",
+        "packages/base/flex/2.7.22/source.kv",
+        "packages/base/gawk/5.4.2/source.kv",
+        "packages/base/gmp/6.3.0/source.kv",
+        "packages/base/gperf/3.3/source.kv",
+        "packages/base/grep/3.12/source.kv",
+        "packages/base/htop/3.5.3/source.kv",
+        "packages/base/hwloc/2.16.0/source.kv",
+        "packages/base/hyperfine/2.0.0/source.kv",
+        "packages/base/jq/1.8.2/source.kv",
+        "packages/base/libb2/0.98.1/source.kv",
+        "packages/base/libbsd/0.12.2/source.kv",
+        "packages/base/libestr/0.1.11/source.kv",
+        "packages/base/libevent/2.1.13/source.kv",
+        "packages/base/libfastjson/0.99.8/source.kv",
+        "packages/base/libidn2/2.3.8/source.kv",
+        "packages/base/libmd/1.3.0/source.kv",
+        "packages/base/libmpc/1.4.1/source.kv",
+        "packages/base/libpipeline/1.5.8/source.kv",
+        "packages/base/libpsl/0.23.3/source.kv",
+        "packages/base/libtool/2.6.2/source.kv",
+        "packages/base/libunistring/1.5/source.kv",
+        "packages/base/libusb/1.0.30/source.kv",
+        "packages/base/libuv/1.53.0/source.kv",
+        "packages/base/libxml2/2.15.4/source.kv",
+        "packages/base/libxslt/1.1.45/source.kv",
+        "packages/base/libyaml/0.2.7/source.kv",
+        "packages/base/lm-sensors/3.6.2/source.kv",
+        "packages/base/logrotate/3.22.0/source.kv",
+        "packages/base/lsof/4.99.7/source.kv",
+        "packages/base/m4/1.4.21/source.kv",
+        "packages/base/man-db/2.13.3/source.kv",
+        "packages/base/mandoc/1.14.6/source.kv",
+        "packages/base/mpfr/4.2.2/source.kv",
+        "packages/base/ncdu/2.9.2/source.kv",
+        "packages/base/nghttp3/1.19.0/source.kv",
+        "packages/base/oniguruma/6.9.10/source.kv",
+        "packages/base/parallel/20261122/source.kv",
+        "packages/base/pciutils/3.15.0/source.kv",
+        "packages/base/perl/5.44.0/source.kv",
+        "packages/base/popt/1.19/source.kv",
+        "packages/base/procs/0.14.12/source.kv",
+        "packages/base/rclone/1.76.1/source.kv",
+        "packages/base/re2c/4.6/source.kv",
+        "packages/base/rsync/3.5.2/source.kv",
+        "packages/base/rsyslog/8.2412.0/source.kv",
+        "packages/base/sed/4.10/source.kv",
+        "packages/base/shellcheck/0.12.0/source.kv",
+        "packages/base/shfmt/3.15.0/source.kv",
+        "packages/base/smartmontools/7.5/source.kv",
+        "packages/base/swig/4.5.1/source.kv",
+        "packages/base/sysstat/12.8.1/source.kv",
+        "packages/base/texinfo/7.3/source.kv",
+        "packages/base/time/1.10/source.kv",
+        "packages/base/tmux/3.8a/source.kv",
+        "packages/base/tree/2.3.2/source.kv",
+        "packages/base/unbound/1.26.3/source.kv",
+        "packages/base/usbutils/020/source.kv",
+        "packages/base/utf8proc/2.12.0/source.kv",
+        "packages/base/which/2.23/source.kv",
+        "packages/base/xxhash/0.8.4/source.kv",
+        "packages/base/yq/4.55.1/source.kv",
+        "packages/base/zsh-completions/0.36.0/source.kv"
       ],
       "evidence": [
+        "docs/evidence/retired-sources/base/c-ares/1.34.9/source.kv",
+        "docs/evidence/retired-sources/base/ed/1.22.6/source.kv",
+        "docs/evidence/retired-sources/base/file/5.46/source.kv",
+        "docs/evidence/retired-sources/base/help2man/1.49.3/source.kv",
+        "docs/evidence/retired-sources/base/lzip/1.26/source.kv",
+        "docs/evidence/retired-sources/base/readline/8.3/source.kv",
         "docs/evidence/build-tools/observations.json",
+        "docs/evidence/catalog-01/observations.json",
+        "docs/evidence/catalog-02/observations.json",
+        "docs/evidence/base-originals/replay.py.txt",
         "docs/evidence/build-tools/focused.log"
       ],
       "reviewer": null,
@@ -643,7 +800,7 @@
     },
     {
       "id": "DOC-36",
-      "surface": "GNU Make bootstrap and developer SDK handoff",
+      "surface": "Offline C fixture, compiler image, LLVM SDK and GNU Make bootstrap",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -656,10 +813,15 @@
         "packages/base/make/4.4.1/README.md",
         "packages/base/make/4.4.1/package.mk.in",
         "packages/base/make/4.4.1/phases.sh.in",
+        "tests/fixtures/developer-build/main.c",
+        "tests/fixtures/developer-build/answer.c",
+        "tests/fixtures/developer-build/answer.h",
+        "tests/fixtures/developer-build/Makefile.cc",
         "tests/fixtures/developer-build/Makefile"
       ],
       "evidence": [
         "docs/evidence/developer-bootstrap/observations.json",
+        "docs/evidence/offline-c/RESULTS.md",
         "docs/evidence/developer-bootstrap/focused.log",
         "docs/evidence/developer-bootstrap/red.log"
       ],
@@ -668,7 +830,7 @@
     },
     {
       "id": "DOC-37",
-      "surface": "LLVM 21.1.8 component source records and storage bounds",
+      "surface": "LLVM 21.1.8 component records, archive limits and builtins proposal",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -689,14 +851,17 @@
       "evidence": [
         "docs/evidence/llvm/observations.json",
         "docs/evidence/llvm/store.json",
-        "docs/evidence/llvm/focused.log"
+        "docs/evidence/llvm/focused.log",
+        "docs/evidence/llvm-review/RESULTS.md",
+        "docs/evidence/llvm-review/inspection.json",
+        "docs/evidence/llvm-review/observe.py.txt"
       ],
       "reviewer": null,
       "exclusion": null
     },
     {
       "id": "DOC-38",
-      "surface": "80 MiB private store, compiler archive checks and GNU Make utility audit",
+      "surface": "1 GiB private store, compiler archive checks and GNU Make utility audit",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -709,6 +874,10 @@
         "docs/man/man1/source-store.1",
         "packages/LLVM.md",
         "packages/BUILD-TOOLS.md",
+        "packages/README.md",
+        "packages/inputs/README.md",
+        "packages/base/llvm-project/23.1.8/source.kv",
+        "packages/base/rustc-src/1.100.1/source.kv",
         "packages/base/clang/21.1.8/source.kv",
         "packages/base/llvm/21.1.8/source.kv",
         "packages/base/make/4.4.1/README.md"
@@ -717,7 +886,13 @@
         "docs/evidence/llvm-core/observations.json",
         "docs/evidence/llvm-core/inspection.json",
         "docs/evidence/llvm-core/import-tests.log",
-        "docs/evidence/llvm-core/store-tests.log"
+        "docs/evidence/llvm-core/store-tests.log",
+        "docs/test-coverage.json",
+        "tests/test_source_store.py",
+        "tests/test_source_store_extended.py",
+        "tests/test_import_sources.py",
+        "tests/test_source_review.py",
+        "tests/test_source_coverage.py"
       ],
       "reviewer": null,
       "exclusion": null
@@ -753,7 +928,7 @@
     },
     {
       "id": "DOC-40",
-      "surface": "Seven headless diagnostic candidates and pkgconf library search",
+      "surface": "Development shell providers, rescue source inventory, core commands, headless diagnostics and pkgconf library search",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -763,6 +938,7 @@
         "packages/README.md",
         "packages/BUILD-TOOLS.md",
         "packages/HEADLESS.md",
+        "packages/SHELL-CORE.md",
         "tests/fixtures/developer-build/pkgconf/origins-answer.pc",
         "tests/fixtures/developer-build/pkgconf/origins-detail.pc"
       ],
@@ -844,6 +1020,425 @@
         "docs/evidence/dev-handoff/patch.log",
         "docs/evidence/dev-handoff/red.log",
         "docs/evidence/dev-handoff/green.log"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-44",
+      "surface": "GNU Make 4.4.1 intake, bootstrap, private staging, read-only disk import and native limits",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/README.md",
+        "packages/BUILD-TOOLS.md",
+        "packages/base/make/4.4.1/README.md",
+        "packages/base/make/4.4.1/files/grep-status.patch",
+        "packages/base/toybox-dev/0.8.14/README.md",
+        "docs/PKG-MGR.md",
+        "docs/contracts/PACKAGE-TREE.md"
+      ],
+      "evidence": [
+        "docs/evidence/make-bootstrap/RESULTS.md",
+        "docs/evidence/make-disk/RESULTS.md"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-45",
+      "surface": "Package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/README.md",
+        "packages/CHOICES.md",
+        "packages/choices.json",
+        "packages/overlays/aether-comm/README.md",
+        "packages/overlays/aether-comm/Makefile.cc",
+        "packages/overlays/aether-comm/series.json",
+        "packages/overlays/aether-comm/comm.patch",
+        "packages/overlays/aether-comm/LICENSE.aether",
+        "tools/prepare_comm.py",
+        "tools/check_puff.py",
+        "packages/base/zlib/1.4/README.md",
+        "packages/base/zlib/1.4/puff/Makefile.cc",
+        "packages/base/zlib/1.4/bin-writer/Makefile.cc",
+        "packages/base/zlib/1.4/puff/LICENSE.aether",
+        ".planning/ROADMAP.md",
+        "docs/DEVELOPMENT.md",
+        "docs/PKG-MGR.md",
+        "docs/contracts/PACKAGE-TREE.md",
+        "docs/contracts/TRUST-OVERLAYS.md"
+      ],
+      "evidence": [
+        "tests/test_choices.py",
+        "tests/test_toybox_intake.py",
+        "docs/evidence/comm/RESULTS.md",
+        "tests/test_puff.py",
+        "docs/evidence/puff/RESULTS.md",
+        "docs/evidence/bin-writer/RESULTS.md",
+        "docs/evidence/choices/RESULTS.md",
+        "docs/evidence/choices/series.json",
+        "docs/evidence/choices/compare.py.txt",
+        "docs/evidence/choices/compare.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-46",
+      "surface": "Developer toolchain sources, system library options and offline Helix inventory",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "packages/README.md",
+        "packages/base/jsoncpp/1.9.8/source.kv",
+        "packages/base/libgit2/1.9.8/source.kv",
+        "packages/base/libssh2/1.11.1/source.kv",
+        "packages/base/mpdecimal/4.0.1/source.kv",
+        "packages/base/rhash/1.4.7/source.kv",
+        "packages/base/go-bootstrap-src/1.26.12/source.kv",
+        "packages/base/python-build/1.6.1/source.kv",
+        "packages/base/python-flit-core/4.2.0/source.kv",
+        "packages/base/python-installer/1.1.0/source.kv",
+        "packages/base/python-packaging/26.4/source.kv",
+        "packages/base/python-pyproject-hooks/1.3.3/source.kv",
+        "packages/base/python-setuptools/84.2.1/source.kv",
+        "packages/base/rust-bootstrap-src/1.99.0/source.kv",
+        "packages/base/rust-llvm/0a5579eb649d3634a9c30ac873300cc2944fa070/source.kv",
+        "packages/base/rust/1.100.1/source.kv",
+        "packages/base/cargo/0.101.0/source.kv",
+        "packages/base/go/1.27.5/source.kv",
+        "packages/inputs/README.md",
+        "packages/inputs/crates.json",
+        "packages/inputs/modules.json",
+        "packages/inputs/go-sums.json",
+        "packages/inputs/helix-grammars.json",
+        "docs/DEVELOPMENT.md",
+        "docs/evidence/developer-originals/RESULTS.md"
+      ],
+      "evidence": [
+        "docs/evidence/catalog-03/observations.json",
+        "docs/evidence/developer-originals/replay.py.txt"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-47",
+      "surface": "Upstream version selection and source approval research",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/research/SOURCE-APPROVAL.md",
+        "docs/SECURITY-DESIGN.md",
+        "docs/HOMELAB.md",
+        "docs/contracts/TRUST-OVERLAYS.md"
+      ],
+      "evidence": [
+        "docs/evidence/catalog-03/observations.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-48",
+      "surface": "Base and installed desktop source inventories, FVWM and FvwmMFL rebuilds, inputs and notices, Xvfb and Go producer evidence, compiler defaults, reconstruction, bootstrap authentication and approval gaps",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "packages/inputs/README.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "docs/evidence/catalog-03/observations.json",
+        "docs/evidence/desktop-installed/aether-desktop-installed.json",
+        "docs/evidence/desktop-payloads/installed.json",
+        "docs/evidence/desktop-payloads/installed-visible.json",
+        "docs/evidence/desktop-payloads/LICENSE",
+        "docs/evidence/desktop-payloads/RESULTS.md",
+        "tests/test_source_review.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-49",
+      "surface": "Offline upstream identity and source quarantine fixture",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/ARCHITECTURE.md",
+        "docs/contracts/QUARANTINE.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_quarantine.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-50",
+      "surface": "Offline advisory snapshot evidence and fixture limits",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/ADVISORY-SNAPSHOTS.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_advisory_snapshots.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-51",
+      "surface": "Dash signed checksum, Git comparison and kernel keyring evidence",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "docs/DEVELOPMENT.md",
+        "docs/evidence/dash-quarantine/RESULTS.md",
+        "docs/evidence/dash-refresh/RESULTS.md",
+        "docs/evidence/dash-anchors/RESULTS.md",
+        "docs/contracts/DASH-INTAKE.md"
+      ],
+      "evidence": [
+        "docs/evidence/dash-quarantine/observation.json",
+        "docs/evidence/dash-quarantine/replay.py.txt",
+        "docs/evidence/dash-quarantine/compare.py.txt",
+        "docs/evidence/dash-quarantine/tree.json",
+        "docs/evidence/dash-refresh/inputs.json",
+        "docs/evidence/dash-refresh/replay.py.txt",
+        "docs/evidence/dash-refresh/comparison.json",
+        "docs/evidence/dash-anchors/inputs.json",
+        "docs/evidence/dash-anchors/replay.py.txt",
+        "docs/evidence/dash-anchors/observation.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-52",
+      "surface": "Source consumer index and fictional coverage dispositions",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/SOURCE-COVERAGE.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_source_coverage.py",
+        "docs/evidence/catalog-03/observations.json"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-53",
+      "surface": "Fictional release comparison and retained evidence",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/VERSION-REVIEW.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_version_review.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-54",
+      "surface": "Offline agreement for the pinned consumer example and draft live review requirements",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/DECISION-DRAFT.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_decision_draft.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-55",
+      "surface": "Private reporting and offline withdrawal and recovery rehearsal",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "SECURITY.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/WITHDRAWAL.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_withdrawal.py",
+        "tests/withdrawal.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-56",
+      "surface": "Offline build evidence rehearsal",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "README.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/BUILD-EVIDENCE.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_build_evidence.py",
+        "tests/build_evidence.py"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-57",
+      "surface": "Source admission confidence, shell selection and package assessments",
+      "kind": "workflow",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "PROJECT.md",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DEVELOPMENT.md",
+        "docs/contracts/SOURCE-CONFIDENCE.md",
+        "docs/contracts/QUARANTINE.md",
+        "docs/contracts/DASH-INTAKE.md",
+        "docs/contracts/BUILD-EVIDENCE.md",
+        "docs/evidence/dash-confidence/RESULTS.md",
+        "docs/evidence/dash-versions/RESULTS.md",
+        "docs/evidence/dash-disposition/RESULTS.md",
+        "docs/evidence/traditional-sources/RESULTS.md",
+        "docs/BASE-PACKAGES.md",
+        "docs/contracts/FIRST-HANDOFF.md",
+        ".planning/PROJECT.md",
+        "docs/evidence/shell-providers/RESULTS.md",
+        "docs/evidence/cares-reconstruction/RESULTS.md",
+        "docs/evidence/provenance-screen/RESULTS.md",
+        "docs/evidence/zlib-review/RESULTS.md",
+        "docs/evidence/zlib-followup/RESULTS.md",
+        "docs/evidence/build-source/RESULTS.md",
+        "docs/evidence/cpython-reconstruction/RESULTS.md",
+        "docs/evidence/cpython-attestations/RESULTS.md",
+        "docs/test-coverage.json"
+      ],
+      "evidence": [
+        "tests/test_source_confidence.py",
+        "tools/source_confidence.py",
+        "docs/evidence/dash-confidence/report.json",
+        "docs/evidence/dash-confidence/replay.py.txt",
+        "docs/evidence/dash-versions/inputs.json",
+        "docs/evidence/dash-versions/replay.py.txt",
+        "docs/evidence/dash-versions/report.json",
+        "docs/evidence/dash-disposition/inputs.json",
+        "docs/evidence/dash-disposition/replay.py.txt",
+        "docs/evidence/dash-disposition/report.json",
+        "docs/evidence/traditional-sources/replay.py.txt",
+        "docs/evidence/traditional-sources/report.json",
+        "docs/evidence/shell-providers/inputs.json",
+        "tests/test_reconstruction.py",
+        "tools/reconstruction.py",
+        "docs/evidence/cares-reconstruction/inputs.json",
+        "docs/evidence/cares-reconstruction/replay.py.txt",
+        "docs/evidence/provenance-screen/replay.py.txt",
+        "docs/evidence/zlib-review/inputs.json",
+        "docs/evidence/zlib-review/report.json",
+        "docs/evidence/zlib-review/replay.py.txt",
+        "docs/evidence/zlib-followup/inputs.json",
+        "docs/evidence/zlib-followup/replay.py.txt",
+        "docs/evidence/build-source/inputs.json",
+        "docs/evidence/build-source/replay.py.txt",
+        "docs/evidence/build-source/verify.cjs.txt",
+        "tools/verify_cpython.py",
+        "tests/test_verify_cpython.py",
+        "docs/evidence/cpython-attestations/inputs.json",
+        "docs/evidence/cpython-attestations/replay.py.txt",
+        "docs/evidence/cpython-attestations/verify.cjs.txt"
+      ],
+      "reviewer": null,
+      "exclusion": null
+    },
+    {
+      "id": "DOC-58",
+      "surface": "Separate desktop development ledgers, source bytes and linked-overlay notices",
+      "kind": "command",
+      "owner": "Aether-origins",
+      "status": "draft",
+      "revision": null,
+      "documents": [
+        "packages/desktop/README.md",
+        "packages/desktop/visible-abi.md",
+        "docs/evidence/terminal-53/RESULTS.md",
+        "packages/desktop/visible-abi.json",
+        "packages/README.md",
+        "packages/inputs/aether-desktop.json",
+        "packages/inputs/aether-desktop-live.json",
+        "packages/inputs/aether-desktop-modules.json",
+        "packages/inputs/aether-desktop-installed.json",
+        "packages/inputs/aether-desktop-installed-visible.json",
+        "packages/inputs/installed/aether-visible-manager.argv",
+        "packages/inputs/aether-desktop-display.json"
+      ],
+      "evidence": [
+        "docs/evidence/terminal-53/receipt.json",
+        "docs/evidence/terminal-53/terminal.map",
+        "tools/desktop_inputs.py",
+        "tests/test_desktop_inputs.py"
       ],
       "reviewer": null,
       "exclusion": null

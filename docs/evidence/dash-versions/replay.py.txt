@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Replay the fixed Dash release comparison. No extraction or approval."""
+from base64 import b64decode
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require
+from research_intake import DASH, Profile, read_archive
+from source_confidence import GATES, assess
+
+refresh = runpy.run_path(str(HERE.parent / 'dash-refresh/replay.py.txt'))
+previous = runpy.run_path(str(HERE.parent / 'dash-confidence/replay.py.txt'))
+NEW = Profile('dash', 'dash-0.5.13.6', 261553,
+              '26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1')
+REV = '0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4'
+MID = 'a0a277974f168817cf38c44e88d407262eb74437'
+NAME = NEW.root + '.tar.gz'
+
+
+def oid(kind, data):
+    return subprocess.run(['/usr/bin/git', 'hash-object', '-t', kind, '--stdin'],
+                          input=data, capture_output=True, check=True, timeout=10,
+                          cwd=ROOT, env={'GIT_CONFIG_NOSYSTEM': '1', 'LC_ALL': 'C'}
+                          ).stdout.decode().strip()
+
+
+def tree(entries):
+    # Fixed Git export layout. Fold each directory into its parent in Git order.
+    rows = entries.copy()
+    for directory in ('src/bltin', 'src/funcs', 'src', ''):
+        raw = bytearray()
+        for path in sorted(list(rows), key=lambda p: p + ('/' if rows[p][0] == 0o40000 else '')):
+            parent, _, name = path.rpartition('/')
+            if parent == directory:
+                mode, digest = rows.pop(path)
+                raw.extend(f'{mode:o} {name}\0'.encode() + bytes.fromhex(digest))
+        require(directory not in rows and raw, 'Directory drift')
+        rows[directory] = (0o40000, oid('tree', raw))
+    require(set(rows) == {''}, 'Unexpected path')
+    return rows[''][1]
+
+
+def compare(inputs, prior, old, new):
+    require(len(old) == 79 and old.keys() == new.keys()
+            and all(old[k][0] == new[k][0] for k in old), 'Release inventory drift')
+    changed = sorted(k for k in old if old[k] != new[k])
+    require(changed == ['configure', 'configure.ac', 'src/expand.c'], 'Delta drift')
+    for name, count in [('configure', 10), ('configure.ac', 1)]:
+        data = old[name][1]
+        require(data.count(b'0.5.13.5') == count
+                and data.replace(b'0.5.13.5', b'0.5.13.6') == new[name][1], 'Version drift')
+    refs = refresh['response'](inputs['refs'])
+    for version, rev in [('5', refresh['DASH']), ('6', REV)]:
+        require(refs['refs/tags/v0.5.13.' + version] == {'value': rev}, 'Tag drift')
+    blobs = {}
+    for name, mode, data in refresh['members'](inputs['export6']):
+        if data is None:
+            require(mode == 0o40755 and name in ('src', 'src/bltin', 'src/funcs'), 'Bad directory')
+            continue
+        require(mode in (0o100644, 0o100755), 'Bad mode')
+        if name in new:
+            require(new[name] == (mode & 0o777, data), 'Git and release differ')
+        blobs[name] = (mode, oid('blob', data))
+    shared = len(blobs.keys() & new.keys())
+    require(len(blobs) == 85 and shared == 69, 'Unexpected Git inventory')
+    roots = {}
+    for rev, commit, parent, restore in [
+            (REV, b64decode(inputs['commit'], validate=True), MID, None),
+            (MID, b64decode(inputs['parent'], validate=True), refresh['DASH'], 'configure.ac'),
+            (refresh['DASH'], prior, None, 'src/expand.c')]:
+        if restore:
+            mode, data = old[restore]
+            blobs[restore] = (mode | 0o100000, oid('blob', data))
+        header = commit.split(b'\n\n', 1)[0].splitlines()
+        roots[rev] = tree(blobs)
+        require(oid('commit', commit) == rev and header[0] == ('tree ' + roots[rev]).encode()
+                and not any(h.startswith(b'gpgsig') for h in header), 'Commit or tree drift')
+        if parent:
+            require([h for h in header if h.startswith(b'parent ')] == [('parent ' + parent).encode()],
+                    'Parent drift')
+    return dict(changed=changed, identical=len(old)-len(changed), shared=shared, roots=roots,
+                release_only=sorted(new.keys()-blobs.keys()), git_only=sorted(blobs.keys()-new.keys()))
+
+
+def custody(inputs, data):
+    require(data == inputs['gentoo6'], 'Mirror disagreement')
+    sha512 = hashlib.sha512(data).hexdigest()
+    require(f'DIST {NAME} {len(data)} BLAKE2B {hashlib.blake2b(data).hexdigest()} SHA512 {sha512}'
+            .encode() in inputs['gentoo'].splitlines(), 'Gentoo mismatch')
+    for key, val in [('Size', f'{len(data)} bytes'), ('BLAKE2s', hashlib.blake2s(data).hexdigest()),
+                     ('SHA512', sha512)]:
+        line = f'{key} ({NAME}) = {val}'.encode()
+        require(line in inputs['pkgsrc'].splitlines(), 'pkgsrc mismatch')
+        if key == 'SHA512':
+            require(line in inputs['fedora'].splitlines(), 'Fedora mismatch')
+    proposal = inputs['proposal']
+    require(REV.encode() in proposal and all(f'+{kind}  {value}  {NAME}'.encode() in proposal.splitlines()
+            for kind, value in [('sha256', NEW.digest), ('sha512', sha512)]), 'Proposal mismatch')
+    subject = ('base/dash', '0.5.13.6', NEW.digest, REV)
+    rows = [dict(role='distribution', controller=owner, derivation='upstream-archive',
+                 authority=None, issued=None, expires=None, evidence=refresh['sha'](inputs[key]),
+                 status='bytes', subject=subject)
+            for owner, key in [('gentoo', 'gentoo'), ('buildroot', 'proposal')]]
+    return assess(subject, rows, dict.fromkeys(GATES, False), None, 'unknown')
+
+
+def advisories(inputs):
+    update = json.loads(inputs['update'])['update']
+    require(update['alias'] == 'FEDORA-2026-864af60e88' and update['status'] == 'stable'
+            and update['title'] == 'dash-0.5.13.6-1.fc45' and update['type'] == 'security',
+            'Fedora update drift')
+    records = {}
+    for suffix in ['73', '74']:
+        name = 'CVE-2026-1024' + suffix
+        cve = json.loads(inputs['cve' + suffix])['cveMetadata']
+        osv = json.loads(inputs['osv' + suffix])
+        require(cve['cveId'] == name and cve['state'] == 'PUBLISHED'
+                and osv['id'] == 'DEBIAN-' + name and osv['upstream'] == [name]
+                and any(b['title'].startswith(name) for b in update['bugs']), 'Advisory drift')
+        suites = sorted(a['package']['ecosystem'] for a in osv['affected']
+                        if a['package']['name'] == 'dash'
+                        and {'0.5.13.5-1', '0.5.13.5-2'} <= set(a['versions'])
+                        and a['ranges'] == [{'type': 'ECOSYSTEM', 'events': [{'introduced': '0'}]}])
+        require(suites == ['Debian:12', 'Debian:13', 'Debian:14'], 'Debian scope drift')
+        records[name] = dict(debian_open_ranges=suites, fedora_update=update['alias'],
+                             osv_modified=osv['modified'], origins_applicability='unresolved')
+    return records
+
+
+def report(work):
+    pins = json.loads(read(HERE / 'inputs.json', 10000,
+                           'd17cf278414a9f7842d50295fd3261fa130da857bcea8ca3fa6cacc6b396b3ed'))
+    inputs = {k: read(work / 'dash-versions-15' / k, p['bytes'], p['sha256']) for k, p in pins.items()}
+    prior = work / 'dash-refresh-15'
+    commit = read(prior / 'commit1.raw', 1024,
+                  '2967cee4b20ab1fbbe6d601d7e804ff263c4f08ac7330db6f278ccabe8b68841')
+    package = ROOT / 'packages/base/dash/0.5.13.5'
+    read(package / 'source.kv', 4096, '540ab692bf895a6c8dc20539fee387ea6b2db1d175ecac304cd651e988d7629c')
+    draft = read(package / 'phases.sh.in', 16384,
+                 '3e808465c854599b6b7940c8c92e6446f524eeebacdb39dfc3f8cf9662685ce4')
+    require(b'--disable-fnmatch' in draft.split(), 'Draft changed')
+    old = read_archive(str(prior / 'debsrc'))
+    new = inputs['buildroot']
+    require(len(new) == 261553 and refresh['sha'](new) == NEW.digest, 'Release drift')
+    require(inputs['deb-plain'].split(b'Checksums-Sha256:\n')[1].split(b'Files:\n')[0] == (
+        f' {DASH.digest} {len(old)} dash_0.5.13.5.orig.tar.gz\n'
+        f' {refresh["sha"](inputs["delta2"])} 42052 dash_0.5.13.5-2.debian.tar.xz\n').encode(),
+        'Debian descriptor drift')
+    delta = compare(inputs, commit, previous['files'](old, DASH), previous['files'](new, NEW))
+    return dict(pinned_sha256=DASH.digest, comparison=delta, candidate=custody(inputs, new),
+                published_records=advisories(inputs), decision='hold-both')
+
+
+if __name__ == '__main__':
+    print(json.dumps(report(Path(sys.argv[1])), indent=2, sort_keys=True))

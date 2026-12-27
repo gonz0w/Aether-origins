@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-22",
+  "scope": "Unmodified originals. Comparison values and license hints from retained package metadata. No authentication or license approval.",
+  "archives": [
+    {
+      "record": "packages/base/gdbm/1.26/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/gdbm.json",
+      "metadata_sha256": "159297bd70091370f899f762f7b6365d40dc5f188c56d3a9f45e066d8e670da6",
+      "compared_digest": "sha256:6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e",
+      "license_hint": "GPL-3.0-or-later"
+    },
+    {
+      "record": "packages/base/gnutls/3.8.14/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/gnutls.json",
+      "metadata_sha256": "25c081e27fc154a69cb412358782bab17da99abc022794b3a3666bf91727df10",
+      "compared_digest": "sha256:7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a",
+      "license_hint": "LGPL-2.1-or-later AND GPL-3.0-only"
+    },
+    {
+      "record": "packages/base/hwdata/0.414/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/hwdata/APKBUILD",
+      "metadata_sha256": "2350767abb0532790b19c2c990836773faaf00942a4b647fbdf08d773bac151e",
+      "compared_digest": "sha512:ddaf92a749dcabcae4c12c2770f27b455bc673733b0c0e0c135f4f9b2ee8426b01dc557fd73efac4c711abd816402a255154bcf6313522317049e2dae00f9941",
+      "license_hint": "GPL-2.0-or-later OR XFree86-1.1"
+    },
+    {
+      "record": "packages/base/libcbor/0.15.2/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libcbor.json",
+      "metadata_sha256": "9e00a6389ac0f0f39215c1412dcaa6fa8138d85e7be27ce8730a7853a46b730b",
+      "compared_digest": "sha256:e11834e757f856d28a4a576611cf6fc3c8cdbcc8be0398900bebe700dbf17008",
+      "license_hint": "MIT"
+    },
+    {
+      "record": "packages/base/libfido2/1.17.0/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libfido2.json",
+      "metadata_sha256": "1c1436bfbbfe071d2793c99e0893d3eac3e8a7f9e699eec2c2dccf5a45ee1635",
+      "compared_digest": "sha256:ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f",
+      "license_hint": "BSD-2-Clause"
+    },
+    {
+      "record": "packages/base/libgcrypt/1.12.5/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libgcrypt.json",
+      "metadata_sha256": "160e8ec897be2452a0b7c692011f95fbc5110bb4c102724b9ba9b20fed2530cb",
+      "compared_digest": "sha256:e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd",
+      "license_hint": "LGPL-2.1-or-later AND GPL-2.0-or-later"
+    },
+    {
+      "record": "packages/base/libgpg-error/1.62/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libgpg-error.json",
+      "metadata_sha256": "5b6c7e13d5acf8859f24a774e98b17c9ef0fe5bc5ab97e6e5cb085d15703db13",
+      "compared_digest": "sha256:d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7",
+      "license_hint": "LGPL-2.1-or-later"
+    },
+    {
+      "record": "packages/base/librelp/1.15.0/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/librelp/APKBUILD",
+      "metadata_sha256": "d8cbdb04f948172cd61699ce1ba6d68aae754abe27349fbf29393bded35aee42",
+      "compared_digest": "sha512:d7aab25d254c6f4f21aa5533988122a761b106db89b878de7dabee88b38bae28fcd38f94dc662419da8d97485afaa601d997d7d956002852d1c0619dc221305a",
+      "license_hint": "Apache-2.0"
+    },
+    {
+      "record": "packages/base/libtasn1/4.21.0/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libtasn1.json",
+      "metadata_sha256": "bb3f31f319e4836acc11ef8c11c132ad3860e04a202b331a5eb84872d37675e2",
+      "compared_digest": "sha256:1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87",
+      "license_hint": "LGPL-2.1-or-later"
+    },
+    {
+      "record": "packages/base/libzip/1.12.1/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libzip.json",
+      "metadata_sha256": "d056da5c924697a5e302ddd268ee704d0b95933b5a6c7e2aa8a2cb6288e7624e",
+      "compared_digest": "sha256:c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913",
+      "license_hint": "BSD-3-Clause"
+    },
+    {
+      "record": "packages/base/nettle/4.0/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/nettle.json",
+      "metadata_sha256": "f0005fc4f03476fe20d1a1ff95acbf864fb38ded6e7d031ceb63f71850032775",
+      "compared_digest": "sha256:3addbc00da01846b232fb3bc453538ea5468da43033f21bb345cb1e9073f5094",
+      "license_hint": "GPL-2.0-or-later OR LGPL-3.0-or-later"
+    },
+    {
+      "record": "packages/base/tzcode/2026f/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/tzdata/APKBUILD",
+      "metadata_sha256": "870a4f9a463ca5f4ac848784d358007656ca8ca80e8ec8b623556c17ec5e83cf",
+      "compared_digest": "sha512:eefcea60c37857214e1eba768d1bbd096de2a8f5afc9a776555552922cc174b32892d7442097b699b77efcba4d85649ed7d13e752ffdbcaad1050749c6c7b5aa",
+      "license_hint": "Public-Domain"
+    },
+    {
+      "record": "packages/base/tzdata/2026f/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/tzdata/APKBUILD",
+      "metadata_sha256": "870a4f9a463ca5f4ac848784d358007656ca8ca80e8ec8b623556c17ec5e83cf",
+      "compared_digest": "sha512:26189803c8b3e903dcc467404e2feefb7d190cb1870249a23577ce31e9dcbf187e4704e0b45c8d1366d1c501bb5b53a2e80f8e2828b2163be15e532f6acab52d",
+      "license_hint": "Public-Domain"
+    }
+  ]
+}

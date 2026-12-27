@@ -2,7 +2,7 @@
 
 SPDX-License-Identifier: BSD-2-Clause.
 
-The [first C build](BUILD-TOOLS.md#first-c-build) used host Clang, LLD,
+The [earlier host link](BUILD-TOOLS.md#earlier-host-link) used host Clang, LLD,
 llvm-ar, llvm-ranlib, llvm-nm and llvm-readelf from the 21.1.8 series.
 Use the [matching upstream release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-21.1.8)
 for this comparison. Version alignment alone cannot reproduce those host
@@ -41,30 +41,64 @@ unproven.
 ## Storage and extraction
 
 The [local store](../docs/contracts/LOCAL-STORE.md) and [package records](../docs/contracts/PACKAGE-TREE.md)
-allow 83,886,080 bytes (80 MiB) per original archive. The split release
+allow 1,073,741,824 bytes (1 GiB) per original archive. The split release
 fits without repacking. The [release manifest](https://api.github.com/repos/llvm/llvm-project/releases/tags/llvmorg-21.1.8)
 lists the combined llvm-project archive at 158,958,576 bytes. Its metadata
-remains in the historical receipt. No combined file was fetched or pinned.
+remains in the historical receipt. The combined 21.1.8 remains unselected.
+The [full 23.1.8 archive](README.md#full-toolchain-sources) is a separate candidate.
 The [restricted TUF fixture](../docs/contracts/TUF-TOP-LEVEL-PROFILE.md)
-retains its 16 MiB signed target cap, so it cannot deliver the two large
-sources. Local storage does not enable authenticated distribution.
+allows up to 1 GiB per signed target. Both large source archives fit
+that size limit. Local storage does not enable authenticated distribution.
 
 The [xz indexes](../docs/evidence/llvm-core/inspection.json) report
 1,180,579,840 bytes for the LLVM tar stream and 380,241,920 for Clang.
-These are declared sizes, not measured extraction costs. Neither compiler
-archive has been unpacked. Review a separate bounded extraction plan before
-materializing either source tree.
-
-Archive admission and safe extraction need separate decisions. The
-[research intake](../tools/research_intake.py) only handles fixed dash
-and Toybox profiles. It limits expansion to 16 MiB and 1,024 members.
-The [archive inspection](../docs/evidence/llvm/inspection.json) found that
-libcxx alone has 14,081 members and a 68,915,200-byte tar
-stream. LLD has 4,130 members. Do not send these xz files through that
-intake. Review expanded sizes, paths, member types and licenses first.
+The [offline inspection](../docs/evidence/llvm-review/RESULTS.md)
+measured both sizes and inventoried all ten archives without writing
+source trees. The [research intake](../tools/research_intake.py) handles
+fixed gzip profiles for dash, GNU Make and Toybox. It cannot admit these
+xz files. Review bounded extraction separately, starting with compiler-rt.
 Preserve each project's notices, including the separate benchmark and
 GoogleTest terms. Review the shared modules against the parent project's
 [license](https://github.com/llvm/llvm-project/blob/llvmorg-21.1.8/LICENSE.TXT).
+
+## Vanilla compiler-rt builtins
+
+For B05-05, try the standalone `compiler-rt/lib/builtins` CMake entry
+before considering a patch. It targets a static runtime without selecting
+the whole sanitizer and profiling suite. This is a proposal from the
+[pinned source](base/compiler-rt/21.1.8/source.kv) and
+[inspected file hashes](../docs/evidence/llvm-review/inspection.json).
+No configuration or build has run. These are upstream CMake settings.
+There is no Origins flag resolver for them.
+
+The standalone entry (lib/builtins/CMakeLists.txt lines 5–40) needs CMake
+3.20+, C, C++ and assembly tools and the sibling cmake tree. Preserve the
+LLVM layout. Supply the matching LLVM CMake package via `LLVM_CMAKE_DIR`
+and check where it resolves. CompilerRTUtils.cmake lines 300–320 warn
+about missing sources or package configuration. The builtins file also
+adds the sibling third-party/siphash include path. Check whether the
+selected sources use it before dropping that input. Record the exact
+toolchain, sysroot and generated commands and reject host fallback.
+
+| Upstream choice | First x86-64 comparison |
+| --- | --- |
+| `COMPILER_RT_DEFAULT_TARGET_ONLY` | Set ON with an explicit SDK-approved `CMAKE_C_COMPILER_TARGET`. Do not also set `COMPILER_RT_DEFAULT_TARGET_TRIPLE` (CompilerRTUtils.cmake lines 366–374). Check C++ and assembly target agreement. |
+| `COMPILER_RT_BUILTINS_ENABLE_PIC`, `COMPILER_RT_BUILTINS_HIDE_SYMBOLS` | Retain both ON defaults. Check relocation and symbol visibility in the linked witness. |
+| `COMPILER_RT_EXCLUDE_ATOMIC_BUILTIN`, `COMPILER_RT_BUILD_STANDALONE_LIBATOMIC` | Retain ON and OFF respectively. Identify any unresolved atomic helpers and require an explicit provider before accepting a workload. |
+| `COMPILER_RT_BUILD_CRT` | Set OFF for the builtins-only comparison. The conditional upstream choice covers crtbegin.o and crtend.o. Retain the [SDK startup objects](../docs/evidence/make-disk/RESULTS.md#guarded-sdk) and audit any additional driver requirements. |
+| `COMPILER_RT_BAREMETAL_BUILD` | Do not enable to bypass a failed platform check. It changes source selection, including emutls.c, enable_execute_stack.c and eprintf.c. |
+
+Inspect the actual x86-64 C and assembly list and the static archive
+(lib/builtins/CMakeLists.txt lines 323–353 and 957–966). A small C link
+may need no builtins. Alongside the [C witness](BUILD-TOOLS.md#first-c-build),
+use signed 128-bit division with runtime operands on a target supporting
+that width. Check the object for an unresolved `__divti3` first. If absent,
+the probe is inconclusive. With no implicit runtime, require a missing
+helper failure when the archive is omitted. With it present, trace
+`__divti3` and its `__udivmodti4` dependency to the selected archive and
+check that `-101 / 7` yields `-14`. Reject any host runtime.
+Keep a failed probe as evidence before proposing a
+[patch exception](../docs/contracts/PACKAGE-TREE.md#vanilla-patches-and-overlays).
 
 ## Compiler archive verification
 

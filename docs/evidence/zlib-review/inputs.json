@@ -1,0 +1,167 @@
+{
+  "advisory": {
+    "bytes": 5,
+    "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "url": "https://api.github.com/repos/madler/zlib/security-advisories"
+  },
+  "alpine": {
+    "bytes": 989,
+    "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/zlib/APKBUILD"
+  },
+  "alpsrc": {
+    "bytes": 1507140,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "url": "https://distfiles.alpinelinux.org/distfiles/edge/zlib-1.4.tar.gz"
+  },
+  "arch": {
+    "bytes": 2500,
+    "sha256": "7a52614fda47d0552992197f3db85f51d9937ae9e905f48eab08ed6a6224b947",
+    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/zlib/-/raw/main/PKGBUILD"
+  },
+  "archkey": {
+    "bytes": 1648,
+    "sha256": "2bf3acfc0e77cdfe27ef2cc41daaf97a5d960d48f375858e9d456f12677a428f",
+    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/zlib/-/raw/main/keys/pgp/5ED46A6721D365587791E2AA783FCD8E58BCAFBA.asc"
+  },
+  "archstatus": {
+    "bytes": 5390,
+    "sha256": "a6be5bb7620074dab4c4ca1ed248d8e187e3c5427627559df54556357f58f6fa",
+    "url": "https://security.archlinux.org/package/zlib"
+  },
+  "br": {
+    "bytes": 236,
+    "sha256": "af44cf3f19e3cf6673af3fb0b21c96e04da745799ecaae9bd82ea72576d771be",
+    "url": "https://raw.githubusercontent.com/buildroot/buildroot/master/package/libzlib/libzlib.hash"
+  },
+  "commit": {
+    "bytes": 1211,
+    "sha256": "5082b31ffdf72d2e4c80ffd98df55152cc74eb5ef764719438a728002a33c1cd",
+    "url": "https://api.github.com/repos/madler/zlib/git/commits/99623ef7097352da7993ba614161fd6a311e046e"
+  },
+  "cve": {
+    "bytes": 5097,
+    "sha256": "557accd75a2ccfc6a48f0cb22a8fe442ca71de031ddacbcac63bd784dd9894d8",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85091"
+  },
+  "deb85091": {
+    "bytes": 5742,
+    "sha256": "1d70d17995de61b1957c9995959c9dfc7bc5905134a55d83fa20c9c3b2b0eb4f",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-85091"
+  },
+  "debian": {
+    "bytes": 45844,
+    "sha256": "5dccd9dfefae0d815056eddab24bc8ea1583b850aa1da5e5cf1365cafc31b502",
+    "url": "https://deb.debian.org/debian/pool/main/z/zlib/"
+  },
+  "debian1": {
+    "bytes": 4302,
+    "sha256": "ca2ebf99cf993990757f54c95ac36afe4f3d276c964c88fa963bd15f19f97bbf",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-22184"
+  },
+  "debian2": {
+    "bytes": 5182,
+    "sha256": "90784ed47bfe7b8b0d0b58680d46d778f1546af2ae359edd7d715cd714749788",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2026-27171"
+  },
+  "debt": {
+    "bytes": 5226,
+    "sha256": "59e9c3366df7ecba29dfaa6c876dcda9415cbe7a58df5b7efceee8811b659ced",
+    "url": "https://security-tracker.debian.org/tracker/source-package/zlib"
+  },
+  "gentoo": {
+    "bytes": 1820,
+    "sha256": "8cbea04a73c21bbfe07d0bed8fee202b400f6daa677a0e21b9cac4536a7e14fa",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/sys-libs/zlib/Manifest"
+  },
+  "git": {
+    "bytes": 1569065,
+    "sha256": "4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa",
+    "url": "https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.4"
+  },
+  "home": {
+    "bytes": 40809,
+    "sha256": "0f73c05d4ae14a9a6cb14a8374547d448f456daf205fbcffb1e6bbfebed351c4",
+    "url": "https://zlib.net/"
+  },
+  "homebrew": {
+    "bytes": 2119,
+    "sha256": "aecd474d0c69661e7af6af302090fb48355bed006bd8eb63226ecc7dea092f77",
+    "url": "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/z/zlib.rb"
+  },
+  "keysite": {
+    "bytes": 1969,
+    "sha256": "939bc34e71648cb70793c711d86a58c302a624f84c8600cfa62f2fdd3c925022",
+    "url": "https://madler.net/madler/pgp.html"
+  },
+  "mac": {
+    "bytes": 3427,
+    "sha256": "c1a1de26a925f073fbc58f70410b49d31547a810faafa4bf36bb16839e4c778f",
+    "url": "https://raw.githubusercontent.com/macports/macports-ports/master/archivers/zlib/Portfile"
+  },
+  "nix": {
+    "bytes": 5935,
+    "sha256": "fd526009a5af1c98319e24a8327baace3dae214f6bb3b9f946c19b9b82b0f866",
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/libraries/zlib/default.nix"
+  },
+  "nvd": {
+    "bytes": 146,
+    "sha256": "a3da75f2af6940579054d42e7bbc08aa226d35695c796efb23490bdc08b776b0",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe:2.3:a:zlib:zlib:1.4:*:*:*:*:*:*:*"
+  },
+  "original": {
+    "bytes": 1507140,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "url": "https://zlib.net/zlib-1.4.tar.gz"
+  },
+  "osvt": {
+    "bytes": 5,
+    "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "url": "https://api.github.com/advisories?ecosystem=other&affects=zlib"
+  },
+  "ref": {
+    "bytes": 356,
+    "sha256": "e91f310c1fa1716a405f5bd218d2b64d83ed36836d0b8c1f015e8f986ed04024",
+    "url": "https://api.github.com/repos/madler/zlib/git/ref/tags/v1.4"
+  },
+  "release": {
+    "bytes": 19991,
+    "sha256": "49da937577de0b8a3d82922087fa21279fcb240e8b0ce433675697abdab8c482",
+    "url": "https://api.github.com/repos/madler/zlib/releases/tags/v1.4"
+  },
+  "sig": {
+    "bytes": 272,
+    "sha256": "db39f00c5546358d34521f7c98bb082c3322af123db0ddb53910a57b6439301f",
+    "url": "https://zlib.net/zlib-1.4.tar.gz.asc"
+  },
+  "tag": {
+    "bytes": 1440,
+    "sha256": "1ecd8cdfaf57fcb1541f71a311c934fba764fe85180c4ff0edeb0066f3868e4d",
+    "url": "https://api.github.com/repos/madler/zlib/git/tags/dd9d5c2d62b52e8acb0e678de5768087eedce914"
+  },
+  "tree": {
+    "bytes": 87559,
+    "sha256": "239732086d05d72634741e961639740df938ac9b5d0b5e5076a4f317c4bcaa22",
+    "url": "https://api.github.com/repos/madler/zlib/git/trees/99623ef7097352da7993ba614161fd6a311e046e?recursive=1"
+  },
+  "ubuntukey": {
+    "bytes": 2277,
+    "sha256": "3c6df7063808c60b698e884d2b617ca0a98286d62bf4ae4b775c0dcc187e4748",
+    "url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x5ED46A6721D365587791E2AA783FCD8E58BCAFBA"
+  },
+  "xz": {
+    "bytes": 1320316,
+    "sha256": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c",
+    "url": "https://zlib.net/zlib-1.4.tar.xz"
+  },
+  "xzsig": {
+    "bytes": 272,
+    "sha256": "d9e83b6fb915d0bbe81e6b54e3321367caa9df5f1d18e55fa1a0feeb9397ac59",
+    "url": "https://zlib.net/zlib-1.4.tar.xz.asc"
+  },
+  "zlibstatus": {
+    "bytes": 15124,
+    "sha256": "6a6245924775551ed4b34b3933f15727f10b9a4c96421c3c6dc4c80b3126572b",
+    "url": "https://www.zlib.net/fossils/"
+  }
+}

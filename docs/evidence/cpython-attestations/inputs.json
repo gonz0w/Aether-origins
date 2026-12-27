@@ -1,0 +1,251 @@
+{
+  "arch": {
+    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/python/-/raw/main/PKGBUILD",
+    "bytes": 6388,
+    "sha256": "7182f0b24cecd3d23970a9da4f1ed4b815ddb36138b9ecee0372654f7b32b4ea"
+  },
+  "astral": {
+    "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/main/cpython-unix/build-main.py",
+    "bytes": 7843,
+    "sha256": "6ce1ba8a9bd6e72df681dbe3a84d469ae872479e99b832f9d4b7641f18003bc1"
+  },
+  "astral_record": {
+    "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/main/pythonbuild/downloads.json",
+    "bytes": 20575,
+    "sha256": "34f7def5b6192733c6b245f2c082ee3fc3786b373c7e53f4e279449889ac5e76"
+  },
+  "brew_attest": {
+    "url": "https://raw.githubusercontent.com/Homebrew/brew/main/Library/Homebrew/attestation.rb",
+    "bytes": 10129,
+    "sha256": "55eb25effd785d6e4a56d274f1882bf863dd307db6c039ca0a9e609ace984fba"
+  },
+  "brew_change": {
+    "url": "https://api.github.com/repos/Homebrew/homebrew-core/commits/02369b4c7eb8173e3cbab1d950dd1a6df4a7686d",
+    "bytes": 7343,
+    "sha256": "2790789094fbecbb3974423d8a42602cf39fc70643a2639fc166c1815f9debd3"
+  },
+  "brew_pr": {
+    "url": "https://api.github.com/repos/Homebrew/homebrew-core/commits/02369b4c7eb8173e3cbab1d950dd1a6df4a7686d/pulls",
+    "bytes": 21201,
+    "sha256": "cf272b60d87ef9ac2d569677300d04fc172d810cb91a200b0dfc07d13777de6a"
+  },
+  "brew_record": {
+    "url": "https://raw.githubusercontent.com/Homebrew/homebrew-core/02369b4c7eb8173e3cbab1d950dd1a6df4a7686d/Formula/p/python@3.14.rb",
+    "bytes": 25665,
+    "sha256": "b79a1a3fca7d12e7886d152e711a45e2853232e5da531868a6caddb21f8cccc4"
+  },
+  "brewcommits": {
+    "url": "https://api.github.com/repos/Homebrew/homebrew-core/commits?path=Formula/p/python%403.14.rb&per_page=12",
+    "bytes": 53890,
+    "sha256": "08309dbb166b4de56bd71437c5e4a6979dd216590b3567b93300b5e600e4ae80"
+  },
+  "conda": {
+    "url": "https://raw.githubusercontent.com/conda-forge/python-feedstock/main/recipe/meta.yaml",
+    "bytes": 20086,
+    "sha256": "22f38a069ca132590df34c9f711931c3af041872453cd1b28871f24d84c2b378"
+  },
+  "conda_yaml": {
+    "url": "https://raw.githubusercontent.com/conda-forge/python-feedstock/main/recipe/recipe.yaml",
+    "http": 404
+  },
+  "cpython": {
+    "url": "https://api.github.com/repos/python/cpython/attestations/sha256:f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4",
+    "http": 404
+  },
+  "crt": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.crt",
+    "bytes": 1108,
+    "sha256": "1c06ec6baff1c39aa7f3faaa27cff7dad243095e4228432b978f78759eb9740a"
+  },
+  "docker": {
+    "url": "https://raw.githubusercontent.com/docker-library/python/master/versions.json",
+    "bytes": 2800,
+    "sha256": "97336b78a3d165a7b5bc3673d121efe6f2617f02c0adccfdc69a8730fb6b4d40"
+  },
+  "dockerfile": {
+    "url": "https://raw.githubusercontent.com/docker-library/python/master/3.14/trixie/Dockerfile",
+    "bytes": 5133,
+    "sha256": "d425f11a7411566b09e4d5dab435069ec3f9d3730c557a92c9cc7808b567fb09"
+  },
+  "entry": {
+    "url": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=4299638053",
+    "bytes": 5229,
+    "sha256": "5c430a787e5e26c48c65b7ed916d937e66d854de35ef5f7de08465d6df0892f2"
+  },
+  "entryuuid": {
+    "url": "https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677acf6b159db1344c96a2948128ba68a5f11a3d27eef55c52dcdaf0e9a24e6dcdd8",
+    "bytes": 5229,
+    "sha256": "72a3a399fcb8c417f1f9ea7972f34bcdef823528edbd17855165d611b2c6ac13"
+  },
+  "env_change": {
+    "url": "https://api.github.com/repos/pyenv/pyenv/commits/95ad98b5f4715b8aa99ab57d2cd21afe9b6417e3",
+    "bytes": 12438,
+    "sha256": "98552cac57427533b1429549861fb101289cd8d5f369cf7eb1e69b5a5129f470"
+  },
+  "env_pr": {
+    "url": "https://api.github.com/repos/pyenv/pyenv/pulls/3698",
+    "bytes": 20469,
+    "sha256": "125e85951eecf3d2a4bca2cebd49b548c8a5c31cdd7f80835c2f9f2f967c81df"
+  },
+  "env_record": {
+    "url": "https://raw.githubusercontent.com/pyenv/pyenv/95ad98b5f4715b8aa99ab57d2cd21afe9b6417e3/plugins/python-build/share/python-build/3.14.11",
+    "bytes": 1046,
+    "sha256": "609ba1a9e888c3263d6ef9e483ff94d81dafe63f6cb8ad2088034534527e23de"
+  },
+  "envcommits": {
+    "url": "https://api.github.com/repos/pyenv/pyenv/commits?path=plugins/python-build/share/python-build/3.14.11&per_page=4",
+    "bytes": 5374,
+    "sha256": "c6ca2a1c956082feb8e90be02479a6baa2179b751547f8d9c763fd20e0db1ccd"
+  },
+  "formula": {
+    "url": "https://raw.githubusercontent.com/Homebrew/homebrew-core/main/Formula/p/python@3.14.rb",
+    "bytes": 25665,
+    "sha256": "c9c306c4e0faf14c60371bea2f669a7aaf6c0e3b491cdd59916bff98ba4f0b69"
+  },
+  "gentoo": {
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/dev-lang/python/python-3.14.11.ebuild",
+    "bytes": 16018,
+    "sha256": "3f609a3c4b7419019e1057461dd680df004e9e34a0a964082b22f295ec0386fa"
+  },
+  "git_commit": {
+    "url": "https://api.github.com/repos/python/cpython/git/commits/28de0e370c679378fe11ef1de8aecc6df1329e99",
+    "bytes": 1296,
+    "sha256": "69c5659d406d897c9d484acb25d6a5d487f47c103350fe9129e4d9ea64f56c0c"
+  },
+  "git_tag": {
+    "url": "https://api.github.com/repos/python/cpython/git/tags/6420fbb94085c287032273048a8894732872529b",
+    "bytes": 794,
+    "sha256": "d287dc199e1465ad2a6d3d1c1fce06149b442b2e793cd009b9df3cdeb7439b18"
+  },
+  "gitrelease": {
+    "url": "https://api.github.com/repos/python/cpython/releases/tags/v3.14.11",
+    "http": 404
+  },
+  "index": {
+    "url": "https://www.python.org/ftp/python/3.14.11/",
+    "bytes": 13209,
+    "sha256": "91995ef92ba6031285812fb1857fb2d583ff213544c489a429300dc958932bdc"
+  },
+  "macports": {
+    "url": "https://raw.githubusercontent.com/macports/macports-ports/master/lang/python314/Portfile",
+    "bytes": 11810,
+    "sha256": "ccf5de0e93e1063d52aca9d8cf97eb5679f912725ddef0161e1ca0ae77c65865"
+  },
+  "nix": {
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/interpreters/python/cpython/3.14/default.nix",
+    "http": 404
+  },
+  "nix_record": {
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/interpreters/python/cpython/3.14.nix",
+    "http": 404
+  },
+  "proof": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.sigstore",
+    "bytes": 7083,
+    "sha256": "1648fa4ee1399dd73d428a221eafe6bb04ba017d3ce1bdc2f6901215db97b54f"
+  },
+  "py_procedure": {
+    "url": "https://peps.python.org/pep-0101/",
+    "bytes": 63799,
+    "sha256": "d0f7b8b2b021c757c3864baf0f0c58e43befcd6536644a8f52acd1e375b3025e"
+  },
+  "pyenv": {
+    "url": "https://raw.githubusercontent.com/pyenv/pyenv/master/plugins/python-build/share/python-build/3.14.11",
+    "bytes": 1046,
+    "sha256": "609ba1a9e888c3263d6ef9e483ff94d81dafe63f6cb8ad2088034534527e23de"
+  },
+  "pyenv_builder": {
+    "url": "https://raw.githubusercontent.com/pyenv/pyenv/master/plugins/python-build/bin/python-build",
+    "bytes": 106948,
+    "sha256": "7ed533afe3bdfeb9cf7547aaaea3f26947c2b196cd9990c15c91346e2dec9949"
+  },
+  "python_org": {
+    "url": "https://api.github.com/orgs/python/attestations/sha256:f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4",
+    "http": 401
+  },
+  "python_release_readme": {
+    "url": "https://raw.githubusercontent.com/python/release-tools/f76cd4e261f8be20a906c4df0004cc2cfa6ae834/README.md",
+    "bytes": 235,
+    "sha256": "69823fd1cabc2f4dfa3c29edf14553dff05158dc114d6469260a40b7b91ca86f"
+  },
+  "python_release_tools": {
+    "url": "https://api.github.com/repos/python/release-tools/git/trees/f76cd4e261f8be20a906c4df0004cc2cfa6ae834?recursive=1",
+    "bytes": 28374,
+    "sha256": "8f78c8c1aff9ca78489b9b2c9f856aeeff565daacc3e6d9bfe3ae02d601ceb5a"
+  },
+  "pythonbuild": {
+    "url": "https://raw.githubusercontent.com/actions/python-versions/main/builders/ubuntu-python-builder.psm1",
+    "bytes": 3436,
+    "sha256": "8a217f5d94a876bba1794906afab849c429d7a3dd23beffcd4d8068f10eeca1e"
+  },
+  "ref": {
+    "url": "https://api.github.com/repos/python/cpython/git/ref/tags/v3.14.11",
+    "bytes": 374,
+    "sha256": "e93b2cfbb2eee747b17422911ddf13938cbd0a745b63e1e896d1afdb26151438"
+  },
+  "rekor": {
+    "url": "https://rekor.sigstore.dev/api/v1/index/retrieve",
+    "search": {
+      "hash": "sha256:f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
+    },
+    "bytes": 85,
+    "sha256": "59202d9672f0f969090b37613a9b1a7581f9bc1ea08800cf76aa71a06f9b7aef"
+  },
+  "release": {
+    "url": "https://www.python.org/downloads/release/python-31411/",
+    "bytes": 52952,
+    "sha256": "9ff01abeddaaa05468ce5371ea9e696d891e09a80a08308f7c29604a6fadbcb6"
+  },
+  "sbom": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.spdx.json",
+    "bytes": 3140768,
+    "sha256": "2fb6c90deb73e1d389b47f179ffa140a47db51595006ccaca915246915feda4c"
+  },
+  "sbom_original": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.spdx.json.sigstore",
+    "http": 404
+  },
+  "sbomsearch": {
+    "url": "https://rekor.sigstore.dev/api/v1/index/retrieve",
+    "search": {
+      "hash": "sha256:2fb6c90deb73e1d389b47f179ffa140a47db51595006ccaca915246915feda4c"
+    },
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "sig": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.sig",
+    "bytes": 97,
+    "sha256": "2727a30a76240ca772a46923768c1ba92a8b46e314798d5429c642cab5f3dc63"
+  },
+  "signature_guide": {
+    "url": "https://www.python.org/downloads/metadata/sigstore/",
+    "bytes": 40329,
+    "sha256": "d2d06a8131d952911573938dbee6c8ed23ade6ec75648e1d2c7428638016cb56"
+  },
+  "spack": {
+    "url": "https://raw.githubusercontent.com/spack/spack-packages/develop/repos/spack_repo/builtin/packages/python/package.py",
+    "bytes": 63815,
+    "sha256": "db29994e9738af8d6a8eed014761afa69833f60fb5c246d618f7d0cbd8015ad7"
+  },
+  "spack_pr": {
+    "url": "https://api.github.com/search/issues?q=repo:spack/spack-packages+is:pr+%223.14.11%22+python+in:title&per_page=6",
+    "bytes": 101,
+    "sha256": "840185ac69ff01c964c2bfead7f7b8a5a7764c3814155124f82ebe285189a90f"
+  },
+  "spacklog": {
+    "url": "https://api.github.com/repos/spack/spack-packages/commits?path=repos/spack_repo/builtin/packages/python/package.py&per_page=24",
+    "bytes": 131691,
+    "sha256": "f17f07ccfea8ea8de87036f59b72fcc3665be2dbbe8b5b65c4a78c18188e8f77"
+  },
+  "standalone": {
+    "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/main/pythonbuild/downloads.py",
+    "bytes": 1015,
+    "sha256": "f763cad4224a13c0622ae920fde6232ff49594482c41e8d663e5b36e09f583c4"
+  },
+  "wolfi": {
+    "url": "https://raw.githubusercontent.com/wolfi-dev/os/main/python-3.14.yaml",
+    "bytes": 20121,
+    "sha256": "38fdbc488450b9e84191a8934d45368ec1c8952f57a5dbbc9c36c9caa826918f"
+  }
+}

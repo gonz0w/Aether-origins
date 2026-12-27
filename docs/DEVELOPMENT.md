@@ -1,20 +1,26 @@
 # Development and validation
 
 Read [project policy](../PROJECT.md) and the selected finite
-[ROADMAP item](../.planning/ROADMAP.md). ROADMAP owns live work and its validation,
-review and continuation; STATE retains dated observations. Method adoption and
+[GitHub issue](https://github.com/gonz0w/Aether-origins/issues) and its discussion.
+Record validation, review and continuation there. STATE retains dated observations. Method adoption and
 update checks are documented in PROJECT.md alongside the existing gates below.
 Local integration requires passing checks and separate review of the candidate;
 it does not establish release, deployment or independent-reader acceptance.
 
-Current executable surfaces: offline project verification and the private host
-[source-store fixture](contracts/LOCAL-STORE.md). Python 3.10+ and
+Host tools include offline project verification, the private
+[source-store fixture](contracts/LOCAL-STORE.md) and the
+[package preview](../packages/CHOICES.md). Python 3.10+ and
 POSIX sh and ShellCheck 0.11.0 (tested) are development dependencies, not proposed package-manager runtime needs.
 From the checkout run `sh tests/check.sh` (five-minute total operator budget).
 The checker runs pinned reference checks with per-process 60-second timeouts,
 runs `python3 tests/test_source_store.py` (host object admission/read, fault and
 interruption cases), validates source-review snapshot hashes, approval receipt contents and local first-party
-Markdown file destinations, and checks coverage document references. It does not
+Markdown file destinations, and checks coverage document references.
+The link scan includes new Markdown before staging and works without Git.
+It skips the private checkout roots `work/`, `distfiles/`, `stage/`, `logs/`,
+`secrets/`, `.jj/` and `.tmp/`. A directory such as `docs/work/` stays in scope.
+The scan also skips `.git`, `vendor` and `__pycache__` directories at any depth.
+Inventory and pinned snapshot checks run separately. The link scan does not
 validate remote links, anchors, prose, deployed CI or runtime security. The separate manual gate below requires mandoc. No Mermaid artifact exists.
 
 Before behavior changes record oracle, forbidden outcomes, affected consumer and
@@ -45,9 +51,228 @@ including dirty-file hashes, tool identities, logs and earlier failures.
 
 Optional TUF host experiment: `work/tuf-venv/bin/python tests/test_tuf_fixture.py`,
 after explicit offline provisioning from the [pinned wheel closure](evidence/or-05/RESULTS.md).
-The ordinary project gate has no TUF dependency and does not silently skip/install it.
+Allow 4 GiB of disposable space on a private temporary volume and 120 seconds
+for this optional suite. It streams one full 1 GiB synthetic target through
+verification and storage. The ordinary project gate has no TUF dependency.
 Run this affected suite explicitly on TUF fixture or dependency changes. Missing or
 mismatched dependencies fail. No native or production trust behavior is advertised.
+
+## Offline source inventory
+
+From a stable checkout, run the following command with Python 3.10 or later.
+Keep its JSON private. The tool writes only to stdout and reports errors on
+stderr. It never fetches archives, contacts advisory services or evaluates recipes.
+
+```sh
+python3 -B tools/source_review.py
+```
+
+Exit 0 means the report completed. The only decision is `hold`. All 172
+records defer authenticity. This report runs no advisory or archive checks.
+In `sources`, `partial` means there is some dependency manifest evidence.
+`unknown` includes native dependencies that the indexes cannot describe.
+Neither means dependency closure. All 172 source records fit the 1 GiB
+per-target limit in the [experimental profile](contracts/TUF-TOP-LEVEL-PROFILE.md).
+The `above_tuf_limit` count covers only these records. See the
+[storage estimate](STORAGE.md#offline-pilot-sizing) for the separate indexes.
+
+The report separates fzf requirements from checksum history and preserves
+the cataloged Go toolchain as a separate candidate. For Helix, compare the
+requested Rust version from the [inventory notes](../packages/inputs/README.md)
+with the cataloged toolchain. Review the alternate gotmpl location and the
+unassessed grammar commits. For dash, an HTTP location and a recorded digest
+leave source authority open. Use the consumer keys to trace other inputs in
+the four [pinned indexes](evidence/catalog-03/observations.json).
+The older receipt retains the previously missing Rust LLVM revision.
+The current report sets `rust_llvm_uncollected` to null and identifies
+the matching source record in `rust_llvm`.
+
+The pilot checks the exact catalog snapshot. It hashes sorted SHA-256 manifest
+lines for every `packages/base/NAME/VERSION/source.kv` and checks the existing
+receipt and its four index hashes. Limits are 256 records, 4 KiB per record,
+32 KiB for the receipt and 1 MiB per index. A local snapshot pin detects drift.
+Someone who controls the checkout can change the pins and tool together.
+
+Exit 2 blocks on missing or changed inputs. Investigate against reviewed
+history before revising pins and expected cases together. Exit 1 indicates
+an operational error. Check permissions and storage. For exit 64, use
+`--help`. Discard output after any failure or interruption (Ctrl-C exits 130).
+Run `python3 -B tests/test_source_review.py` for the focused host cases.
+
+To verify all top-level originals outside Dash quarantine, use the
+[offline store check](evidence/base-originals/RESULTS.md).
+To check actual stored bytes for a fixed subset, follow the
+[54-archive developer replay](evidence/developer-originals/RESULTS.md).
+It runs separately because the originals stay outside Git.
+
+### Installed desktop review
+
+From a stable checkout, run the following command to review the installed
+AF_UNIX selection separately. Keep its JSON private.
+
+```sh
+python3 -B tools/source_review.py --desktop-installed
+```
+
+The [installed ledger](evidence/desktop-installed/aether-desktop-installed.json)
+and 15 adjacent records are exact copies from Origins
+`aff1bf5b1ed48bfe10bebb0e3bd0cc27c05ba795` on the separate
+[desktop branch](https://github.com/gonz0w/Aether-origins/issues/26).
+Each `NAME.kv` copies the ledger's `packages/desktop/NAME/VERSION/source.kv`.
+The tool checks the complete ledger digest before using any field,
+including the launch ABI, order, host tool and file list. In ledger order,
+hash each original record, then hash the concatenated lines of lowercase
+SHA-256, two spaces, original record path and LF. Require exact directory
+membership. No live branch, Git command or upstream package code is needed.
+
+Exit 0 returns `origins-installed-desktop-review-v1` with every decision
+on hold. Read the four packages in dependency order. The file list names
+four executables and 121 expected notices. Each entry now includes the
+expected SHA-256 from the [pkg-mgr receipt](evidence/desktop-payloads/installed.json).
+A digest-map match requires exact input coverage and the installed ledger
+pin. See the [separate producer comparisons](evidence/desktop-payloads/RESULTS.md)
+for local observations, discrepancies and remaining holds.
+
+| Package | Review inputs and unresolved evidence |
+| --- | --- |
+| xvfb-aether | Check all 15 X.Org and supporting sources. Require the actual adaptations and build receipt for the installed server. |
+| aether-desktop | The [paired receipt comparison](evidence/desktop-payloads/RESULTS.md#fvwm-and-fvwmmfl-input-comparison) identifies older process inputs. The [replacement pair](evidence/desktop-payloads/RESULTS.md#paired-rebuild-for-the-replacement-selection) reproduced with the installed adapter and a fixed output layout. Its notices name libX11 1.8.14 and zlib 1.3.2, different from the server selection. |
+| fvwm-mfl | The prebuilt module has no separate notice entry. The replacement selection adds the complete cJSON notice through the manager dependency. Keep guest and license review separate. |
+| go-command-client | Development only. The [retained client](evidence/desktop-payloads/RESULTS.md#go-client-follow-up-on-the-installed-selection) matched its pin. [Homebrew defaults](evidence/desktop-payloads/RESULTS.md#go-and-cgo-compiler-defaults) reproduced both tool differences. [Production authentication](evidence/desktop-payloads/RESULTS.md#go-bootstrap-authentication) remains open. |
+
+`review_sources` and `review_tools` identify leads. Empty lists leave
+dependencies unknown. Compare desktop libmd 1.1.0 with base 1.3.0 and
+desktop zlib 1.4 xz with base 1.4 gzip. Never transfer approval between
+these inputs. Keep the base zlib review parked. The report checks no
+archive or payload bytes, advisory status or license sufficiency. Run the
+base inventory separately for the default selection.
+
+On rejection discard output and follow the exit guidance above. Check
+the exact snapshot with the desktop owner before changing pins, including
+the source names, executable and notice roles, dependencies and ABI.
+Never substitute a diskless selection. The
+[source admission policy](contracts/SOURCE-CONFIDENCE.md) still applies.
+
+### Visible desktop comparison
+
+Run from a stable checkout and keep the JSON private.
+
+```sh
+python3 -B tools/source_review.py --desktop-visible
+```
+
+This compares the frozen report above with the [visible selection](../packages/inputs/aether-desktop-installed-visible.json)
+and [visible receipt](evidence/desktop-payloads/installed-visible.json)
+copied from Aether pkg-mgr's local #246 fixture under its
+[BSD license](evidence/desktop-payloads/LICENSE). This is the exact
+receipt recorded in [#53](evidence/terminal-53/RESULTS.md). The Aether
+recipe revision identifies source inputs only.
+
+The report compares the 15 declared source identities and host compiler,
+retained package versions and dependencies, and file ownership, paths,
+modes and expected hashes. It also checks the [ABI record](../packages/desktop/visible-abi.json),
+terminal build receipt, normalized link map and literal manager arguments.
+Of 125 prior inputs, 122 retain their digest. Xvfb, fvwm3 and FvwmMFL
+changed. The display service, terminal, manager arguments and cJSON
+notice bring the total to 129. Read added and changed as input names.
+
+Exit 0 returns a comparison with six packages on hold. It does not read
+installed payloads, authenticate producers or check license sufficiency.
+On rejection discard output and reconcile the precise evidence with
+the package owner. Keep the frozen report and later selections separate.
+
+## Offline quarantine
+
+The historical [catalog provenance screen](evidence/provenance-screen/RESULTS.md)
+covers the original 138 archives. Its private replay checks today's inventory
+against that snapshot minus [six retired records](../packages/README.md#retired-sources)
+plus the [two toolchain originals](../packages/README.md#full-toolchain-sources)
+and [developer dependencies](../packages/README.md#developer-toolchain-dependencies).
+Only the current graph links the newly recorded Rust LLVM source.
+It verifies archived pins separately and excludes later additions from the screen. All selections remain on hold.
+
+Run `python3 -B tests/test_reconstruction.py` for synthetic archive and
+Git tree comparisons. The [c-ares reconstruction](evidence/cares-reconstruction/RESULTS.md)
+requires a separate private snapshot and Python 3.14 for its Zstandard
+reader. Keep raw comparison reports private. The ordinary gate uses only
+the synthetic inputs for this check.
+
+Run `python3 -B tests/test_verify_cpython.py` for CPython fixtures.
+The [private verification procedure](evidence/cpython-reconstruction/RESULTS.md#private-replay)
+reconstructs the full 3.14.11 tar and keeps the source on hold.
+The [CPython attestation replay](evidence/cpython-attestations/RESULTS.md#offline-replay)
+checks the release signature against both retained Rekor responses and
+distinguishes downstream package records from source provenance.
+
+The [zlib review replay](evidence/zlib-review/RESULTS.md#offline-replay)
+checks the [shell comparison](evidence/shell-providers/RESULTS.md) inputs
+and pinned zlib evidence in private storage. Dash remains parked. The
+ordinary gate requires no private archives. The [zlib follow-up](evidence/zlib-followup/RESULTS.md#offline-replay)
+rebuilds the release tar from Git payloads and checks the historical
+bin-writer inputs without executing a package. The [build dependency
+screen](evidence/build-source/RESULTS.md#offline-replay) checks the
+Python release contents and signed Python and LLVM evidence offline.
+
+For [source confidence](contracts/SOURCE-CONFIDENCE.md), run
+`python3 -B tests/test_source_confidence.py`. The [Dash assessment](evidence/dash-confidence/RESULTS.md),
+[release comparison](evidence/dash-versions/RESULTS.md) and
+[0.5.13.6 advisory review](evidence/dash-disposition/RESULTS.md) use separately
+retained public records and archives outside the ordinary gate.
+
+The [traditional release assessment](evidence/traditional-sources/RESULTS.md)
+replays the active decision from pinned reports without importing new trust.
+
+Use the [quarantine contract](contracts/QUARANTINE.md) to review the private
+store boundary, synthetic identity evidence, release differences and failure
+recovery. Run `python3 -B tests/test_quarantine.py` for the focused cases.
+The ordinary gate uses disposable synthetic inputs and never executes a
+package or fetches a key. A completed receipt always holds the candidate.
+
+## Offline advisory evidence
+
+Use [synthetic snapshot checks](contracts/ADVISORY-SNAPSHOTS.md) to review
+dated evidence without opening package files or contacting providers.
+Run `python3 -B tests/test_advisory_snapshots.py` for the focused cases.
+These checks belong to the ordinary gate. Provider coverage and age limits
+are test assumptions. No real feed or package is cleared by this command.
+
+## Source coverage and consumers
+
+Use `python3 -B tools/source_coverage.py` for private JSON describing
+the pinned sources, dependency records and consumers. The separate
+[fictional review exercise](contracts/SOURCE-COVERAGE.md) shows how
+coverage gaps affect review decisions. It never matches a real advisory.
+Run `python3 -B tests/test_source_coverage.py` for the focused cases.
+The existing source inventory shares the same catalog reader.
+
+## Offline version comparison
+
+Use the [version review contract](contracts/VERSION-REVIEW.md) to replay a
+fictional supported line and a candidate. Run
+`python3 -B tests/test_version_review.py` for disposable examples. Inspect
+the report for changes in dependencies, dated coverage and holds. An urgent
+proposal still requires human review. Leave the real package pins alone.
+
+## Decision rehearsal
+
+Run `python3 -B tests/test_decision_draft.py` for the
+[decision draft](contracts/DECISION-DRAFT.md). These local examples compare
+a fixed fictional review with fresh evidence. They never accept decisions
+from a client or grant publication rights.
+
+## Withdrawal rehearsal
+
+Run `python3 -B tests/test_withdrawal.py` to trace a fictional recall and
+check replacement evidence. Follow the [withdrawal procedure](contracts/WITHDRAWAL.md)
+for the exposure window, review sequence and blocked outcomes. No client
+or publisher is required.
+
+## Build evidence rehearsal
+
+Run `python3 -B tests/test_build_evidence.py` to compare two sets of
+inert files against the same pinned selection. The
+[batch plan](contracts/BUILD-EVIDENCE.md) describes the evidence needed
+for real execution. The examples never invoke package code.
 
 ## Host manual checks
 
@@ -102,6 +327,12 @@ requirements with scoped reasons. Existing small-fix and test commands remain un
 
 ## Package draft static checks
 
+Run `python3 -B tests/test_choices.py` for the package flag and overlay
+checks in the ordinary gate. Preview is read-only. Separate synthetic
+tests pass its docs setting into the existing stage fixtures. The
+[two-correction comparison](evidence/choices/RESULTS.md) uses private
+source copies and a pinned patch tool outside the ordinary gate.
+
 The ordinary gate discovers up to 64 phase drafts at packages/*/*/*/phases.sh.in,
 requires a nonempty set and uses sh -n plus ShellCheck in sh mode. Neither command
 executes recipes. Do not invoke Make, including -n, to inspect package data.
@@ -148,6 +379,16 @@ inert synthetic archives; no sibling/archive download or package-code execution.
 The actual pinned archive round trip is separately retained in dash-intake evidence.
 No source-store API, native recipe extract/test gate or published pin is changed.
 
+The [offline dash checksum replay](evidence/dash-quarantine/RESULTS.md)
+compares the exact signed plaintext with the retained archive and records
+negative controls. It uses an isolated public keyring. The original archive,
+GnuPG and the observed signer remain outside the ordinary test gate.
+The [Dash evidence refresh](evidence/dash-refresh/RESULTS.md) checks the full
+observed Git tree, keyring certifications and Debian's signed source descriptor.
+Its private-input replay always reports a hold on successful comparison.
+The [anchor comparison](evidence/dash-anchors/RESULTS.md) checks separately
+obtained witness keys and reproduces the stricter verifier's rejection.
+
 ## Toybox research preparation
 
 Use [private source inspection](../packages/base/wc/0.8.14/README.md#private-source-inspection)
@@ -156,6 +397,16 @@ for the standalone wc candidate. Both entry points use
 The ordinary gate runs `python3 tests/test_toybox_intake.py` within 60 seconds.
 Only inert synthetic bytes enter these tests. The real archive comparison
 and [dash receipt regression](evidence/wc-intake/dash.json) are separate.
+
+## Offline puff comparison
+
+Use the same checker with [`--bin-writer`](../packages/base/zlib/1.4/README.md#vanilla-bin-writer)
+to select the separate hex-to-binary utility.
+
+Run `python3 -B tests/test_puff.py` for the synthetic selection checks.
+The [full comparison](../packages/base/zlib/1.4/README.md) requires two
+offline archives and an isolated Aether checkout. It reads files only
+and stays outside the ordinary gate.
 
 ## Native import source preparation
 

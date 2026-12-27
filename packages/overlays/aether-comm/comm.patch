@@ -1,0 +1,116 @@
+--- a/toys/posix/comm.c
++++ b/toys/posix/comm.c
+@@ -5,0 +6,7 @@
++ *
++ * Aether port of Toybox 0.8.14 toys/posix/comm.c. See LICENSE.
++ * Replace multicall setup with explicit streams and add split output.
++ */
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+@@ -7,2 +14,3 @@
+-// <# and ># take single digit, so 321 define flags
+-USE_COMM(NEWTOY(comm, "<2>2321", TOYFLAG_USR|TOYFLAG_BIN))
++static FILE *outputs[3];
++static int flags, failed;
++#define FLAG(n) (flags & (1 << ((n)-1)))
+@@ -10,5 +18,5 @@
+-config COMM
+-  bool "comm"
+-  default y
+-  help
+-    usage: comm [-123] FILE1 FILE2
++static char *xgetline(FILE *file)
++{
++  char *line = NULL;
++  size_t size = 0;
++  ssize_t n = getline(&line, &size, file);
+@@ -16,11 +24,8 @@
+-    Read FILE1 and FILE2, which should be ordered, and produce three text
+-    columns as output: lines only in FILE1; lines only in FILE2; and lines
+-    in both files. Filename "-" is a synonym for stdin.
+-
+-    -1	Suppress the output column of lines unique to FILE1
+-    -2	Suppress the output column of lines unique to FILE2
+-    -3	Suppress the output column of lines duplicated in FILE1 and FILE2
+-*/
+-
+-#define FOR_comm
+-#include "toys.h"
++  if (n < 0 || memchr(line, 0, (size_t)n)) {
++    if (n >= 0 || !feof(file) || ferror(file)) failed = 1;
++    free(line);
++    return NULL;
++  }
++  if (n && line[n-1] == '\n') line[n-1] = 0;
++  return line;
++}
+@@ -29,0 +35,4 @@
++  if (outputs[col]) {
++    if (fprintf(outputs[col], "%s\n", line) < 0) failed = 1;
++    return;
++  }
+@@ -42 +51 @@
+-void comm_main(void)
++static void compare(FILE **file)
+@@ -44 +52,0 @@
+-  FILE *file[2];
+@@ -46 +54 @@
+-  int i = 0;
++  int i;
+@@ -48,6 +56 @@
+-  for (i = 0; i<2; i++) {
+-    file[i] = strcmp(toys.optargs[i], "-")?xfopen(toys.optargs[i], "r"):stdin;
+-    line[i] = xgetline(file[i]);
+-  }
+-
+-  if (toys.optflags == 7) return;
++  for (i = 0; i<2; i++) line[i] = xgetline(file[i]);
+@@ -77,0 +81 @@
++}
+@@ -79 +83,44 @@
+-  if (CFG_TOYBOX_FREE) fclose(file[0]), fclose(file[1]);
++int main(int argc, char **argv)
++{
++  FILE *in[2] = {NULL, NULL};
++  int i, first = 1;
++
++  if (argc == 4 && argv[1][0] == '-' && argv[1][1]) {
++    for (char *p = argv[1]+1; *p; ++p) {
++      if (*p < '1' || *p > '3') goto usage;
++      flags |= 1 << (*p-'1');
++    }
++    first++;
++  } else if (argc != 3 && argc != 6) goto usage;
++
++  for (i = 0; i<2; i++) {
++    char *name = argv[first+i];
++    in[i] = strcmp(name, "-") ? fopen(name, "r") : stdin;
++    if (!in[i]) {
++      fprintf(stderr, "comm: cannot read %s\n", name);
++      failed = 1;
++      goto done;
++    }
++  }
++  if (argc == 6) for (i = 0; i<3; i++) {
++    outputs[i] = fopen(argv[i+3], "wx");
++    if (!outputs[i]) {
++      fprintf(stderr, "comm: cannot create %s\n", argv[i+3]);
++      failed = 1;
++      goto done;
++    }
++  }
++  compare(in);
++  if (ferror(stdout) || fflush(stdout)) failed = 1;
++done:
++  for (i = 0; i<2; i++)
++    if (in[i] && in[i] != stdin && fclose(in[i])) failed = 1;
++  for (i = 0; i<3; i++) if (outputs[i]) {
++    if (ferror(outputs[i])) failed = 1;
++    if (fclose(outputs[i])) failed = 1;
++  }
++  if (failed) fputs("comm: comparison incomplete\n", stderr);
++  return failed;
++usage:
++  fputs("usage: comm [-123] A B | comm A B LEFT RIGHT BOTH\n", stderr);
++  return 2;

@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline #17 and #12 review. No extraction, recipe execution or admission."""
+import base64
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import reconstruction as r
+from package_choices import read, require, unique
+
+SOURCE = '02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584'
+REV = '99623ef7097352da7993ba614161fd6a311e046e'
+TAG = 'dd9d5c2d62b52e8acb0e678de5768087eedce914'
+TREE = '778b4470793b6c13300545c8b8ef1ab7ce5986a0'
+EXPORT = '4331355048e286908260fdbeaa0b8cf75ceaf2907c75855a093a6487c7032aaa'
+ORDER = '4087f9172589e7af3f59eba3dd82dfe3f33493a2771e596b464e4fe3c539c112'
+TAR = '2d4ada0995d1df98cb430f384c9aa928b1ff45cf3a0903fb09fe6b9efc7b7bd6'
+NAME = 'zlib-1.4'
+WRITER = 'contrib/puff/bin-writer.c'
+
+
+def parse(data):
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def records(folder):
+    pins = parse(read(HERE / 'inputs.json', 6000,
+                      '6dab9a79863d378c89421967c04f15d17876759772c62d8e72695dc5c74a4a95'))
+    return {k: read(folder / k, row['bytes'], row['sha256']) for k, row in pins.items()}
+
+
+def reference(work):
+    commit = read(work / 'base-review-16/commit.raw', 512,
+                  'a5b1b1956097e4a724cf07138cc87929cbad8a19de0bf6688c88cb0e589f2b12')
+    require(r.object_id('commit', commit) == REV and
+            commit.startswith(f'tree {TREE}\n'.encode()), 'commit binding')
+    data = read(work / 'base-review-16/git', 1569065, EXPORT)
+    return r.inspect(data, EXPORT, NAME, REV)
+
+
+def original(work):
+    return read(work / 'base-review-16/original', 1507140, SOURCE)
+
+
+def order(work):
+    # Only the exact observed order and timestamps are borrowed from the release.
+    raw = r.expand(original(work), SOURCE)
+    require(r.sha(raw) == TAR, 'tar identity')
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+        return [(m.name, m.mtime) for m in archive]
+
+
+def rebuild(ref, layout):
+    require(r.tree_id(ref) == TREE, 'reference tree')
+    require(r.sha(json.dumps(layout, separators=(',', ':')).encode()) == ORDER, 'order')
+    prior = parse(read(HERE.parent / 'zlib-review/report.json', 4096,
+                       '44c40f5fa73718f76d99dd9adb42cb57d03132a11c7fb9d9b7e02d0abdf8cfd7'))
+    delta = prior['comparison']
+    missing = set(delta['git_only'] + delta['omitted_directories'])
+    empty = set(delta['empty_release_directories'])
+    paths = {name.partition('/')[2] for name, _ in layout}
+    require(len(paths) == len(layout) == 302 and ref.keys() - paths == missing
+            and paths - ref.keys() == empty, 'membership')
+    data = io.BytesIO()
+    with tarfile.open(fileobj=data, mode='w:', format=tarfile.GNU_FORMAT) as archive:
+        for name, stamp in layout:
+            path = name.partition('/')[2]
+            entry = r.Entry(0o775, None) if path in empty else ref[path]
+            info = tarfile.TarInfo(name)
+            info.uid, info.gid, info.uname, info.gname = 501, 20, 'madler', 'staff'
+            info.mtime, info.mode = stamp, entry.mode & ~0o020
+            if entry.data is None:
+                info.type = tarfile.DIRTYPE
+                archive.addfile(info)
+            else:
+                info.size = len(entry.data)
+                archive.addfile(info, io.BytesIO(entry.data))
+    return data.getvalue()
+
+
+def crosscheck(d, work):
+    # The mirror shares Git history. It supplies no independent release mapping.
+    tag = parse(d['mirrorref'][5:])['refs/tags/v1.4']
+    mirror = parse(d['mirror'][5:])
+    require(tag == dict(value=TAG, peeled=REV) and mirror['commit'] == REV
+            and mirror['tree'] == TREE and parse(d['tagcheck'])['object']['sha'] == TAG,
+            'mirror disagreement')
+    old = parse(read(work / 'base-review-16/release', 24000,
+                     '49da937577de0b8a3d82922087fa21279fcb240e8b0ce433675697abdab8c482'))
+    current = parse(d['release'])
+    for release in (old, current):
+        for asset in release['assets']:
+            del asset['download_count']
+    require(old == current, 'release metadata drift')
+    require(SOURCE.encode() in d['brew'] and base64.b64encode(bytes.fromhex(SOURCE)) in d['nix']
+            and hashlib.sha512(original(work)).hexdigest().encode() in d['alpine'], 'custody')
+
+
+def notices(d):
+    dates = {}
+    for key in sorted(k for k in d if k.startswith('20')):
+        meta = parse(d[key])['cveMetadata']
+        require(meta['state'] == 'PUBLISHED' and meta['cveId'] == 'CVE-' + key, 'notice drift')
+        dates[meta['cveId']] = meta['dateUpdated']
+    require(len(dates) == 13, 'missing notice')
+    return dates
+
+
+def batch(work, ref):
+    read(ROOT / 'packages/base/zlib/1.4/source.kv', 4096,
+         '1530767d74c9591aaec8546bf546e9910774dc403a638670a75d5bb078729d7f')
+    recipe = read(ROOT / 'packages/base/zlib/1.4/bin-writer/Makefile.cc', 87,
+                  '2a606db9ed8dffd299c427abd6a73c31f568f7b3acead83285a981e2c3cb5efe')
+    guest = work / 'bin-writer-28-fresh'
+    cc = parse(read(guest / 'cc-fit-receipt.json', 8192,
+                    '73667e488f8d9a32b9d10228349f860f5a3454a388a09c013757bcf5ece5d5e1'))
+    make = parse(read(guest / 'make-fit-receipt.json', 4096,
+                      'e815f77cd2c994e774bacc885f6778dd0bd708052a12f048df9c912ba55dee2e'))
+    keys = ('tools_sha256', 'sdk_stage_sha256', 'sdk_receipt_sha256')
+    require(all(cc[k] == make[k] for k in keys) and
+            {'getchar', 'strtol', 'fwrite', '__aether_stdout'} <= set(cc['exports']), 'tool drift')
+    files = [WRITER, 'contrib/README.contrib', 'contrib/puff/README', 'contrib/puff/puff.h', 'LICENSE']
+    return dict(source_files={k: r.sha(ref[k].data) for k in files}, recipe=r.sha(recipe),
+                shared={k: cc[k] for k in keys}, compiler=cc['compiler_sha256'],
+                runner=cc['runner_sha256'], make=make['elf_sha256'], eligible=False)
+
+
+if __name__ == '__main__':
+    work = Path(sys.argv[1])
+    require(work.is_absolute() and len(sys.argv) == 2, 'expected one absolute work root')
+    inputs = records(work / 'zlib-17-followup')
+    crosscheck(inputs, work)
+    git = reference(work)
+    tar = rebuild(git, order(work))
+    require(tar == r.expand(original(work), SOURCE), 'reconstructed tar mismatch')
+    print(json.dumps(dict(decision='hold', revision=REV, tree=TREE, archive=SOURCE,
+                          tar=r.sha(tar), tar_bytes=len(tar), gzip_rebuilt=False,
+                          notices=notices(inputs), trial=batch(work, git)), indent=2, sort_keys=True))

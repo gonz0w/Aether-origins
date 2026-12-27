@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-2-Clause
-"""Host research only. Two fixed source profiles, no source execution."""
+"""Host research only. Fixed source profiles, no source execution."""
 import contextlib
 import gzip
 import hashlib
@@ -26,6 +26,8 @@ class Profile(NamedTuple):
 
 DASH = Profile('dash', 'dash-0.5.13.5', 261540,
                '40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d')
+MAKE = Profile('make', 'make-4.4.1', 2348200,
+               'dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3')
 TOYBOX = Profile('toybox', 'toybox-0.8.14', 3618474,
                  '827e4cdfd69f5da973e00e2a59b30b3c9857fb7fae74c362fd0b4f96be7929b0')
 TOYBOX_PAX = {'comment': 'b7ec52ac35e075caffca5d330995d44e8dbfc8c3'}

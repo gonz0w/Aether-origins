@@ -1,0 +1,100 @@
+{
+  "base/dash": {
+    "version": "0.5.13.5",
+    "inputs": {
+      "source.kv": "540ab692bf895a6c8dc20539fee387ea6b2db1d175ecac304cd651e988d7629c",
+      "package.mk.in": "4902072057cc6c080e23b157ae1eae002bdbb2adfa812142ca384bf1dcd7d036",
+      "phases.sh.in": "3e808465c854599b6b7940c8c92e6446f524eeebacdb39dfc3f8cf9662685ce4",
+      "files/gpl-2.0.txt": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    },
+    "fixed": [
+      "--without-libedit",
+      "--enable-lineno",
+      "--disable-fnmatch",
+      "--disable-glob",
+      "--disable-tee",
+      "--disable-memfd-create"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/make": {
+    "version": "4.4.1",
+    "inputs": {
+      "source.kv": "3e7e05c44a6db49858474c536f9c3403157ff9d02d62c2e07a4ebe7f414bd3f3",
+      "package.mk.in": "2a9cdc5c36b6141ec1cfb9dea242b6a62230540a786ab48e5b6e7a3e420a7da1",
+      "phases.sh.in": "2d28c512a815e6b9a129fe1ab3d6df4383d3697929ae95dfc71efaf7fbb29606"
+    },
+    "fixed": [
+      "--disable-nls",
+      "--without-guile",
+      "--disable-load",
+      "--disable-dependency-tracking"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "grep-status": "no"
+    },
+    "correction": {
+      "file": "files/grep-status.patch",
+      "sha256": "f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588",
+      "license": "GPL-3.0-or-later"
+    }
+  },
+  "base/toybox": {
+    "version": "0.8.14",
+    "inputs": {
+      "source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+      "package.mk.in": "1dbd4bf32ac7702c4901c7f17102615453572468dd324145c09c3cf42dc7a5fb",
+      "phases.sh.in": "cfb8be98c25a36709c3dcf430f29b85c409eea0647ddcd9ecfc6703e4423ff31",
+      "miniconfig": "b332b6aaea0fd247991f1276896aa01440456f01159b2c1defbd84a7f1adc09f",
+      "files/gpl-2.0.txt": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    },
+    "fixed": [
+      "cat",
+      "wc",
+      "printf",
+      "test",
+      "true",
+      "false"
+    ],
+    "defaults": {}
+  },
+  "base/toybox-dev": {
+    "version": "0.8.14",
+    "inputs": {
+      "source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+      "package.mk.in": "1f207ebc3f9c2b7cb1938db8905e8afc04cf63443ba8af9af6ed72aee239dba1",
+      "phases.sh.in": "de0ad4ea2568b01a9347b3cda69588cad7d50f7af36cd22f8280109956f1afc6",
+      "miniconfig": "931b6720a2a442a53ce6e3e5ba2739d02a109acbd8b05ab2c3d8fa2f80bd8e19",
+      "files/gpl-2.0.txt": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    },
+    "fixed": [
+      "grep",
+      "cut"
+    ],
+    "defaults": {
+      "line-read": "no"
+    },
+    "correction": {
+      "file": "files/line-read.patch",
+      "sha256": "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462",
+      "license": "BSD-2-Clause"
+    }
+  },
+  "base/wc": {
+    "version": "0.8.14",
+    "inputs": {
+      "source.kv": "b40a31adbd58ab5de30839e68f690c7b7ca31c98aa388adcaf77ef8beb5c7d5c",
+      "package.mk.in": "ab2a28f55544f65b59f8017b7dbb4fd29c38b3f560c45ecc0e8062e84fef0988",
+      "phases.sh.in": "7f4523be6e5b7b7fd7e53dc3cd2c2ca20081b84d1c2d3068173bab4e95e85485",
+      "miniconfig": "9bf90c55c72b9db6b0c048c5aabb6fc768bff889f8ba14a4f875e4483fa78eac",
+      "base/toybox/0.8.14/files/gpl-2.0.txt": "59e059925b76ca8d2052ce840c56b19e1f574bf871af4c6a9a4999a743c0615b"
+    },
+    "fixed": [
+      "wc"
+    ],
+    "defaults": {}
+  }
+}

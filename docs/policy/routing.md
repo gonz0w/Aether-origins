@@ -12,7 +12,7 @@ Owner decision, 2026-10-24: the requested fleet update in OR-10 selects
 [the Codex profile](../../.agent-temper/profiles/codex.md) at immutable source
 `c07af93dc99e770bf4f3ec6f30a0536cb2ae14c5`.
 This explicitly supersedes only the earlier no-optional-profile selection.
-Keep the existing local tracker, verification, review, integration and external
+Use the tracker selected in PROJECT.md. Keep verification, review, integration and external
 action boundaries. Presence of other bundled profiles does not select them.
 
 | Role | Assignment | Model | Reasoning effort |

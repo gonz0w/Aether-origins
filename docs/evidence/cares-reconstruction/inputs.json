@@ -1,0 +1,74 @@
+{
+  "provenance-18/c-ares.dsc": [
+    2481,
+    "00ea9f0ab65a9bc70e07e8edee5936d269aa100a0eece8a05ef581c4cad1e31f"
+  ],
+  "provenance-18/c-ares.orig": [
+    1083895,
+    "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f"
+  ],
+  "provenance-18/c-ares.src": [
+    1083895,
+    "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f"
+  ],
+  "provenance-18/c-ares.statement": [
+    15222,
+    "bc77e1b199c7d3acc74b499e5efbeb9a2bab1277163563f8fdb3d37bcaa4e0d5"
+  ],
+  "provenance-18/cares.tag": [
+    1487,
+    "0e5e4c1257afe9facce96d3323b4a0998b9bb7d37395a8564ee8c0e3abcac436"
+  ],
+  "provenance-18/cares.tree": [
+    657726,
+    "35a5dea65375c6050695cbea5c670f13f215af13c06b9d3918b99ac7a8ea9fa7"
+  ],
+  "provenance-18/debian.import": [
+    808,
+    "06130855dff0bd42925dee1d71814c466a38cffd3c144fbb4f5a27af7470c07a"
+  ],
+  "provenance-18/debian.tag": [
+    1989,
+    "71d32ab016780cd87010da0bd4a2b7e6fb0e7a92cf6224f61ca676377a85802a"
+  ],
+  "reconstruction-20/automake-noble.deb": [
+    558172,
+    "5ae9a98e73545002cd891f028859941af2a3c760cb6190e635c7ef36953912de"
+  ],
+  "reconstruction-20/autotools-noble.deb": [
+    44886,
+    "d909f0327b09d9a9136239caca975df89782fa28efd721c4eb4caea422d3fc5a"
+  ],
+  "reconstruction-20/commit": [
+    3197,
+    "0b76be809866fd6fb01d66693fb9325144191b73d723173e651a88fea82f4e6b"
+  ],
+  "reconstruction-20/deb-commit": [
+    1184,
+    "d4cef32236d3bdd4067d6da0681f53378c171b3788b426d951d79649804c5e9a"
+  ],
+  "reconstruction-20/deb-ref": [
+    657016,
+    "32ed5266a91761186b26bf27a211a2c6f086f2f309fdcdb01f1bc5c9f6e52d8f"
+  ],
+  "reconstruction-20/deb-tree": [
+    1069605,
+    "a3dc817acc9777cd26759058c95d5cd01bb91956b56cbe568965ee29e7f7d2f5"
+  ],
+  "reconstruction-20/libtool-noble.deb": [
+    166404,
+    "9d1d707179675d38e024bb13613b1d99e0d33fa6c45e5f3bcba19340781781d3"
+  ],
+  "reconstruction-20/pristine.delta": [
+    13549,
+    "7444ff4f5be3c661539558bdfc907c9173f83749fdd10a30acab215a0583b4a0"
+  ],
+  "reconstruction-20/pristine.id": [
+    41,
+    "afe3b71e628070d5a455cb664dae3d0fed28699a69ea1b265346e628b6c621bb"
+  ],
+  "reconstruction-20/tree": [
+    169093,
+    "be89ea2f401fca9aa49a69f7976c63e0a5df3ff5dabedf48c0d654840c7c1fb9"
+  ]
+}

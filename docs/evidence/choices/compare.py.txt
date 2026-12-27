@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""One offline comparison using only the two previously reviewed corrections."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+if not __debug__:
+    sys.exit('Enable assertions')
+os.umask(0o077)
+tool = Path('/usr/bin/patch')
+command = [str(tool), '-p1', '-F', '0', '-f']
+work = Path('work/origins-choices').resolve()
+sha = lambda data: hashlib.sha256(data).hexdigest()
+toy = json.loads(Path('docs/evidence/dev-stage/review/compare.json').read_bytes())
+assert sha(tool.read_bytes()) == '66cbc7f30b7bd9469e1b7297c8423e78d3e2af7ca81e6a9bfc1bd65e4cbd9ce7'
+make = dict(before={'build.sh': '21f5b940e68da33ce933cfe11a7778ef40c42a23b331a855931e9495aecee618'},
+            after={'build.sh': 'e96802576fa4ab509c800437e05675d367257ee209446cf93a2d4509ce8b0db1'},
+            patch='f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588')
+report = []
+for package, flag, source, expected in [
+    ('make', 'grep-status', 'work/or04-make/make-intake-0792bd372cbb5c22/source', make),
+    ('make', 'overlay', 'work/or04-make/make-intake-0792bd372cbb5c22/source', make),
+    ('toybox-dev', 'line-read', 'work/or04-wc/toybox-intake-165693f4f9caddb4/source', toy)
+]:
+    root = Path(tempfile.mkdtemp(dir=work))
+    print('Comparing in', root, file=sys.stderr, flush=True)
+    source = Path(source)
+    package_dir = Path('packages/base') / package / ('4.4.1' if package == 'make' else '0.8.14')
+    args = ['base/' + package, '--use=+' + flag]
+    if flag == 'overlay':
+        manifest = root / 'series.json'
+        shutil.copyfile('docs/evidence/choices/series.json', manifest)
+        shutil.copyfile(package_dir / 'files/grep-status.patch', root / 'grep-status.patch')
+        args = ['base/make', '--overlay', str(manifest),
+                '9e925f34aa89cfaacf122e67babf5677cf597b879d0bfc5af5b5232f4e150c0c']
+        package_dir = root
+    result = json.loads(subprocess.check_output(
+        [sys.executable, '-B', 'tools/package_choices.py', *args], timeout=5))
+    patch, = result['selection']['patches']
+    data = (package_dir / patch['file']).read_bytes()
+    assert sha(data) == patch['sha256'] == expected['patch']
+    for name, pin in expected['before'].items():
+        original = (source / name).read_bytes()
+        assert sha(original) == pin
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_bytes(original)
+    process = subprocess.run(command, cwd=root, input=data, capture_output=True, timeout=15,
+                             env={'PATH': '/usr/bin:/bin', 'LC_ALL': 'C', 'TMPDIR': str(root)})
+    log = process.stdout + process.stderr
+    print(log.decode(), file=sys.stderr)
+    assert process.returncode == 0 and b'offset' not in log.lower() and b'fuzz' not in log.lower()
+    for name, pin in expected['after'].items():
+        assert sha((root / name).read_bytes()) == pin
+        assert sha((source / name).read_bytes()) == expected['before'][name]
+    report.append(dict(package=package, choice=flag, selection_sha256=result['selection_sha256'],
+                       patch=sha(data), before=expected['before'], after=expected['after']))
+    shutil.rmtree(root)
+print(json.dumps(report, indent=2))

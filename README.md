@@ -20,22 +20,44 @@ patches, recipes, tests and staging instructions. Aether's pkg-mgr runs
 the builds and manages installed packages. Forgejo on the maintainer's
 Proxmox homelab is the planned home for the collection.
 
-**Status: local source-store fixture, initial package authoring tree and draft distribution contracts.** No source repository server,
-production TUF verifier, integrated package recipe, deployment or native package support is implemented.
-The [package tree](packages/README.md) tracks 19 archives, including [developer tools](packages/BUILD-TOOLS.md), and draft recipes
-for [GNU Make](packages/base/make/4.4.1/README.md), dash, Toybox, [grep and cut](packages/base/toybox-dev/0.8.14/README.md) and [standalone wc](packages/base/wc/0.8.14/README.md). [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
+**Development status.** Aether's [GNU Make trial](docs/evidence/make-disk/RESULTS.md)
+used a pinned Origins source record and a separate offline archive. The guest
+installed the package and ran its version check after a cold boot. Origins
+still has a local source-store fixture, draft recipes and proposed distribution
+contracts. Repository serving, production TUF verification and deployment remain open.
+The [package tree](packages/README.md) tracks 170 top-level upstream archives.
+See [Rust, Go and offline Helix inputs](packages/inputs/README.md),
+[developer dependencies, shell utilities, diagnostics and administration](packages/HEADLESS-CATALOG.md),
+[headless tools and libraries](packages/README.md#headless-source-candidates)
+and [developer tools](packages/BUILD-TOOLS.md). It has draft recipes for [GNU Make](packages/base/make/4.4.1/README.md), dash, Toybox, [grep and cut](packages/base/toybox-dev/0.8.14/README.md) and [standalone wc](packages/base/wc/0.8.14/README.md). [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
 for Aether's native package tools or [see what the development image can install](docs/PKG-MGR.md#development-image).
 No binaries are distributed by this project in the initial scope.
 
 Start with [project policy and Agent Temper adoption](PROJECT.md),
 [product intent](.planning/PROJECT.md), [architecture](docs/ARCHITECTURE.md),
-[authoritative work records](.planning/ROADMAP.md) and [dated evidence history](.planning/STATE.md).
+[GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) and [dated evidence history](.planning/STATE.md).
 
 | Reader need | Document |
 | --- | --- |
 | Try the private object fixture | [Commands, limits and recovery](docs/contracts/LOCAL-STORE.md) |
 | Read the host command manual | [source-store(1)](docs/man/man1/source-store.1) |
 | Understand trust and storage | [Security](docs/SECURITY-DESIGN.md), [storage](docs/STORAGE.md) |
+| Compare version and approval policies | [Distribution practices and a private Origins review pilot](docs/research/SOURCE-APPROVAL.md) |
+| Compare a synthetic release and a tag export | [Offline quarantine and hold receipts](docs/contracts/QUARANTINE.md) |
+| Choose vanilla shell and utility candidates | [Normal and rescue command map](packages/SHELL-CORE.md) |
+| Compare system shell candidates | [Provider requirements and Dash hold](docs/evidence/shell-providers/RESULTS.md) |
+| Review the original 140 candidates | [Provenance screen and shortlist](docs/evidence/provenance-screen/RESULTS.md) |
+| Replay a retired archive comparison | [c-ares tree comparison and remaining gaps](docs/evidence/cares-reconstruction/RESULTS.md) |
+| Review an existing library for admission | [zlib 1.4 evidence and blockers](docs/evidence/zlib-review/RESULTS.md) |
+| Assess independent evidence for a source | [Admission policy](docs/contracts/SOURCE-CONFIDENCE.md) and [Dash assessment](docs/evidence/dash-confidence/RESULTS.md) |
+| Review provider dates and evidence gaps | [Offline advisory snapshots](docs/contracts/ADVISORY-SNAPSHOTS.md) |
+| Trace exact inputs to their consumers | [Source coverage and review limits](docs/contracts/SOURCE-COVERAGE.md) |
+| Compare two offline build receipts | [Rehearse the build evidence review](docs/contracts/BUILD-EVIDENCE.md) |
+| Trace affected builds and review a replacement | [Rehearse withdrawal and recovery](docs/contracts/WITHDRAWAL.md) |
+| See when a review would need to be repeated | [Inspect the decision draft](docs/contracts/DECISION-DRAFT.md) |
+| Compare fictional releases with dated coverage | [Review a version proposal](docs/contracts/VERSION-REVIEW.md) |
+| Review the installed desktop separately | [Desktop sources and approval gaps](docs/DEVELOPMENT.md#installed-desktop-review) |
+| Inspect the catalog and its evidence gaps | [Run the offline source inventory](docs/DEVELOPMENT.md#offline-source-inventory) |
 | Review OR-02 source contracts | [Source records](docs/contracts/SOURCE-RECORDS.md), [trust/overlays](docs/contracts/TRUST-OVERLAYS.md), [ownership packet](docs/contracts/OR-02-REVIEW.md) |
 | Prepare pinned dash without execution | [Bounded host research intake and SDK gate](docs/contracts/DASH-INTAKE.md) |
 | Prepare the first source handoff | [Candidate, owner gates and byte walkthrough](docs/contracts/FIRST-HANDOFF.md) |

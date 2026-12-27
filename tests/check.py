@@ -3,6 +3,7 @@
 """Offline scaffold checks; not a source-repository trust verifier."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -24,7 +25,36 @@ def checked_path(base, name):
     require(path.is_file(), 'missing file: ' + name)
     return path
 
+def walk_error(error):
+    raise error
+
+
+def check_markdown_links(root):
+    # Prune root-only private directories before descent, even without Git.
+    private = {'work', 'distfiles', 'stage', 'logs', 'secrets', '.jj', '.tmp'}
+    for directory, dirs, files in os.walk(root, onerror=walk_error):
+        folder = Path(directory)
+        skip = {'.git', 'vendor', '__pycache__'}
+        if folder == root:
+            skip.update(private)
+        dirs[:] = [name for name in dirs if name not in skip]
+        for name in files:
+            path = folder / name
+            if not path.match('*.md'):
+                continue
+            rel = path.relative_to(root)
+            for target in re.findall('\\[[^\\]]*\\]\\(([^)]+)\\)', path.read_text()):
+                if '://' in target or target.startswith('#'):
+                    continue
+                destination = (path.parent / target.split('#')[0]).resolve()
+                if not destination.is_relative_to(root):
+                    continue  # Explicit sibling navigation is not an offline dependency.
+                require(destination.is_file(), 'broken local file link: ' + str(rel) + ': ' + target)
+
+
 def main():
+    subprocess.run([sys.executable, '-B', 'tests/test_markdown_links.py'],
+                   check=True, timeout=60, cwd=ROOT)
     draft_recipes = sorted(ROOT.glob('packages/*/*/*/phases.sh.in'))
     require(0 < len(draft_recipes) <= 64, 'missing or oversized draft recipe set')
     recipe_names = []
@@ -42,7 +72,39 @@ def main():
     # Intentional first-party phase execution with synthetic inputs/tools only.
     subprocess.run([sys.executable, 'tests/test_package_drafts.py'],
                    check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_choices.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_puff.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_source_review.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_quarantine.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_reconstruction.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_verify_cpython.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_source_confidence.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_advisory_snapshots.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_desktop_inputs.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_source_coverage.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_version_review.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_decision_draft.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_recovery_policy.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_withdrawal.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', 'tests/test_build_evidence.py'],
+                   check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_dash_intake.py'],
+                   check=True, timeout=60, cwd=ROOT)
+    subprocess.run([sys.executable, 'tests/test_make_intake.py'],
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_toybox_intake.py'],
                    check=True, timeout=60, cwd=ROOT)
@@ -82,17 +144,7 @@ def main():
         if item['status'] in ('verified', 'excluded'):
             require(item['revision'] and item['reviewer'] and item['evidence'],
                     'unsupported review claim')
-    for path in ROOT.rglob('*.md'):
-        rel = path.relative_to(ROOT)
-        if 'vendor' in rel.parts or '.git' in rel.parts:
-            continue
-        for target in re.findall('\\[[^\\]]*\\]\\(([^)]+)\\)', path.read_text()):
-            if '://' in target or target.startswith('#'):
-                continue
-            destination = (path.parent / target.split('#')[0]).resolve()
-            if not destination.is_relative_to(ROOT):
-                continue  # Explicit sibling navigation is not an offline dependency.
-            require(destination.is_file(), 'broken local file link: ' + str(rel) + ': ' + target)
+    check_markdown_links(ROOT)
     print('PASS: offline pins, reference cases, approval bytes, inventory and local file links')
     print('NOT RUN: authenticated trust, deployment, native integration, independent review')
 

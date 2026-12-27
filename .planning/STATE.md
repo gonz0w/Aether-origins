@@ -1,10 +1,25 @@
 # Dated state and evidence history
 
-Current work and continuation are authoritative in [ROADMAP](ROADMAP.md), including
-the OR-09 Agent Temper adoption. [Project policy](../PROJECT.md) records standing
+See [GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) for current work and continuation.
+[ROADMAP](ROADMAP.md) preserves the OR-09 adoption record. [Project policy](../PROJECT.md) records standing
 authority and checks. The dated entries below retain their original observations
-and next-action context; they do not override the current ROADMAP or requalify
+and next-action context; they do not override current issues or requalify
 their historical source inputs.
+
+## GNU Make disk handoff — 2026-12-15
+
+[B05-06b](ROADMAP.md#b05-06b--make-disk-handoff) records the
+[Aether development trial](../docs/evidence/make-disk/RESULTS.md).
+Make verified and ran its version probe after a cold boot without the
+package disk. The source record remains deferred. The trial did not
+execute the Origins recipe or build a C program on the guest.
+
+## GNU Make 4.4.1 — 2026-12-13
+
+[B05-06a](ROADMAP.md#b05-06a--gnu-make-441-source-and-bootstrap)
+records the isolated GNU Make host build, guarded Aether cross-link
+and opt-in error check. See the [evidence](../docs/evidence/make-bootstrap/RESULTS.md).
+No native run, package admission or installer change.
 
 ## Source organization update — 2026-10-22
 

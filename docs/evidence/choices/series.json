@@ -1,0 +1,15 @@
+{
+  "schema": "origins-overlay-v1",
+  "owner": "example",
+  "name": "make-read-errors",
+  "package": "base/make",
+  "version": "4.4.1",
+  "base_sha256": "5051b545c81ffb1493b0b5544a6198ccb1d0b293017edfe49b68a54e5db3750c",
+  "patches": [
+    {
+      "file": "grep-status.patch",
+      "sha256": "f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588",
+      "license": "GPL-3.0-or-later"
+    }
+  ]
+}

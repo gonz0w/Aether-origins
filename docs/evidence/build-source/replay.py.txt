@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Fixed #29 content comparison. Signature checks are separate. Never extracts."""
+import base64
+from collections import defaultdict
+import datetime
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tarfile
+import zlib
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require, unique
+from reconstruction import object_id
+
+REV = '28de0e370c679378fe11ef1de8aecc6df1329e99'
+TAG = '6420fbb94085c287032273048a8894732872529b'
+TREE = '2e127be9b656f3c0e3181a9b3fd4a46a3153df0b'
+
+
+def parse(data):
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def inputs(work):
+    pins = parse(read(HERE / 'inputs.json', 12000,
+                      'c636feb2494f6ede5041ec8b974de02786bd326b02b7fd3315510747a68e8ad5'))
+    d = {k: read(work / 'build-source-29' / k, v['bytes'], v['sha256'])
+         for k, v in pins.items() if 'bytes' in v}
+    for package, pin in [
+        ('python/3.14.11', 'acc02deb7f933f4fe2d51efb2d154c149e35fd9a744fb9c41ee625a496a99ada'),
+        ('meson/1.12.1', 'f6a372804d1b8ac619af45bdb6e8a3b25801c750361e28246bd9e9deec38bd00'),
+        ('llvm-cmake/21.1.8', 'a32961db21e5cf507548035d51cd6838e0eaae740d9f47e93adc0c9a5944d3af')
+    ]:
+        read(ROOT / 'packages/base' / package / 'source.kv', 1024, pin)
+    digest = sha(d['pyarchive']).encode()
+    require(digest in d['pybrew'] and digest in d['pydistro']
+            and b'python_requires = >= 3.10' in d['mesonbuild'], 'Build input drift')
+    return d
+
+
+def person(p):
+    # GitHub returns UTC. The original objects serialize this offset.
+    seconds = int(datetime.datetime.fromisoformat(p['date']).timestamp())
+    return f"{p['name']} <{p['email']}> {seconds} +0200"
+
+
+def reference(d):
+    c, t = parse(d['commit']), parse(d['pytag'])
+    msg = parse(d['gitmeta'][5:])['message']
+    commit = (f"tree {TREE}\nparent {c['parents'][0]['sha']}\nauthor {person(c['author'])}\n"
+              f"committer {person(c['committer'])}\n\n{msg}")
+    tag = f"object {REV}\ntype commit\ntag v3.14.11\ntagger {person(t['tagger'])}\n\n{msg}"
+    require(object_id('commit', commit.encode()) == REV == c['sha'] == t['object']['sha']
+            and object_id('tag', tag.encode()) == TAG == t['sha'] == parse(d['pyref'])['object']['sha']
+            and parse(d['pygit'][5:])['refs/tags/v3.14.11'] == {'value': TAG, 'peeled': REV}
+            and c['tree']['sha'] == TREE, 'Revision drift')
+    tree = parse(d['tree'])
+    rows = {e['path']: e for e in tree['tree']}
+    require(tree['truncated'] is False and len(rows) == len(tree['tree']) == 5792
+            and tree['sha'] == REV, 'Incomplete listing')
+    children = defaultdict(list)
+    dirs = {'': TREE}
+    for path, e in rows.items():
+        parent, _, name = path.rpartition('/')
+        if e['mode'] == '040000':
+            dirs[path] = e['sha']
+        else:
+            require(e['mode'] in ('100644', '100755', '120000'), 'Unexpected mode')
+        key = name + ('/' if path in dirs else '')
+        entry = f"{e['mode'].lstrip('0')} {name}\0".encode() + bytes.fromhex(e['sha'])
+        children[parent].append((key, entry))
+    require(children.keys() == dirs.keys(), 'Incomplete directory hierarchy')
+    for path, items in children.items():
+        require(object_id('tree', b''.join(v for _, v in sorted(items))) == dirs[path], 'Tree drift')
+    return rows
+
+
+def compare(d, rows):
+    z = zlib.decompressobj(31)
+    raw = z.decompress(d['pyarchive'], 122542081)
+    require(z.eof and not z.unused_data and len(raw) == 122542080
+            and sha(raw) == 'd6f877fc907b1b1c011bca8cdc87bb4811342203adcc6a78ddc0baefd10a1718'
+            and REV.encode() not in raw, 'Tar drift')
+    sbom = parse(d['pysbom'])['files']
+    files = {e['fileName']: next(i['checksumValue'] for i in e['checksums']
+                                 if i['algorithm'] == 'SHA256') for e in sbom}
+    require(len(files) == len(sbom) == 5151, 'Incomplete SBOM')
+    changed, seen, dirs = [], set(), set()
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+        for m in archive:
+            prefix, _, path = m.name.partition('/')
+            require(prefix == 'Python-3.14.11' and path not in seen and len(seen) < 5586
+                    and not m.sparse and 0 <= m.size <= 4289021, 'Member drift')
+            seen.add(path)
+            if m.isdir():
+                require(m.mode == 0o755 and not m.size and
+                        (not path or rows[path]['mode'] == '040000'), 'Directory drift')
+                dirs.add(path)
+                continue
+            require(m.isfile() and path in files, 'Unexpected member')
+            data = archive.extractfile(m).read(m.size + 1)
+            require(len(data) == m.size and sha(data) == files[path], 'SBOM mismatch')
+            if path == 'Misc/NEWS':
+                require(path not in rows and m.mode == 0o644 and
+                        sha(data) == '645dc367c70d8fcc3dd69e00d9795a48f1f710d178708f232f34330c6a1ce775',
+                        'Release-only file drift')
+            else:
+                require(int(rows[path]['mode'], 8) == (0o100000 | m.mode), 'Mode drift')
+                if object_id('blob', data) != rows[path]['sha']:
+                    require(object_id('blob', data.replace(b'\r\n', b'\n')) == rows[path]['sha'],
+                            'Content drift')
+                    changed.append(path)
+    require(seen - dirs == files.keys() and len(dirs) == 435 and len(changed) == 164,
+            'Incomplete comparison')
+    omitted = rows.keys() - seen
+    require(len(omitted) == 208 and all(
+        path == '.gitattributes' or path == '.gitignore' or
+        any(path == p or path.startswith(p + '/') for p in
+            ('.github', '.azure-pipelines', 'Misc/NEWS.d', 'Misc/mypy')) for path in omitted),
+        'Unexpected omission')
+    print(json.dumps(dict(crlf=sorted(changed), omitted=sorted(omitted), extra=['Misc/NEWS']), indent=2))
+
+
+def llvm(d):
+    # Inspect the statement only. No monorepo archive was fetched.
+    statement = parse(base64.b64decode(parse(d['bundle'])['dsseEnvelope']['payload'], validate=True))
+    name = 'llvm-project-23.1.8.src.tar.xz'
+    digest = '3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433'
+    rev = '8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3'
+    repo = 'https://github.com/llvm/llvm-project'
+    ref = 'refs/tags/llvmorg-23.1.8'
+    assets = {a['name']: a for a in parse(d['release23'])['assets']}
+    require(assets[name]['size'] == 179149036 and assets[name]['digest'] == 'sha256:' + digest
+            and not any(a.startswith('cmake-') for a in assets)
+            and parse(d['ref'])['object']['sha'] == parse(d['tag'])['sha']
+            and parse(d['tag'])['object']['sha'] == rev, 'LLVM release drift')
+    pred = statement['predicate']
+    require(statement['predicateType'] == 'https://slsa.dev/provenance/v1'
+            and [s['digest'] for s in statement['subject'] if s['name'] == name] == [{'sha256': digest}]
+            and pred['buildDefinition']['resolvedDependencies'] == [
+                {'uri': 'git+' + repo + '@' + ref, 'digest': {'gitCommit': rev}}]
+            and pred['runDetails']['builder']['id'] == repo + '/.github/workflows/release-sources.yml@' + ref,
+            'LLVM statement drift')
+
+
+if __name__ == '__main__':
+    data = inputs(Path(sys.argv[1]))
+    llvm(data)
+    compare(data, reference(data))

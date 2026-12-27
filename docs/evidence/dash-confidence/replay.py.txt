@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Recheck #15 distribution observations without network, extraction or trust changes."""
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require
+from research_intake import DASH, Profile, archive_plan, read_archive
+from source_confidence import GATES, assess
+
+OLD = Profile('dash', 'dash-0.5.13.4', 261171,
+              'd10dfd41cda59165560db39ca915c2c4a7636fff04281d8d2df77ad92c753e2b')
+SUBJECT = ('base/dash', '0.5.13.5', DASH.digest, '037bbdfd330017c368caf6242f977974123239b5')
+EVIDENCE = ROOT / 'docs/evidence'
+
+
+def files(data, profile):
+    archive_plan(data, profile)
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
+        return {m.name.split('/', 1)[1]: (m.mode, tar.extractfile(m).read())
+                for m in tar if m.isfile()}
+
+
+def compare(previous, current, reference):
+    old, new = files(previous, OLD), files(current, DASH)
+    expected = {k for k, row in reference.items() if 'release_mode' in row}
+    require(old.keys() == new.keys() == expected and len(expected) == 79, 'Inventory drift')
+    for name, (mode, data) in new.items():
+        require(old[name][0] == mode == int(reference[name]['release_mode'], 8)
+                and hashlib.sha256(data).hexdigest() == reference[name]['sha256'], 'Member drift')
+    changed = sorted(name for name in new if old[name] != new[name])
+    extras = sorted(k for k in expected if 'git_mode' not in reference[k])
+    require([k for k in extras if k in changed] == ['configure'], 'Release-only drift')
+    for name, count in [('configure', 10), ('configure.ac', 1)]:
+        data = old[name][1]
+        require(data.count(b'0.5.13.4') == count
+                and data.replace(b'0.5.13.4', b'0.5.13.5') == new[name][1], 'Version delta drift')
+    return dict(previous_sha256=OLD.digest, changed=changed, identical=79-len(changed),
+                release_only_unchanged=[k for k in extras if k != 'configure'],
+                configure_version_changes=10)
+
+
+def report(work):
+    new = work / 'dash-confidence-15'
+    prior = work / 'dash-refresh-15'
+    source = read(ROOT / 'packages/base/dash/0.5.13.5/source.kv', 4096,
+                  '540ab692bf895a6c8dc20539fee387ea6b2db1d175ecac304cd651e988d7629c')
+    require(('source_hash=' + DASH.digest).encode() in source.splitlines(), 'Pin drift')
+    reference = json.loads(read(EVIDENCE / 'dash-refresh/comparison.json', 20000,
+                           'b060293e725abd1d8561f9c1fd5ffc152a77631fbf98912cfe91b02175f701cb'))
+    anchor = json.loads(read(EVIDENCE / 'dash-anchors/observation.json', 1024,
+                        '2f4f764f5680fa41b42d1cce7314954390f8342357363d6904cf1546e5923e45'))
+    require((reference['archive_sha256'], reference['commit']) == SUBJECT[2:]
+            and anchor['sha1_rejected'] and not anchor['enrolled'], 'Review changed')
+    data = read_archive(str(prior / 'replay/dash-0.5.13.5.tar.gz'))
+    previous = read_archive(str(new / 'oldrelease'), OLD)
+    sha512 = hashlib.sha512(data).hexdigest()
+    history = compare(previous, data, reference['files'])
+    # Distinct records identify custody. None authenticates the release-to-Git mapping.
+    records = {
+        'debian': read(prior / 'dsc', 4096,
+                       'acfe536e16b3fbe11d0b1c588cf544894769cebbb9d82efd5542806f9c258f29'),
+        'alpine': read(new / 'alpinerecipe', 4096,
+                       '56036360922664c53855feba882ea9abc09816868d2b90c865475971cb692533'),
+        'buildroot': read(new / 'proposal', 8192,
+                          '7331e388df4cf5852e15cebd8ac5529d6257d8208161dfd5481cd770eec24928')}
+    require(f' {DASH.digest} 261540 dash_0.5.13.5.orig.tar.gz'.encode()
+            in records['debian'].splitlines(), 'Debian mismatch')
+    checksum = f'{sha512}  dash-0.5.13.5.tar.gz'.encode()
+    require(checksum in records['alpine'].splitlines() and b'+sha512  ' + checksum
+            in records['buildroot'].splitlines() and SUBJECT[3].encode() in records['buildroot']
+            and hashlib.sha512(previous).hexdigest().encode() in records['buildroot'],
+            'Distribution mismatch')
+    observations = []
+    for owner, path in [('debian', prior / 'debsrc'), ('alpine', new / 'alpine'),
+                        ('buildroot', new / 'buildroot')]:
+        require(read_archive(str(path)) == data, 'Archive mismatch')
+        observations.append(dict(role='distribution', controller=owner,
+                                 derivation='upstream-archive', authority=None, issued=None, expires=None,
+                                 evidence=hashlib.sha256(records[owner]).hexdigest(),
+                                 status='bytes', subject=SUBJECT))
+    gentoo = read(new / 'gentoo', 2048,
+                  '308e4d5a3d0a946f265392182a52d4fa94ee67a2d5c672913c23a5b33ca8b8b5')
+    pkgsrc = gzip.decompress(read(EVIDENCE / 'dash-dossier/retrieval-04/pkgsrc-distinfo-pinned.gz',
+                             4096, '649bdf6480a90c69e05420ed48313b3d22d6c77411a1258f1090dc8a01e139ba'))
+    require(f'DIST dash-0.5.13.5.tar.gz 261540 BLAKE2B {hashlib.blake2b(data).hexdigest()} SHA512 {sha512}'
+            .encode() in gentoo.splitlines(), 'Gentoo mismatch')
+    for kind, value in [('BLAKE2s', hashlib.blake2s(data).hexdigest()), ('SHA512', sha512),
+                        ('Size', '261540 bytes')]:
+        require(f'{kind} (dash-0.5.13.5.tar.gz) = {value}'.encode() in pkgsrc.splitlines(),
+                'pkgsrc mismatch')
+    result = assess(SUBJECT, observations, dict.fromkeys(GATES, False), None, 'legacy')
+    return dict(review=result, history=history, additional_manifest_matches=['gentoo', 'pkgsrc'])
+
+
+if __name__ == '__main__':
+    print(json.dumps(report(Path(sys.argv[1])), sort_keys=True, indent=2))

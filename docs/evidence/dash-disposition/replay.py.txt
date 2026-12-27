@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline #15 evidence only. Never apply patches or run archive content."""
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require
+
+prior = runpy.run_path(str(HERE.parent / 'dash-versions/replay.py.txt'))
+REV = prior['REV']
+NEW = prior['NEW']
+NAME = prior['NAME']
+XU = prior['refresh']['XU']
+GPG = Path('/opt/homebrew/bin/gpg').resolve()
+
+
+def certificates(work, records, out):
+    require(hashlib.sha256(GPG.read_bytes()).hexdigest() == prior['refresh']['TOOLS']['/opt/homebrew/bin/gpg'],
+            'Verifier drift')
+    key = read(work / 'dash-refresh-15/key1.raw', 20000,
+               '1af08085b6a4c98ce49d4cbbda004251d76c7bed14214c12d39a0c1316642132')
+    require(base64.b64decode(records['keyfile'], validate=True) == key
+            and prior['refresh']['response'](records['keyhead'])['refs/heads/master']['value']
+            == prior['refresh']['KEYS'], 'Keyring drift')
+    ubuntu = read(work / 'dash-anchors-15/xuubuntu', 50000,
+                  '925be1547d833b481d46ed125229e33d586f75da8a453c69636f0edd4e43ca00')
+    expected = f'{hashlib.sha512(records["suse6"]).hexdigest()} {NEW.size} {NAME}\n'.encode()
+    for label, cert in [('kernel', key), ('ubuntu', ubuntu)]:
+        for strict in (False, True):
+            home = out / (label + ('-strict' if strict else '-default'))
+            home.mkdir(mode=0o700)
+            env = dict(HOME=str(home), GNUPGHOME=str(home), LC_ALL='C', TZ='UTC')
+            cmd = [GPG, '--no-options', '--homedir', home, '--batch', '--no-autostart',
+                   '--no-auto-key-retrieve', '--no-default-keyring', '--keyring', home / 'key.gpg']
+            subprocess.run(cmd + ['--output', home / 'key.gpg', '--dearmor'], input=cert,
+                           check=True, cwd=home, env=env, timeout=10)
+            if strict:
+                cmd.extend(['--weak-digest', 'SHA1'])
+            result = subprocess.run(cmd + ['--status-fd', '1', '--output', home / 'plain', '--decrypt'],
+                                    input=records['sum'], cwd=home, env=env, capture_output=True, timeout=10)
+            (home / 'status').write_bytes(result.stdout)
+            (home / 'diagnostic').write_bytes(result.stderr)
+            rows = [line.split() for line in result.stdout.decode().splitlines()]
+            tags = [r[1] for r in rows]
+            if strict:
+                require(result.returncode == 2 and tags == ['PLAINTEXT', 'NEWSIG', 'KEY_CONSIDERED',
+                        'KEY_CONSIDERED', 'ERRSIG', 'NO_PUBKEY', 'FAILURE'] and rows[4][-1] == XU,
+                        'Unexpected strict result')
+            else:
+                require(result.returncode == 0 and tags == ['PLAINTEXT', 'NEWSIG', 'KEY_CONSIDERED',
+                        'SIG_ID', 'GOODSIG', 'VALIDSIG', 'TRUST_UNDEFINED']
+                        and rows[5][2] == rows[5][-1] == XU and rows[5][9:11] == ['10', '01']
+                        and (home / 'plain').read_bytes() == expected, 'Checksum signature drift')
+    return dict(signer=XU, copies=['kernel', 'ubuntu'], default='valid-undefined-trust',
+                reject_sha1='no-usable-key', signed_fields=['sha512', 'size', 'filename'])
+
+
+def patch_context(patch, source):
+    # Compare only the original sides of the two fixed hunks. No transformation.
+    lines = source.splitlines(keepends=True)
+    header, *hunks = re.split(rb'(?m)^@@ ', patch)
+    paths = [line.split()[:2] for line in header.splitlines()]
+    require(paths == [[prefix, b'dash-0.5.13.5/src/bltin/printf.c'] for prefix in (b'---', b'+++')]
+            and len(hunks) == 2, 'Unexpected patch identity')
+    for hunk in hunks:
+        spec, body = hunk.split(b'\n', 1)
+        start, count = map(int, spec.split()[0][1:].split(b','))
+        before = [s[1:] for s in body.splitlines(keepends=True) if s[:1] in (b' ', b'-')]
+        require(len(before) == count and lines[start-1:start-1+count] == before
+                and sum(lines[i:i+count] == before for i in range(len(lines))) == 1, 'Context drift')
+    return len(hunks)
+
+
+def dispositions(records, files, update):
+    draft = read(ROOT / 'packages/base/dash/0.5.13.5/phases.sh.in', 16384,
+                 '3e808465c854599b6b7940c8c92e6446f524eeebacdb39dfc3f8cf9662685ce4')
+    require(b'--disable-fnmatch' in draft.split() and b'--disable-glob' in draft.split()
+            and b'AC_CHECK_FUNCS(fnmatch, use_fnmatch=yes)' in files['configure.ac'][1]
+            and b'--enable-fnmatch' in files['configure'][1], 'Profile drift')
+    spec = records['spec']
+    require(b'Version:        0.5.13.6' in spec.splitlines() and b'%autosetup -p1' in spec.splitlines()
+            and b'Patch1:         CVE-2026-102474.patch' in spec.splitlines()
+            and b'--enable-fnmatch' in spec.split() and b'--enable-fnmatch' in records['gentoofile'].split(),
+            'Distribution configuration drift')
+    bugs = {b['id']: b for b in json.loads(records['fedbugs'])['bugs']}
+    titles = {b['bug_id']: b['title'] for b in update['bugs']}
+    result = {}
+    for suffix, ids in [('73', [2543014, 2543015, 2543238]), ('74', [2543012, 2543013])]:
+        cve = 'CVE-2026-1024' + suffix
+        rh = json.loads(records['rh'+suffix])
+        nvd = json.loads(records['nvd'+suffix])['vulnerabilities'][0]['cve']
+        require(rh['name'] == nvd['id'] == cve and nvd['vulnStatus'] == 'Awaiting Analysis'
+                and not nvd.get('configurations') and not rh.get('affected_release')
+                and records['ubuntu'+suffix].count(b'Vulnerable, fix deferred') == 8, 'Record drift')
+        require(all(titles[i].startswith(cve) and bugs[i]['resolution'] == 'ERRATA' and 'dash-0.5.13.6-1.fc45'
+                    in bugs[i]['cf_fixed_in'].split() for i in ids), 'Fedora scope drift')
+        result[cve] = dict(fedora_bug_ids=ids, origins='hold')
+    require('--enable-fnmatch' in json.loads(records['rh73'])['mitigation']['value'],
+            'Mitigation record drift')
+    result['CVE-2026-102473']['candidate'] = 'enable-fnmatch-needs-target-confirmation'
+    result['CVE-2026-102474']['matching_original_hunks'] = patch_context(
+        records['susepatch'], files['src/bltin/printf.c'][1])
+    return result
+
+
+def provenance(records):
+    for key, ref in [('master', 'refs/heads/master'), ('gitref', 'refs/tags/v0.5.13.6')]:
+        require(prior['refresh']['response'](records[key]) == {ref: {'value': REV}}, 'Ref drift')
+    br = json.loads(records['buildrootgit'])[0]['commit']
+    require(REV in br['message'] and br['verification']['reason'] == 'unsigned'
+            and f'sha256  {NEW.digest}  {NAME}'.encode() in records['brhash'].splitlines(),
+            'Buildroot drift')
+    for key in ['oerev', 'gentcommit']:
+        record = json.loads(records[key])['commit']
+        require(record['verification']['verified'] is True and REV not in record['message'],
+                'Packaging record drift')
+    require(hashlib.sha256(records['gentmanifest']).hexdigest()
+            == '2837e8e957f05a66d38c05615dca3201a8c098f95a99bf155c20d3d1004e6d7e',
+            'Gentoo manifest drift')
+    sri = base64.b64encode(bytes.fromhex(NEW.digest))
+    require(NEW.digest.encode() in records['oe'] and b'sha256-' + sri in records['nix']
+            and b'0.5.13.6' in records['nix'] and b'rev="35"' in records['suse']
+            and b'0.5.13.6' in records['susehist'], 'Packaging digest or version drift')
+    return dict(archive_sha256=NEW.digest, revision=REV, authenticated_mappings=0,
+                confidence='corroborated', decision='hold')
+
+
+def report(work, out):
+    pins = json.loads(read(HERE / 'inputs.json', 12000,
+                           '60cbdde063fd6e8af85509b034a52bdcee6f624419d634a66c0c489b2a48ee3b'))
+    records = {k: read(work / 'dash-disposition-15' / k, p['bytes'], p['sha256']) for k, p in pins.items()}
+    old = read(HERE.parent / 'dash-versions/report.json', 12000,
+               'e4e09beee9f58ca89dda63617fbfd86aa8b96573cd0802f9b5a457e74f13981a')
+    require(json.dumps(prior['report'](work), indent=2, sort_keys=True).encode()+b'\n' == old,
+            'Prior comparison drift')
+    require(records['suse6'] == read(work / 'dash-versions-15/buildroot', NEW.size, NEW.digest),
+            'Archive mismatch')
+    files = prior['previous']['files'](records['suse6'], NEW)
+    update = json.loads(read(work / 'dash-versions-15/update', 50000,
+                             '211ad423a93604892888175e06099c2f93980ff103e0c5c5a35e5e56fa40a6da'))['update']
+    return dict(review=provenance(records), advisories=dispositions(records, files, update),
+                checksum=certificates(work, records, out))
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    work, out = map(Path, sys.argv[1:])
+    require(work.is_absolute() and out.is_absolute(), 'Use absolute paths')
+    out.mkdir(mode=0o700)
+    print(json.dumps(report(work, out), indent=2, sort_keys=True))

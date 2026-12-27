@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: BSD-2-Clause
+// Fixed offline #29 observations on the recorded host. No enrollment or downloads.
+'use strict'
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
+const dir = '/opt/homebrew/lib/node_modules/npm/node_modules/@sigstore/'
+const { Verifier, toSignedEntity, toTrustMaterial } = require(dir + 'verify')
+const { bundleFromJSON } = require(dir + 'bundle')
+const { TrustedRoot } = require(dir + 'protobuf-specs')
+
+function digest(bytes) {
+  return crypto.createHash('sha256').update(bytes).digest('hex')
+}
+
+function pinned(path, hash) {
+  const bytes = fs.readFileSync(path)
+  assert.equal(digest(bytes), hash)
+  return bytes
+}
+
+const root = pinned('../provenance-18/sigstore.public',
+  '6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66')
+const verifier = new Verifier(toTrustMaterial(TrustedRoot.fromJSON(JSON.parse(root))))
+
+function check(path, hash, name, issuer, artifact) {
+  const bundle = bundleFromJSON(JSON.parse(pinned(path, hash)))
+  const entity = toSignedEntity(bundle, artifact)
+  const policy = { subjectAlternativeName: '^' + RegExp.escape(name) + '$', extensions: { issuer } }
+  const { identity } = verifier.verify(entity, policy)
+  assert.equal(identity.subjectAlternativeName, name)
+  assert.equal(identity.extensions.issuer, issuer)
+  const timestamps = entity.timestamps.map(t => t.$case)
+  assert(timestamps.includes('transparency-log'))
+  if (artifact) assert(timestamps.includes('timestamp-authority'))
+  console.log(path, name, issuer, timestamps)
+  for (const wrong of [{ subjectAlternativeName: '^wrong$' }, { extensions: { issuer: 'wrong' } }]) {
+    assert.throws(() => verifier.verify(entity, { ...policy, ...wrong }),
+      { code: 'UNTRUSTED_SIGNER_ERROR' })
+  }
+  // Change only an in-memory copy of the bytes to be verified.
+  const changed = artifact || bundle.content.dsseEnvelope.payload
+  changed[0] ^= 1
+  assert.throws(() => verifier.verify(toSignedEntity(bundle, artifact), policy),
+    { code: artifact ? 'SIGNATURE_ERROR' : 'TLOG_BODY_ERROR' })
+  console.log(path, 'rejected wrong signer, issuer and content')
+}
+
+check('pyproof', '1648fa4ee1399dd73d428a221eafe6bb04ba017d3ce1bdc2f6901215db97b54f',
+  'hugo@python.org', 'https://github.com/login/oauth',
+  pinned('pyarchive', 'f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4'))
+check('bundle', '39360a28b339b765c9b46563352e699e5845266fb3a3273ed035d78d84b4d685',
+  'https://github.com/llvm/llvm-project/.github/workflows/release-sources.yml@refs/tags/llvmorg-23.1.8',
+  'https://token.actions.githubusercontent.com')
+for (const path of Object.keys(require.cache).sort()) console.log(digest(fs.readFileSync(path)), path)

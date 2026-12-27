@@ -1,0 +1,87 @@
+{
+  "archive_bytes": 261540,
+  "archive_sha256": "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+  "authority": "not-enrolled",
+  "base_revision": "abdc5134fa709aaef85a839330f18d9e66e32c65",
+  "certificate_sha256": "8a7eada78fc90b98b6b79d58cfc5266c75152422a23de423eb6c1d27523e739e",
+  "controls": "passed",
+  "date": "2026-12-17",
+  "decision": "hold",
+  "host": "Darwin 27.3.0 arm64 Python 3.14.7",
+  "issuer_path": "same kernel keyring observed twice",
+  "keyring_revisions": [
+    "d29ca784f24b91593929eaf88a19c50eb94e6496",
+    "424de2ca199099bc72184ffee93bac717b20369f"
+  ],
+  "live_refresh": false,
+  "observations": {
+    "changed": {
+      "exit": 1,
+      "status_labels": [
+        "PLAINTEXT",
+        "NEWSIG",
+        "KEY_CONSIDERED",
+        "BADSIG"
+      ],
+      "status_sha256": "c9b5fa838868677ab3d38957344d71264fcaf59c83cbd269eeee1b2fbae5fe1e",
+      "stderr_sha256": "a0be54231cef8f95ffe5fb5b9ea94bd0041cd279ed7d714872f29c0384b5bbf7",
+      "stdout_sha256": "ca64566df2f15af23661445b34ef908b701a44c915af98a63d666647e686d6e2"
+    },
+    "dearmor": {
+      "exit": 0,
+      "status_labels": [],
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "no-key": {
+      "exit": 2,
+      "status_labels": [
+        "PLAINTEXT",
+        "NEWSIG",
+        "ERRSIG",
+        "NO_PUBKEY"
+      ],
+      "status_sha256": "a45a3193b8dbb2a1c06d91ef876a32a5615b5956b85385ab778e543458f7e1ea",
+      "stderr_sha256": "d3a7bce13bc904f65d7ffb0514859f2f3eed3f8692ce8af160857dd34778cb51",
+      "stdout_sha256": "375b3cdd5ec36d4e1489f70c1625d554ce7b1d2b09662402949c396926a67df4"
+    },
+    "no-proof": {
+      "exit": 2,
+      "status_labels": [
+        "NODATA",
+        "NODATA"
+      ],
+      "status_sha256": "441164272e0253e98a14ec72b45b0365df87dd51c8f9932fcfce7bb8a7a4d1e9",
+      "stderr_sha256": "c7fcc8959ccf6306c04c0c259c6c35c4e342c5a5ac5ca3c169ef311ec6e01abe",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "valid": {
+      "exit": 0,
+      "status_labels": [
+        "PLAINTEXT",
+        "NEWSIG",
+        "KEY_CONSIDERED",
+        "SIG_ID",
+        "GOODSIG",
+        "VALIDSIG"
+      ],
+      "status_sha256": "2ae871072a87460a24688c5d75966a7de4358bdb931bfb33a0166041dd5a0e24",
+      "stderr_sha256": "efd71d24d65caeef18d6ed90b3a52eacf40bfaa621f65e3dde5ce65ec40b30b7",
+      "stdout_sha256": "375b3cdd5ec36d4e1489f70c1625d554ce7b1d2b09662402949c396926a67df4"
+    }
+  },
+  "observed_primary": "9F9D45FE50AE361530983792C7271D0A49B18BA7",
+  "package": "base/dash/0.5.13.5",
+  "replay_sha256": "3d73f2faaff327259d7bda39c5690e4816277c7a549969630e73608068ed0c9e",
+  "revocation_freshness": "unknown",
+  "signed_message_sha256": "8c1ed83b20be0e10de551f838334a6b601bd43829c783e7e260f3cd389280dea",
+  "signed_sha512": "ae326c110713a9da6b7afb977ca6fd931793b03011f0a7aa2c42e873f116ed09448deea9ef5ca4515fe3afe24e210e0aaa580f7de89934edda9cf31ee44c94dd",
+  "signed_tag": "unobserved",
+  "signer_authority": "unconfirmed",
+  "tools": {
+    "gpg": "9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac",
+    "gpgv": "d9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4"
+  },
+  "verifier": "GnuPG 2.5.21"
+}

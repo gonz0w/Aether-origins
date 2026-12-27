@@ -1,0 +1,92 @@
+{
+  "manifest_sha256": "6d7c6d9afaa0de36e5b7f63472b611a53056714b15553ce3d02a1c04b587cb46",
+  "receipt_sha256": "efbd0eea7f1d682089500313b1fed682142da1bbd21beb540facbb659663997c",
+  "desktop_revision": "2e33218b5d92f0536dcf85307ea91d6a11e504c0",
+  "aether_revision": "5e75e06936dfed49740eef7de61d9e873def11ba",
+  "desktop_files": {
+    "aether/terminal/terminal-font.h": "0e52d007a46e40e6fb88d31dfb026b280bfdc3dac5ec4fecca1c807fc196164a",
+    "aether/terminal/terminal-state.h": "a28714316831b194f77f8d3e4c858c34394e9dfe2cab649740e9a4ef9298b7da",
+    "aether/terminal/xcb-terminal.c": "74226a8a970af67ef82f4c2f4994fbab32550c981e5671c9d085bba3bd21aa6f",
+    "aether/terminal/terminal-state-test.c": "0e61d6f22abaaff444961db103c2fc120f197ccb326c0955f17826d4b5aa347a",
+    "aether/terminal/LICENSE": "904f4df177e4f135c1c39893a81db4c5199909a3bd9a2f5ad7c449fab7e92c1c",
+    "tools/maintenance/aether-visible-manager.argv": "9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a"
+  },
+  "adapter_source_count": 158,
+  "adapter_manifest_sha256": "55f4c590792fcbdeb9b92899df48ec4e7b172cb046e45bab0b39c0e4c7d4db03",
+  "server_build_record_sha256": "8749a0a1f631b164320a6599cddfae81b0675fdcf6d63bf143f07d6cc361c22c",
+  "recipe_files": {
+    "userland/experiments/x11/build.py": "a1fe1dd990112e82d548bdf0b8d22e426493ababf6f3cea13dc6080c5edb857b",
+    "userland/experiments/x11/dependencies.py": "60c4c9d45cec3be5845c5fed32b66a0fabf0beb6729cdf52cc742dde5e6fdaef",
+    "userland/experiments/x11/keymap.py": "792425e9163fa9f0a23b53e106053b4098db17e1f2a1198e8bbb5b8eeaf18a69",
+    "userland/experiments/x11/server.py": "16da61b04ecd2148707552571b2975298a3c2ec0ffb2369cf29407138d5be7c8",
+    "userland/experiments/x11/installed.py": "30403a3bdff59743bdbe0311cd69e8a63d6f3506f6f3f950ce7530fca0fa37a3",
+    "userland/experiments/x11/installed.c": "1186d37863f3c53758bca97306da26d46f23a5ce9d09927775f7206a504726f5",
+    "userland/experiments/x11/devices.c": "6007c806237843db0e8a5763d3aa53c5674fcdc097ef33ff0170e33b0eee5a99",
+    "userland/experiments/x11/devices-input.h": "b9a9be94f24e373e99abe1f1165398a15f559ff3414a2f2a75a50c4fb4fba0ed",
+    "userland/experiments/x11/display-producer.h": "ab1ce987ee3fd7bd52d8d039eb76821ff1b77bc9679395bfb53c7ced9993ec77",
+    "userland/experiments/x11/precompiled-keymap.c": "566822f797bd6d139f4c2065ec371672773ae61975f0f98521877fe570671e30",
+    "userland/experiments/x11/terminal.py": "8a209ef07ebddc7a886743469fba76169738d29ba57bd3f294f38a433c50a9a9"
+  },
+  "sdk_seal_sha256": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+  "sdk_member_count": 240,
+  "sdk_inputs": {
+    "tools.lock.json": "2c72123a27ec11e2bdcae7e334be6493176ba6643f517a1478d5b55565547ac7",
+    "COPYRIGHT.musl": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+    "stage/usr/lib/crt1.o": "ff8a112c09715bfb4cc043838449880dfcf5edb1a9d1f0f19dfe87e410a01f9e",
+    "stage/usr/lib/crti.o": "db272440036cb7259bc88fc94b34e5d4966e7cd72ad778995688607c95d58455",
+    "stage/usr/lib/crtn.o": "4455d3ab8b9893624eebf605495c610f1b7156684118d394b0278bbea6c2f250",
+    "stage/usr/lib/libc.a": "2459a32ba53cfc1dd62160d4bb8ea8e1afbac3615f2784c7351ad04f91183719"
+  },
+  "server_wraps": [
+    "sysconf",
+    "main",
+    "_exit",
+    "__aether_io",
+    "read",
+    "write",
+    "close",
+    "readv",
+    "writev",
+    "socket",
+    "socketpair",
+    "bind",
+    "listen",
+    "connect",
+    "accept",
+    "accept4",
+    "send",
+    "recv",
+    "sendto",
+    "recvfrom",
+    "poll",
+    "ppoll",
+    "getsockopt",
+    "setsockopt",
+    "ioctl",
+    "stat",
+    "lstat",
+    "chmod",
+    "unlink"
+  ],
+  "recorded_link_inputs": {
+    "libpixman-1.a": "c087028f43817ec292fb1ae66b9ff305d94a12e235002f5f0925ac0bbb32f967",
+    "libz.a": "1453aaac535f8b6c8e629ad5c9615126338f1dfaba223b4577970cc6f9e0dee8",
+    "libfontenc.a": "ebbcaa8ea00613233b8916aa20c8f91b964db360c08585399883391576e35432",
+    "libXfont2.a": "285fa9fe403044179eebfbf8d65b3ce4fa7c470cd90a266e4755e71c0249f7f2",
+    "libXau.a": "ab2656c3ff397cee7ed169f832baa611f074be4ee236de7c9d34ab8f268d9674",
+    "libxcb.a": "c37fa4d0c27f3298dbb2c3639c70a319c4d834da266253260b16c0e0dd145057",
+    "server_descriptor": "b3045914e07fe8a014cee7c0c9cfdbe4d6450a423c89f26f0cadaa1206a2e0a8",
+    "terminal_descriptor": "f6f5e3ac9dcf11cbaaca3aaba4474fb68e0ae2de31f5f5ed576addeedb4a804e",
+    "desktop_runtime_server": "bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286",
+    "aether-us.xkm": "65353dcf03f394ad501c45dfada4ecd4d8c343816a6039a283c5fabf20ecc768"
+  },
+  "receipt_outputs": {
+    "installed/Xvfb": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd",
+    "installed/aether-terminal": "8a455db5a32826e35f330c771643abe8620185a28e5abad6155e87165daf4a1f"
+  },
+  "fresh_stage": {
+    "adapter_manifest_sha256": "10a7c2cedbff68b425628ab59b26488412ab5f5935033f7a2eb9d4344b2b91aa",
+    "server_build_record_sha256": "560fa60a44c982d135bd0164a3573cdcee1e7ada4c32636d37d5881e175ba2b7",
+    "stage_report_sha256": "80ec40f732efbb1a423bd3453515a080b31b4c42dbd9e9c3f73d7da370fbe657"
+  }
+}

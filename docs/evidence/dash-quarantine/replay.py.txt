@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Fixed historical evidence replay. No general verifier or package execution."""
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require
+import source_store as store
+
+EVIDENCE = ROOT / 'docs/evidence'
+FPR = '9F9D45FE50AE361530983792C7271D0A49B18BA7'
+KEY = '8a7eada78fc90b98b6b79d58cfc5266c75152422a23de423eb6c1d27523e739e'
+SOURCE = '40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d'
+MESSAGE = '8c1ed83b20be0e10de551f838334a6b601bd43829c783e7e260f3cd389280dea'
+TOOLS = {'gpg': '9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac',
+         'gpgv': 'd9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4'}
+KEYRINGS = [
+    ('base-closure/retrieval-06/kernel-keyring-master.gz',
+     'b1a68b1bd1229658f02de8ce4a6091ea19895f4c5c6db83d5eb6b28cfa513591',
+     'base-closure/retrieval-07', 'kernel-herbert-public-key.gz',
+     '839a2037860ff9791df483d123f1963dc11acd267ea7f2358d46b0e782c04f22'),
+    ('dash-intake/retrieval-01/keyring-head.gz',
+     'b65088aca6e2a48c81b7740f7b41e69dc548281f1900b756474664ecd1a7f21a',
+     'dash-intake/retrieval-02', 'upstream-public-key.gz',
+     '741cc2d0ee2eda09129bd4c0978c0773c92e49cb7a907deb856f41a8ee350660')]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def keyring_observation(head, pin, directory, filename, manifest_pin):
+    # Decode only fixed, hash-checked Gitiles responses.
+    raw = gzip.decompress(read(EVIDENCE / head, 4096, pin))
+    revision = json.loads(raw.split(b'\n', 1)[1])['refs/heads/master']['value']
+    base = EVIDENCE / directory
+    row, = json.loads(read(base / 'references.json', 4096, manifest_pin))
+    require(row['url'] == row['resolved_url'] and '/+/' + revision + '/' in row['url'],
+            'Historical key reference mismatch')
+    data = gzip.decompress(read(base / filename, 16384, row['sha256']))
+    key = base64.b64decode(data, validate=True)
+    require(sha(data) == row['content_sha256'] and sha(key) == KEY, 'Key drift')
+    return revision, key
+
+
+def observed(status, code, text, expected):
+    # Exact status profile for this replay only. Require a single positive
+    # signature with the expected signing and primary fingerprint.
+    rows = [line.split() for line in status.decode('ascii').splitlines()]
+    if code or text != expected or any(len(r) < 2 or r[0] != '[GNUPG:]' for r in rows):
+        return False
+    if [r[1] for r in rows] != ['PLAINTEXT', 'NEWSIG', 'KEY_CONSIDERED', 'SIG_ID', 'GOODSIG', 'VALIDSIG']:
+        return False
+    valid = rows[-1]
+    return (len(valid) == 12 and valid[2] == valid[-1] == FPR
+            and valid[5] == '0' and valid[9:11] == ['10', '01'])
+
+
+def run(archive_path, destination):
+    os.umask(0o077)
+    store.components(destination)
+    store.initialize(destination)
+    home = Path(destination)
+    tools = {}
+    for name, pin in TOOLS.items():
+        path = (Path('/opt/homebrew/bin') / name).resolve(strict=True)
+        require(sha(path.read_bytes()) == pin, 'Verifier drift')
+        tools[name] = str(path)
+
+    def command(label, name, *args):
+        cmd = [tools[name], *args]
+        with (home / (label + '.status')).open('xb') as status:
+            if name == 'gpgv':
+                cmd[cmd.index('--status-fd') + 1] = str(status.fileno())
+            result = subprocess.run(cmd, cwd=home, stdin=subprocess.DEVNULL, capture_output=True,
+                                    pass_fds=(status.fileno(),),
+                                    env={'HOME': destination, 'GNUPGHOME': destination,
+                                         'LC_ALL': 'C', 'TZ': 'UTC'}, timeout=10)
+        (home / (label + '.stdout')).write_bytes(result.stdout)
+        (home / (label + '.stderr')).write_bytes(result.stderr)
+        print(json.dumps([cmd, result.returncode, sha(result.stdout), sha(result.stderr)]))
+        return result
+
+    archive = read(archive_path, 261540, SOURCE)
+    require(len(archive) == 261540, 'Size drift')
+    name = 'dash-0.5.13.5.tar.gz'
+    source = read(ROOT / 'packages/base/dash/0.5.13.5/source.kv', 4096,
+                  '540ab692bf895a6c8dc20539fee387ea6b2db1d175ecac304cd651e988d7629c')
+    source_fields = dict(line.split('=', 1) for line in source.decode('ascii').splitlines())
+    require(source_fields['source_hash'] == SOURCE and source_fields['verification_result'] == 'defer'
+            and source_fields['source_size'] == str(len(archive)), 'Source record mismatch')
+    observations = [keyring_observation(*row) for row in KEYRINGS]
+    require(observations[0][1] == observations[1][1], 'Key disagreement')
+    message = gzip.decompress(read(EVIDENCE / 'dash-intake/retrieval-01/upstream-sha512.gz',
+                                   4096, '2d332803a51d17841a9f46f9a01805ea03ed722e2d9a427ea685559751f1fc32'))
+    require(sha(message) == MESSAGE, 'Checksum message drift')
+    digest = hashlib.sha512(archive).hexdigest()
+    expected = f'{digest} 261540 {name}\n'.encode()
+    for filename, data in [('public.asc', observations[0][1]), ('signed', message),
+                           ('source.kv', source), (name, archive)]:
+        file = home / filename
+        file.write_bytes(data)
+        store.operate('put', destination, sha(data), str(len(data)), str(file))
+    result = command('dearmor', 'gpg', '--no-options', '--homedir', destination,
+                     '--batch', '--no-autostart', '--dearmor', '--output', 'public.gpg', 'public.asc')
+    require(result.returncode == 0, 'Public certificate decoding failed')
+    (home / 'empty.gpg').write_bytes(b'')
+    (home / 'tampered').write_bytes(message.replace(digest.encode(), b'0'*128, 1))
+    (home / 'unsigned').write_bytes(expected)
+    for label, filename, ring, negative in [
+            ('valid', 'signed', 'public.gpg', None), ('changed', 'tampered', 'public.gpg', b'BADSIG'),
+            ('no-key', 'signed', 'empty.gpg', b'NO_PUBKEY'),
+            ('no-proof', 'unsigned', 'public.gpg', b'NODATA')]:
+        result = command(label, 'gpgv', '--homedir', destination, '--keyring', str(home / ring),
+                         '--status-fd', 'FD', '--output', '-', filename)
+        status = (home / (label + '.status')).read_bytes()
+        if negative:
+            require(result.returncode != 0 and b'[GNUPG:] ' + negative in status,
+                    'Unexpected negative result ' + label)
+            continue
+        text = result.stdout
+        require(observed(status, result.returncode, text, expected), 'Signature or signed bytes differ')
+        for bad in [status.replace(FPR.encode(), b'0'*40), status + status,
+                    status + b'[GNUPG:] EXPKEYSIG\n', status + b'[GNUPG:] REVKEYSIG\n',
+                    status + b'[GNUPG:] EXPSIG\n']:
+            require(not observed(bad, 0, text, expected), 'Status control failed')
+        require(not observed(status, 0, text + b'extra', expected), 'Payload control failed')
+        require(not observed(status, 1, text, expected), 'Exit control failed')
+    print(json.dumps(dict(package='base/dash/0.5.13.5', archive_sha256=SOURCE,
+                          signed_sha512=digest, keyring_revisions=[r for r, _ in observations],
+                          certificate_sha256=KEY, signed_message_sha256=MESSAGE,
+                          observed_primary=FPR, tools=TOOLS, decision='hold',
+                          authority='not-enrolled', revocation_freshness='unknown',
+                          signed_tag='unobserved', controls='passed'), sort_keys=True))
+
+
+if __name__ == '__main__':
+    run(*sys.argv[1:])

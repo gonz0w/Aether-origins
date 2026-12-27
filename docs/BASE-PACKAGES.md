@@ -2,6 +2,16 @@
 
 ## Selected headless base — maintainer Q&A, 2026-10-04
 
+**2026-12-18 amendment.** Cam parked Dash. Keep the scripting and recovery
+capability and interactive Zsh role. The [provider review](evidence/shell-providers/RESULTS.md)
+defines the minimum contract. No replacement has been admitted.
+
+**Development selection.** [Aether userland](https://github.com/gonz0w/Aether/blob/2d3381a94bfa9ca4158e076414bd2c9f7e71081f/userland/docs/research/BASE-PROGRAMS.md)
+selected Zsh for interactive use and Zsh invoked as `sh` for scripts and
+rescue. See the [command map](../packages/SHELL-CORE.md#command-map)
+for the 18 external Toybox names, package helpers and individual GNU
+and mawk choices. Source admission and native qualification remain open.
+
 The maintainer selected this as the intended **general-purpose, non-desktop bootable
 base system**, with an included source-build toolchain and a smaller live/rescue
 image. This is the current product selection until deliberately revised; it is not
@@ -19,8 +29,8 @@ are exact-base patch overlays under the existing contract.
 
 | Role | Selected package or capability | Normal bootable base | Live/rescue / qualification notes |
 | --- | --- | --- | --- |
-| System and interactive shells | dash + Zsh | Both; predictable script shell and interactive completion | Shell/utility subset retained as recovery needs; exact reduced payload still to qualify |
-| Core utilities | Selected Toybox applets, individual gap providers | Complete required command set; not every Toybox applet or a second full utility suite | Required recovery/file tools; awk/tr/stty and any remaining gap providers still need selection |
+| System and interactive shells | Zsh invoked as sh for scripts and as zsh for interactive use | Predictable scripts and interactive completion | Shell/utility subset retained as recovery needs; exact reduced payload still to qualify |
+| Core utilities | Selected Toybox applets, individual gap providers | Complete required command set; not every Toybox applet or a second full utility suite | [32 rescue names from eight sources](../packages/SHELL-CORE.md#rescue-source-inventory). Qualify the complete recovery workflow before reducing the payload |
 | Editor | Helix | Works offline out of the box for basic editing; no plugin or language-server download required | Usable editor required; reduced recovery/editor dependency choice still to qualify |
 | Modern interactive tools | ripgrep, fd, fzf, bat | Included; their presence does not make them pkg-mgr dependencies | Include only where recovery workflows justify the space; not implicitly all four |
 | Pager, manuals and completion | Capability selected, providers pending | Included, with modern alternatives acceptable | Essential help/terminal data available offline; normal docs may be stripped only in explicit custom profiles |
@@ -93,7 +103,7 @@ review only; builds will not read a moving sibling checkout.
 
 | Source package/provider | Initial role and status |
 | --- | --- |
-| dash | System/recovery shell candidate; userland experiment pin 0.5.13.5; not admitted here |
+| dash | Parked in quarantine. Retain the userland 0.5.13.5 experiment for comparison only. |
 | Toybox | Selected utility applets; userland 0.8.14 reference experiments; explicit allowlist, not all applets |
 | musl | C runtime evaluation; target acceptance and exact release handoff required |
 | Clang/LLD | Accepted development direction; distinguish host/bootstrap SDK from target base payload |
@@ -112,7 +122,8 @@ pager, login or other basics remain open. Bytecount now also ships in the
 the zlib/zpipe host fixtures leave base admission open. The
 [import trial](../packages/README.md#prepare-the-native-import-sources)
 uses mawk and a separate Toybox profile including tr for package scripts.
-General awk and tr provider selection remains open.
+The [development selection](../packages/SHELL-CORE.md#provider-boundaries)
+uses mawk and GNU tr and stty. No import profile is promoted.
 
 For each admission retain owner-selected role, exact source digest/revision,
 license/redistribution review, recipe/patches, options/applet list, dependency/SDK
@@ -164,13 +175,13 @@ reuse does not open a binary-distribution milestone.
 
 ## First useful increment
 
-Prepare **one complete dash source handoff** before broad recipe import. Its existing
-unmodified reference makes it a bounded starting candidate, not an admitted package.
-The [first-handoff worksheet](contracts/FIRST-HANDOFF.md) tracks exact remaining gaps.
-Next, prepare the selected Toybox applet configuration, musl/SDK binding and the
+The [first-handoff worksheet](contracts/FIRST-HANDOFF.md) preserves Dash
+research. The [zlib 1.4 review](evidence/zlib-review/RESULTS.md) exercises
+the same source requirements independently. Neither source is admitted.
+Further base preparation includes the selected Toybox applet configuration, musl/SDK binding and the
 ncurses/terminfo host-tool/data split against userland's actual requirements. Clang/LLD
 starts as SDK input; it is not automatically part of an embedded target image.
-Zsh and unresolved awk/tr/stty/editor/pager providers follow explicit owner selection.
+Shell, utility, editor and pager bindings require explicit owner selection.
 
 Now: source/authentication/license dossiers, real option mappings, two concrete
 payload/compiler configurations and an inert derived-patch example for owner review.

@@ -1,10 +1,16 @@
 # Security reporting
 
-This repository is an initial design scaffold, not a supported distribution service.
-Cam is the maintainer and intended reviewer. No maintained private security-reporting
-address has been supplied. Establish and test one before external publication.
-Do not publish sensitive vulnerability details or credentials in public issues.
+[Report a vulnerability privately on GitHub](https://github.com/gonz0w/Aether-origins/security/advisories/new).
+Sign in and use **Report a vulnerability** on the repository's Security
+page. Cam handles private triage and coordinates notification of the
+affected maintainers.
 
-The threat model and publication/recovery requirements are in
-[Security design](docs/SECURITY-DESIGN.md). No production security, independent
-review, source authentication or homelab hardening is claimed by project setup.
+Include the package or tool, exact version or revision, and a short
+description of the impact. Remove credentials, personal information and
+unrelated private data. Keep sensitive details in the private report.
+If the form is unavailable, request a private contact without disclosing
+the problem in an issue or discussion.
+
+Origins is in development. The [withdrawal rehearsal](docs/contracts/WITHDRAWAL.md)
+uses fictional reports. See the [security design](docs/SECURITY-DESIGN.md)
+for the proposed publication and recovery requirements.

@@ -37,7 +37,7 @@ WC_CONFIG = ('CONFIG_WC=y\nCONFIG_TOYBOX=y\n# CONFIG_TOYBOX_SUID is not set\n'
              'CONFIG_TOYBOX_HELP=y\nCONFIG_TOYBOX_HELP_DASHDASH=y\n'
              'CONFIG_TOYBOX_FLOAT=y\nCONFIG_TOYBOX_FORK=y\n')
 STANDALONE = WC_CONFIG.replace('CONFIG_TOYBOX=y', '# CONFIG_TOYBOX is not set')
-RECORD_ENV = ('CC', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
+RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'LDFLAGS', 'CFLAGS_FOR_BUILD', 'CPPFLAGS_FOR_BUILD',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
@@ -89,7 +89,7 @@ class PhaseFixture:
                     'FIXTURE_LOG': str(self.log), 'MAKE': str(self.tool),
                     'BUILD_SHELL': str(self.tool),
                     'BASH_FOR_BUILD': str(self.tool),
-                    'CC': '/uninvoked/target-cc',
+                    'CC': '/uninvoked/target-cc', 'CXX': 'false',
                     'AR': '/uninvoked/target-ar',
                     'RANLIB': '/uninvoked/target-ranlib',
                     'CC_FOR_BUILD': '/uninvoked/generator-cc',
@@ -197,6 +197,11 @@ class PackageDraftTests(unittest.TestCase):
                 '--host=target-fixture', '--disable-nls', '--without-guile',
                 '--disable-load', '--disable-dependency-tracking'])
             self.assertEqual(build['argv'], ['./build.sh'])
+            self.assertEqual(configure['environment']['CXX'], 'false')
+            patch = case.recipe / 'files/grep-status.patch'
+            self.assertFalse(patch.is_symlink())
+            self.assertEqual(hashlib.sha256(patch.read_bytes()).hexdigest(),
+                             'f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588')
             for event in (configure, build):
                 self.assertEqual(event['cwd'], str(case.source))
                 self.assertIsNone(event['environment']['OUTDIR'])
@@ -206,7 +211,7 @@ class PackageDraftTests(unittest.TestCase):
 
     def test_make_requires_toolchain(self):
         with fixture('make') as case:
-            for key in ('CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'BUILD_TRIPLE',
+            for key in ('CC', 'CXX', 'AR', 'RANLIB', 'BUILD_SHELL', 'BUILD_TRIPLE',
                         'HOST_TRIPLE', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS'):
                 self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
             self.assertEqual(case.events(), [])
@@ -215,9 +220,11 @@ class PackageDraftTests(unittest.TestCase):
         for docs in (None, 'yes', 'no'):
             with self.subTest(docs=docs), fixture('make') as case:
                 (case.source / 'make').write_bytes(b'fixture')
+                (case.source / 'COPYING').chmod(0o600)
                 if docs != 'no':
                     (case.source / 'doc').mkdir()
                     (case.source / 'doc/make.1').write_text('manual')
+                    (case.source / 'doc/make.1').chmod(0o600)
                 options = {} if docs is None else {'ORIGINS_DOCS': docs}
                 case.stage.mkdir(parents=True)
                 result = case.run('stage-install', changes=options)
@@ -228,11 +235,13 @@ class PackageDraftTests(unittest.TestCase):
                 share = case.stage / 'usr/share'
                 self.assertEqual((share / 'licenses/make/copying.txt').read_bytes(),
                                  (case.source / 'COPYING').read_bytes())
+                self.assertEqual((share / 'licenses/make/copying.txt').stat().st_mode & 0o777, 0o644)
                 manual = share / 'man/man1/make.1'
                 if docs == 'no':
                     self.assertFalse(manual.exists())
                 else:
                     self.assertEqual(manual.read_text(), 'manual')
+                    self.assertEqual(manual.stat().st_mode & 0o777, 0o644)
                 binary.write_bytes(b'keep')
                 self.assertNotEqual(case.run('stage-install', changes=options).returncode, 0)
                 self.assertEqual(binary.read_bytes(), b'keep')
@@ -500,6 +509,13 @@ class PackageDraftTests(unittest.TestCase):
                 self.assertEqual(bool(result.stderr), code > 1 or name == 'cut' and code != 0)
             check('grep', ['GENERATE_STDIO_H_FALSE"]=""', status], 0, row)
             check('grep', ['GENERATE_STDINT_H_FALSE"]=""', status], 1, b'')
+            # 4.4.1 actually probes alloca, fnmatch and glob, by pathname.
+            disabled = b'S["GL_GENERATE_ALLOCA_H_FALSE"]=""\n'
+            status.write_bytes(disabled)
+            check('grep', ['GENERATE_ALLOCA_H_FALSE"]=""', status], 0, disabled)
+            status.write_bytes(b'S["GL_GENERATE_ALLOCA_H_FALSE"]="#"\n')
+            for name in ('ALLOCA', 'FNMATCH', 'GLOB'):
+                check('grep', ['GENERATE_' + name + '_H_FALSE"]=""', status], 1, b'')
             template = case.root / 'stdint.in.h'
             template.write_bytes(b'#ifndef @GUARD_PREFIX@_STDINT_H\n'
                                  b'#define GETOPT @GNULIB_UNISTD_H_GETOPT@\n#endif\n')

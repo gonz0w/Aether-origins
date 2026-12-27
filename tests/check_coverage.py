@@ -7,10 +7,19 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('tests/test_source_store.py', 'tests/test_tuf_fixture.py',
+FILES = ('tests/test_desktop_inputs.py',
+         'tests/test_source_store.py', 'tests/test_tuf_fixture.py',
          'tests/test_source_store_extended.py', 'tests/test_package_drafts.py',
-         'tests/test_dash_intake.py', 'tests/test_toybox_intake.py',
-         'tests/test_import_sources.py')
+         'tests/test_dash_intake.py', 'tests/test_toybox_intake.py', 'tests/test_puff.py',
+         'tests/test_make_intake.py', 'tests/test_import_sources.py',
+         'tests/test_choices.py', 'tests/test_source_review.py', 'tests/test_quarantine.py',
+         'tests/test_source_confidence.py', 'tests/test_reconstruction.py',
+         'tests/test_verify_cpython.py',
+         'tests/test_advisory_snapshots.py', 'tests/test_source_coverage.py',
+         'tests/test_version_review.py',
+         'tests/test_decision_draft.py',
+         'tests/test_recovery_policy.py', 'tests/test_withdrawal.py',
+         'tests/test_build_evidence.py')
 
 def validate(record):
     expected = set()

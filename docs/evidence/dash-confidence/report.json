@@ -1,0 +1,125 @@
+{
+  "additional_manifest_matches": [
+    "gentoo",
+    "pkgsrc"
+  ],
+  "history": {
+    "changed": [
+      "configure",
+      "configure.ac",
+      "src/bltin/printf.c",
+      "src/dash.1",
+      "src/input.c",
+      "src/jobs.c",
+      "src/jobs.h",
+      "src/main.c",
+      "src/parser.c",
+      "src/var.c",
+      "src/var.h"
+    ],
+    "configure_version_changes": 10,
+    "identical": 68,
+    "previous_sha256": "d10dfd41cda59165560db39ca915c2c4a7636fff04281d8d2df77ad92c753e2b",
+    "release_only_unchanged": [
+      "INSTALL",
+      "Makefile.in",
+      "aclocal.m4",
+      "compile",
+      "config.h.in",
+      "depcomp",
+      "install-sh",
+      "missing",
+      "src/Makefile.in"
+    ]
+  },
+  "review": {
+    "as_of": null,
+    "builds": "not-assessed",
+    "confidence": "corroborated",
+    "creator": "legacy",
+    "decision": "hold",
+    "gap_reviewed": false,
+    "gates": {
+      "advisories": false,
+      "closure": false,
+      "generated": false,
+      "license": false,
+      "ownership": false,
+      "selection": false,
+      "support": false,
+      "tree": false,
+      "withdrawal": false
+    },
+    "holds": [
+      "trusted-time",
+      "creator-gap-review",
+      "independent-provenance",
+      "tree",
+      "generated",
+      "ownership",
+      "support",
+      "license",
+      "closure",
+      "advisories",
+      "withdrawal",
+      "selection"
+    ],
+    "observations": [
+      {
+        "authority": null,
+        "controller": "debian",
+        "derivation": "upstream-archive",
+        "evidence": "acfe536e16b3fbe11d0b1c588cf544894769cebbb9d82efd5542806f9c258f29",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/dash",
+          "0.5.13.5",
+          "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+          "037bbdfd330017c368caf6242f977974123239b5"
+        ]
+      },
+      {
+        "authority": null,
+        "controller": "alpine",
+        "derivation": "upstream-archive",
+        "evidence": "56036360922664c53855feba882ea9abc09816868d2b90c865475971cb692533",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/dash",
+          "0.5.13.5",
+          "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+          "037bbdfd330017c368caf6242f977974123239b5"
+        ]
+      },
+      {
+        "authority": null,
+        "controller": "buildroot",
+        "derivation": "upstream-archive",
+        "evidence": "7331e388df4cf5852e15cebd8ac5529d6257d8208161dfd5481cd770eec24928",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/dash",
+          "0.5.13.5",
+          "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+          "037bbdfd330017c368caf6242f977974123239b5"
+        ]
+      }
+    ],
+    "route": null,
+    "subject": [
+      "base/dash",
+      "0.5.13.5",
+      "40090101a2a491f13e901d3d48e90414f26634628b9bfff35ff540363c227a7d",
+      "037bbdfd330017c368caf6242f977974123239b5"
+    ]
+  }
+}

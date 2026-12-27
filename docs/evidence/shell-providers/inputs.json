@@ -1,0 +1,187 @@
+{
+  "busyDeb": {
+    "bytes": 25078,
+    "sha256": "d08c1d3e47701de27175dca10f80c8847a10f0fb251892ba19892afb697f7477",
+    "url": "https://security-tracker.debian.org/tracker/source-package/busybox"
+  },
+  "busyLicense": {
+    "bytes": 20511,
+    "sha256": "dd0965f2b7ed1db66bbe36b5f32f3eb9cfa7c87f3edc635d3c010532bfab0593",
+    "url": "https://busybox.net/license.html"
+  },
+  "busyNews": {
+    "bytes": 249489,
+    "sha256": "1027545b603f291070247f4f6272556a9538ad224860cfe2b2be4f8ff39d904b",
+    "url": "https://busybox.net/"
+  },
+  "busyRel": {
+    "bytes": 45852,
+    "sha256": "47d2582e58ffc482678b2e9925e9f34de06fc8dcc4dfe331672598fef9517e26",
+    "url": "https://busybox.net/downloads/"
+  },
+  "freeAdvisory": {
+    "bytes": 209483,
+    "sha256": "18ec811f67ef881486a055197b1fdd43cf3faed598a827d819a4ef0d7961ab4b",
+    "url": "https://www.freebsd.org/security/advisories/"
+  },
+  "freeAnn152": {
+    "bytes": 75328,
+    "sha256": "a3ae380b48074e567f0c9cda024b6f3303bc280cbc31afed2acc283ef1ecb22d",
+    "url": "https://www.freebsd.org/releases/15.2R/announce/"
+  },
+  "freeCopyright": {
+    "bytes": 7587,
+    "sha256": "a4284204016382bb490111a33dabf9aaa14791db77978b55fd4f5f9c3ee2d090",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/release/15.0.0/bin/sh/main.c"
+  },
+  "freeMain152": {
+    "bytes": 8232,
+    "sha256": "f67336e067fca8f42e8254494aab627ff45003f93c88fe66c7445d6094cbdfd8",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/release/15.2.0/bin/sh/main.c"
+  },
+  "freeMake": {
+    "bytes": 1746,
+    "sha256": "04eac761fec9eda9b8300699372a2635378c5afd1793fb4e6da9a4656a9873c8",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/release/15.0.0/bin/sh/Makefile"
+  },
+  "freeMake152": {
+    "bytes": 1746,
+    "sha256": "04eac761fec9eda9b8300699372a2635378c5afd1793fb4e6da9a4656a9873c8",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/release/15.2.0/bin/sh/Makefile"
+  },
+  "freeManifest": {
+    "bytes": 1044,
+    "sha256": "f979899434327ed4643d25b56b169220382c0f94991d48dc53bd966497e61cc3",
+    "url": "https://download.freebsd.org/releases/amd64/15.0-RELEASE/MANIFEST"
+  },
+  "freeManifest152": {
+    "bytes": 1043,
+    "sha256": "a1384b0d1262fe0bd75e8dfc6f21a11d32933f058a8b983225fcf154007577c9",
+    "url": "https://download.freebsd.org/releases/amd64/15.2-RELEASE/MANIFEST"
+  },
+  "freeRel": {
+    "bytes": 3341,
+    "sha256": "4052acc706f79d8e2f4b875991d392da1840a0e9bfa46a863e3989aec97997e0",
+    "url": "https://download.freebsd.org/releases/amd64/15.0-RELEASE/"
+  },
+  "freeRel152": {
+    "bytes": 3341,
+    "sha256": "fc9069f90b47caec23ccfe6d4794806cf63d98ea632fb1975b415d2fc8a9e506",
+    "url": "https://download.freebsd.org/releases/amd64/15.2-RELEASE/"
+  },
+  "freeSign": {
+    "bytes": 27562,
+    "sha256": "7623f489e391ec6626f28cc072e2bf2e2e32e752276dc66bdbe0b1957ba0f5a9",
+    "url": "https://www.freebsd.org/releases/15.0R/signatures/"
+  },
+  "freeSign152": {
+    "bytes": 26695,
+    "sha256": "887910528dd67c407012af878c98d2f421ca00d08e2e2845f649c671f6de85a8",
+    "url": "https://www.freebsd.org/releases/15.2R/signatures/"
+  },
+  "freeSupport": {
+    "bytes": 29498,
+    "sha256": "c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+    "url": "https://www.freebsd.org/security/"
+  },
+  "freeTag": {
+    "bytes": 404,
+    "sha256": "97404de79dc6fd243f923d24415b5e7e56c8de3a5b643446659618eeaba45312",
+    "url": "https://api.github.com/repos/freebsd/freebsd-src/git/ref/tags/release/15.0.0"
+  },
+  "freeTag152": {
+    "bytes": 404,
+    "sha256": "e65022521fd2d9652b5b5d9912fa1b7edd0b7f5ec6cb2e19b2c54ddf9a7b91d9",
+    "url": "https://api.github.com/repos/freebsd/freebsd-src/git/ref/tags/release/15.2.0"
+  },
+  "freeTagObj": {
+    "bytes": 2688,
+    "sha256": "35ba025515d769f551996ff01f922da47ad42026cb769debdcad0b5ce4d1c12c",
+    "url": "https://api.github.com/repos/freebsd/freebsd-src/git/tags/52f8c56b66b5c83be3711351b117223954092b52"
+  },
+  "mirDeb": {
+    "bytes": 1781,
+    "sha256": "10cd35b626c50ba39d972afac86317820487faee83062dc3154a4481aa116cbc",
+    "url": "https://security-tracker.debian.org/tracker/source-package/mksh"
+  },
+  "mirDist": {
+    "bytes": 143,
+    "sha256": "7da680a0c3671f69eea5663dea5090c4e71b5540a6baafd7a3747a01a6d86a36",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/shells/mksh/distinfo"
+  },
+  "mirGit": {
+    "bytes": 74665,
+    "sha256": "04f0bf70128673fa6e130bcf0159daaf4f7ed0c90249f2b38d31734947b46273",
+    "url": "https://www.mirbsd.org/mksh-faq.htm"
+  },
+  "mirHome": {
+    "bytes": 131496,
+    "sha256": "b62d7c71f248e751062b2164b123c94802f785b484e46c4217c61e22a856a412",
+    "url": "https://www.mirbsd.org/mksh.htm"
+  },
+  "mirPkg": {
+    "bytes": 8964,
+    "sha256": "8ffa95d96dfc1e2172acd0ae5f8fc3378529ad7af7b297ada93dc402081c8e5b",
+    "url": "https://deb.debian.org/debian/pool/main/m/mksh/"
+  },
+  "mirPort": {
+    "bytes": 1095,
+    "sha256": "46671d53c270aefd4b23c818054a1c5df318a39220ce4d772a9c01b62ce399d5",
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/shells/mksh/Makefile"
+  },
+  "netAnn": {
+    "bytes": 57335,
+    "sha256": "2932bc30a090a71706b3ea363c281294ae85b6b8fdfe3909783c51df26436a26",
+    "url": "https://www.netbsd.org/releases/formal-11/NetBSD-11.0.html"
+  },
+  "netBy": {
+    "bytes": 62732,
+    "sha256": "caf1659b22c83ed45ebb445517f92679413929bdb0a01423b437391e9459d154",
+    "url": "https://www.netbsd.org/support/security/advisory.html"
+  },
+  "netMainBranch": {
+    "bytes": 9914,
+    "sha256": "2f762b3cd11e6212ef06d99ee37ddf4f76eaf8b849bf6c85f73f77f5264a1b9a",
+    "url": "https://raw.githubusercontent.com/NetBSD/src/netbsd-11/bin/sh/main.c"
+  },
+  "netMakeBranch": {
+    "bytes": 2778,
+    "sha256": "fef5f5c887d12374f8a7f0ea97b88eb8f19d806b5dffb58e00ae56f93d07ddd8",
+    "url": "https://raw.githubusercontent.com/NetBSD/src/netbsd-11/bin/sh/Makefile"
+  },
+  "zshConfig": {
+    "bytes": 30207,
+    "sha256": "dbfcfd6f34d56e038a5945a0895f8a8bb53ce3d69f6edbbeabf8c7b457360813",
+    "url": "https://raw.githubusercontent.com/zsh-users/zsh/zsh-5.9.2/INSTALL"
+  },
+  "zshDeb": {
+    "bytes": 4687,
+    "sha256": "b9c260ad59ce2fb3c8f87b820d689e9ad86e9e71755229f07e688c972abc7635",
+    "url": "https://security-tracker.debian.org/tracker/source-package/zsh"
+  },
+  "zshDocs": {
+    "bytes": 1963,
+    "sha256": "d06fdf3ef9b1ec69d6b9e170b0a9516fbad3523261ff1668bde3bfea6e0ef5f5",
+    "url": "https://raw.githubusercontent.com/zsh-users/zsh/zsh-5.9.2/LICENCE"
+  },
+  "zshInv": {
+    "bytes": 24477,
+    "sha256": "9e027565b8b354042c8173e3ee74b7b53a20bad47077742fdcd5d43f395ad3b1",
+    "url": "https://zsh.sourceforge.io/Doc/Release/Invocation.html"
+  },
+  "zshRel": {
+    "bytes": 1767,
+    "sha256": "8f4f25830b1e10b7c238b966c7f461df5a2b0b29ef3afd0ce446f114940888e1",
+    "url": "https://www.zsh.org/pub/"
+  },
+  "zshTag": {
+    "bytes": 374,
+    "sha256": "ea10a20d238ffa4145f0867b19d83c1914b7939800fd0d485fdc4ff44eb175b2",
+    "url": "https://api.github.com/repos/zsh-users/zsh/git/ref/tags/zsh-5.9.2"
+  },
+  "zshTagObj": {
+    "bytes": 1964,
+    "sha256": "924726e146430bc303b8929f3facab3348ee36afa7e498639980835d5d4dcfe9",
+    "url": "https://api.github.com/repos/zsh-users/zsh/git/tags/1bc5bd9a6e3bd1932a7490ea899a2fab6cd9d478"
+  }
+}

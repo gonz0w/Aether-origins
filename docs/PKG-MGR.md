@@ -2,6 +2,57 @@
 
 ## Development image
 
+For the [two-file C example](../packages/BUILD-TOOLS.md#first-c-build),
+use Aether's separate compiler image. Its compiler and runner are built in.
+Only the Make step needs an embedded package import. Neither the read-only
+Make disk nor the configurable Make disks add a compiler.
+
+The [comm build and cold boot trial](evidence/comm/RESULTS.md) uses the same
+compiler profile. Origins prepares the standalone source, Makefile
+and license. Aether's existing launcher reads those three files from
+the isolated recipe directory. The guest built and installed the local
+package. After a cold boot with the working executable gone, `pkg verify`
+and `pkg run` both succeeded. This path has no Origins catalog connection.
+
+The [puff handoff](../packages/base/zlib/1.4/README.md) uses the optional
+`--with-cc --with-puff` profile. The three raw DEFLATE sources selected
+from zlib 1.4 [match the image input](evidence/puff/RESULTS.md). The
+builder still reads its own pinned zlib 1.3.2 archive. In the
+[guest trial](evidence/puff/RESULTS.md#guest-build-and-cold-boot), Make
+built two objects and linked the utility. After a cold boot the installed
+copy verified and expanded the test stream with one explicit read grant.
+
+The [bin-writer recipe](../packages/base/zlib/1.4/README.md#vanilla-bin-writer)
+uses the plain compiler image. The launcher sends one unmodified C file
+and the Makefile over the console after Make import. The
+[first trial](evidence/bin-writer/RESULTS.md#first-boot-stopped-during-make-import)
+timed out during import. In a [fresh trial](evidence/bin-writer/RESULTS.md#guest-build-and-cold-boot)
+the guest compiled and installed the utility, removed the working copy
+and verified the installed package after a cold boot. The installed copy
+produced the expected text, binary and empty outputs.
+
+### Read-only Make disk
+
+The opt-in [AENFS016 profile](https://github.com/gonz0w/Aether/blob/0db712c96a3f726d98aaa31740103b2f022efd18/sys-init/docs/DEVELOPMENT-IMAGE.md#read-only-make-disk)
+keeps the three baseline packages on the ISO. The host
+[intake and packer](https://github.com/gonz0w/Aether/blob/0db712c96a3f726d98aaa31740103b2f022efd18/pkg-mgr/docs/BINARY-PACKAGE.md#image-independent-gnu-make-intake)
+read one pinned [source record](../packages/base/make/4.4.1/source.kv)
+and a separately supplied archive. They use Aether's guarded builder,
+register the executable and COPYING in a private root and pack one
+read-only disk. The [Origins draft](../packages/base/make/4.4.1/README.md)
+has its own staging paths and optional manual. Its phases did not run.
+
+The [four-boot trial](evidence/make-disk/RESULTS.md) installed bytecount
+and wc first, then toybox-dev. Only the third boot attached the Make
+disk. The guest ran `pkg import make` early in that boot, with at least
+90 of 96 mutation attempts remaining. The fourth boot checked
+`pkg verify make` and `/pkg/make --version` without the disk or another
+import. This profile has a 320 KiB execution window and the same 64 MiB
+pool. Only that pinned version probe is supported. Network retrieval,
+general recipe execution and installer inclusion remain outside this path.
+
+### Original three-package profile
+
 The [Aether development build](https://github.com/gonz0w/Aether/issues/253#issuecomment-7683879521)
 has three local packages and four fixed commands. Aether builds these
 from pinned inputs. It does not run the Origins draft recipes or fetch
@@ -28,8 +79,12 @@ The existing commands remain `/pkg/bytecount --decimal` and `/pkg/wc -l`
 with redirected input. These checks establish neither general search
 nor access to build directories. The
 [package inputs](../packages/base/toybox-dev/0.8.14/README.md#development-build-inputs)
-record the exact read correction. The Make bootstrap still treats a grep
-error as a miss. The real manifest writer must reject partial output.
+record the exact read correction. The STDIO_H example is a fixture.
+[Make 4.4.1](../packages/base/make/4.4.1/README.md#bootstrap-utilities)
+uses different patterns and a filename. Vanilla still treats a grep
+error as a miss. The opt-in correction passed in isolation. The original
+AENFS014 importer has no slot for Make.
+The real manifest writer must reject partial output.
 
 The [script import trial](https://github.com/gonz0w/Aether/blob/31c58e0b79f7969680620d04fd85778c89141d67/sys-init/docs/PACKAGE-IMPORT-FIT.md)
 uses Zsh, mawk and Toybox to run package scripts with its own 19 inputs.
@@ -174,8 +229,9 @@ failure disk and independent bytecount controls.
 
 ## Origins adapter
 
-Design target, not a working origins adapter. pkg-mgr remains the implementation
-owner. The [input receipt](evidence/setup/input-identities.json) identifies reviewed
+The [Make handoff](#read-only-make-disk) consumes one source record.
+The general recipe adapter below remains a design target owned by pkg-mgr.
+The [input receipt](evidence/setup/input-identities.json) identifies reviewed
 local contracts; sibling links are navigation, not build dependencies.
 
 | pkg-mgr surface | Origins responsibility and acceptance |
@@ -209,3 +265,114 @@ The desktop [source/options proposal](contracts/DESKTOP-SOURCE-OPTIONS.md) and
 from owner-planned generalized feature resolution. The current origins resolved
 option pairs are not a USE-style option definition or solver, and current pkg-mgr
 advisory evidence must not be described as complete feature-variant binding.
+
+## Package choice preview
+
+Package authors can check an [Origins preview](../packages/CHOICES.md)
+with the [pkg-mgr host inspector](https://github.com/gonz0w/Aether/blob/185fe181fed9778626bd8310c1c12f2734aaf484/pkg-mgr/docs/ORIGINS-CHOICES.md)
+from Aether PR #312. Supply the local package tree and independent SHA-256
+pins for the preview bytes, base and effective selection. Obtain the pins
+from a separately reviewed selection. For a user overlay, also supply
+the series manifest. Use stable absolute paths.
+
+The inspector checks local inputs, reports sorted options and preserves
+patch order. All five drafts default to vanilla. Dash and Make support
+manual overrides. Make and toybox-dev each have an opt-in correction.
+A named correction cannot be combined with an overlay. On rejection,
+discard the output and check the inputs against the reviewed selection.
+
+A successful report says `inspection-only` and leaves eligibility
+`not-evaluated`. Neither the preview nor the report can substitute for
+the complete record required by the [source inspector](https://github.com/gonz0w/Aether/blob/185fe181fed9778626bd8310c1c12f2734aaf484/pkg-mgr/docs/ORIGINS-SOURCE-INSPECTION.md).
+The [private GNU Make build](#private-gnu-make-build) exercises one
+bounded selection. General builds and replacement still require these checks.
+
+- Check dependency providers and actual generated settings against
+  the selected profile and effective options.
+  Forward only reviewed bindings such as ORIGINS_DOCS. Never evaluate
+  JSON or import the caller's environment as a recipe.
+- Bind every patch as an input with provenance and retain application
+  order. Recheck source, preimages, tools and exact results in private
+  staging. Reject missing patches, offsets, fuzz and unexpected output.
+- Require [explicit replacement authority](contracts/TRUST-OVERLAYS.md#explicit-overlays)
+  for the selected releases, record digests and affected providers.
+  The preview cannot grant it. Include the SDK, dependencies, target,
+  toolchain and policy in a complete identity before considering reuse.
+
+The [checked example](evidence/choices/RESULTS.md) exercises publisher
+inputs only. Package installation and the development image are unchanged.
+
+### Private GNU Make build
+
+For `base/make` 4.4.1, use the
+[pkg-mgr build instructions](https://github.com/gonz0w/Aether/blob/aa844874781726336f25dfad340f1651a1fb4d21/pkg-mgr/docs/ORIGINS-CHOICES.md#build-a-private-gnu-make-stage)
+from Aether PR #316. The host command repeats inspection and requires
+a separate reviewed SHA-256 for `source.kv`, the pinned archive, SDK
+and tools. Run it in an offline sandbox with a fresh private destination.
+The build executes the extracted configure and bootstrap scripts as
+trusted code. Origins templates remain data.
+
+| Arguments after `tools/package_choices.py base/make` | Bootstrap | Manual |
+| --- | --- | --- |
+| `--profile default` | Upstream | Included |
+| `--profile lean` | Upstream | Omitted |
+| `--profile lean --use=+docs` | Upstream | Included |
+| `--profile default --use=+grep-status` | Corrected | Included |
+
+Each [tested selection](https://github.com/gonz0w/Aether/issues/313#issuecomment-7772730122)
+kept `usr/bin/make` and COPYING. Lean omitted only the 11,853-byte
+`make.1`. The correction checks the exact script, patch and result.
+It stops bootstrap on grep errors while preserving normal match and
+miss behavior. User overlay series remain inspection-only.
+
+Compare the selection, generated configuration and file hashes in
+`stage/receipt.json` with the reviewed inputs. The payload lives under
+`stage/usr`. This step neither registers a package nor authorizes
+replacement. The earlier disk trial used its own pinned Make binary.
+
+### Private GNU Make registration
+
+After reviewing the build, keep a separate SHA-256 pin for its receipt.
+Use the [pkg-mgr installation instructions](https://github.com/gonz0w/Aether/blob/e9415cf48fb281bc5ca2066bb6be4bda8a9be053/pkg-mgr/docs/ORIGINS-CHOICES.md#install-the-selected-make-stage)
+with the original package tree, preview and choice pins. The host command
+`origins_make_install.py` checks the receipt and the exact payload before
+installing into an initialized disposable root. Keep one writer and use a
+fresh root to try another Make selection. No package code runs during
+registration.
+
+All [four selections](https://github.com/gonz0w/Aether/issues/319#issuecomment-7776774311)
+produced identical executables. The v2 record in `state/packages/make.tsv`
+keeps the receipt hash in `materials_ref` and the effective selection hash
+in `command_label`. Default and lean with explicit `+docs` have the same
+effective selection but different receipts. Keep the reviewed receipt
+outside the payload for comparison.
+
+Reopen the root with pkg-mgr and check `list`, `owners`, `files make`
+and `verify`. Registration leaves `state/world` untouched, so a fresh
+root lists Make as a dependency. After an interruption, check both
+`stage/make` and the record. Verification alone can miss an unregistered
+stage. Preserve the root and retry in fresh scratch.
+
+### Configurable GNU Make in a development guest
+
+The optional AENFS019 image accepts four registered Make builds. Start
+with `vanilla` for unmodified upstream source and the manual. Use `lean`
+to omit the manual, `docs` for lean with explicit `+docs`, or `corrected`
+for the default profile with the opt-in `+grep-status` patch.
+
+1. [Prepare all four read-only disks](https://github.com/gonz0w/Aether/blob/eff79426912fbcf0638cdb1aed3373df692617f4/pkg-mgr/docs/ORIGINS-CHOICES.md#prepare-four-read-only-make-disks)
+   from separate private registrations. Check each disk and stored object
+   against its registration. Keep the independently approved digest of
+   the eight hashes outside the media directory.
+2. [Build one development image and follow the guest procedure](https://github.com/gonz0w/Aether/blob/eff79426912fbcf0638cdb1aed3373df692617f4/sys-init/docs/DEVELOPMENT-IMAGE.md#four-configurable-make-packages).
+   Use a fresh disposable pool per selection. Attach only the matching
+   688-sector disk for import. On a cold boot without the disk, check
+   that `pkg verify make` reports the selected name and that
+   `/pkg/make --version` succeeds. Stop on failure or uncertain shutdown.
+
+All four executables were identical in the [development trial](https://github.com/gonz0w/Aether/issues/341#issuecomment-7781891654).
+The version string alone cannot tell them apart. The trial passed 16
+boots on `45497de`. The [merged tree](https://github.com/gonz0w/Aether/issues/341#issuecomment-7784103886)
+passed host and linked checks with fresh receipts and pins. It has no
+guest replay. Changed pins require a fresh image. This profile supports
+neither replacement nor recipe execution.

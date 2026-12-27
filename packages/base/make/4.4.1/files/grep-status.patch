@@ -1,0 +1,13 @@
+--- a/build.sh
++++ b/build.sh
+@@ -91 +91,9 @@
+-  grep "${var}_FALSE\"]=\"\"" config.status >/dev/null && return 0
++  if grep "${var}_FALSE\"]=\"\"" config.status >/dev/null; then
++    return 0
++  else
++    grep_status=$?
++    case $grep_status in
++      1) ;;
++      *) exit "$grep_status" ;;
++    esac
++  fi

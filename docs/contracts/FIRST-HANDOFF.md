@@ -3,6 +3,10 @@
 2026-09-06. Draft for owner coordination, not an admitted base package or consumer
 acceptance. Original work: SPDX-License-Identifier: BSD-2-Clause.
 
+**2026-12-18 status.** Dash is parked. Its prior sequencing, flags and
+candidate observations below document research. The [shell requirements](../evidence/shell-providers/RESULTS.md)
+and [source batch contract](BUILD-EVIDENCE.md) supersede Dash-first sequencing.
+
 ## Candidate and observed inputs
 
 Userland's BP-01 selects dash 0.5.13.5 for system-shell evaluation. Its current
@@ -106,7 +110,7 @@ Owner input identities are retained under docs/evidence/base-preparation.
 | Patch overlay example | Current origins overlay proposal only | Describe one exact-base derivation with placeholder-free source/patch identities only when real user patch exists; until then use a labelled conceptual case, no fabricated digest |
 | Handoff | Current source record remains a local proposal | Obtain consumer schema/target/profile/closure agreement, then exact-byte success and semantic rejection witnesses; no new engine in origins |
 
-Prioritize the unpatched dash dossier first. Toybox applet/payload choices then
+The original approach began with unpatched Dash. Toybox applet/payload choices
 supply the first real feature-rich comparison. A full USE-style solver, target cache
 service or option DSL is not needed to prepare either source dossier.
 

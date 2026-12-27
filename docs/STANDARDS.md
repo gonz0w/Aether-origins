@@ -2,9 +2,9 @@
 
 ## Agent Temper workflow
 
-[PROJECT.md](../PROJECT.md) adopts Agent Temper revision
-`588698ff019fbde5bfc01f426c02af66c4987b6d` for repository workflow, with no selected
-profiles and the existing ROADMAP as live work authority. The offline bundle's
+See [PROJECT.md](../PROJECT.md) for the current method revision, selected profile
+and GitHub tracker. OR-09 originally adopted Agent Temper revision
+`588698ff019fbde5bfc01f426c02af66c4987b6d`. The offline bundle's
 [source record](../.agent-temper/SOURCE.md), [manifest](../.agent-temper/SHA256SUMS)
 and BSD-3-Clause [license](../.agent-temper/LICENSE) preserve its identity and terms.
 OR-09 records adoption acceptance. This adds no runtime dependency, changes no

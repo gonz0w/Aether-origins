@@ -4,6 +4,7 @@
 import copy
 import os
 import json
+from itertools import repeat
 from datetime import datetime, timedelta, timezone
 import importlib.metadata
 from pathlib import Path
@@ -25,6 +26,7 @@ try:
 except ImportError as error:
     raise SystemExit('TUF-FIXTURE-UNAVAILABLE: explicitly provision pinned dependencies') from error
 
+from tuf_bounded_profile import TransferBudget, download_reference
 from tuf_bounded_profile import ProfileRejected, download_top_level
 
 EXPECTED = {'tuf':'7.0.0', 'securesystemslib':'1.5.1', 'cryptography':'50.0.1',
@@ -283,6 +285,141 @@ class SignatureTests(unittest.TestCase):
             rotated.sign(self.keys['root'])
             self.files['https://fixture.invalid/metadata/' + str(version) + '.root.json'] = rotated.to_bytes()
 
+    def consistent_repository(self):
+        self.root.signed.consistent_snapshot = True
+        self.root.sign(self.keys['root'])
+        self.bootstrap = self.root.to_bytes()
+        base = 'https://fixture.invalid/metadata/'
+        for role in ('snapshot.json', 'targets.json'):
+            self.files[base + '1.' + role] = self.files.pop(base + role)
+        digest = self.targets.signed.targets['fixture.txt'].hashes['sha256']
+        return 'https://fixture.invalid/targets/' + digest + '.fixture.txt'
+
+    def reference(self):
+        now = datetime.now(timezone.utc)
+        self.source = MemoryFetcher(self.files)
+        return download_reference(self.bootstrap, self.cache, self.targets_dir,
+            self.source, 'fixture.txt', time_window=(now - timedelta(minutes=1),
+            now + timedelta(minutes=1)), previous_time_floor=now - timedelta(minutes=2))
+
+    def test_reference_rotation(self):
+        url = self.consistent_repository()
+        self.files[url] = self.payload
+        self.add_roots([2, 3, 4])
+        self.assertEqual(self.reference().read_bytes(), self.payload)
+        self.assertEqual(len(self.source.requests), 8)
+        self.assertEqual(self.source.requests[-1], url)
+        self.assertTrue(self.source.requests[3].endswith('/5.root.json'))
+
+        with self.assertRaisesRegex(ProfileRejected, 'STAGING'):
+            self.reference()
+        self.assertEqual(self.source.requests, [])
+
+    def test_reference_rotation_disables_consistency(self):
+        self.consistent_repository()
+        self.root.signed.consistent_snapshot = False
+        self.add_roots([2])
+        with self.assertRaisesRegex(ProfileRejected, 'CONSISTENT'):
+            self.reference()
+        self.assertFalse(any(u.endswith('/snapshot.json') for u in self.source.requests))
+        self.assertEqual(list(self.targets_dir.iterdir()), [])
+
+    def test_reference_plain_and_exhausted(self):
+        with self.assertRaisesRegex(ProfileRejected, 'CONSISTENT'):
+            self.reference()
+        self.assertEqual(self.source.requests, [])
+        self.consistent_repository()
+        self.add_roots([2, 3, 4, 5])
+        with self.assertRaisesRegex(ProfileRejected, 'ROOT-BUDGET'):
+            self.reference()
+        self.assertFalse(any('/targets/' in u for u in self.source.requests))
+
+    def test_reference_signed_role_overflow(self):
+        # A signed snapshot length overrides Updater's fallback.
+        self.consistent_repository()
+        url = 'https://fixture.invalid/metadata/timestamp.json'
+        stamp = Metadata.from_bytes(self.files[url])
+        stamp.signed.snapshot_meta.length = (1 << 20) + 1
+        stamp.sign(self.keys['timestamp'])
+        self.files[url] = stamp.to_bytes()
+        with self.assertRaisesRegex(ProfileRejected, 'ROLE-LIMIT'):
+            self.reference()
+        self.assertEqual(self.source.requests[-1], url)
+        self.assertFalse((self.cache / 'snapshot.json').exists())
+
+    def test_reference_targets_overflow(self):
+        self.targets.signed.unrecognized_fields['padding'] = 'x' * (1 << 20)
+        self.publish()
+        self.consistent_repository()
+        with self.assertRaisesRegex(ProfileRejected, 'ROLE-LIMIT'):
+            self.reference()
+        self.assertTrue(self.source.requests[-1].endswith('/1.snapshot.json'))
+        self.assertFalse((self.cache / 'targets.json').exists())
+
+    def test_transfer_reservations(self):
+        base = 'https://fixture.invalid/metadata/'
+        mib = 1 << 20
+        for extra in (0, 1):
+            source = MemoryFetcher({})
+            guard = TransferBudget(source)
+            for name, size in [(f'{v}.root.json', mib) for v in range(2, 6)] + [
+                    ('timestamp.json', 16384), ('1.snapshot.json', mib)]:
+                with self.assertRaises(exceptions.DownloadHTTPError):
+                    guard.download_bytes(base + name, size)
+            target = base + '1.targets.json'
+            source.files[target] = b'ok'
+            if extra:
+                with self.assertRaisesRegex(ProfileRejected, 'TOTAL'):
+                    guard.download_bytes(target, mib - 16384 + extra)
+                self.assertNotIn(target, source.requests)
+            else:
+                self.assertEqual(guard.download_bytes(target, mib - 16384), b'ok')
+                self.assertEqual(guard.reserved, 6 * mib)
+                with self.assertRaisesRegex(ProfileRejected, 'REQUEST'):
+                    guard.download_bytes(base + '2.targets.json', 1)
+                self.assertEqual(len(source.requests), 7)
+
+    def test_transfer_scope(self):
+        source = MemoryFetcher({})
+        guard = TransferBudget(source)
+        base = 'https://fixture.invalid/metadata/'
+        for name, size in [('timestamp.json', 16385), ('1.root.json', 1048577),
+                           ('1.other.json', 1), ('targets.json', 1)]:
+            with self.assertRaises(ProfileRejected):
+                guard.download_bytes(base + name, size)
+        self.assertEqual(source.requests, [])
+        for v in range(2, 6):
+            with self.assertRaises(exceptions.DownloadHTTPError):
+                guard.download_bytes(base + f'{v}.root.json', 1)
+        for v in (2, 6):
+            with self.assertRaises(ProfileRejected):
+                guard.download_bytes(base + f'{v}.root.json', 1)
+        url = 'https://fixture.invalid/targets/' + 'a' * 64 + '.fixture.txt'
+        with self.assertRaises(ProfileRejected):
+            guard.download_file(url, (1 << 30) + 1)
+        with self.assertRaises(exceptions.DownloadHTTPError):
+            with guard.download_file(url, 1 << 30):
+                pass
+        with self.assertRaises(ProfileRejected):
+            guard.download_file(url, 1)
+        self.assertEqual(source.requests.count(url), 1)
+
+    def test_profile_consistent_snapshot(self):
+        path = self.consistent_repository()
+        self.files[path] = self.files.pop('https://fixture.invalid/targets/fixture.txt')
+        self.assertEqual(self.profile().read_bytes(), self.payload)
+
+    def test_profile_no_unprefixed_fallback(self):
+        path = self.consistent_repository()
+        fetcher = MemoryFetcher(self.files)
+        now = datetime.now(timezone.utc)
+        with self.assertRaises(exceptions.DownloadHTTPError) as error:
+            self.timed_profile((now - timedelta(minutes=1), now + timedelta(minutes=1)),
+                               now - timedelta(minutes=2), fetcher)
+        self.assertEqual(error.exception.status_code, 404)
+        self.assertEqual([url for url in fetcher.requests if '/targets/' in url], [path])
+        self.assertEqual(list(self.targets_dir.iterdir()), [])
+
     def test_profile_top_level_and_below_budget(self):
         self.assertEqual(self.profile().read_bytes(), self.payload)
         self.add_roots([2])
@@ -523,8 +660,45 @@ class SignatureTests(unittest.TestCase):
         self.assertEqual(result.stdout, b'')
         self.assertEqual(list((store / 'objects').iterdir()), [])
 
+    def test_profile_full_gib_to_store(self):
+        # SHA-256 of exactly 1 GiB of zero bytes. Keep the stream out of
+        # the in-memory repository and its hex-encoded evidence records.
+        digest = '49bc20df15e412a64472421e13fe86ff1c5165e18b2afccf160d4dc19fe68a14'
+        self.targets.signed.targets['fixture.txt'] = TargetFile(
+            1 << 30, {'sha256': digest}, 'fixture.txt')
+        self.publish()
+        url = self.consistent_repository()
+        del self.files['https://fixture.invalid/targets/fixture.txt']
+
+        class StreamingFetcher(MemoryFetcher):
+            def _fetch(self, requested):
+                if requested == url:
+                    self.requests.append(requested)
+                    return repeat(bytes(65536), 16384)
+                return super()._fetch(requested)
+
+        now = datetime.now(timezone.utc)
+        fetcher = StreamingFetcher(self.files)
+        path = download_reference(self.bootstrap, self.cache, self.targets_dir,
+            fetcher, 'fixture.txt', time_window=(now - timedelta(minutes=1),
+            now + timedelta(minutes=1)), previous_time_floor=now - timedelta(minutes=2)).resolve()
+        self.assertEqual(fetcher.requests.count(url), 1)
+        self.assertEqual(self.signed_reference(), (digest, 1 << 30))
+        self.assertEqual(path.stat().st_size, 1 << 30)
+        store = self.directory.resolve() / 'origins-store'
+        for command in [('init', store), ('put', store, digest, 1 << 30, path),
+                        ('verify', store, digest, 1 << 30)]:
+            result = self.store_command(*command)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_profile_excess_payload_rejected(self):
+        self.files['https://fixture.invalid/targets/fixture.txt'] += b'!'
+        with self.assertRaises(exceptions.DownloadLengthMismatchError):
+            self.profile()
+        self.assertEqual(list(self.targets_dir.iterdir()), [])
+
     def test_profile_oversized_signed_target_not_fetched(self):
-        self.targets.signed.targets['fixture.txt'].length = 16777217
+        self.targets.signed.targets['fixture.txt'].length = (1 << 30) + 1
         self.publish()
         now = datetime.now(timezone.utc)
         fetcher = MemoryFetcher(self.files)
@@ -535,7 +709,7 @@ class SignatureTests(unittest.TestCase):
         self.assertEqual(list(self.targets_dir.iterdir()), [])
 
     def test_profile_exact_size_limit_reaches_payload_verification(self):
-        self.targets.signed.targets['fixture.txt'].length = 16777216
+        self.targets.signed.targets['fixture.txt'].length = 1 << 30
         self.publish()
         now = datetime.now(timezone.utc)
         fetcher = MemoryFetcher(self.files)

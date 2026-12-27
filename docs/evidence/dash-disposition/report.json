@@ -1,0 +1,42 @@
+{
+  "advisories": {
+    "CVE-2026-102473": {
+      "candidate": "enable-fnmatch-needs-target-confirmation",
+      "fedora_bug_ids": [
+        2543014,
+        2543015,
+        2543238
+      ],
+      "origins": "hold"
+    },
+    "CVE-2026-102474": {
+      "fedora_bug_ids": [
+        2543012,
+        2543013
+      ],
+      "matching_original_hunks": 2,
+      "origins": "hold"
+    }
+  },
+  "checksum": {
+    "copies": [
+      "kernel",
+      "ubuntu"
+    ],
+    "default": "valid-undefined-trust",
+    "reject_sha1": "no-usable-key",
+    "signed_fields": [
+      "sha512",
+      "size",
+      "filename"
+    ],
+    "signer": "9F9D45FE50AE361530983792C7271D0A49B18BA7"
+  },
+  "review": {
+    "archive_sha256": "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+    "authenticated_mappings": 0,
+    "confidence": "corroborated",
+    "decision": "hold",
+    "revision": "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+  }
+}

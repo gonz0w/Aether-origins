@@ -1,0 +1,234 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Reproduce the fixed #15 observations from private inputs. Always hold."""
+import gzip
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import research_intake as intake
+from package_choices import read, require
+
+DASH = '037bbdfd330017c368caf6242f977974123239b5'
+KEYS = 'af808274cc6b33787ed6d0fdaf0beddbabdb3975'
+XU = '9F9D45FE50AE361530983792C7271D0A49B18BA7'
+GREG = '647F28654894E3BD457199BE38DBBDC86092693E'
+JON = '50EBED48216A2F163FEE9C778DCE35563022E57A'
+STEPHEN = 'D41CA3ED5B30275CF5A01B055AD24211C060D1C8'
+TED = '3AB057B7E78D945C8C5591FBD36F769BC11804F0'
+KONSTANTIN = 'DE0E66E32F1FDD0902666B96E63EDCA9329DD07E'
+SUB = '76BE5DB25271E1481E678C35B6C41CE35664996C'
+DEB = '83DCD17F44B22CC83656EDA1E8446B4AC8C77261'
+TOOLS = {
+    '/usr/bin/git': '19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df',
+    '/opt/homebrew/bin/gpg': '9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac',
+    '/opt/homebrew/bin/gpgv': 'd9eb7bc783a1a0f1f39bb1f12ff0c94d7c2aac3b25aac2a7909a647d60be7bd4',
+}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def response(data):
+    require(data.startswith(b")]}'\n"), 'Missing Gitiles prefix')
+    return json.loads(data[5:])
+
+
+def reference(ref, name, commit, expected):
+    require(response(ref) == {name: {'value': expected}}, 'Ref drift')
+    require(oid('commit', commit) == expected, 'Commit mismatch')
+    return commit.splitlines()[0].removeprefix(b'tree ').decode()
+
+
+def oid(kind, data):
+    return run('git', 'hash-object', '-t', kind, '--stdin', data=data).strip().decode()
+
+
+def tree(data, expected):
+    listing = response(data)
+    raw = bytearray()
+    rows = {}
+    for e in listing['entries']:
+        name, mode = e['name'], e['mode']
+        require(name not in rows and '/' not in name and name not in ('', '.', '..'), 'Bad path')
+        require((e['type'], mode) in [('tree', 0o40000), ('blob', 0o100644),
+                                       ('blob', 0o100755)], 'Unexpected Git mode')
+        raw.extend(f'{mode:o} {name}\0'.encode() + bytes.fromhex(e['id']))
+        rows[name] = (mode, e['id'])
+    require(expected == listing['id'] == oid('tree', bytes(raw)), 'Tree mismatch')
+    return rows
+
+
+def members(data, xz=False):
+    # All archives are pinned before parsing. Never materialize archive paths.
+    with (lzma.open if xz else gzip.open)(io.BytesIO(data), 'rb') as src:
+        expanded = src.read(16 * 1024**2 + 1)
+    require(len(expanded) <= 16 * 1024**2, 'Expansion limit')
+    seen = set()
+    with tarfile.open(fileobj=io.BytesIO(expanded), mode='r:') as tar:
+        for m in tar:
+            require(m.name not in seen and len(seen) < 4096, 'Duplicate or too many entries')
+            seen.add(m.name)
+            if xz and (m.name.count('/') != 2 or m.name.split('/')[1] != 'lib'
+                       or m.name.split('/')[-1] not in HELPERS):
+                continue
+            require(m.type in (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE)
+                    and m.sparse is None, 'Unexpected member')
+            yield m.name, m.mode, None if m.isdir() else tar.extractfile(m).read()
+
+
+HELPERS = {'INSTALL', 'install-sh', 'depcomp', 'compile', 'missing'}
+
+
+def compare(inputs, archive):
+    root = reference(inputs['tag1'], 'refs/tags/v0.5.13.5', inputs['commit1.raw'], DASH)
+    expected = {}
+    for prefix, file in [('', 'root1'), ('src/', 'src1'), ('src/bltin/', 'bltin1'),
+                         ('src/funcs/', 'funcs1')]:
+        target = expected[prefix[:-1]][1] if prefix else root
+        expected.update({prefix + n: entry for n, entry in tree(inputs[file], target).items()})
+    files = {}
+    for name, mode, data in members(inputs['export1']):
+        git_mode, digest = expected.pop(name)
+        if data is None:
+            require(mode == 0o40755 and git_mode == 0o40000, 'Directory mismatch')
+        else:
+            require(mode == git_mode and oid('blob', data) == digest, 'Git blob or mode drift')
+            files[name] = dict(git_mode=oct(mode), sha256=sha(data))
+    require(not expected, 'Incomplete export')
+    intake.archive_plan(archive)
+    extras = {}
+    for path, mode, data in members(archive):
+        if data is None:
+            require(path in ('dash-0.5.13.5', 'dash-0.5.13.5/src', 'dash-0.5.13.5/src/bltin')
+                    and mode == 0o755, 'Unexpected release directory')
+            continue
+        name = path.split('/', 1)[1]
+        if name in files:
+            row = files[name]
+            require(row['sha256'] == sha(data) and int(row['git_mode'], 8) == mode | 0o100000,
+                    'Release mismatch')
+        else:
+            extras[name] = data
+            files[name] = dict(sha256=sha(data))
+        files[name]['release_mode'] = oct(mode)
+    require(set(extras) == HELPERS | {'Makefile.in', 'src/Makefile.in', 'aclocal.m4',
+                                      'config.h.in', 'configure'}, 'Unexpected release delta')
+    for source, version in [('deb163', '1.16.3'), ('deb165', '1.16.5'), ('automake2', '1.17')]:
+        lib = dict((name, data) for name, _, data in members(inputs[source], xz=True))
+        for name in sorted(HELPERS):
+            if lib[f'automake-{version}/lib/{name}'] == extras[name]:
+                files[name].setdefault('automake_matches', []).append(version)
+    return files
+
+
+def run(tool, *args, data=b'', pass_fds=()):
+    result = subprocess.run([tools[tool], *args], input=data, capture_output=True, cwd=home,
+                            pass_fds=pass_fds,
+                            env={'HOME': str(home), 'GNUPGHOME': str(home), 'LC_ALL': 'C',
+                                 'TMPDIR': str(home),
+                                 'GIT_CONFIG_NOSYSTEM': '1', 'TZ': 'UTC'}, timeout=10)
+    if result.stderr:
+        sys.stderr.buffer.write(result.stderr)
+    result.check_returncode()
+    return result.stdout
+
+
+def gpg(*args, data=b''):
+    return run('gpg', '--no-options', '--homedir', str(home), '--batch', '--no-autostart',
+               '--no-auto-key-retrieve', *args, data=data)
+
+
+def signature(label, ring, signed, signer, primary, subject=None):
+    key = home / (label + '.gpg')
+    key.write_bytes(ring)
+    plain = home / (label + '.plain')
+    if subject is not None:
+        plain.write_bytes(subject)
+    args = ['--output', '-', '-'] if subject is None else ['-', str(plain)]
+    status_file = home / (label + '.status')
+    with status_file.open('xb') as fd:
+        text = run('gpgv', '--homedir', str(home), '--keyring', str(key),
+                   '--status-fd', str(fd.fileno()), *args, data=signed, pass_fds=(fd.fileno(),))
+    status = status_file.read_bytes()
+    rows = [line.split() for line in status.decode().splitlines()]
+    labels = ['PLAINTEXT', 'NEWSIG'] if subject is None else ['NEWSIG', 'KEYEXPIRED', 'KEYEXPIRED']
+    require([r[1] for r in rows] == labels + ['KEY_CONSIDERED', 'SIG_ID', 'GOODSIG', 'VALIDSIG']
+            and rows[-1][2] == signer and rows[-1][-1] == primary, 'Signature observation drift')
+    if subject is not None:
+        require([r[2] for r in rows[1:3]] == ['1446574742', '1525881230'], 'Expiry drift')
+    return text
+
+
+def keyring(inputs):
+    commit = inputs['keycommit.raw']
+    root = reference(inputs['keys1'], 'refs/heads/master', commit, KEYS)
+    keys = tree(inputs['keytree'], tree(inputs['keyroot'], root)['keys'][1])
+    rings = {}
+    for primary, filename in [(XU, 'key1.raw'), (JON, 'jon.asc'), (STEPHEN, 'cert2.asc'),
+                              (GREG, 'greg.asc'), (TED, 'ted.asc'), (KONSTANTIN, 'kcommitcert.asc')]:
+        raw = inputs[filename]
+        require(keys[primary[-16:] + '.asc'] == (0o100644, oid('blob', raw)), 'Key blob drift')
+        rings[primary] = gpg('--dearmor', data=raw)
+    require(rings[XU][:5011] + rings[XU][5577:] == inputs['replay/public.gpg'], 'Key delta')
+    before, rest = commit.split(b'gpgsig ')
+    sig, after = rest.split(b'\n\n', 1)
+    signature('commit', rings[KONSTANTIN], sig.replace(b'\n ', b'\n') + b'\n',
+              SUB, KONSTANTIN, before + b'\n' + after)
+    path = home / 'paths.gpg'
+    path.write_bytes(b''.join(rings.values()))
+    checked = gpg('--no-default-keyring', '--keyring', str(path), '--with-colons', '--check-sigs')
+    (home / 'checked.cols').write_bytes(checked)
+    edges = set()
+    target = None
+    for line in checked.decode().splitlines():
+        r = line.split(':')
+        if r[0] == 'pub':
+            target = None
+        elif r[0] == 'fpr' and target is None:
+            target = r[9]
+        elif r[0] == 'sig' and r[1] == '!' and r[10] == '10x':
+            edges.add((r[12], target))
+    require({(GREG, JON), (GREG, STEPHEN), (JON, XU), (STEPHEN, XU), (GREG, TED),
+             (TED, KONSTANTIN)} <= edges, 'Certification path drift')
+    return rings[XU]
+
+
+def observe(inputs):
+    archive = inputs['replay/dash-0.5.13.5.tar.gz']
+    require(inputs['debsrc'] == archive, 'Archive disagreement')
+    dash = signature('dash', keyring(inputs), inputs['replay/signed'], XU, XU)
+    expected = f'{hashlib.sha512(archive).hexdigest()} {len(archive)} dash-0.5.13.5.tar.gz\n'
+    require(dash == expected.encode(), 'Signed text mismatch')
+    deb = signature('deb', inputs['debsigner.gpg'], inputs['dsc'], DEB, DEB)
+    require(deb.split(b'Checksums-Sha256:\n')[1].split(b'Files:\n')[0] == (
+        f' {sha(archive)} {len(archive)} dash_0.5.13.5.orig.tar.gz\n'
+        f' {sha(inputs["debdiff"])} 41060 dash_0.5.13.5-1.debian.tar.xz\n').encode(),
+        'Debian source record mismatch')
+    return dict(decision='hold', authority='not-enrolled', commit=DASH, keyring=KEYS,
+                archive_sha256=sha(archive), files=compare(inputs, archive))
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    source, home = map(Path, sys.argv[1:])
+    require(home.is_absolute(), 'Use a new absolute output directory')
+    home.mkdir(mode=0o700)
+    tools = {}
+    for filename, digest in TOOLS.items():
+        path = Path(filename).resolve(strict=True)
+        require(sha(path.read_bytes()) == digest, 'Tool drift')
+        tools[Path(filename).name] = str(path)
+    pins = json.loads(read(HERE / 'inputs.json', 4096,
+                           'b2214c41b923a1b6e62a2d713cd7c81015024ffe0b9aa0f092b00b047603f9d9'))
+    inputs = {name: read(source / name, 2 * 1024**2, pin) for name, pin in pins.items()}
+    print(json.dumps(observe(inputs), indent=2, sort_keys=True))

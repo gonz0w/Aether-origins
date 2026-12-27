@@ -1,0 +1,26 @@
+{
+  "confidence": "corroborated",
+  "creator": "legacy",
+  "decision": "hold",
+  "holds": [
+    "trusted-time",
+    "creator-gap-review",
+    "independent-provenance",
+    "tree",
+    "generated",
+    "ownership",
+    "support",
+    "license",
+    "closure",
+    "advisories",
+    "withdrawal",
+    "selection"
+  ],
+  "route": null,
+  "subject": [
+    "base/dash",
+    "0.5.13.6",
+    "26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1",
+    "0a896bfccbefdd5e79ae8ef6061f7e17e20c03f4"
+  ]
+}

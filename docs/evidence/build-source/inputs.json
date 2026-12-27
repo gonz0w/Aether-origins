@@ -1,0 +1,279 @@
+{
+  "advisories": {
+    "url": "https://api.github.com/repos/psf/advisory-database/git/trees/main?recursive=1",
+    "bytes": 72809,
+    "sha256": "4d2e537960fea65e9374a57204f77ebf98f2031445e42ff7a596a0c4f5c93c68"
+  },
+  "alpine": {
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/llvm23/APKBUILD",
+    "bytes": 9176,
+    "sha256": "95785f93fbd2a7052d0342388d008ab3184b470f5f6f4caea8a6160251f47896"
+  },
+  "arch": {
+    "url": "https://gitlab.archlinux.org/archlinux/packaging/packages/llvm/-/raw/main/PKGBUILD",
+    "bytes": 35885,
+    "sha256": "ee97b18cda57044f8ece85f672a022ab72d9075e21e9505fa86dde6f1880005e"
+  },
+  "branch": {
+    "url": "https://api.github.com/repos/llvm/llvm-project/branches/release/23.x",
+    "bytes": 7073,
+    "sha256": "a0b775edff5f6cdb195af9f3b7de79fc2e662f71f48f1f365ca61e643b8db21d"
+  },
+  "bsd": {
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/devel/llvm23/distinfo",
+    "bytes": 180,
+    "sha256": "07f6237bf0d869c54bead4624005072abe194ded44aab74515c4d7c17b5a927f"
+  },
+  "bundle": {
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz.jsonl",
+    "bytes": 10690,
+    "sha256": "39360a28b339b765c9b46563352e699e5845266fb3a3273ed035d78d84b4d685"
+  },
+  "cmakeref": {
+    "url": "https://api.github.com/repos/Kitware/CMake/attestations/sha256:a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e",
+    "http": 404
+  },
+  "commit": {
+    "url": "https://api.github.com/repos/python/cpython/git/commits/28de0e370c679378fe11ef1de8aecc6df1329e99",
+    "bytes": 1296,
+    "sha256": "69c5659d406d897c9d484acb25d6a5d487f47c103350fe9129e4d9ea64f56c0c"
+  },
+  "debsource": {
+    "url": "https://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.11-2.dsc",
+    "bytes": 4096,
+    "sha256": "96ec3cc381bc56a483cdd8f89417a548fd2678e235509d47c3da1a3726dde7c1"
+  },
+  "exportsh": {
+    "url": "https://raw.githubusercontent.com/llvm/llvm-project/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/llvm/utils/release/export.sh",
+    "bytes": 6813,
+    "sha256": "775b1dd905de51332b57f0d4caed5a0819b2b5b1db6a1a42ca0924e3b1277458"
+  },
+  "gentoo": {
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/llvm-core/llvm/Manifest",
+    "bytes": 6730,
+    "sha256": "be784a1fa0f1f6fbc88e2e5310b53d2d067ab23457c5e005c05a79115c5c095a"
+  },
+  "gitmeta": {
+    "url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/28de0e370c679378fe11ef1de8aecc6df1329e99?format=JSON",
+    "bytes": 69283,
+    "sha256": "fe2ad6ad57d007f7859e0bf6350370c9a6a7e4f72099baab7572538f027a3e5c"
+  },
+  "latest": {
+    "url": "https://api.github.com/repos/llvm/llvm-project/releases/latest",
+    "bytes": 69407,
+    "sha256": "15d71513a334401a1faae9128ce4d4a0ba67a8ae2f9411bc8fb4c71223d8c07d"
+  },
+  "llcmake": {
+    "url": "https://raw.githubusercontent.com/llvm/llvm-project/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/llvm/CMakeLists.txt",
+    "bytes": 69236,
+    "sha256": "964930f958f35a2323cd312461ecc91e53dd601f0feaaf34c66b8fbdd194d5d3"
+  },
+  "llvmhome": {
+    "url": "https://llvm.org/",
+    "bytes": 19739,
+    "sha256": "57f3b43d37e6b2fb1d7e4b4ec410d792a438f955c6b39669b74599e283e83a1f"
+  },
+  "meson": {
+    "url": "https://pypi.org/pypi/meson/1.12.1/json",
+    "bytes": 3756,
+    "sha256": "a2052d8b20b28d70b03a2d25cc71115498841bb526bb10d6a0d629a151eab341"
+  },
+  "mesonbuild": {
+    "url": "https://raw.githubusercontent.com/mesonbuild/meson/1.12.1/setup.cfg",
+    "bytes": 1885,
+    "sha256": "a7400deff4bc56516628719ff9143c41ea287f02e5f59b5d13ca2484e33b4dfc"
+  },
+  "mesongh": {
+    "url": "https://api.github.com/repos/mesonbuild/meson/releases/latest",
+    "bytes": 9645,
+    "sha256": "b1cf0e1b9c26b40c0120f913f1656a28f8f7b4bfb699767535239e9776bb962f"
+  },
+  "mesonnew": {
+    "url": "https://pypi.org/integrity/meson/1.13.0/meson-1.13.0.tar.gz/provenance",
+    "http": 404
+  },
+  "mesonref": {
+    "url": "https://api.github.com/repos/mesonbuild/meson/attestations/sha256:ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743",
+    "http": 404
+  },
+  "ninjaref": {
+    "url": "https://api.github.com/repos/ninja-build/ninja/attestations/sha256:974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
+    "http": 404
+  },
+  "project": {
+    "url": "https://raw.githubusercontent.com/mesonbuild/meson/1.12.1/pyproject.toml",
+    "bytes": 85,
+    "sha256": "363dd8617b1aba339f87fc2eb813281d6da748270e69cb75032f5236d589a20f"
+  },
+  "pyadvisories": {
+    "url": "https://api.github.com/repos/python/cpython/security-advisories?per_page=20",
+    "bytes": 5,
+    "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d"
+  },
+  "pyalpine": {
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/python3/APKBUILD",
+    "bytes": 8872,
+    "sha256": "1d9b0f7823b91f4ce8dccad709ec2438124c96c54a4a177651b3af0e4f85c969"
+  },
+  "pyarchive": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz",
+    "bytes": 31546553,
+    "sha256": "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
+  },
+  "pyatt": {
+    "url": "https://api.github.com/repos/python/cpython/attestations/sha256:f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4",
+    "http": 404
+  },
+  "pybrew": {
+    "url": "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/p/python@3.14.rb",
+    "bytes": 25665,
+    "sha256": "c9c306c4e0faf14c60371bea2f669a7aaf6c0e3b491cdd59916bff98ba4f0b69"
+  },
+  "pybsd": {
+    "url": "https://raw.githubusercontent.com/freebsd/freebsd-ports/main/lang/python314/distinfo",
+    "bytes": 175,
+    "sha256": "73126b648c60a19250af7ec1a1b7415e58c2626b263f9ffc479bef2276fd2007"
+  },
+  "pydeb": {
+    "url": "https://deb.debian.org/debian/pool/main/p/python3.14/",
+    "bytes": 53879,
+    "sha256": "d4c59181d28841c866b30b03147aee5f82a96f9cbd3277659a867c959f7085c2"
+  },
+  "pydistro": {
+    "url": "https://raw.githubusercontent.com/pyenv/pyenv/master/plugins/python-build/share/python-build/3.14.11",
+    "bytes": 1046,
+    "sha256": "609ba1a9e888c3263d6ef9e483ff94d81dafe63f6cb8ad2088034534527e23de"
+  },
+  "pygentoo": {
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/dev-lang/python/Manifest",
+    "bytes": 12578,
+    "sha256": "927d6ba72f4c38cd4f49f2b91a7f9ffecf5e2aa1886b1a01340fa5d00225cb80"
+  },
+  "pygit": {
+    "url": "https://chromium.googlesource.com/external/github.com/python/cpython/+refs/tags/v3.14.11?format=JSON",
+    "bytes": 153,
+    "sha256": "58b8c23e163a837031c259b22097486be62e89cce63b328c1a906f9b048158ad"
+  },
+  "pyidentity": {
+    "url": "https://www.python.org/downloads/metadata/sigstore/",
+    "bytes": 40329,
+    "sha256": "d2d06a8131d952911573938dbee6c8ed23ade6ec75648e1d2c7428638016cb56"
+  },
+  "pylatest": {
+    "url": "https://www.python.org/ftp/python/3.14.11/",
+    "bytes": 13209,
+    "sha256": "91995ef92ba6031285812fb1857fb2d583ff213544c489a429300dc958932bdc"
+  },
+  "pylic": {
+    "url": "https://raw.githubusercontent.com/python/cpython/28de0e370c679378fe11ef1de8aecc6df1329e99/LICENSE",
+    "bytes": 13804,
+    "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+  },
+  "pynix": {
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/interpreters/python/cpython/3.14/default.nix",
+    "http": 404
+  },
+  "pypiproof": {
+    "url": "https://pypi.org/integrity/meson/1.12.1/meson-1.12.1.tar.gz/provenance",
+    "http": 404
+  },
+  "pyproof": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.sigstore",
+    "bytes": 7083,
+    "sha256": "1648fa4ee1399dd73d428a221eafe6bb04ba017d3ce1bdc2f6901215db97b54f"
+  },
+  "pyref": {
+    "url": "https://api.github.com/repos/python/cpython/git/ref/tags/v3.14.11",
+    "bytes": 374,
+    "sha256": "e93b2cfbb2eee747b17422911ddf13938cbd0a745b63e1e896d1afdb26151438"
+  },
+  "pyrelease": {
+    "url": "https://www.python.org/downloads/release/python-31411/",
+    "bytes": 52952,
+    "sha256": "9ff01abeddaaa05468ce5371ea9e696d891e09a80a08308f7c29604a6fadbcb6"
+  },
+  "pysbom": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.spdx.json",
+    "bytes": 3140768,
+    "sha256": "2fb6c90deb73e1d389b47f179ffa140a47db51595006ccaca915246915feda4c"
+  },
+  "pysbomsig": {
+    "url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz.spdx.json.sigstore",
+    "http": 404
+  },
+  "pysecurity": {
+    "url": "https://raw.githubusercontent.com/psf/advisory-database/main/README.md",
+    "bytes": 1310,
+    "sha256": "5a737b33184be6fa308bb30593e102dbfd20fab5f93320f0032dd449b1e2b8bd"
+  },
+  "pysource": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.14.11/Include/patchlevel.h",
+    "bytes": 1775,
+    "sha256": "a573c4ee3af0857f069d0df3754555b66f1d8116f35c9befbc122e70ada861ed"
+  },
+  "pystatus": {
+    "url": "https://peps.python.org/pep-0745/",
+    "bytes": 12703,
+    "sha256": "416dfb0b9a2df7dbbe01a25cf00d3eef6b316f08119ec83761898820d580e4f6"
+  },
+  "pytag": {
+    "url": "https://api.github.com/repos/python/cpython/git/tags/6420fbb94085c287032273048a8894732872529b",
+    "bytes": 794,
+    "sha256": "d287dc199e1465ad2a6d3d1c1fce06149b442b2e793cd009b9df3cdeb7439b18"
+  },
+  "pythonbuild": {
+    "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/main/cpython-unix/build.py",
+    "bytes": 49358,
+    "sha256": "c9c4837a73d50a0f705e62519f6fccc7b918f7e23510dc464b6b6cf563be916e"
+  },
+  "pythonci": {
+    "url": "https://raw.githubusercontent.com/python/release-tools/main/release.py",
+    "bytes": 28430,
+    "sha256": "e061f02987b619d6ffab8c1f1e342785345f5ffb221fe20bc0db05c4e6b9878b"
+  },
+  "pythonpin": {
+    "url": "https://raw.githubusercontent.com/astral-sh/python-build-standalone/main/pythonbuild/downloads.py",
+    "bytes": 1015,
+    "sha256": "f763cad4224a13c0622ae920fde6232ff49594482c41e8d663e5b36e09f583c4"
+  },
+  "pyversions": {
+    "url": "https://devguide.python.org/versions/",
+    "bytes": 125307,
+    "sha256": "bd7770eda6af3dc1472b2425ca245aa3f90e58e77464b730bf1c1bb66d804da8"
+  },
+  "ref": {
+    "url": "https://api.github.com/repos/llvm/llvm-project/git/ref/tags/llvmorg-23.1.8",
+    "bytes": 400,
+    "sha256": "53fc9f146b44aaa49877d970f34b0316e489d44c25c47e611726013e523976c9"
+  },
+  "release23": {
+    "url": "https://api.github.com/repos/llvm/llvm-project/releases/tags/llvmorg-23.1.8",
+    "bytes": 69407,
+    "sha256": "85d5fb4da9ddb3846fcc67755498a608e17609157a57c1d39d80b38c11f0df8e"
+  },
+  "releasecode": {
+    "url": "https://raw.githubusercontent.com/python/release-tools/f76cd4e261f8be20a906c4df0004cc2cfa6ae834/release.py",
+    "bytes": 28835,
+    "sha256": "4f4469c9ff369d41e4087f50ed7c05019597405d9a35967b4165a87fa7881930"
+  },
+  "releaseflow": {
+    "url": "https://raw.githubusercontent.com/llvm/llvm-project/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/.github/workflows/release-tasks.yml",
+    "bytes": 6895,
+    "sha256": "051000d7621fb4bda0aba5262fc57c3622e410c63a9acbd6357c59581604eb7f"
+  },
+  "sourceflow": {
+    "url": "https://raw.githubusercontent.com/llvm/llvm-project/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/.github/workflows/release-sources.yml",
+    "bytes": 4737,
+    "sha256": "a3b6f85f5a6591be999ff8c5becadc42d1a08cdeb3187f49001de5b1f45031e4"
+  },
+  "tag": {
+    "url": "https://api.github.com/repos/llvm/llvm-project/git/tags/14f30cd491b3e5a60328599532a421dd486af82f",
+    "bytes": 2363,
+    "sha256": "6af35e0f087f1e9968e91e0f153d02153be2f9a3b97253b1e36d6683f53135ee"
+  },
+  "tree": {
+    "url": "https://api.github.com/repos/python/cpython/git/trees/28de0e370c679378fe11ef1de8aecc6df1329e99?recursive=1",
+    "bytes": 1697841,
+    "sha256": "37c20cb2db7015ceb34b341e1da8e6a0f577ffb2f90ab9b6c4babe9338efaa80"
+  }
+}

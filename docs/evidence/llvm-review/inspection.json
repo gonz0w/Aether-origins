@@ -1,0 +1,297 @@
+{
+  "clang": {
+    "archive_sha256": "6090e3f23720d003cdd84483a47d0eec6d01adbb5e0c714ac0c8b58de546aa62",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 4793,
+      "file_bytes": 354579696,
+      "files": 30588,
+      "large_file": 12,
+      "long_path": 39,
+      "members": 35395,
+      "symlink": 14
+    },
+    "first_examples": {
+      "large_file": "clang-21.1.8.src/test/CodeGen/AArch64/neon-intrinsics.c",
+      "long_path": "clang-21.1.8.src/test/Analysis/container-modeling-no-aggressive-binary-operation-simplification-warn.cpp",
+      "symlink": "clang-21.1.8.src/test/Driver/Inputs/CUDA-symlinks/usr/bin/ptxas"
+    },
+    "largest_file": 3463694,
+    "links": {
+      "test/Driver/Inputs/CUDA-symlinks/usr/bin/ptxas": "../../opt/cuda/bin/ptxas",
+      "test/Driver/Inputs/basic_cross_linux_tree/usr/bin/i386-unknown-linux-gnu-ld": "i386-unknown-linux-gnu-ld.gold",
+      "test/Driver/Inputs/basic_cross_linux_tree/usr/bin/x86_64-unknown-linux-gnu-ld": "x86_64-unknown-linux-gnu-ld.gold",
+      "test/Driver/Inputs/basic_cross_linux_tree/usr/i386-unknown-linux-gnu/bin/ld": "ld.gold",
+      "test/Driver/Inputs/basic_cross_linux_tree/usr/x86_64-unknown-linux-gnu/bin/ld": "ld.gold",
+      "test/Driver/Inputs/basic_cross_linux_tree/usr/x86_64-unknown-linux-gnu/bin/lld-wrapper": "ld.lld",
+      "test/Driver/Inputs/multilib_32bit_linux_tree/usr/bin/as": "i386-unknown-linux-gnu-as",
+      "test/Driver/Inputs/multilib_32bit_linux_tree/usr/bin/ld": "i386-unknown-linux-gnu-ld",
+      "test/Driver/Inputs/multilib_32bit_linux_tree/usr/i386-unknown-linux/bin/as": "../../bin/i386-unknown-linux-gnu-as",
+      "test/Driver/Inputs/multilib_32bit_linux_tree/usr/i386-unknown-linux/bin/ld": "../../bin/i386-unknown-linux-gnu-ld",
+      "test/Driver/Inputs/multilib_64bit_linux_tree/usr/bin/as": "x86_64-unknown-linux-gnu-as",
+      "test/Driver/Inputs/multilib_64bit_linux_tree/usr/bin/ld": "x86_64-unknown-linux-gnu-ld",
+      "test/Driver/Inputs/multilib_64bit_linux_tree/usr/x86_64-unknown-linux/bin/as": "../../bin/x86_64-unknown-linux-gnu-as",
+      "test/Driver/Inputs/multilib_64bit_linux_tree/usr/x86_64-unknown-linux/bin/ld": "../../bin/x86_64-unknown-linux-gnu-ld"
+    },
+    "notice_names": {
+      "LICENSE.TXT": "ebcd9bbf783a73d05c53ba4d586b8d5813dcdf3bbec50265860ccc885e606f47"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883345 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "349b2a08774d8e23ed4428eeb9440afd69abf50f4ba1f12f5160acc855bbd4f5",
+    "tar_bytes": 380241920
+  },
+  "compiler-rt": {
+    "archive_sha256": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+    "compiler_rt_large_files": {
+      "test/builtins/Unit/arm/aeabi_uldivmod_test.c": 1937600,
+      "test/builtins/Unit/ppc/floatditf_test.h": 2343774,
+      "test/builtins/Unit/ppc/floatunditf_test.h": 1160214,
+      "test/builtins/Unit/udivmoddi4_test.c": 1936601,
+      "test/builtins/Unit/udivmodti4_test.c": 16125794
+    },
+    "counts": {
+      "builtins_bytes": 932797,
+      "builtins_files": 434,
+      "directories": 246,
+      "file_bytes": 39876834,
+      "files": 4614,
+      "large_file": 5,
+      "members": 4860
+    },
+    "first_examples": {
+      "large_file": "compiler-rt-21.1.8.src/test/builtins/Unit/arm/aeabi_uldivmod_test.c"
+    },
+    "largest_file": 16125794,
+    "links": {},
+    "notice_names": {
+      "LICENSE.TXT": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883357 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {
+      "CMakeLists.txt": "3e1f2905cdf8409ad2dfeb37d664629bb24390acbb629831269a400ccb4e590e",
+      "cmake/Modules/CompilerRTUtils.cmake": "b1b098ee5090c7aba272bd66f057c07d467a7e033e2ddd6e605f7d301ac706b0",
+      "cmake/base-config-ix.cmake": "960dfef72f250cdf7146840f819c1403d18af532aa5e363fc5b8359079945e96",
+      "cmake/builtin-config-ix.cmake": "d0bcd9ee06f00906debb9f05ac5edfd450a27941923f0fa35638c0d1d04abca5",
+      "lib/CMakeLists.txt": "da2a3e1fda78cf99c54aea9b1425f9b54d118c93403c107c3f9c03eebeaea762",
+      "lib/builtins/CMakeLists.txt": "90a384172c7404bdf64940cf6ffdd65ad203475014c127610c86e575a0414cc4",
+      "lib/builtins/aarch64/emupac.cpp": "6a66745a25566a5aca17015b37de03aefea9ab20c8105890e5b32f072b2d4f62",
+      "lib/builtins/divti3.c": "b8392be2b070cda2a01bc33c7912e06ab83ce9a1ec7995fe0acbe44540cf92ae",
+      "lib/builtins/udivmodti4.c": "2fb3eb297e006000935452cb34622b389c5ce39af6e1416b4a11398b78142251"
+    },
+    "signature_sha256": "71116e13cc468bb6f5f146537c91a39ac90fd79a68e4f3cda7cbdb9e84ef8378",
+    "tar_bytes": 43571200
+  },
+  "libcxx": {
+    "archive_sha256": "6422a58a5c29b7f4fda224cfdc07842be8a208a61301bbba7a219116e3351809",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 2250,
+      "file_bytes": 58732844,
+      "files": 11831,
+      "large_file": 1,
+      "long_path": 7,
+      "members": 14081
+    },
+    "first_examples": {
+      "large_file": "libcxx-21.1.8.src/utils/data/unicode/DerivedCoreProperties.txt",
+      "long_path": "libcxx-21.1.8.src/lib/abi/i686-linux-android21.libcxxabi.v1.stable.exceptions.nonew.abilist"
+    },
+    "largest_file": 1115959,
+    "links": {},
+    "notice_names": {
+      "LICENSE.TXT": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883368 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "15791b71e48d9e5b03574165e12da4629dc092ece0164f7662ca7995d3746b17",
+    "tar_bytes": 68915200
+  },
+  "libcxxabi": {
+    "archive_sha256": "709c9a63bde1e36a80d8675becc38073b85f0fa1b4111e34542b885c9e1239da",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 21,
+      "file_bytes": 6421455,
+      "files": 160,
+      "large_file": 1,
+      "members": 181
+    },
+    "first_examples": {
+      "large_file": "libcxxabi-21.1.8.src/test/DemangleTestCases.inc"
+    },
+    "largest_file": 5246251,
+    "links": {},
+    "notice_names": {
+      "LICENSE.TXT": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883372 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "665b0af997fbae8a595d9f26a127488702dc7de64f53b0eae9ff8d9043e2a008",
+    "tar_bytes": 6563840
+  },
+  "libunwind": {
+    "archive_sha256": "03e8adc6c3bdde657dcaedc94886ea70d1f7d551d622fcd8a36a8300e5c36cbc",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 9,
+      "file_bytes": 821962,
+      "files": 71,
+      "members": 80
+    },
+    "first_examples": {},
+    "largest_file": 134647,
+    "links": {},
+    "notice_names": {
+      "LICENSE.TXT": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883376 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "df6307d1603086430878151d79f1966a2a5902ea1422e8664a9637729eb3a2d4",
+    "tar_bytes": 880640
+  },
+  "lld": {
+    "archive_sha256": "d9524c5ee952500a2af92c27042a0d90ab089962af47816d4c85d0ebf76373d1",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 69,
+      "file_bytes": 12644143,
+      "files": 4061,
+      "members": 4130
+    },
+    "first_examples": {},
+    "largest_file": 188084,
+    "links": {},
+    "notice_names": {
+      "LICENSE.TXT": "f7891568956e34643eb6a0db1462db30820d40d7266e2a78063f2fe233ece5a0"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883379 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "0f4b9f03c6eafcf2a2c61cf23347f5432727338178635445e25655981555550d",
+    "tar_bytes": 15831040
+  },
+  "llvm": {
+    "archive_sha256": "d9022ddadb40a15015f6b27e6549a7144704ded8828ba036ffe4b8165707de21",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 3237,
+      "file_bytes": 1122778555,
+      "files": 72973,
+      "large_file": 83,
+      "long_path": 96,
+      "members": 76213,
+      "symlink": 3
+    },
+    "first_examples": {
+      "large_file": "llvm-21.1.8.src/docs/AMDGPUUsage.rst",
+      "long_path": "llvm-21.1.8.src/docs/AMDGPUDwarfExtensionAllowLocationDescriptionOnTheDwarfExpressionStack",
+      "symlink": "llvm-21.1.8.src/utils/mlgo-utils/combine_training_corpus.py"
+    },
+    "largest_file": 12592486,
+    "links": {
+      "utils/mlgo-utils/combine_training_corpus.py": "mlgo/corpus/combine_training_corpus.py",
+      "utils/mlgo-utils/extract_ir.py": "mlgo/corpus/extract_ir.py",
+      "utils/mlgo-utils/make_corpus.py": "mlgo/corpus/make_corpus.py"
+    },
+    "notice_names": {
+      "LICENSE.TXT": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "include/llvm/Support/LICENSE.TXT": "54cbc326a78b9400065bfc5830a57fdcdaf808286d4ac35d8a9e324aa77b7241",
+      "lib/Support/BLAKE3/LICENSE": "6a94bedb8b707ed97f6e310d0d015ab14e0683ffa0a612b02958581b9cc9fc0e",
+      "lib/Support/COPYRIGHT.regex": "0424e57d4303164dc59a8509c20dae0518b853692e5c2b0e98b11816fdbc97c7",
+      "test/YAMLParser/LICENSE.txt": "d0d8b09800a45cd982e9568fc7669d9c1a4c330e275a821bbe24d54366d16fe9",
+      "utils/lit/LICENSE.TXT": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883387 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "4978962652c59050f06de3c8ee5776835af8f80ada573087ad110acb7c858019",
+    "tar_bytes": 1180579840
+  },
+  "llvm-cmake": {
+    "archive_sha256": "85735f20fd8c81ecb0a09abb0c267018475420e93b65050cc5b7634eab744de9",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 2,
+      "file_bytes": 27134,
+      "files": 15,
+      "members": 17
+    },
+    "first_examples": {},
+    "largest_file": 7477,
+    "links": {},
+    "notice_names": {},
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883353 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "36995ed41ba791cc0ba609e9f82e8402e1441ceea6d853a8cac0b61b2f5afa95",
+    "tar_bytes": 40960
+  },
+  "llvm-runtimes": {
+    "archive_sha256": "b6989d35cdfc1acee4af1d110fb8887f76831eb93e1df6ff7365004048742db8",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 4,
+      "file_bytes": 28034,
+      "files": 11,
+      "members": 15
+    },
+    "first_examples": {},
+    "largest_file": 16397,
+    "links": {},
+    "notice_names": {},
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883406 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "67d49f7bebbf9842e3ad0d68d9208c8ee17e2ce28e3a478a7c2105e12a1b691c",
+    "tar_bytes": 40960
+  },
+  "llvm-third-party": {
+    "archive_sha256": "7fe99424384aea529ffaeec9cc9dfb8b451fd1852c03fc109e426fe208a1f1a7",
+    "compiler_rt_large_files": {},
+    "counts": {
+      "directories": 35,
+      "file_bytes": 2598170,
+      "files": 236,
+      "members": 271
+    },
+    "first_examples": {},
+    "largest_file": 259570,
+    "links": {},
+    "notice_names": {
+      "benchmark/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "unittest/googlemock/LICENSE.txt": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+      "unittest/googletest/LICENSE.TXT": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138"
+    },
+    "observed_signature": "[GNUPG:] VALIDSIG FFB3368980F3E6BB5737145A316C56D064CACBA5 2025-12-16 1765883415 0 4 0 22 10 00 FFB3368980F3E6BB5737145A316C56D064CACBA5",
+    "pax_comments": [
+      "2078da43e25a4623cab2d0d60decddf709aaea28"
+    ],
+    "selected_builtins_inputs": {},
+    "signature_sha256": "bdc2051cf4409b5746c48e54e626ab7ac90a22a6402d19148c95d29276adf944",
+    "tar_bytes": 2805760
+  }
+}

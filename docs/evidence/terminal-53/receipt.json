@@ -1,0 +1,198 @@
+{
+  "scope": "Offline development comparison only",
+  "desktop_commit": "2e33218b5d92f0536dcf85307ea91d6a11e504c0",
+  "aether_commit": "5e75e06936dfed49740eef7de61d9e873def11ba",
+  "origins_commit": "dde36e9b259e26137525b3f19a785ce8af9bc903",
+  "abi_sha256": "79a4af18319bd18c4d54f41d2daccca013792e76bbdf73311602af471b020490",
+  "manifest_sha256": "6d7c6d9afaa0de36e5b7f63472b611a53056714b15553ce3d02a1c04b587cb46",
+  "payload_receipt_sha256": "efbd0eea7f1d682089500313b1fed682142da1bbd21beb540facbb659663997c",
+  "desktop_files": {
+    "aether/terminal/terminal-font.h": "0e52d007a46e40e6fb88d31dfb026b280bfdc3dac5ec4fecca1c807fc196164a",
+    "aether/terminal/terminal-state.h": "a28714316831b194f77f8d3e4c858c34394e9dfe2cab649740e9a4ef9298b7da",
+    "aether/terminal/xcb-terminal.c": "74226a8a970af67ef82f4c2f4994fbab32550c981e5671c9d085bba3bd21aa6f",
+    "aether/terminal/terminal-state-test.c": "0e61d6f22abaaff444961db103c2fc120f197ccb326c0955f17826d4b5aa347a",
+    "aether/terminal/LICENSE": "904f4df177e4f135c1c39893a81db4c5199909a3bd9a2f5ad7c449fab7e92c1c",
+    "tools/maintenance/aether-visible-manager.argv": "9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a"
+  },
+  "sdk_seal_sha256": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+  "sdk_inputs": {
+    "tools.lock.json": "2c72123a27ec11e2bdcae7e334be6493176ba6643f517a1478d5b55565547ac7",
+    "COPYRIGHT.musl": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+    "stage/usr/lib/crt1.o": "ff8a112c09715bfb4cc043838449880dfcf5edb1a9d1f0f19dfe87e410a01f9e",
+    "stage/usr/lib/crti.o": "db272440036cb7259bc88fc94b34e5d4966e7cd72ad778995688607c95d58455",
+    "stage/usr/lib/crtn.o": "4455d3ab8b9893624eebf605495c610f1b7156684118d394b0278bbea6c2f250",
+    "stage/usr/lib/libc.a": "2459a32ba53cfc1dd62160d4bb8ea8e1afbac3615f2784c7351ad04f91183719"
+  },
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "python_sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634"
+  },
+  "tools": {
+    "clang": {
+      "version": "Homebrew clang version 21.1.8",
+      "sha256": "625165a3accc542dafef0264b5bbd18721b8e765c7ec819742ec7d7afd2491f6"
+    },
+    "lld": {
+      "version": "Homebrew LLD 21.1.8 (compatible with GNU linkers)",
+      "sha256": "c2e13eb403e01855c711c3dec8f1df64a725b51435a865650a47558069eeb5f5"
+    },
+    "ar": {
+      "version": "Homebrew LLVM version 21.1.8",
+      "sha256": "0ae5701cb4be028b9906be4fbe9211800d7aa41b4c049bc72a59eb737409d152"
+    },
+    "readelf": {
+      "version": "Homebrew LLVM version 21.1.8",
+      "sha256": "928d7a8b16ef4e97e10731b1a2ef80a3ff78bbdd2acc9f70162ae640409b38c4"
+    },
+    "nm": {
+      "version": "llvm-nm, compatible with GNU nm",
+      "sha256": "2fdfcd6fe14e1f354d252a70275dbc5bd78e93ba4ae0d0449fc5e90de1983da4"
+    },
+    "objdump": {
+      "version": "Homebrew LLVM version 21.1.8",
+      "sha256": "57df889beb6133ffd405ffb84795941c068a13a09dba0a40546d3b740666b9b7"
+    }
+  },
+  "archives": {
+    "libXau-1.0.12.tar.xz": "74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb",
+    "libxcb-1.17.0.tar.xz": "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55",
+    "xcb-proto-1.17.0.tar.xz": "2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c",
+    "xorgproto-2026.1.tar.xz": "f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290"
+  },
+  "headers": {
+    "include/X11/Xarch.h": "e5d6c520a7f79d69e183f96a1450d6f21063c7298662265b93a404dac3981145",
+    "include/X11/Xauth.h": "d0bc0612c0d2eb38bf7519190ebb60ea0d538c86589a6fbc06e0d761ec22f9c4",
+    "include/X11/Xfuncproto.h": "8ef8ff7c6e2703a3f23c7e8ac2a9881c90ab9685749f2fde6215852ac0462dce",
+    "include/X11/Xfuncs.h": "f2d087fb703bcd883bca0f53b2c6896004d9a78cf35e43f4305b7c1f53cc27c7",
+    "include/X11/Xos.h": "24c3ebefa0564e5d295831e61291dba16a99b167da5b5ea637178d5d191f1258",
+    "include/X11/Xosdefs.h": "cab0a2d64c7d75dcc07718bbd07a6046be254cd9150fb810c1134ab551532b5b",
+    "include/xcb/bigreq.h": "bbc4c19af6fca3cf9bf284ca97457712e6c44f3532d9935eb2fbca59e27d3a25",
+    "include/xcb/randr.h": "910646163feeb1695d6f2e0b5bc49fe9fe9d80f815064c2fb10059a56b6b6bfc",
+    "include/xcb/render.h": "e5f76a9183896af58921da80be3dbe6ac33ff549009f41e125fdadf57f418126",
+    "include/xcb/xc_misc.h": "489f7db5d4d8d92ffe70fdcca0a8f5773ad5f4c9a7531383c85dad4d6f1afe9d",
+    "include/xcb/xcb.h": "70218365dcfd8b2e9202b145e9bafbaba042872eae046888680bf58c38cf30e6",
+    "include/xcb/xcbext.h": "b101d53f1bed75e659e7469f0b7a3eb213bf1cf228f821580c7020b8e70be647",
+    "include/xcb/xkb.h": "91583e0ccc11c7e017cfb48d2b9faa7a6cad556491934087c9f055306da8d55d",
+    "include/xcb/xproto.h": "6f45223c52dc24621e7b307b26d39e4d7c884dc08900be619361e076fcac40ec"
+  },
+  "libraries": {
+    "libXau.a": "ab2656c3ff397cee7ed169f832baa611f074be4ee236de7c9d34ab8f268d9674",
+    "libxcb.a": "c37fa4d0c27f3298dbb2c3639c70a319c4d834da266253260b16c0e0dd145057"
+  },
+  "runtime_sources": {
+    "build.py": "a4eb4f2668784d1a8dbd543935524ac57b53830bb7a6cb192ee4ee4aee904a45",
+    "adapter.h": "2d4287103ab5bc904af8054a11590b4b113c997a8c25b368cedc766697433dba",
+    "real_time.c": "77fcca4a812bbecdca1db98098ec2c6ac2571b78296d8eec24879aa1354e5e39",
+    "runtime.h": "4bb8aba018a4531dd069d2f0c6cb6d093160a509bf4fb53ff7ac87f3d171bcdc",
+    "futex_syscall.h": "fc5137de42114fe33e4d841b47710532e35e7edeadc41ad54c4c1af338c5e385",
+    "README.md": "8daea15eacfd73c83b19b17f850498230884f3aec63eec58c314fafdc8c355e0",
+    "liveness.c": "58120eb548bc56863563ccd14ee1a98128425200dd56acbf53a59bc320ab417d",
+    "backend.c": "5455f2c504230e7d3fad03fec76e786ed6ce89d829affb3789766aec23fb9647",
+    "lifecycle.c": "ab20a0b016cf25f0a4d4ab2044b4c1d272091f072ac0b86accabe316548a56d4",
+    "probe.c": "61927ad5047e780a4f205568dd86d93604036446c9e803a7da8404b4010c9770",
+    "exhaustion.c": "060b6780def88b7dd1392bd33d2d20adc115ce68fbbf8a7d4254f6ce10d7df6e",
+    "real_time.h": "c40020fc82bf653f3249b68ae328e1501d0133b2a304bbdb88a201735046f23c"
+  },
+  "recipes": {
+    "userland/experiments/x11/build.py": "a1fe1dd990112e82d548bdf0b8d22e426493ababf6f3cea13dc6080c5edb857b",
+    "userland/experiments/x11/server.py": "16da61b04ecd2148707552571b2975298a3c2ec0ffb2369cf29407138d5be7c8",
+    "userland/experiments/x11/terminal.py": "8a209ef07ebddc7a886743469fba76169738d29ba57bd3f294f38a433c50a9a9",
+    "userland/experiments/filesystem-service/desktop-service.py": "112a280509adab31cbb7133d9417a866ecffc70d8910471f7a7d2944c001a1ca",
+    "userland/experiments/native-service-runtime/build.py": "a4eb4f2668784d1a8dbd543935524ac57b53830bb7a6cb192ee4ee4aee904a45",
+    "userland/experiments/command-runner/process.py": "9f0c0464c10fa23bfc7c3c91fe26b04e5ab063ca058eeb6d41542d98c6186e4e"
+  },
+  "terminal_commands": [
+    [
+      "clang",
+      "--no-default-config",
+      "--target=x86_64-linux-musl",
+      "-std=gnu11",
+      "-D_GNU_SOURCE",
+      "-Oz",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fstack-protector-strong",
+      "-fno-builtin",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-nostdinc",
+      "-isystem",
+      "$WORK/sdk/stage/usr/include",
+      "-I",
+      "$WORK/buildroot/userland/build/x11/include",
+      "-c",
+      "$WORK/buildroot/userland/experiments/x11/xcb-terminal.c",
+      "-o",
+      "$LINK/terminal.o"
+    ],
+    [
+      "ld.lld",
+      "-static",
+      "-s",
+      "--gc-sections",
+      "-z",
+      "noexecstack",
+      "--no-undefined",
+      "-Map=$LINK/client.map",
+      "$WORK/sdk/stage/usr/lib/crt1.o",
+      "$WORK/sdk/stage/usr/lib/crti.o",
+      "--start-group",
+      "$LINK/terminal.o",
+      "$WORK/buildroot/userland/build/x11/lib/libxcb.a",
+      "$WORK/buildroot/userland/build/x11/lib/libXau.a",
+      "$WORK/terminal.a",
+      "--whole-archive",
+      "$LINK/runtime/libaether_runtime.a",
+      "--no-whole-archive",
+      "$WORK/sdk/stage/usr/lib/libc.a",
+      "--end-group",
+      "$WORK/sdk/stage/usr/lib/crtn.o",
+      "-o",
+      "$LINK/client",
+      "--wrap=main",
+      "--wrap=_exit",
+      "--wrap=__aether_io",
+      "--wrap=read",
+      "--wrap=write",
+      "--wrap=close",
+      "--wrap=readv",
+      "--wrap=writev",
+      "--wrap=socket",
+      "--wrap=socketpair",
+      "--wrap=bind",
+      "--wrap=listen",
+      "--wrap=connect",
+      "--wrap=accept",
+      "--wrap=accept4",
+      "--wrap=send",
+      "--wrap=recv",
+      "--wrap=sendto",
+      "--wrap=recvfrom",
+      "--wrap=poll",
+      "--wrap=ppoll",
+      "--wrap=getsockopt",
+      "--wrap=setsockopt",
+      "--wrap=ioctl",
+      "--wrap=stat",
+      "--wrap=lstat",
+      "--wrap=chmod",
+      "--wrap=unlink"
+    ]
+  ],
+  "private_sha256": {
+    "terminal.a": "f6f5e3ac9dcf11cbaaca3aaba4474fb68e0ae2de31f5f5ed576addeedb4a804e",
+    "retained/terminal.o": "be77b5ae8539cc8ed29eb7db641525ee99734b5beb00e362e2f21ee08bbc385f",
+    "retained/runtime/libaether_runtime.a": "bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286",
+    "retained/runtime/build.json": "f98987b035762d3f92eea2afd69cb212aedb98d36c399e53930a36109f3a39cb",
+    "retained/client.map": "b868bde738c9726e2ce35755601b16479989755c1ed3429c1e67d4c756b2fc12",
+    "terminal.elf": "8a455db5a32826e35f330c771643abe8620185a28e5abad6155e87165daf4a1f",
+    "commands.jsonl": "58cc5c9d385b93d7e0060653fb889a1d1051a6948f8cb6849773ddd721e13900",
+    "capture.py": "a1d6a0fb23551c51a547204160e0efda43db135cdd02002ef72ec2180f974f39",
+    "run.sh": "a7e7a528648cbb462bb783477fc582c067f0d42a1d26c1eeaa7be99ce998274f"
+  },
+  "terminal_bytes": 155664,
+  "map_sha256": "05b23f19cde9623a4f61887a1acecda1aa91e6f1535adc85d831163f805fa342"
+}

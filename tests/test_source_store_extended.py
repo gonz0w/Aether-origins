@@ -57,9 +57,9 @@ class ExtendedStoreTests(unittest.TestCase):
         self.cli('put', self.store, good, 3, self.input)
         for digest in ['', 'a'*63, 'a'*65, good.upper(), '../x', 'g'*64, '\n'*64]:
             self.cli('put', self.store, digest, 3, self.input, code=2, error='IDENTITY-INVALID')
-        for size in ['', '+3', '03', '-0', ' 3', '3 ', '3.0', '٣', '1'*10]:
+        for size in ['', '+3', '03', '-0', ' 3', '3 ', '3.0', '٣', '1'*11]:
             self.cli('put', self.store, good, size, self.input, code=2, error='IDENTITY-INVALID')
-        self.cli('put', self.store, good, 83886081, self.input, code=2, error='LIMIT-EXCEEDED')
+        self.cli('put', self.store, good, 1073741825, self.input, code=2, error='LIMIT-EXCEEDED')
         self.assertEqual([p.name for p in (self.store / 'objects').iterdir()], [good])
         self.assertEqual((self.store / 'objects' / good).read_bytes(), b'abc')
         self.assertEqual(list((self.store / 'tmp').iterdir()), [])

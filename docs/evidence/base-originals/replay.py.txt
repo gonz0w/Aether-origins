@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Check every current top-level archive except parked Dash in private stores."""
+from contextlib import ExitStack
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import require
+import source_review
+import source_store
+
+PARKED = 'base/dash/0.5.13.5'
+
+
+def replay(stores):
+    records = source_review.sources()
+    records.pop(PARKED)
+    archives = {}
+    for key, row in records.items():
+        digest = row['source_hash']
+        size = int(row['source_size'])
+        require(archives.setdefault(digest, size) == size, 'Conflicting sizes for ' + key)
+
+    # Open only named private stores. Never scan or read unrelated objects.
+    with ExitStack() as stack:
+        roots = [source_store.store(stack, path)[0] for path in stores]
+        for digest, size in archives.items():
+            for root in roots:
+                with ExitStack() as item:
+                    try:
+                        fd = source_store.regular(item, digest, root, single_link=False)
+                    except FileNotFoundError:
+                        continue
+                    source_store.copy_verified(fd, None, digest, size)
+                    break
+            else:
+                sys.exit('Missing original ' + digest)
+    print(f'{len(records)} records, {len(archives)} originals, {sum(archives.values())} bytes verified.')
+    print(f'Excluded {PARKED}. All source decisions remain on hold.')
+
+
+if __name__ == '__main__':
+    if not 1 <= len(sys.argv[1:]) <= 16:
+        sys.exit('Usage: python3 -B docs/evidence/base-originals/replay.py.txt STORE [STORE ...]')
+    try:
+        replay(sys.argv[1:])
+    except (KeyError, ValueError, OSError, source_store.StoreError) as error:
+        sys.exit('Verification stopped. ' + ascii(str(error)))

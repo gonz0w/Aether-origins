@@ -79,6 +79,13 @@ from mirror contents. Root loss/compromise and expiry recovery need explicit sco
 operator authorization and preserved incident evidence before OR-05 acceptance.
 Revocations are appended advisories/policy, not silent rewrites of retained releases.
 
+The [first Origins recovery profile](ROLLBACK-RECOVERY.md) requires trusted
+boot, independently protected TPM 2.0 and authenticated bounded time for
+new trust decisions and signed repairs. Otherwise inspect only. Even a
+cached selection must defer any required advance until independently
+recorded. Signed checkpoints require two of three independent recovery
+custodians separate from publication.
+
 ## Explicit overlays
 
 A newly enabled repository permits namespaced additions only; same-name packages
@@ -109,8 +116,10 @@ inputs are the base release/record digest, ordered patch hashes and provenance,
 any explicit option/recipe changes, and the resulting complete dependency/SDK closure.
 A patch set may use the base recipe where unchanged; avoid copying it merely to add
 patches. The resolved derived record must nevertheless bind every effective input.
-This describes semantics only; no inheritance DSL, resolver or new wire format is
-adopted. Work stays within OR-02/07 and pkg-mgr's consumer ownership.
+The [local authoring preview](../../packages/CHOICES.md) checks one
+explicit patch series against a draft input digest. That digest covers
+neither a published base release nor a full source record. No inheritance
+DSL, resolver or shared wire format is adopted. Replacement stays blocked.
 
 Keep the overlay maintainer/repository identity separate from Origins. Display the
 base source and modifications; do not label the derived output unmodified upstream.

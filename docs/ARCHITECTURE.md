@@ -3,6 +3,21 @@
 Proposed distribution system. A [private host object fixture](contracts/LOCAL-STORE.md)
 implements bounded byte admission/read; authenticated distribution is unimplemented.
 
+The [quarantine fixture](contracts/QUARANTINE.md) exercises the first step
+offline. Each attempt uses a new private store. Its synthetic identity checks
+and archive comparison produce hold receipts only. No path leads from this
+fixture to the release store or package manager.
+
+The [source admission review](contracts/SOURCE-CONFIDENCE.md) distinguishes
+byte agreement from independently authenticated provenance and owner review.
+Origins can assess existing distribution records without upstream outreach.
+All calculated recommendations leave authority on hold.
+
+The [offline reconstruction helper](contracts/SOURCE-CONFIDENCE.md#offline-source-reconstruction)
+compares pinned snapshots with release contents in memory. A local reconstruction
+does not supply a second signing authority. The [c-ares replay](evidence/cares-reconstruction/RESULTS.md)
+tracks files still sourced from the distribution import.
+
 ## Data path
 
 Upstream source -> isolated intake -> verified immutable source objects.

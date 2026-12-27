@@ -1,10 +1,92 @@
 # TUF implementation evaluation — OR-05
 
-2026-09-06. Source/API review only; no dependency selected, provisioned or executed.
 Original analysis: SPDX-License-Identifier: BSD-2-Clause. This advances the required
 established-implementation evaluation without claiming authenticated publication.
 
+## Verifier selection for [#13](https://github.com/gonz0w/Aether-origins/issues/13)
+
+[Issue #56](https://github.com/gonz0w/Aether-origins/issues/56) selects
+Python-TUF 7.0.0 as the [offline reference](TUF-TOP-LEVEL-PROFILE.md#selected-offline-reference)
+for top-level metadata. Use this entry for the selected limits. The
+following #51 observations describe the earlier characterization entry.
+Defer production selection. The signed fixture exercises verification with
+the existing six wheels. A native client would also need an accepted Python
+runtime and compiled crypto closure or a separately evaluated implementation.
+Shipping Python solely for this check has no demonstrated benefit on Aether.
+Keep the library responsible for signatures and TUF role processing. Leave
+source admission with Origins and client enforcement with pkg-mgr.
+
+The #56 controls exercise signed snapshot and targets length overrides,
+an exact cumulative reservation and one byte over, root probes and
+rotation limits, invalid paths, duplicate requests, changed consistency,
+reused staging and the full 1 GiB store handoff. The fetcher reuses
+[Updater](https://github.com/theupdateframework/python-tuf/blob/v7.0.0/tuf/ngclient/updater.py)
+for role processing and the existing fixture for bounded content reads.
+The independent reservation check precedes either download method.
+Keep production blocked on authenticated enrollment, per-volume capacity,
+durable restart accounting, verified time, dependency approval and consumer
+agreement. The [consumer rehearsal](https://github.com/gonz0w/Aether/pull/463)
+uses synthetic facts and has no connection to this verifier.
+
+### Earlier #51 observations
+
+| Boundary | Evidence on the pinned host | Still required before fresh eligibility |
+| --- | --- | --- |
+| Bootstrap and rotation | A supplied test root, old and new root signatures, threshold and unauthorized-key controls. The profile rejects even exact rotation-budget exhaustion. | Independently enroll roots, assign offline custody, thresholds and revocation. Preserve advances on refusal. |
+| Signed selection | Versioned snapshot and targets metadata plus a hash-prefixed payload work together. Mixed versions fail. Explicit delegations are refused by the profile. | Agree a release map and role scopes. Require consistent snapshots by policy. The fixture also accepts a root with this feature disabled. Test publication ordering and complete closure. |
+| Resource accounting | The 1 GiB target streams through verification and storage. The [sizing trial](../STORAGE.md#signed-inventory-sizing) fits the present synthetic inventory. | Enforce independent role and cumulative bounds before transfer. Reserve temporary and retained bytes on each filesystem and charge retries, probes and interrupted work. |
+| Time and restart | Expiry, time-window refusal and intact-cache rollback checks pass. A stale restore or invalid local history can lose the floor. | Supply trusted time and an independently recoverable checkpoint for role versions, identities and time. Reconcile pending writes before fresh use. |
+
+The [7.0.0 Updater](https://github.com/theupdateframework/python-tuf/blob/v7.0.0/tuf/ngclient/updater.py)
+uses a nonzero signed length in preference to its configured fallback
+when downloading snapshot or targets metadata. The fixture configures
+1 MiB for root and targets and inherits [defaults](https://github.com/theupdateframework/python-tuf/blob/v7.0.0/tuf/ngclient/config.py)
+of 16,384 bytes for timestamp and 2,000,000 for snapshot. The profile's
+1 MiB local reads happen after refresh. A late refusal cannot reclaim
+transfer or cache space. Never count that read limit as a network cap.
+
+The [consumer model](https://github.com/gonz0w/Aether/blob/c170f5666077d6b64a483f5091e652bbb605b8b7/pkg-mgr/docs/ORIGINS-CONSUMER.md)
+tests accounting and restart decisions with synthetic observations.
+It has no live connection to Updater. Next, demonstrate that the consumer
+can reject an over-limit signed role before fetching it and retain an
+independent floor across a stale restore. Do not grant fresh eligibility
+from a successful download or a standalone model pass.
+
+### Reproduction and maintenance
+
+[Issue #51](https://github.com/gonz0w/Aether-origins/issues/51) extends the
+[optional host suite](../../tests/test_tuf_fixture.py) by two cases.
+Only versioned snapshot and targets names and the SHA-256-prefixed
+payload are served for the positive case. In the negative case only the
+plain payload is available. Require a 404 on the prefixed request, no plain
+retry and an empty target directory. This tests the reader side of
+[consistent snapshots](https://theupdateframework.github.io/specification/latest/)
+using ephemeral keys, without a publisher or package execution.
+
+Run the [optional command](../DEVELOPMENT.md) with the
+[pinned host closure](../evidence/or-05/RESULTS.md). All six wheels
+(5,306,041 bytes) matched the recorded SHA-256 values. Installed copies
+matched their archived members excluding directories and RECORD.
+That comparison does not authenticate the publisher or exclude extra files.
+Python 3.14.7 on macOS arm64 passed 42 cases, including the expected
+history gaps. The first timing wrapper failed reading host counters after
+the suite passed. A separate measured run passed in 2.97 seconds wall time
+with 46,333,952 bytes maximum RSS reported by time -l for the wrapped
+command. This single run supplies no native or aggregate memory budget.
+
+Keep 7.0.0 as a reproducibility pin only. Upstream
+[7.0.1](https://github.com/theupdateframework/python-tuf/releases/tag/v7.0.1)
+corrects diamond delegation handling, connection exceptions and the
+[urllib3 requirement](https://github.com/theupdateframework/python-tuf/blob/v7.0.1/pyproject.toml).
+The top-level memory fixture exercises neither network recovery nor that
+delegation graph. Before any adoption, reassess a maintained release,
+authenticate the complete closure, review advisories and licenses and
+repeat the controls offline. No pin, trust policy or native dependency
+changes here. Earlier observations below retain their original scope.
+
 ## Recommendation for the first experiment
+
+2026-09-06. Source/API review only; no dependency selected, provisioned or executed.
 
 Evaluate Python-TUF 7.0.0 first in an isolated host environment. Origins already uses
 Python for its host fixture, so this is the smallest integration-language change.

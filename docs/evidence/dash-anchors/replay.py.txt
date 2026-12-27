@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline #15 observation only. Requires the recorded SHA-1 rejection."""
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'tools'))
+from package_choices import read, require
+
+BEN = 'AC2B29BD34A6AFDDB3F68F35E7BFC8EC95861109'
+GREG = '647F28654894E3BD457199BE38DBBDC86092693E'
+JON = '50EBED48216A2F163FEE9C778DCE35563022E57A'
+XU = '9F9D45FE50AE361530983792C7271D0A49B18BA7'
+UPLOADER = '04A4407CB9142C23030C17AE789D6F057FD863FE'
+SIGNING = '4644409808C171E05531DDEE054CB8F31343CF44'
+GPG = Path('/opt/homebrew/bin/gpg').resolve()
+STRICT = ('--weak-digest', 'SHA1')
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def gpg(*args, data=b'', expected=0):
+    p = subprocess.run([GPG, '--no-options', '--homedir', home, '--batch', '--no-autostart',
+                        '--no-auto-key-retrieve', '--no-default-keyring', *args],
+                       input=data, capture_output=True, cwd=home, timeout=10,
+                       env={'HOME': str(home), 'GNUPGHOME': str(home), 'TZ': 'UTC', 'LC_ALL': 'C'})
+    sys.stderr.buffer.write(p.stderr)
+    require(p.returncode == expected, 'Unexpected GnuPG outcome')
+    return p.stdout
+
+
+def verify(name, ring, message, *policy, expected=0):
+    key = home / (name + '.gpg')
+    key.write_bytes(ring)
+    out = home / (name + '.plain')
+    status = gpg('--keyring', key, *policy, '--status-fd', '1', '--output', out, '--decrypt',
+                 data=message, expected=expected)
+    (home / (name + '.status')).write_bytes(status)
+    rows = [r.split() for r in status.decode().splitlines()]
+    if expected:
+        require([r[1] for r in rows] == ['PLAINTEXT', 'NEWSIG', 'KEY_CONSIDERED',
+                'KEY_CONSIDERED', 'ERRSIG', 'NO_PUBKEY', 'FAILURE'] and rows[4][-1] == XU,
+                'Different rejection')
+        return
+    labels = ['PLAINTEXT', 'NEWSIG', 'KEY_CONSIDERED', 'SIG_ID', 'GOODSIG']
+    if message == inputs['dsc']:
+        labels += ['NOTATION_NAME', 'NOTATION_FLAGS', 'NOTATION_DATA', 'VALIDSIG', 'KEY_CONSIDERED']
+    else:
+        labels.append('VALIDSIG')
+    require([r[1] for r in rows] == labels + ['TRUST_UNDEFINED'], 'Unexpected signature or trust')
+    sig = rows[labels.index('VALIDSIG')]
+    require(sig[9:11] == ['10', '01'], 'Expected SHA-512 text signature')
+    return sig[2], sig[-1], out.read_bytes()
+
+
+def historical_ring():
+    for key in ('uploadfull', 'signer2'):
+        signer, primary, text = verify(key, keys[key], inputs['dsc'])
+        require((signer, primary) == (SIGNING, UPLOADER), 'Debian signer drift')
+        entry = f' {sha(inputs["delta"])} 1366692 linux_5.10.28-1.debian.tar.xz'
+        checksums = text.split(b'Checksums-Sha256:\n')[1].split(b'Files:\n')[0].splitlines()
+        require(entry.encode() in checksums, 'Packaging digest mismatch')
+    with lzma.open(io.BytesIO(inputs['delta'])) as src:
+        data = src.read(8253441)
+    require(len(data) == 8253440, 'Unexpected expansion')
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:') as tar:
+        item = tar.getmember('debian/upstream/signing-key.pgp')
+        require(item.isfile() and item.size == 11043, 'Unexpected keyring')
+        ring = tar.extractfile(item).read()
+    require(sha(ring) == '3afe2ac2d7cdcab9761e6976bc7ed1bab4ea246d86cae3d5133871125d5d8362',
+            'Historical keyring drift')
+    return ring
+
+
+def primary_body(cert, fingerprint):
+    rows = gpg('--with-colons', '--show-keys', data=cert).decode().splitlines()
+    require(next(r.split(':')[9] for r in rows if r.startswith('fpr:')) == fingerprint,
+            'Primary fingerprint mismatch')
+    # Fixed offsets from GnuPG --list-packets on these pinned RSA certificates.
+    require(cert[:3] in (b'\x99\x02\x0d', b'\xc6\xc1\x4d'), 'Unexpected primary header')
+    return cert[3:528]
+
+
+def check_path(label, certs, target, issuer, created, digest, *policy, result='!'):
+    primary_body(certs[0], issuer)
+    primary_body(certs[1], target)
+    ring = home / (label + '.gpg')
+    ring.write_bytes(b''.join(certs))
+    listing = gpg('--keyring', ring, *policy, '--with-colons', '--check-sigs', target)
+    (home / (label + '.cols')).write_bytes(listing)
+    rows = [line.split(':') for line in listing.decode().splitlines()]
+    require(next(r[9] for r in rows if r[0] == 'fpr') == target, 'Unexpected target')
+    require(any(r[:2] == ['sig', result] and r[4:6] == [issuer[-16:], created]
+                and r[10] == '10x' and r[15] == digest for r in rows), 'Certification missing')
+    if policy:
+        require(any(r[:2] == ['pub', 'i'] for r in rows)
+                and {r[10] for r in rows if r[:2] == ['sig', '%'] and r[4] == XU[-16:]
+                     and r[15] == '2'} == {'13x', '18x'}, 'Unexpected SHA-1 result')
+
+
+def observe():
+    ring = historical_ring()
+    # Exact certificate boundaries from the pinned 2021 keyring packet listing.
+    ben, greg = ring[:3418], ring[3418:5670]
+    bodies = {}
+    for fpr, copies in [(BEN, [ben, keys['bendeb'], keys['ben.asc']]),
+                        (GREG, [greg, keys['arch'], keys['greg.asc']]),
+                        (XU, [keys['xuubuntu'], keys['key1.raw']])]:
+        digests = {sha(primary_body(cert, fpr)) for cert in copies}
+        require(len(digests) == 1, 'Primary packet mismatch')
+        bodies[fpr] = digests.pop()
+    jon = keys['jon.asc']
+    check_path('greg-jon', [keys['arch'], jon], JON, GREG, '1778509969', '10')
+    check_path('jon-kernel', [jon, keys['key1.raw']], XU, JON, '1778602671', '10')
+    # Ubuntu has only the older SHA-1 certification from this issuer.
+    check_path('jon-ubuntu', [jon, keys['xuubuntu']], XU, JON, '1320102075', '2', result='%')
+    archive = inputs['replay/dash-0.5.13.5.tar.gz']
+    expected = f'{hashlib.sha512(archive).hexdigest()} 261540 dash-0.5.13.5.tar.gz\n'.encode()
+    for name in ('xuubuntu', 'key1.raw'):
+        xu = keys[name]
+        check_path(name + '-2021', [ben, xu], XU, BEN, '1319559995', '8')
+        check_path(name + '-deb', [keys['bendeb'], xu], XU, BEN, '1319559995', '8', *STRICT)
+        require(verify(name, xu, inputs['replay/signed']) == (XU, XU, expected), 'Dash drift')
+        verify(name + '-strict', xu, inputs['replay/signed'], *STRICT, expected=2)
+    return dict(decision='hold', enrolled=[], sha1_rejected=True, primary_body_sha256=bodies)
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    work, home = map(Path, sys.argv[1:])
+    require(home.is_absolute(), 'Absolute output required')
+    home.mkdir(mode=0o700)
+    require(sha(GPG.read_bytes()) == '9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac',
+            'GnuPG drift')
+    pins = json.loads(read(HERE / 'inputs.json', 2048,
+                          'c4bfd548cdffef299d986083a2a4aec1357d75db5b22e9b9e7cc713c468446b5'))
+    previous = json.loads(read(HERE.parent / 'dash-refresh/inputs.json', 4096,
+                              'b2214c41b923a1b6e62a2d713cd7c81015024ffe0b9aa0f092b00b047603f9d9'))
+    inputs = {n: read(work / 'dash-anchors-15' / n, 1500000, pin) for n, pin in pins.items()}
+    for n in ('key1.raw', 'greg.asc', 'jon.asc', 'replay/signed', 'replay/dash-0.5.13.5.tar.gz'):
+        inputs[n] = read(work / 'dash-refresh-15' / n, 300000, previous[n])
+    keys = {n: gpg('--dearmor', data=inputs[n]) for n in
+            ('uploadfull', 'signer2', 'arch', 'bendeb', 'ben.asc', 'greg.asc', 'jon.asc',
+             'key1.raw', 'xuubuntu')}
+    print(json.dumps(observe(), sort_keys=True, indent=2))

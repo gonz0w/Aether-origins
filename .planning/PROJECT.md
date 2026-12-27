@@ -37,9 +37,9 @@ in its owner repo; it does not open binary distribution here.
 
 ## Tracking
 
-[ROADMAP](ROADMAP.md) alone owns live scope, acceptance, priority, dependencies,
-progress and continuation. [STATE](STATE.md) retains dated observations and points
-back to ROADMAP; its historical next-action text is not a competing current queue.
+[GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) owns scope, acceptance, priority,
+dependencies, progress and continuation. [ROADMAP](ROADMAP.md) and [STATE](STATE.md)
+preserve historical decisions and evidence.
 Cross-project standards belong in Aether-standards. Exact origins implementation
 contracts belong here and require matching pkg-mgr consumer review.
 
@@ -75,15 +75,17 @@ patches. User feature patches belong in explicitly selected, maintained overlays
 bound to the exact base; Origins may accept necessary exceptions with evidence.
 Prepare embedded payload choices (docs/i18n/data), compiler/performance settings and
 optional caches as separate controls, using actual upstream capabilities. pkg-mgr
-owns their execution/state/cache enforcement. Start with a complete dash dossier,
-then selected Toybox applets and runtime/terminal closure, without new base admission
-or lifting existing package-build gates. See docs/BASE-PACKAGES.md and OR-04/07.
+owns their execution/state/cache enforcement. Preserve the parked Dash dossier as
+research. Review the system shell capability separately from interactive Zsh.
+The source approval exercise can use other existing base packages. Keep
+all admission and package-build gates. See docs/BASE-PACKAGES.md and OR-04/07.
 
 
 ## Headless bootable base selected — 2026-10-04
 
 The maintainer completed package/capability Q&A for a modern general-purpose
-non-desktop base: dash/Zsh, selected Toybox, offline-ready Helix, rg/fd/fzf/bat,
+non-desktop base with system and recovery sh (Dash parked on 2026-12-18),
+interactive Zsh, selected Toybox, offline-ready Helix, rg/fd/fzf/bat,
 pager/manual/completion support, curl, key-only SSH client/server, doas and local
 password authentication. LLVM/Clang, Rust/Cargo and GNU Make/CMake/Meson/Ninja/
 pkg-config/Python are included for local source builds. Git stays conditional on

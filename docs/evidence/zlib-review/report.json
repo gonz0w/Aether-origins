@@ -1,0 +1,106 @@
+{
+  "comparison": {
+    "empty_release_directories": [
+      "test/find_package_no_components_test",
+      "test/find_package_wrong_components_test"
+    ],
+    "git_only": [
+      ".github/workflows/c-std.yml",
+      ".github/workflows/cmake.yml",
+      ".github/workflows/configure.yml",
+      ".github/workflows/contribs.yml",
+      ".github/workflows/fuzz.yml",
+      ".github/workflows/msys-cygwin.yml",
+      ".github/workflows/others.yml",
+      ".gitignore"
+    ],
+    "license_sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+    "omitted_directories": [
+      ".github",
+      ".github/workflows"
+    ],
+    "shared_files": 263
+  },
+  "review": {
+    "as_of": null,
+    "builds": "not-assessed",
+    "confidence": "corroborated",
+    "creator": "legacy",
+    "decision": "hold",
+    "gap_reviewed": false,
+    "gates": {
+      "advisories": false,
+      "closure": false,
+      "generated": false,
+      "license": false,
+      "ownership": false,
+      "selection": false,
+      "support": false,
+      "tree": false,
+      "withdrawal": false
+    },
+    "holds": [
+      "trusted-time",
+      "creator-gap-review",
+      "independent-provenance",
+      "tree",
+      "generated",
+      "ownership",
+      "support",
+      "license",
+      "closure",
+      "advisories",
+      "withdrawal",
+      "selection"
+    ],
+    "observations": [
+      {
+        "authority": null,
+        "controller": "zlib",
+        "derivation": "creator-archive",
+        "evidence": "49da937577de0b8a3d82922087fa21279fcb240e8b0ce433675697abdab8c482",
+        "expires": null,
+        "issued": null,
+        "role": "creator",
+        "status": "bytes",
+        "subject": [
+          "base/zlib",
+          "1.4",
+          "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+          "99623ef7097352da7993ba614161fd6a311e046e"
+        ]
+      },
+      {
+        "authority": null,
+        "controller": "alpine",
+        "derivation": "creator-archive",
+        "evidence": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+        "expires": null,
+        "issued": null,
+        "role": "distribution",
+        "status": "bytes",
+        "subject": [
+          "base/zlib",
+          "1.4",
+          "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+          "99623ef7097352da7993ba614161fd6a311e046e"
+        ]
+      }
+    ],
+    "route": null,
+    "subject": [
+      "base/zlib",
+      "1.4",
+      "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "99623ef7097352da7993ba614161fd6a311e046e"
+    ]
+  },
+  "root": "778b4470793b6c13300545c8b8ef1ab7ce5986a0",
+  "shell_records": 37,
+  "signatures": {
+    "default": "DSA/SHA-1, undefined trust",
+    "reject_sha1": "rejected",
+    "signer": "5ED46A6721D365587791E2AA783FCD8E58BCAFBA"
+  },
+  "zlib_records": 33
+}

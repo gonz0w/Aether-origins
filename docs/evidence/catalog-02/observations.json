@@ -1,0 +1,679 @@
+{
+  "date": "2026-12-16",
+  "scope": "Unmodified archive streams. SHA-256 matched the comparison input in each row. No extraction, build, license approval or authentication.",
+  "comparison_sha256": "Digest of the comparison document at intake. URLs may change.",
+  "packages": {
+    "acl/2.4.0": {
+      "url": "https://download.savannah.nongnu.org/releases/acl/acl-2.4.0.tar.gz",
+      "bytes": 565843,
+      "sha256": "73c853c3d44e1f693e5a96a986f1bd19d3d0dac2c7d453e796177774bc4e5f6a",
+      "record_sha256": "0a018e5aeca59cc162396feeb327bcc9d8e8b2e3a4679b339b52c780f46409fe",
+      "comparison": "https://formulae.brew.sh/api/formula/acl.json",
+      "comparison_sha256": "0b105b6e0125f5d295874f462c4b12f64356ce10384db777f48aa3540e272259"
+    },
+    "attr/2.6.0": {
+      "url": "https://download.savannah.nongnu.org/releases/attr/attr-2.6.0.tar.gz",
+      "bytes": 506247,
+      "sha256": "d42fa374513180bb48cb11a46696f488240e5124ff1e6ad88b0abff706985612",
+      "record_sha256": "791e8e3a79799f655bbe78f11bb524bae05041f13f354030b3e95c4c5c98d912",
+      "comparison": "https://formulae.brew.sh/api/formula/attr.json",
+      "comparison_sha256": "d9e3e4723a47f930679e7383b0210d62d68cea8fe15daefed17dbbbd7c089d6f"
+    },
+    "autoconf/2.73": {
+      "url": "https://ftp.gnu.org/gnu/autoconf/autoconf-2.73.tar.gz",
+      "bytes": 2183815,
+      "sha256": "259ddfa3bddc799cfb81489cc0f17dfdf1bd6d1505dda53c0f45ff60d6a4f9a7",
+      "record_sha256": "0126982951e3e2c1241df29ecc5072498a3c1a50239871b08393938c17bb9be9",
+      "comparison": "https://formulae.brew.sh/api/formula/autoconf.json",
+      "comparison_sha256": "7c31d312b7747e94386177f9915ccc71127ee79ab9a2c100058b464fc263aaf9"
+    },
+    "automake/1.20": {
+      "url": "https://ftp.gnu.org/gnu/automake/automake-1.20.tar.xz",
+      "bytes": 1694124,
+      "sha256": "f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248",
+      "record_sha256": "c9d0f245b00ecdb21a72bb73c3b7b4c5634ace12102b14931a259cfef99fd68f",
+      "comparison": "https://formulae.brew.sh/api/formula/automake.json",
+      "comparison_sha256": "2e63ab0a9386322c2b229c69832d139c3b7da6a435d55b7889a2a7c24340491b"
+    },
+    "bc/1.08.2": {
+      "url": "https://ftpmirror.gnu.org/bc/bc-1.08.2.tar.gz",
+      "bytes": 457557,
+      "sha256": "ae470fec429775653e042015edc928d07c8c3b2fc59765172a330d3d87785f86",
+      "record_sha256": "69f1f0c493b021c0ccc5a19ac30c45780ac9ba831fed62ed64073f1bb47867ab",
+      "comparison": "https://formulae.brew.sh/api/formula/bc.json",
+      "comparison_sha256": "712e09236599a07ea1e4cd18490d611cf7d48bb80acfabf2f55b012f075a1284"
+    },
+    "bison/3.8.2": {
+      "url": "https://ftp.gnu.org/gnu/bison/bison-3.8.2.tar.xz",
+      "bytes": 2817324,
+      "sha256": "9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2",
+      "record_sha256": "2ad978e3187da8a87c78e0f4ce3fd958b328dd86842d53bc687493397ca8bf81",
+      "comparison": "https://formulae.brew.sh/api/formula/bison.json",
+      "comparison_sha256": "cb3e9d13b859c685b3a90d9505f30a739eee2f3b67d60fbb8d79be3ada6ced5e"
+    },
+    "bottom/0.15.0": {
+      "url": "https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz",
+      "bytes": 3549256,
+      "sha256": "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d",
+      "record_sha256": "d914eaf4e211648694930e8c19893155be934ff62d7e7cee787848175fdd9856",
+      "comparison": "https://formulae.brew.sh/api/formula/bottom.json",
+      "comparison_sha256": "02cc741fffd6e525758bc7b75161d013fc9a62ff572c13d7092dfe59650a4fac"
+    },
+    "btop/1.4.8": {
+      "url": "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz",
+      "bytes": 1284612,
+      "sha256": "67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f",
+      "record_sha256": "ed7defcd60835d765884be6aea13654e497eefbd3cdfc045bfd1328e2da26b89",
+      "comparison": "https://formulae.brew.sh/api/formula/btop.json",
+      "comparison_sha256": "9ea6a70a10fc747df69e51adac141d326bce1f29e6d17afa330de7efd7cff2f2"
+    },
+    "c-ares/1.34.9": {
+      "url": "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz",
+      "bytes": 1083895,
+      "sha256": "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f",
+      "record_sha256": "5b25321df712e99d2f7456d6556087d83b9fe933d87926d956c5ceeb992bd7bb",
+      "comparison": "https://formulae.brew.sh/api/formula/c-ares.json",
+      "comparison_sha256": "dec09099bbf6a775927c685cfac67f59f5f21c0ec5a4e6dc0b5be12eca98bbe5"
+    },
+    "chrony/4.9": {
+      "url": "https://chrony-project.org/releases/chrony-4.9.tar.gz",
+      "bytes": 663809,
+      "sha256": "4924c6f530105bcd5b9e9e33c48a2ae1bfd889222c8480bc41601110efc864d0",
+      "record_sha256": "ea47962ba1f8533d7c6ba125aaaaed949b10c8eebd52a3b1d39f7a1801858ca5",
+      "comparison": "https://formulae.brew.sh/api/formula/chrony.json",
+      "comparison_sha256": "70fb78ddc487abaa0f9e6973b0c1b3471a441c7e3cef6c8eeed5e9894bed3e63"
+    },
+    "cronie/1.7.2": {
+      "url": "https://github.com/cronie-crond/cronie/releases/download/cronie-1.7.2/cronie-1.7.2.tar.gz",
+      "bytes": 272450,
+      "sha256": "f1da374a15ba7605cf378347f96bc8b678d3d7c0765269c8242cfe5b0789c571",
+      "record_sha256": "40d667575624b547ce956cd751c64a2150cdf9721c20c0a743598db0596f6eed",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/cronie/template",
+      "comparison_sha256": "b1a8d440fd541b0ecc7701df39f6719b2d344462e8d82d5beaefd6f7d8b32312"
+    },
+    "diffutils/3.12": {
+      "url": "https://ftpmirror.gnu.org/diffutils/diffutils-3.12.tar.xz",
+      "bytes": 1938800,
+      "sha256": "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd",
+      "record_sha256": "71621b83089c41d06271e9ddb808bd91a1a03f0f18d525cdb4e4fa79d8e3f843",
+      "comparison": "https://formulae.brew.sh/api/formula/diffutils.json",
+      "comparison_sha256": "266fec8cdbddd106fc46da3c000ac135616f0775c5f86f217895ff69eacfc26f"
+    },
+    "direnv/2.38.2": {
+      "url": "https://github.com/direnv/direnv/archive/refs/tags/v2.38.2.tar.gz",
+      "bytes": 119628,
+      "sha256": "02c5e873e9ebcf2798513f7dd3775e5b8aace99bfa1e0c1b93091b6d4cbcaffb",
+      "record_sha256": "9ca3bb2c01cc6e4e69edd28a9d3cd79ecb52fa33a96e30736ae24a98298b9afe",
+      "comparison": "https://formulae.brew.sh/api/formula/direnv.json",
+      "comparison_sha256": "8bf6a4b15dd04b7d20e626aace76561cd8042969096749f089a69b636036d511"
+    },
+    "dnsmasq/2.93": {
+      "url": "https://thekelleys.org.uk/dnsmasq/dnsmasq-2.93.tar.gz",
+      "bytes": 955434,
+      "sha256": "cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf8cb96aff6920d55f",
+      "record_sha256": "5833e89c853bfe6baaa7d794db031ccadf9513a08ba86117d44aede0e21353c9",
+      "comparison": "https://formulae.brew.sh/api/formula/dnsmasq.json",
+      "comparison_sha256": "34593756f523bf4dab6fba680c32d44c013503a54ed9b362971e9866b4324861"
+    },
+    "duf/0.9.1": {
+      "url": "https://github.com/muesli/duf/archive/refs/tags/v0.9.1.tar.gz",
+      "bytes": 140930,
+      "sha256": "1334d8c1a7957d0aceebe651e3af9e1c1e0c6f298f1feb39643dd0bd8ad1e955",
+      "record_sha256": "901e22a8797f3ac772a9fdc8dc83060b3ef9c41c5a6214c97ec524ca32827047",
+      "comparison": "https://formulae.brew.sh/api/formula/duf.json",
+      "comparison_sha256": "cd220268a17a06847987a54ade3099d6a25bed73c1afd02b6ed3b611254bbf19"
+    },
+    "dust/1.2.8": {
+      "url": "https://github.com/bootandy/dust/archive/refs/tags/v1.2.8.tar.gz",
+      "bytes": 387743,
+      "sha256": "2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e",
+      "record_sha256": "019297fa0a92e30bed8b6dc84544a6dc201ae0dc6808bd34f855bfd3e148af85",
+      "comparison": "https://formulae.brew.sh/api/formula/dust.json",
+      "comparison_sha256": "caaaa63bbfe1b2837610905378ef6f65749f2e5d0675aec20d2b00fd96fa4a50"
+    },
+    "ed/1.22.6": {
+      "url": "https://ftpmirror.gnu.org/ed/ed-1.22.6.tar.lz",
+      "bytes": 71973,
+      "sha256": "3f33b22135219c39c3c695f7b7171c2567d3e2a17c798c0a90607320cbb268f2",
+      "record_sha256": "235d3512731b183ac565ade0c623d40bfc7f96780d4ddf624bc5a9c2a711fff9",
+      "comparison": "https://formulae.brew.sh/api/formula/ed.json",
+      "comparison_sha256": "efb7b830f9f2f9dcaa30604cc951ed9f2aa47b8684004d3ee2ffa7c754736d6e"
+    },
+    "eza/0.23.5": {
+      "url": "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz",
+      "bytes": 1434424,
+      "sha256": "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f",
+      "record_sha256": "55019956dbae23533c0d2469cfcc60829a5fca1d79a57d94b2a408c39e48d706",
+      "comparison": "https://formulae.brew.sh/api/formula/eza.json",
+      "comparison_sha256": "1d2a28df49428cb8ce77b6bed0e2540bb3bfe003fd2696ed3ffaa7cbacfa1e17"
+    },
+    "file/5.46": {
+      "url": "https://astron.com/pub/file/file-5.46.tar.gz",
+      "bytes": 1312892,
+      "sha256": "c9cc77c7c560c543135edc555af609d5619dbef011997e988ce40a3d75d86088",
+      "record_sha256": "5307f6ef922a26337a26ba29d1e51d714110ebea20bdf8cbe514eae9ed3886a3",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/file/template",
+      "comparison_sha256": "5e82141f754b248e44ef1eb10641f753fdd3fda511fe8fbd279d247872195dc9"
+    },
+    "findutils/4.11.0": {
+      "url": "https://ftpmirror.gnu.org/findutils/findutils-4.11.0.tar.xz",
+      "bytes": 2451424,
+      "sha256": "bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd",
+      "record_sha256": "54427223fb3dae22b35e1bd78ed61fc492f25ac468c23049f89c0067d0e61cc0",
+      "comparison": "https://formulae.brew.sh/api/formula/findutils.json",
+      "comparison_sha256": "78466f0610bd0402b642a404acdc86c99f08f21a932a4714776912ca0c7606fc"
+    },
+    "flex/2.7.22": {
+      "url": "https://github.com/westes/flex/releases/download/v2.7.22/flex-2.7.22.tar.gz",
+      "bytes": 1933098,
+      "sha256": "b19f05199695ae7459f0fbf64b9b0af157c76131d45e1dba00aaf9cf08392fcb",
+      "record_sha256": "87c35457e3770c2663876d182d51dfd73b2cfb0eee3288313d7128d96024933c",
+      "comparison": "https://formulae.brew.sh/api/formula/flex.json",
+      "comparison_sha256": "3aab13a5739150d81e45c6f758bd909f683f4ebd21b07816586b9754aa751228"
+    },
+    "gawk/5.4.2": {
+      "url": "https://ftpmirror.gnu.org/gawk/gawk-5.4.2.tar.xz",
+      "bytes": 3888524,
+      "sha256": "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a",
+      "record_sha256": "0bb7d1836fcec30efa12db6564226693b9f38799c917ab4c152a78d9f9196e18",
+      "comparison": "https://formulae.brew.sh/api/formula/gawk.json",
+      "comparison_sha256": "2d1fc73544a6c18f8ddeed6e88eafa6d0cb9235a1751d3b50ee159a66db61f1c"
+    },
+    "gmp/6.3.0": {
+      "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "bytes": 2094196,
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "record_sha256": "0445fd234ac481808e5cd769a9145d4909faad52d29f0e6d3bc6258604a528dc",
+      "comparison": "https://formulae.brew.sh/api/formula/gmp.json",
+      "comparison_sha256": "affda44e8ff5a954f9f3b4f17a0ef66de02523cd13f4519233f4ef881507f6ae"
+    },
+    "gperf/3.3": {
+      "url": "https://ftp.gnu.org/gnu/gperf/gperf-3.3.tar.gz",
+      "bytes": 1831294,
+      "sha256": "fd87e0aba7e43ae054837afd6cd4db03a3f2693deb3619085e6ed9d8d9604ad8",
+      "record_sha256": "29c6e400447f7bcee5dbec3b197c621573e5e0cfd6b2b9174d29de0f9b3efc04",
+      "comparison": "https://formulae.brew.sh/api/formula/gperf.json",
+      "comparison_sha256": "bb358b6d8a33f30f91372da0202fb485e600aa201550b7ad0b54d2f0fd1a4f25"
+    },
+    "grep/3.12": {
+      "url": "https://ftpmirror.gnu.org/grep/grep-3.12.tar.xz",
+      "bytes": 1918448,
+      "sha256": "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9",
+      "record_sha256": "b3e4896d36847969ddc14d6d4de13e0f37eeda9d53a00b87a8341b31acb09bf5",
+      "comparison": "https://formulae.brew.sh/api/formula/grep.json",
+      "comparison_sha256": "17ac1afb1f73b29b3448346a4c2ef7112de4623ae595213d933b951d16686525"
+    },
+    "help2man/1.49.3": {
+      "url": "https://ftp.gnu.org/gnu/help2man/help2man-1.49.3.tar.xz",
+      "bytes": 228472,
+      "sha256": "4d7e4fdef2eca6afe07a2682151cea78781e0a4e8f9622142d9f70c083a2fd4f",
+      "record_sha256": "d3df6f3e6d7e459c461b6dcccdccbdde968197853f1d0a04f90e83208e92c983",
+      "comparison": "https://formulae.brew.sh/api/formula/help2man.json",
+      "comparison_sha256": "7bbc4c4dfebb34392b4a4b2156477318982276be50687b256e04a209544b82a1"
+    },
+    "htop/3.5.3": {
+      "url": "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz",
+      "bytes": 475676,
+      "sha256": "a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65",
+      "record_sha256": "ac0c93fec1ff7f022945adbf143d2faf79e548515922b370535c0e257f9becc1",
+      "comparison": "https://formulae.brew.sh/api/formula/htop.json",
+      "comparison_sha256": "f3d26a7e1ba8973603e7581a5ac1052870270e8f0b68ab623717163943f9ff24"
+    },
+    "hwloc/2.16.0": {
+      "url": "https://download.open-mpi.org/release/hwloc/v2.16/hwloc-2.16.0.tar.bz2",
+      "bytes": 5688639,
+      "sha256": "ad05eb466b915a4f0e0228173d7e09974ac38760c38d5b6f060254c050fca12d",
+      "record_sha256": "e9a9e0d48554c421526fc9bacfd09b25b3262bc7e575733081a3511d7c8e11ed",
+      "comparison": "https://formulae.brew.sh/api/formula/hwloc.json",
+      "comparison_sha256": "c0e7b440760af564b19249eed1ba8de14274fd0ee6bfba83be07b9d900be8d97"
+    },
+    "hyperfine/2.0.0": {
+      "url": "https://github.com/sharkdp/hyperfine/archive/refs/tags/v2.0.0.tar.gz",
+      "bytes": 213948,
+      "sha256": "f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721",
+      "record_sha256": "2afd74021daa202a8945d278eb1ebc8bd859709ef6dc3510728dc94c4ac4a687",
+      "comparison": "https://formulae.brew.sh/api/formula/hyperfine.json",
+      "comparison_sha256": "e4d848170444588d89c4370096f76865967a56761e5a4d5af1022adb72b220b0"
+    },
+    "jq/1.8.2": {
+      "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
+      "bytes": 1959950,
+      "sha256": "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af",
+      "record_sha256": "dcda2d3b8399369668eec37a7fcf435a14753b33e2c6c82e9522fdc70233269c",
+      "comparison": "https://formulae.brew.sh/api/formula/jq.json",
+      "comparison_sha256": "64833ba2a5e995f5aafd23ef892db250ed51e73c254bf8500cf835119dd0045a"
+    },
+    "libb2/0.98.1": {
+      "url": "https://github.com/BLAKE2/libb2/releases/download/v0.98.1/libb2-0.98.1.tar.gz",
+      "bytes": 534928,
+      "sha256": "53626fddce753c454a3fea581cbbc7fe9bbcf0bc70416d48fdbbf5d87ef6c72e",
+      "record_sha256": "a4bed2b489c7a9443d05101ec4164d584f2fb904ae542c7e0c0cd4268a618bf9",
+      "comparison": "https://formulae.brew.sh/api/formula/libb2.json",
+      "comparison_sha256": "a7406976a60d25f91d682844161f2004dbefd009447e8b4fd9d54519fd8314cf"
+    },
+    "libbsd/0.12.2": {
+      "url": "https://libbsd.freedesktop.org/releases/libbsd-0.12.2.tar.xz",
+      "bytes": 446032,
+      "sha256": "b88cc9163d0c652aaf39a99991d974ddba1c3a9711db8f1b5838af2a14731014",
+      "record_sha256": "63ee30f2767168f032a703c84c486f550aee273039ab0ac1d54bd30b2088d953",
+      "comparison": "https://formulae.brew.sh/api/formula/libbsd.json",
+      "comparison_sha256": "cace6204356ae41441fd585bde169ace0238a67a93ed878f07154cb9b51d597e"
+    },
+    "libestr/0.1.11": {
+      "url": "https://libestr.adiscon.com/files/download/libestr-0.1.11.tar.gz",
+      "bytes": 355544,
+      "sha256": "46632b2785ff4a231dcf241eeb0dcb5fc0c7d4da8ee49cf5687722cdbe8b2024",
+      "record_sha256": "7e23f17914b07481093a417ad4bcec4442324b575ad4d766ff010e5b2517b1c1",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/libestr/template",
+      "comparison_sha256": "2612b3d126099987b9d595cd482f439df2a395bcda8a3c29696e838cc137aeea"
+    },
+    "libevent/2.1.13": {
+      "url": "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz",
+      "bytes": 1126525,
+      "sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c",
+      "record_sha256": "8c529c4f8fed15c78d57759f4d31b31db607718556867813dfb6165111d704ea",
+      "comparison": "https://formulae.brew.sh/api/formula/libevent.json",
+      "comparison_sha256": "4a11f5df55d5dbf85fdb5fed1aa1c16449b301a3814d5f9fdf23c7c7be423e3d"
+    },
+    "libfastjson/0.99.8": {
+      "url": "https://github.com/rsyslog/libfastjson/archive/v0.99.8.tar.gz",
+      "bytes": 88667,
+      "sha256": "7e49057b26a5a9e3c6623e024f95f9fd9a14b571b9150aeb89d6d475fc3633e3",
+      "record_sha256": "c79b65aa12c07284b4428ad389a1c84d43ebb9e875e65da24b90afe189a44404",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/libfastjson/template",
+      "comparison_sha256": "0c17b34db538320f217c709d30279793454d975e8fc02a541317ae730bad8b4b"
+    },
+    "libidn2/2.3.8": {
+      "url": "https://ftpmirror.gnu.org/libidn/libidn2-2.3.8.tar.gz",
+      "bytes": 2234804,
+      "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+      "record_sha256": "d136a40dbfdb4c0af13311218dd6d30ead253112de73b2340d9925170a4ecd2e",
+      "comparison": "https://formulae.brew.sh/api/formula/libidn2.json",
+      "comparison_sha256": "ff74f6eeeb81a963a3d9bb13e8644b75b0becd6e4ec91c5a4fb8e9ce9b52ca42"
+    },
+    "libmd/1.3.0": {
+      "url": "https://archive.hadrons.org/software/libmd/libmd-1.3.0.tar.xz",
+      "bytes": 292952,
+      "sha256": "fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706",
+      "record_sha256": "e7a37f4ae8f196f3f30495add38c6bca5a0bdc6c9165f0b95a8920159a732dc2",
+      "comparison": "https://formulae.brew.sh/api/formula/libmd.json",
+      "comparison_sha256": "ff2c71998af8a9d40f46411dfffdb53d09e778047362729014a77391548d0d19"
+    },
+    "libmpc/1.4.1": {
+      "url": "https://ftpmirror.gnu.org/mpc/mpc-1.4.1.tar.xz",
+      "bytes": 531992,
+      "sha256": "91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931",
+      "record_sha256": "176f305bb07c27786f30fcf869d227ffe484916d9740c4e9ca9471f8402118cb",
+      "comparison": "https://formulae.brew.sh/api/formula/libmpc.json",
+      "comparison_sha256": "a464fc2a78d6a4b3db642666a84e479d59f7048226e405793b552346b5d67215"
+    },
+    "libpipeline/1.5.8": {
+      "url": "https://download.savannah.nongnu.org/releases/libpipeline/libpipeline-1.5.8.tar.gz",
+      "bytes": 1070254,
+      "sha256": "1b1203ca152ccd63983c3f2112f7fe6fa5afd453218ede5153d1b31e11bb8405",
+      "record_sha256": "660193cde9461636b994b3998a4ef87378dc0b4df02dd1515a813df728405714",
+      "comparison": "https://formulae.brew.sh/api/formula/libpipeline.json",
+      "comparison_sha256": "da674425495fbb155a405680094b06a22ec4b97c66256d65a4fe71a196d40c96"
+    },
+    "libpsl/0.23.3": {
+      "url": "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz",
+      "bytes": 7830615,
+      "sha256": "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be",
+      "record_sha256": "8f9e9e5282385e23a6ef6ac28ecc108954c870ef05dc3a55d1e842aa539276af",
+      "comparison": "https://formulae.brew.sh/api/formula/libpsl.json",
+      "comparison_sha256": "73e746c8dbec7600d0954950f1a6a897de67c9606c27d44cf6887be755b65e0b"
+    },
+    "libtool/2.6.2": {
+      "url": "https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz",
+      "bytes": 1093564,
+      "sha256": "2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e",
+      "record_sha256": "726cc3ecfe2ce48d0cb33c5ff8a07908ab9c46102e535e505543d79621fc5ee7",
+      "comparison": "https://formulae.brew.sh/api/formula/libtool.json",
+      "comparison_sha256": "da08348db63e62e5cd6c96ef1b2219ba8e4cf62505d1ae7a80a2d205601779ac"
+    },
+    "libunistring/1.5": {
+      "url": "https://ftpmirror.gnu.org/libunistring/libunistring-1.5.tar.gz",
+      "bytes": 5144661,
+      "sha256": "5b0ecd46cbf225375f20ab4056197e66a7ac590e2684c069af407ae3383c9d81",
+      "record_sha256": "c380c9031743ab82da8d57b645381b98e008dfdac0477bb1742c0b21d605182c",
+      "comparison": "https://formulae.brew.sh/api/formula/libunistring.json",
+      "comparison_sha256": "cfd80e3f6d606303262438717dbf839f29a5931a60a853fca988fd04e2d7c171"
+    },
+    "libusb/1.0.30": {
+      "url": "https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.tar.bz2",
+      "bytes": 656112,
+      "sha256": "fea36f34f9156400209595e300840767ab1a385ede1dc7ee893015aea9c6dbaf",
+      "record_sha256": "53f016db4ec7d536040eae45323c62f629d324dce3d92ad5fae2f95dcc3798d5",
+      "comparison": "https://formulae.brew.sh/api/formula/libusb.json",
+      "comparison_sha256": "588a2137475ca88056c168fdd819e013dea5a85c4505e1706cd3305780b901fd"
+    },
+    "libuv/1.53.0": {
+      "url": "https://dist.libuv.org/dist/v1.53.0/libuv-v1.53.0.tar.gz",
+      "bytes": 1391596,
+      "sha256": "cb0d6dd2128d5a95bd242c6cc982a24fe608fa93da57b6b4ec763b0018c53e64",
+      "record_sha256": "9b0d0fab82e8835a7796d35846de5e708f7a3601e07b9ce73ab3df471e54c0f4",
+      "comparison": "https://formulae.brew.sh/api/formula/libuv.json",
+      "comparison_sha256": "7819326c1f8eb35cd0f4399553eb3857f1a6547196fa92727e9d5ab03a1811d0"
+    },
+    "libxml2/2.15.4": {
+      "url": "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz",
+      "bytes": 3177444,
+      "sha256": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
+      "record_sha256": "b19f4bc271f20cd1d52454bf89b61c9b2c4ee8c4443c49934cba6e07ed950a3c",
+      "comparison": "https://formulae.brew.sh/api/formula/libxml2.json",
+      "comparison_sha256": "829ae16860723650c21ae2a6e83021ae2d054bd1735df38f42157246df62b2f7"
+    },
+    "libxslt/1.1.45": {
+      "url": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz",
+      "bytes": 1519992,
+      "sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+      "record_sha256": "b863370c2f119e54294f2a409317a49765c9860a8f4413bed7a5c7422d6bbe64",
+      "comparison": "https://formulae.brew.sh/api/formula/libxslt.json",
+      "comparison_sha256": "3c22c24a099d4609079b59ce75568fcdc0b07ba4260f8b9f10be0a4602ab82c1"
+    },
+    "libyaml/0.2.7": {
+      "url": "https://github.com/yaml/libyaml/archive/refs/tags/0.2.7.tar.gz",
+      "bytes": 121850,
+      "sha256": "7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e",
+      "record_sha256": "b28b196aa16e209f722a981917eaa0326b2dc3da13e03a4584dd857137b0a26a",
+      "comparison": "https://formulae.brew.sh/api/formula/libyaml.json",
+      "comparison_sha256": "6c6b5396e95c5abb959808f98d2751bf1ab9279f50f1e2f74077032a98fb1982"
+    },
+    "lm-sensors/3.6.2": {
+      "url": "https://github.com/hramrach/lm-sensors/archive/refs/tags/V3-6-2.tar.gz",
+      "bytes": 292327,
+      "sha256": "c6a0587e565778a40d88891928bf8943f27d353f382d5b745a997d635978a8f0",
+      "record_sha256": "cea2bbfe559b292be8c0c392d04d6174841d5fafeed038eb75f8e62118aa410c",
+      "comparison": "https://formulae.brew.sh/api/formula/lm-sensors.json",
+      "comparison_sha256": "5a3e037b83dc6928b4191f175dececcdbd25c2ccecf07338f8cf3e259548da2a"
+    },
+    "logrotate/3.22.0": {
+      "url": "https://github.com/logrotate/logrotate/releases/download/3.22.0/logrotate-3.22.0.tar.xz",
+      "bytes": 172108,
+      "sha256": "42b4080ee99c9fb6a7d12d8e787637d057a635194e25971997eebbe8d5e57618",
+      "record_sha256": "a32b0d2f27e68e5140b82af81f80de44eb4bb0db17bed3c6c63b80d05dcb19c1",
+      "comparison": "https://formulae.brew.sh/api/formula/logrotate.json",
+      "comparison_sha256": "6b607f2ff24ac325b42f96869c1d9834bcf89e879e58c1e45f30cd9823cad221"
+    },
+    "lsof/4.99.7": {
+      "url": "https://github.com/lsof-org/lsof/archive/refs/tags/4.99.7.tar.gz",
+      "bytes": 1148399,
+      "sha256": "bac1b0acbc50aede42fc97dffaa0b0475e97973e36a6351de5f349c6155afc68",
+      "record_sha256": "e4d2f8762999a376c8902e27b8567857cf0b1fe69b04d7956130ebe7476c72d1",
+      "comparison": "https://formulae.brew.sh/api/formula/lsof.json",
+      "comparison_sha256": "63333918d3c410dc3d2ecd9c58e4108a46927d4903ecf9e9e8dc2fb3ff1bdb5e"
+    },
+    "lzip/1.26": {
+      "url": "https://download.savannah.nongnu.org/releases/lzip/lzip-1.26.tar.gz",
+      "bytes": 120476,
+      "sha256": "641cf30961525cbe3b340cc883436c8854e9f5032f459f444de4782b621e6572",
+      "record_sha256": "9ff1fada6991fc5fd7f824512c7af201ca67c7313b1d4a4f8df115e54de3d60a",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/lzip/template",
+      "comparison_sha256": "b1510d72ec750e8773df1c9b0f731025fc72d6e481faebbd54a550d586127e22"
+    },
+    "m4/1.4.21": {
+      "url": "https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz",
+      "bytes": 2080016,
+      "sha256": "f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66",
+      "record_sha256": "edd071c523137e557d596bf0d80b5f87465fe9f3c169b69e9cb91f0c39267db8",
+      "comparison": "https://formulae.brew.sh/api/formula/m4.json",
+      "comparison_sha256": "f82deb6bc526b8f43da6d9def6564606b71f55c85d51aba8144f363b573f6675"
+    },
+    "man-db/2.13.3": {
+      "url": "https://download.savannah.gnu.org/releases/man-db/man-db-2.13.3.tar.xz",
+      "bytes": 2171900,
+      "sha256": "7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb",
+      "record_sha256": "cbff7d17acde045da80f17a8b1474b1022250fd63efca4c832bd05e97549b6f9",
+      "comparison": "https://formulae.brew.sh/api/formula/man-db.json",
+      "comparison_sha256": "d68e011a39a723fc74ddd45d180f75574c6f7a4f5ec3c8c7b3ca1071254d7e09"
+    },
+    "mandoc/1.14.6": {
+      "url": "https://mandoc.bsd.lv/snapshots/mandoc-1.14.6.tar.gz",
+      "bytes": 697150,
+      "sha256": "8bf0d570f01e70a6e124884088870cbed7537f36328d512909eb10cd53179d9c",
+      "record_sha256": "6581e8fbdb9a2efd884e770595dc7eef3d22bc2315d9acf6596ea379fdff58e6",
+      "comparison": "https://formulae.brew.sh/api/formula/mandoc.json",
+      "comparison_sha256": "462c0b16ad8348b002e6f682fd61006970756f1ffef1ee04701c429eafbcfa49"
+    },
+    "mpfr/4.2.2": {
+      "url": "https://ftpmirror.gnu.org/mpfr/mpfr-4.2.2.tar.xz",
+      "bytes": 1505596,
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "record_sha256": "2cb6d115d7e0f198916db4f6dfe2028669cd0bd0f348ef38f5a50e3fdacc237b",
+      "comparison": "https://formulae.brew.sh/api/formula/mpfr.json",
+      "comparison_sha256": "d4f5983d02d1354bd1902105ae347ca0b9347b2898bd529ec79b8e7974280f51"
+    },
+    "ncdu/2.9.2": {
+      "url": "https://dev.yorhel.nl/download/ncdu-2.9.2.tar.gz",
+      "bytes": 74529,
+      "sha256": "e91135281cb66569f2ca4c0bac277246991e7e52524c0ca8cba3de5c8e81cec9",
+      "record_sha256": "370f23ea7d061a2d76c98f8be0e1ef70bc364fd75b18ddfff718ee2abf0a7ed0",
+      "comparison": "https://formulae.brew.sh/api/formula/ncdu.json",
+      "comparison_sha256": "41a45bf5c50b3285a9111a815ed0d85cad57ac94d5cdb55c2e6f3c4f8e3cdb22"
+    },
+    "nghttp3/1.19.0": {
+      "url": "https://github.com/ngtcp2/nghttp3/releases/download/v1.19.0/nghttp3-1.19.0.tar.xz",
+      "bytes": 418660,
+      "sha256": "228e17f5cc3d4de7bfced9912bd09de30e7f45741cc47503cf88d3fa9209e155",
+      "record_sha256": "78c94bf332f026e73cc303d0c6e31bb7efed4dd34ec57e8d81933c73b045ad91",
+      "comparison": "https://formulae.brew.sh/api/formula/libnghttp3.json",
+      "comparison_sha256": "cb899d5337c97e21a5eaf84179668d4bff92c26d06f788def6f5ef5687f670e9"
+    },
+    "oniguruma/6.9.10": {
+      "url": "https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz",
+      "bytes": 979159,
+      "sha256": "2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05",
+      "record_sha256": "41b6cf6393e495766b349961827164cde9e0c98bc7b7c6f50f8471ee6aa73828",
+      "comparison": "https://formulae.brew.sh/api/formula/oniguruma.json",
+      "comparison_sha256": "b366406e07d7a552bcbf5c41c46090a0724488f40f1de18624b499d8cefd1a97"
+    },
+    "parallel/20261122": {
+      "url": "https://ftpmirror.gnu.org/parallel/parallel-20261122.tar.bz2",
+      "bytes": 2784354,
+      "sha256": "95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f",
+      "record_sha256": "69b5a9df7a0513b01ed3db48e6615b206a23666060f40b1dd7a8db416f09eac8",
+      "comparison": "https://formulae.brew.sh/api/formula/parallel.json",
+      "comparison_sha256": "ea235845b546686a68aa4db8534bfd4930b586d70fe50c2dbd083c71727484a5"
+    },
+    "pciutils/3.15.0": {
+      "url": "https://github.com/pciutils/pciutils/releases/download/v3.15.0/pciutils-3.15.0.tar.gz",
+      "bytes": 740612,
+      "sha256": "a42e6e3f76fb6b1f6ac2e08cdd151f6bf78bc4f6312c591f4b6ec197582ede3a",
+      "record_sha256": "d8db7931762e61d2e5938c17de2ff4e20ecdcccf6c756bd3108cea6f0142bc99",
+      "comparison": "https://formulae.brew.sh/api/formula/pciutils.json",
+      "comparison_sha256": "058564d3aac925090c43c47a28be42548ce2a896966b04238c1fcee9c450d6ec"
+    },
+    "perl/5.44.0": {
+      "url": "https://www.cpan.org/src/5.0/perl-5.44.0.tar.xz",
+      "bytes": 14919940,
+      "sha256": "505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91",
+      "record_sha256": "284829fc0d4bdf219c0dfab6a717ecf1f838ceaa4c342c06f43d5402476eaef2",
+      "comparison": "https://formulae.brew.sh/api/formula/perl.json",
+      "comparison_sha256": "8361d3a360cfece2b3052870f9f8fd3bb6cd38f51b78ca97aea9d1af8493e3e7"
+    },
+    "popt/1.19": {
+      "url": "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-1.19.tar.gz",
+      "bytes": 596676,
+      "sha256": "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9",
+      "record_sha256": "dbe4f265fef787b846f74594dc5ce8c3f23b9321bf848aa4145188e689278f4f",
+      "comparison": "https://formulae.brew.sh/api/formula/popt.json",
+      "comparison_sha256": "038e26e7a1c73a3937a860d25510325f7b9a824e0b231cdc23770a73ff5370af"
+    },
+    "procs/0.14.12": {
+      "url": "https://github.com/dalance/procs/archive/refs/tags/v0.14.12.tar.gz",
+      "bytes": 1104153,
+      "sha256": "f2fab583fe98a9ae9505c5eecf4f3d9d4ad9bcb5d478a8222d52c87aa1ac602e",
+      "record_sha256": "cc47694900d20e093b1c54d7ea109eb36549dc710b9311ec3c3210d88bfbb508",
+      "comparison": "https://formulae.brew.sh/api/formula/procs.json",
+      "comparison_sha256": "33a9022df926fb70c64476e8fa50bfb82fe7dfbbfe07622502a61b3e5bb43ae5"
+    },
+    "rclone/1.76.1": {
+      "url": "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz",
+      "bytes": 17376520,
+      "sha256": "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf",
+      "record_sha256": "2a0479f3700d0ccd8b13105625ef1a31b8a174c5cfaa9814f03d4c90ab401a46",
+      "comparison": "https://formulae.brew.sh/api/formula/rclone.json",
+      "comparison_sha256": "eae34791f1148e00be58fa4a1379956c33860ad59ffc31821520313d2a8b19f7"
+    },
+    "re2c/4.6": {
+      "url": "https://github.com/skvadrik/re2c/releases/download/4.6/re2c-4.6.tar.xz",
+      "bytes": 1923084,
+      "sha256": "75bf2696445e831d0d44e0d9f2909eeffc18c09757f222b2fb025f7e59fe130b",
+      "record_sha256": "320e83ab1c731f4ec40a2b1659a4c0c1ff8c11a771271206c0f5d88db8c27c6f",
+      "comparison": "https://formulae.brew.sh/api/formula/re2c.json",
+      "comparison_sha256": "e8283d48b93a6cd5485bfc6a2ff00906b4f77c06bdd779061c3c41f483292fc2"
+    },
+    "rsync/3.5.2": {
+      "url": "https://github.com/RsyncProject/rsync/releases/download/v3.5.2/rsync-3.5.2.tar.gz",
+      "bytes": 1977884,
+      "sha256": "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8",
+      "record_sha256": "6d38bb9da8d4d449a4816a4e8b6f3aca94168f7d5db1ab40a0d7252e5ece5817",
+      "comparison": "https://formulae.brew.sh/api/formula/rsync.json",
+      "comparison_sha256": "89d2a20d6137e40a1298fea71adaa7bd148093ecae2caf83c8d9bae5344154b7"
+    },
+    "rsyslog/8.2412.0": {
+      "url": "https://www.rsyslog.com/files/download/rsyslog/rsyslog-8.2412.0.tar.gz",
+      "bytes": 3462370,
+      "sha256": "8cdfa5a077cba576bdd6b1841cc2848b774e663b2e44a39512bb820174174802",
+      "record_sha256": "05345085d49274cee629cae4ca085262c2089a355e4d05e31de60ead9105013e",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/rsyslog/template",
+      "comparison_sha256": "a36f3fa5ec64279ff771c0eaeac2771485e0246092cf7ab3037d7b5fd4ab852c"
+    },
+    "sed/4.10": {
+      "url": "https://ftpmirror.gnu.org/sed/sed-4.10.tar.xz",
+      "bytes": 1732800,
+      "sha256": "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7",
+      "record_sha256": "aece3d0dbf950c54968f8024754d370eeb8971c9258e9ec36e8180e496a0e7c9",
+      "comparison": "https://formulae.brew.sh/api/formula/gnu-sed.json",
+      "comparison_sha256": "a1ff4bfecb7697f9e7962bd6827ea17472126a2eaf90af3d1952fc774643864a"
+    },
+    "shellcheck/0.12.0": {
+      "url": "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.12.0.tar.gz",
+      "bytes": 495159,
+      "sha256": "613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a",
+      "record_sha256": "2ff7782296fc8d3fd67322db942bf6514b108cc20652c23b8ecd466c81280fe0",
+      "comparison": "https://formulae.brew.sh/api/formula/shellcheck.json",
+      "comparison_sha256": "c9935283b30d6a9983a1b79686caf7ae8ff2490c52d222969f05bad146949a3c"
+    },
+    "shfmt/3.15.0": {
+      "url": "https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz",
+      "bytes": 440255,
+      "sha256": "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35",
+      "record_sha256": "46d19cdd0625ea61ed9daef2324ef5fbdf0089810f28f0b9796f87ad4edf820a",
+      "comparison": "https://formulae.brew.sh/api/formula/shfmt.json",
+      "comparison_sha256": "9cedfc45e37aa2b8505c72e1d6ccba9c55f22e1d79a4672ddefc30b8bb85c7c5"
+    },
+    "smartmontools/7.5": {
+      "url": "https://downloads.sourceforge.net/project/smartmontools/smartmontools/7.5/smartmontools-7.5.tar.gz",
+      "bytes": 1122317,
+      "sha256": "690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e",
+      "record_sha256": "4fd5100d28c1c5cf30353af7e512ce481b8e7e74a3e4deb9a7bc3f1afbc52a7d",
+      "comparison": "https://formulae.brew.sh/api/formula/smartmontools.json",
+      "comparison_sha256": "4909dbe754268740230d39bcbbb2fe9dc9945b32355f2ee64640e7579fb84e9d"
+    },
+    "swig/4.5.1": {
+      "url": "https://downloads.sourceforge.net/project/swig/swig/swig-4.5.1/swig-4.5.1.tar.gz",
+      "bytes": 9191718,
+      "sha256": "7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653",
+      "record_sha256": "851c38a47e4d66381b50c59fc611ae806e3d492355dd6542a0b53c9ea0a61d2a",
+      "comparison": "https://formulae.brew.sh/api/formula/swig.json",
+      "comparison_sha256": "0e15765b436a2c2bb267b6e8c9565218f9a8ae6cb634152d372d7295f40dda1c"
+    },
+    "sysstat/12.8.1": {
+      "url": "https://github.com/sysstat/sysstat/archive/refs/tags/v12.8.1.tar.gz",
+      "bytes": 1568697,
+      "sha256": "d118a925f53633dbb7cbbefa1ea6a0cdcb1d961ee45617fa2179aa4119c33a40",
+      "record_sha256": "53146c3b1cc70d7eda2b99487c0d8cd1529abcd5541c1d142e47920f5676ea69",
+      "comparison": "https://formulae.brew.sh/api/formula/sysstat.json",
+      "comparison_sha256": "0ab4a0685dfd1647704713f8adfc7520f3aa1ef2a7402abb1b783dbbaf457dd2"
+    },
+    "texinfo/7.3": {
+      "url": "https://ftp.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz",
+      "bytes": 6940392,
+      "sha256": "51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e",
+      "record_sha256": "6eda5f88b281678ed667b4688135568e5331bbf8dd4b258fdf83e57b12a7ade7",
+      "comparison": "https://formulae.brew.sh/api/formula/texinfo.json",
+      "comparison_sha256": "1582407f2ca214ce790b745b9c146bf09baf6a80856808d835cecb8dfeff3d77"
+    },
+    "time/1.10": {
+      "url": "https://ftpmirror.gnu.org/time/time-1.10.tar.gz",
+      "bytes": 851192,
+      "sha256": "e8c29fb4ab599d8478e41e8618f50db8aede9c90af27d0d2ef28ae50d5de09c3",
+      "record_sha256": "ec4d4ef9152000e6b516048a922ec3ee52e72602d699bce188b89b9cdf8973d0",
+      "comparison": "https://formulae.brew.sh/api/formula/gnu-time.json",
+      "comparison_sha256": "5a61aa51ff6221b9e4b8b281cb02d97714e73eb6a3759948c1cdb4d43a56f4c5"
+    },
+    "tmux/3.8a": {
+      "url": "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz",
+      "bytes": 898084,
+      "sha256": "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9",
+      "record_sha256": "94616e73084397872e9870b2ad15ff6d410c52a56c20f1eddb3d516c6f863714",
+      "comparison": "https://formulae.brew.sh/api/formula/tmux.json",
+      "comparison_sha256": "2cdcefaf07589c7263ec50ce08469b571c462f81b04c963b13613f854aa45df3"
+    },
+    "tree/2.3.2": {
+      "url": "https://github.com/Old-Man-Programmer/tree/archive/refs/tags/2.3.2.tar.gz",
+      "bytes": 70842,
+      "sha256": "22cf32e84e3eb508d97a9e991c2c3cc006b9dcf4afed201d96311c5c57d08fcf",
+      "record_sha256": "e65b4a46989eb728cf45208b3c3a7673b0b8fa90f0636c143a2b11be5d8850a3",
+      "comparison": "https://formulae.brew.sh/api/formula/tree.json",
+      "comparison_sha256": "58c521476816dbaf4a5ef18731c1b3a4f0ce82993fb537b87b3930ddcc4d8374"
+    },
+    "unbound/1.26.3": {
+      "url": "https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz",
+      "bytes": 6943431,
+      "sha256": "9a5d920d9bfbfda561a9e14fad286f3d76906d037c5a152c75c895539da5df04",
+      "record_sha256": "19b74d8c7b5e4ede197d15965dd916271c6d345dac01f0c8c403c036c3cefece",
+      "comparison": "https://formulae.brew.sh/api/formula/unbound.json",
+      "comparison_sha256": "3e98a45bc06fe7b4a7bcde20fce22177c9d383ace6223dfb04c592988b5a110e"
+    },
+    "usbutils/020": {
+      "url": "https://mirrors.edge.kernel.org/pub/linux/utils/usb/usbutils/usbutils-020.tar.gz",
+      "bytes": 188129,
+      "sha256": "fed292b2a3dce83464ce9e96e7eaf301f58b3bf0104872b6a75edac14c907ff2",
+      "record_sha256": "90631cdcfaee9133b9fe916cbae5178ff7f5933d597241138ac806a790cbb447",
+      "comparison": "https://formulae.brew.sh/api/formula/usbutils.json",
+      "comparison_sha256": "e59b7e6ce91378748d70bfab63a24b9111b457eff296194d98cbe2c124c15b5f"
+    },
+    "utf8proc/2.12.0": {
+      "url": "https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz",
+      "bytes": 207976,
+      "sha256": "f564011d38b2888d583d510b08e69ffa15aa117155db1b9b49ef1dfe1fa25111",
+      "record_sha256": "e576faa546aa87b8b8d21e5d0fc59f2920cabb4cfbe7c94f5ed36e269885b942",
+      "comparison": "https://formulae.brew.sh/api/formula/utf8proc.json",
+      "comparison_sha256": "5333011ab518519b28096ce0d10836b0bbc06512537cfb95026404747684e9ab"
+    },
+    "which/2.23": {
+      "url": "https://ftpmirror.gnu.org/which/which-2.23.tar.gz",
+      "bytes": 201930,
+      "sha256": "a2c558226fc4d9e4ce331bd2fd3c3f17f955115d2c00e447618a4ef9978a2a73",
+      "record_sha256": "0c80b8b30eaca898c2a8ba45022eddea9f03e681a3b4d5c38deeb8e55fdc01e0",
+      "comparison": "https://raw.githubusercontent.com/void-linux/void-packages/03a2d96ec0f89c34e5407ed161d1baec2a5f21fd/srcpkgs/which/template",
+      "comparison_sha256": "26b32fdc50f269fa371040615d59e9c45194af3d944a08790b453afe6f942645"
+    },
+    "xxhash/0.8.4": {
+      "url": "https://github.com/Cyan4973/xxHash/archive/refs/tags/v0.8.4.tar.gz",
+      "bytes": 1167538,
+      "sha256": "5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32",
+      "record_sha256": "444badcceba45255eb8368dcd07ca846e3f3b253fb4eea67a341ce4c4e01bbec",
+      "comparison": "https://formulae.brew.sh/api/formula/xxhash.json",
+      "comparison_sha256": "2833ed617b799b72f25fbf034a5a8314226eb612a26bbacde44abffbd23fcaf8"
+    },
+    "yq/4.55.1": {
+      "url": "https://github.com/mikefarah/yq/archive/refs/tags/v4.55.1.tar.gz",
+      "bytes": 404845,
+      "sha256": "5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678",
+      "record_sha256": "b6a3d7ca5fc78dccf5a815b3030401e88217868b769c96c55d3ba2f9c43baeab",
+      "comparison": "https://formulae.brew.sh/api/formula/yq.json",
+      "comparison_sha256": "1cc39854bbabc3d48b6de24c09e95dc5d4cf164ff6679db7c40abb1e5392812c"
+    },
+    "zsh-completions/0.36.0": {
+      "url": "https://github.com/zsh-users/zsh-completions/archive/refs/tags/0.36.0.tar.gz",
+      "bytes": 401928,
+      "sha256": "5aa68be2999a7be2eb56de8e4acff8f3bba4a66b9acbb233752536857408fb2e",
+      "record_sha256": "97ed37768b463f8a657692a5e24d733c19767afdd6c8fb52cdac69a6428af688",
+      "comparison": "https://formulae.brew.sh/api/formula/zsh-completions.json",
+      "comparison_sha256": "91d517a34f498109e04bcf94f3a3dcfc0b5fd3f9ef0704e34add2029820dad07"
+    }
+  }
+}

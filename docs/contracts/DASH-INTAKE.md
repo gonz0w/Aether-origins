@@ -95,6 +95,30 @@ instruction to work on trust is independent confirmation of the chosen anchor.
 The existing source.kv keeps defer/source-authenticity-not-proven. No publication
 TUF enrollment, freshness or client trust state is created by this research intake.
 
+The [2026-12-17 evidence refresh](../evidence/dash-refresh/RESULTS.md) accounts
+for the full observed Git tree and a second signed archive digest. The two
+certification paths share an unapproved starting key. Independent identity,
+trusted time, revocation status, authenticated revision and generated-file
+review remain open. Keep the existing deferral.
+
+The [anchor comparison and owner verification steps](../evidence/dash-anchors/RESULTS.md)
+identify a direct witness outside the original keyring path. Both observed
+signer certificates fail the SHA-1 rejection control. Require review of
+updated certificate evidence before reconsidering the proposed enrollment.
+
+The [Origins assessment](../evidence/dash-confidence/RESULTS.md) also considers
+the [independent distribution route](SOURCE-CONFIDENCE.md) without enrolling
+a creator. Use existing records only. Do not contact maintainers. The
+historical anchor research is evidence, not an instruction to seek a reply.
+
+The [0.5.13.6 comparison](../evidence/dash-versions/RESULTS.md) preserves
+the 0.5.13.5 pin. Both releases remain on hold pending provenance and
+advisory review for the actual configuration, including the fnmatch choice.
+
+The [0.5.13.6 disposition](../evidence/dash-disposition/RESULTS.md) records a
+candidate libc fnmatch mitigation and a separate downstream patch. Neither
+clears vanilla. The signed checksum covers the archive without its revision.
+
 ## Exact SDK inspection and stopping point
 
 The owner-delivered corrected session candidate at the Python 3.10 qualification
@@ -120,7 +144,7 @@ work does not silently change this selected candidate seal/profile.
 
 | Handoff input | Available now | Needed from the affected owner before a real dash build |
 | --- | --- | --- |
-| Source bytes | Exact signed-message observation and verified private extraction | Independently confirmed signer enrollment and license/admission disposition |
+| Source bytes | Exact signed-message observation and verified private extraction | Verified authority for the selected provenance route and license/admission disposition |
 | Intake | Bounded host helper, byte/mode receipt and negative/failure controls | Agree the frozen helper/host closure, private source-tree mapping and invocation under pkg-mgr; receipt is not permission |
 | Runtime SDK | Exact bounded sealed candidate with verified components/tool pins | Owner-bound source rebuild of CRT/libc/headers/adaptations and agreed profile, not prebuilt dash objects substituted for a vanilla source recipe |
 | Dash adaptations | Owner native main/jobs/input/component work exists | Explicit source-level adaptation/patch disposition and reproducible recipe; identify required native exceptions honestly |
@@ -131,6 +155,6 @@ work does not silently change this selected candidate seal/profile.
 **Blocked for execution/admission:** trusted enrollment is unconfirmed, and the
 selected native delivery does not supply the source-buildable dash SDK/adapter seam
 above. This is not a missing LLVM tool or failed extraction. Continue when the
-fingerprint bootstrap and affected-owner inputs are supplied. Do not synthesize a
+independent authority evidence and affected-owner inputs are supplied. Do not synthesize a
 complete source record, repurpose prebuilt ELF objects, weaken native gates, or
 rewrite the owner's builder/runtime to keep going.

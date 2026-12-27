@@ -1,0 +1,256 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Reconstruct c-ares 1.34.9 offline from retained #18 and #20 inputs."""
+import base64
+from compression import zstd
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require, unique
+from reconstruction import compare, expand, inspect, object_id, sha, tree_id
+
+PINS = '3bdbb5e169a718e4c55663f0db67b00a3ace51125cf251c4244fdf4f72886a84'
+SOURCE = '9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f'
+REV = 'bc91829cce983a35ec01f5dbc05465858a3df469'
+TAG = '0b88066f79ac9745d6819899f1794df91b73c873'
+TREE = '9fe28233120dbb5bd69c8f74513979cd8df52789'
+IMPORT = 'e13bce2564de0141ee808c467bfe3d3456130522'
+DIST = '8f0b31b0aeade4cc68581af21f0feb9a0d20a0da'
+NAME = 'c-ares-1.34.9'
+BSDTAR = Path('/usr/bin/bsdtar')
+TOOLS = {
+    'automake': ('automake-1.16', 'config',
+                 'compile depcomp install-sh missing test-driver'),
+    'autotools': ('misc', 'config', 'config.guess config.sub'),
+    'libtool': ('aclocal', 'm4',
+                'libtool.m4 ltoptions.m4 ltsugar.m4 ltversion.m4 lt~obsolete.m4'),
+}
+
+
+def parse(data):
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def inputs():
+    pins = parse(read(HERE / 'inputs.json', 4096, PINS))
+    data = {}
+    for key, (size, digest) in pins.items():
+        name = Path(key).name
+        require(name not in data, 'duplicate input')
+        data[name] = read(ROOT / 'work' / key, size, digest)
+        require(len(data[name]) == size, 'input size')
+    read(ROOT / 'docs/evidence/retired-sources/base/c-ares/1.34.9/source.kv', 4096,
+         '5b25321df712e99d2f7456d6556087d83b9fe933d87926d956c5ceeb992bd7bb')
+    return data
+
+
+def identities(d):
+    tag = parse(d['cares.tag'])['verification']
+    require(tag['payload'].startswith(f'object {REV}\ntype commit\ntag v1.34.9\n')
+            and object_id('tag', (tag['payload'] + tag['signature']).encode()) == TAG,
+            'annotated tag drift')
+    c = parse(d['commit'])
+    signed = c['verification']
+    head, body = signed['payload'].split('\n\n', 1)
+    signature = signed['signature'].replace('\n', '\n ')
+    full = f'{head}\ngpgsig {signature}\n\n{body}'.encode()
+    require(head.startswith(f'tree {TREE}\n') and c['tree']['sha'] == TREE
+            and object_id('commit', full) == c['sha'] == REV
+            and parse(d['deb-commit'])['id'] == REV, 'creator commit drift')
+    envelope = parse(base64.b64decode(parse(d['c-ares.statement'])['payload'],
+                                      validate=True))
+    source = envelope['predicate']['invocation']['configSource']
+    require(source['digest']['sha1'] == REV and envelope['subject'] == [
+        dict(name=NAME + '.tar.gz', digest=dict(sha256=SOURCE))], 'claim drift')
+
+    # Preserve both parents, the literal identity and the lack of a final LF.
+    m = parse(d['debian.import'])
+    parents = ''.join('parent ' + p + '\n' for p in m['parent_ids'])
+    person = f"{m['author_name']} <{m['author_email']}> 1793048522 +0100"
+    commit = (f'tree {DIST}\n{parents}author {person}\ncommitter {person}'
+              f"\n\n{m['message']}").encode()
+    require(object_id('commit', commit) == m['id'] == IMPORT
+            and m['parent_ids'][1] == REV, 'distribution commit drift')
+    package = parse(d['debian.tag'])
+    require('upstream=' + IMPORT in package['message']
+            and ('tag=' + package['target']).encode() in d['c-ares.dsc']
+            and (SOURCE + ' 1083895 c-ares_1.34.9.orig.tar.gz').encode()
+            in d['c-ares.dsc'] and d['c-ares.orig'] == d['c-ares.src'],
+            'distribution pointer drift')
+
+
+def export(data, revision):
+    return inspect(data, sha(data), f'c-ares-{revision}-{revision}', revision)
+
+
+def aclocal(parts, local):
+    # Select inert literal templates from the pinned generator. No Perl or m4.
+    src = parts['aclocal-1.16']
+
+    def literal(prefix):
+        opening = b'$output = "'
+        start = src.index(opening + prefix) + len(opening)
+        return src[start:src.index(b'$output";', start)]
+
+    fallback = src.split(b'my $ac_config_macro_dirs_fallback =', 1)[1].split(b';', 1)[0]
+    text = literal(b'# generated').replace(b'$VERSION', b'1.16.5')
+    text = text.replace(b'$RELEASE_YEAR', b'2021')
+    text = text.replace(b'$ac_config_macro_dirs_fallback',
+                        b''.join(re.findall(b"'([^']*)'", fallback)))
+    text += literal(b'm4_ifndef').replace(b'$ac_version', b'2.71')
+    for name in MACROS:
+        text += re.sub(b'^##.*\n', b'', parts[name], flags=re.M) + b'\n'
+    return text + b''.join(f'm4_include([{k}])\n'.encode() for k in sorted(local)
+                            if k.startswith('m4/'))
+
+
+MACROS = ('amversion auxdir cond-if cond depend depout init install-sh lead-dot '
+          'maintainer make missing options prog-cc-c-o runlog sanity silent '
+          'strip substnot tar').split()
+
+
+def tools(d):
+    # Fixed, hash-pinned ar members only. No installation or path extraction.
+    read(BSDTAR, 2000000,
+         'e67dc50a823c410cd2c7e5393e5b041f13865e733a614c620f585eee7391ff62')
+    out = {}
+    for tool, (folder, dest, names) in TOOLS.items():
+        src = d[tool + '-noble.deb']
+        compressed = subprocess.run(
+            [BSDTAR, '-xOf', '-', 'data.tar.zst'], input=src, cwd=HERE,
+            env={'LC_ALL': 'C'}, check=True, timeout=6, capture_output=True).stdout
+        require(0 < len(compressed) < len(src), 'ar member')
+        stream = zstd.ZstdDecompressor(
+            options={zstd.DecompressionParameter.window_log_max: 24})
+        raw = stream.decompress(compressed, 2 << 20)
+        require(stream.eof and not stream.unused_data, 'tool expansion')
+        wanted = {f'./usr/share/{folder}/{n}': dest + '/' + n for n in names.split()}
+        if tool == 'automake':
+            wanted['./usr/bin/aclocal-1.16'] = 'aclocal-1.16'
+            for macro in MACROS:
+                wanted[f'./usr/share/aclocal-1.16/{macro}.m4'] = macro
+        if tool == 'libtool':
+            wanted['./usr/share/libtool/build-aux/ltmain.sh'] = 'config/ltmain.sh'
+        with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
+            for m in archive:
+                if m.name in wanted:
+                    key = wanted[m.name]
+                    require(m.isfile() and m.sparse is None and m.size <= 400000
+                            and key not in out, 'helper identity')
+                    out[key] = archive.extractfile(m).read()
+        require(set(wanted.values()) <= out.keys(), 'missing helper')
+    return out
+
+
+def static_include(ref):
+    # One pinned literal block, no m4 or shell evaluation. Date observed in release.
+    macro = ref['m4/ax_code_coverage.m4'].data
+    rules = macro.split(b'AX_ADD_AM_MACRO_STATIC([', 1)[1].split(b'\n])\n])', 1)[0]
+    rules = re.sub(rb'(?<!\\)\$CODE_COVERAGE_[A-Z_]+', b'', rules)
+    rules = rules.replace(b'A][M_', b'AM_')
+    rules = re.sub(rb'\\([\\$"`\n])', lambda m: b'' if m[1] == b'\n' else m[1], rules)
+    return (b'\n# aminclude_static.am generated automatically by Autoconf\n'
+            b'# from AX_AM_MACROS_STATIC on Tue Oct 20 02:31:56 UTC 2026\n\n'
+            + rules + b'\n')
+
+
+def order(d):
+    # Debian supplies the member order and checksum, not a derivation witness.
+    require(d['pristine.id'] == (DIST + '\n').encode(), 'pristine tree')
+    with tarfile.open(fileobj=io.BytesIO(d['pristine.delta']), mode='r:gz') as t:
+        files = {m.name: t.extractfile(m).read() for m in t
+                 if m.isfile() and m.name in ('manifest', 'sha256sum')}
+    require(files['sha256sum'] == (SOURCE + '\n').encode(), 'pristine digest')
+    return files['manifest'].decode('ascii').splitlines()
+
+
+def rebuild(paths, contents, imported):
+    # Fixed release packaging observations. No release header bytes are copied.
+    out = bytearray()
+    seen = set()
+    for name in paths:
+        key = name.removeprefix(NAME + '/').removesuffix('/')
+        mode, data = imported[key]
+        require(name == NAME + '/' + key + ('/' if key and data is None else '')
+                and key not in seen, 'unexpected manifest member')
+        seen.add(key)
+        item = tarfile.TarInfo(name)
+        item.mode, item.uid, item.gid = mode & ~0o020, 1001, 1001
+        if data is None:
+            item.type = tarfile.DIRTYPE
+            item.mtime = 1792463539 if key in ('include', 'docs') else 1792463538
+            body = b''
+        else:
+            body, item.mtime = contents[key]
+            item.type, item.size = tarfile.AREGTYPE, len(body)
+        # V7 uses a zero magic field. Recompute the header checksum after conversion.
+        buf = bytearray(item.tobuf(tarfile.USTAR_FORMAT))
+        require(len(buf) == 512 and len(name) < 100, 'V7 name')
+        buf[257:265] = bytes(8)
+        buf[148:156] = b' ' * 8
+        buf[148:156] = ('%06o\0 ' % sum(buf)).encode()
+        out.extend(buf + body)
+        out.extend(bytes(-len(out) % 512))
+    require(seen == imported.keys(), 'incomplete manifest')
+    out.extend(bytes(1024))
+    out.extend(bytes(-len(out) % 10240))
+    return bytes(out)
+
+
+def run(d):
+    identities(d)
+    ref = export(d['deb-ref'], REV)
+    creator = inspect(d['cares.tree'], sha(d['cares.tree']), 'c-ares-' + REV, REV)
+    require(ref == creator and b'"1.34.9"' in ref['include/ares_version.h'].data,
+            'reference disagreement')
+    listing = parse(d['tree'])
+    require(listing['truncated'] is False and listing['sha'] == TREE
+            and len(listing['tree']) == len(ref) - 1
+            and {m['path'] for m in listing['tree']} == ref.keys() - {''}
+            and all(m['mode'] in ('100644', '100755', '040000')
+                    for m in listing['tree']), 'incomplete tree listing')
+    imported = export(d['deb-tree'], IMPORT)
+    release = inspect(d['c-ares.src'], SOURCE, NAME)
+    result = compare(ref, release, TREE)
+    require(result['release_tree'] == tree_id(imported) == DIST
+            and imported.keys() == release.keys()
+            and all(imported[p] == (m | 0o020, data)
+                    for p, (m, data) in release.items()), 'distribution tree drift')
+    require(not result['changed'] and result['same'] == 507
+            and len(result['reference_only']) == 60
+            and len(result['release_only']) == 26, 'unexpected source delta')
+
+    contents = {k: (v.data, 1792463511) for k, v in ref.items()
+                if k in imported and v.data is not None}
+    parts = tools(d)
+    helpers = {k: v for k, v in parts.items() if '/' in k}
+    for key, body in helpers.items():
+        libtool = key.startswith('m4/') or key == 'config/ltmain.sh'
+        contents[key] = body, 1792463515 if libtool else 1792463517
+    contents['include/ares_build.h'] = ref['include/ares_build.h.dist'].data, 1792463539
+    contents['aminclude_static.am'] = static_include(ref), 1792463516
+    contents['aclocal.m4'] = aclocal(parts, contents), 1792463516
+    missing = sorted(k for k, v in imported.items() if v.data is not None
+                     and k not in contents)
+    require(len(helpers) == 13 and len(missing) == 9, 'unclassified generator')
+    for key in missing:
+        early = key == 'configure'
+        contents[key] = imported[key].data, 1792463516 if early else 1792463517
+    tar = rebuild(order(d), contents, imported)
+    require(tar == expand(d['c-ares.src'], SOURCE), 'reconstructed tar drift')
+    result.update(revision=REV, debian_import=IMPORT, archive_sha256=SOURCE,
+                  tar_sha256=sha(tar), tar_bytes=len(tar), helper_matches=sorted(helpers),
+                  derived=['include/ares_build.h', 'aminclude_static.am', 'aclocal.m4'],
+                  import_only=missing, admission='blocked', gzip_rebuilt=False)
+    return result
+
+
+if __name__ == '__main__':
+    print(json.dumps(run(inputs()), sort_keys=True, indent=2))

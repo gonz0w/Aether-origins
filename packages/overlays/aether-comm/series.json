@@ -1,0 +1,15 @@
+{
+  "schema": "origins-overlay-v1",
+  "owner": "origins",
+  "name": "aether-comm",
+  "package": "base/toybox",
+  "version": "0.8.14",
+  "base_sha256": "a35436f3b7df7bf0473cecef83c079bd521bbbac75e84c70f49bd0b101521e29",
+  "patches": [
+    {
+      "file": "comm.patch",
+      "sha256": "dba67e526ef94bad323476b2d6521c8f955a4cd9e819e0210802098b691ce63e",
+      "license": "0BSD"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Fixed offline evidence for #16 and #17. No extraction or source execution."""
+import base64
+import gzip
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import read, require
+from source_confidence import GATES, assess
+
+REV = '99623ef7097352da7993ba614161fd6a311e046e'
+TAG = 'dd9d5c2d62b52e8acb0e678de5768087eedce914'
+KEY = '5ED46A6721D365587791E2AA783FCD8E58BCAFBA'
+DIGEST = '02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584'
+GIT = Path('/usr/bin/git')
+GPG = Path('/opt/homebrew/bin/gpg').resolve()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def inputs(work, manifest, pin):
+    rows = json.loads(read(manifest / 'inputs.json', 10000, pin))
+    return {k: read(work / k, row['bytes'], row['sha256']) for k, row in rows.items()}
+
+
+def files(data, xz=False):
+    # Parse only a previously pinned stream. Do not materialize any member paths.
+    with (lzma.open if xz else gzip.open)(io.BytesIO(data), 'rb') as f:
+        raw = f.read(5000001)
+    require(len(raw) <= 5000000, 'Expansion drift')
+    rows = {}
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as tar:
+        for m in tar:
+            parts = m.name.split('/')
+            require(parts[0] == 'zlib-1.4' and all(p not in ('', '.', '..') for p in parts)
+                    and m.name not in rows and len(rows) < 320 and m.sparse is None
+                    and m.type in (tarfile.REGTYPE, tarfile.AREGTYPE, tarfile.DIRTYPE)
+                    and m.size <= 800000, 'Member drift')
+            rows[m.name] = (m.mode, None if m.isdir() else tar.extractfile(m).read())
+    return {k[9:]: v for k, v in rows.items()}
+
+
+def oid(kind, data):
+    return subprocess.run([GIT, 'hash-object', '-t', kind, '--stdin'], input=data, cwd=ROOT,
+                          capture_output=True, check=True, timeout=10,
+                          env={'GIT_CONFIG_NOSYSTEM': '1', 'LC_ALL': 'C'}).stdout.decode().strip()
+
+
+def objects(d, payload, signature):
+    ref, commit = json.loads(d['ref']), json.loads(d['commit'])
+    require(ref['ref'] == 'refs/tags/v1.4' and ref['object']['sha'] == TAG
+            and oid('tag', payload + signature) == TAG
+            and payload.startswith(f'object {REV}\ntype commit\ntag v1.4\n'.encode()), 'Tag drift')
+    # Reconstruct the observed unsigned object. Accept only the exact Git ID.
+    person = 'Mark Adler <git@madler.net> 1793853130 -0800'
+    root = commit['tree']['sha']
+    header = f"tree {root}\nparent {commit['parents'][0]['sha']}\nauthor {person}\ncommitter {person}"
+    require(commit['sha'] == REV == oid('commit', (header + '\n\nzlib 1.4\n').encode()), 'Commit drift')
+    tree = json.loads(d['tree'])
+    require(tree['sha'] == REV and tree['truncated'] is False, 'Incomplete Git listing')
+    listing = {e['path']: e for e in tree['tree']}
+    export = files(d['git'])
+    require(len(listing) == len(tree['tree']) and listing.keys() | {''} == export.keys(), 'Path drift')
+    for path, (mode, data) in export.items():
+        if data is None:
+            require(mode == 0o775 and (not path or listing[path]['mode'] == '040000'), 'Directory drift')
+            children = []
+            for k, entry in listing.items():
+                parent, _, name = k.rpartition('/')
+                if parent == path:
+                    key = name + ('/' if entry['mode'] == '040000' else '')
+                    item = f"{entry['mode'].lstrip('0')} {name}\0".encode() + bytes.fromhex(entry['sha'])
+                    children.append((key, item))
+            require(oid('tree', b''.join(v for _, v in sorted(children))) ==
+                    (listing[path]['sha'] if path else root), 'Git tree drift')
+        else:
+            require(mode in (0o664, 0o775) and int(listing[path]['mode'], 8) == (0o100000 | (mode & ~0o020))
+                    and oid('blob', data) == listing[path]['sha'], 'Git blob drift')
+    return export, root
+
+
+def compare(d, export):
+    source = files(d['original'])
+    require(source == files(d['xz'], True), 'Format disagreement')
+    extras = sorted(source.keys() - export.keys())
+    require(extras == ['test/find_package_no_components_test', 'test/find_package_wrong_components_test']
+            and all(source[k] == (0o755, None) and not any(n.startswith(k + '/') for n in source)
+                    for k in extras), 'Unexpected release-only member')
+    for path in source.keys() & export.keys():
+        mode, data = source[path]
+        require(export[path] == (mode | 0o020, data) and mode in (0o644, 0o755), 'Release drift')
+    missing = sorted(k for k in export.keys() - source.keys() if export[k][1] is not None)
+    require(len(missing) == 8 and all(k.startswith('.github/workflows/') or k == '.gitignore'
+            for k in missing), 'Unexpected omission')
+    return dict(empty_release_directories=extras, shared_files=sum(v is not None for _, v in source.values()), git_only=missing,
+                omitted_directories=sorted(k for k in export.keys()-source.keys() if export[k][1] is None),
+                license_sha256=sha(source['LICENSE'][1]))
+
+
+def signatures(d, home, payload, signature):
+    key = re.search(rb'-----BEGIN PGP PUBLIC KEY BLOCK-----.*?-----END PGP PUBLIC KEY BLOCK-----',
+                    d['keysite'], re.S).group() + b'\n'
+    for label, cert in [('creator', key), ('arch', d['archkey']), ('ubuntu', d['ubuntukey'])]:
+        folder = home / label
+        folder.mkdir(mode=0o700)
+        env = dict(HOME=str(folder), GNUPGHOME=str(folder), TZ='UTC', LC_ALL='C')
+        cmd = [GPG, '--no-options', '--homedir', folder, '--batch', '--no-autostart',
+               '--no-auto-key-retrieve', '--no-default-keyring', '--keyring', folder / 'ring.gpg']
+        subprocess.run(cmd + ['--output', folder / 'ring.gpg', '--dearmor'], cwd=folder, env=env,
+                       timeout=10, input=cert, check=True)
+        for name, data, proof in [('gzip', d['original'], d['sig']), ('xz', d['xz'], d['xzsig']),
+                                  ('tag', payload, signature)]:
+            (folder / name).write_bytes(proof)
+            for strict in (False, True):
+                args = ['--weak-digest', 'SHA1'] if strict else []
+                p = subprocess.run(cmd + args + ['--status-fd', '1', '--verify', name, '-'],
+                                   cwd=folder, env=env, input=data, capture_output=True, timeout=10)
+                log = folder / (name + ('.strict' if strict else '.default'))
+                log.write_bytes(p.stdout + p.stderr)
+                rows = [l.split() for l in p.stdout.decode().splitlines()]
+                tags = [r[1] for r in rows]
+                if strict:
+                    require(p.returncode == 2 and tags == ['NEWSIG', 'KEY_CONSIDERED', 'KEY_CONSIDERED',
+                            'ERRSIG', 'NO_PUBKEY', 'FAILURE'] and rows[3][-1] == KEY
+                            and b'SHA1' in p.stderr, 'Unexpected strict result')
+                else:
+                    require(p.returncode == 0 and tags == ['NEWSIG', 'KEY_CONSIDERED', 'SIG_ID',
+                            'GOODSIG', 'VALIDSIG', 'TRUST_UNDEFINED'] and rows[4][2] == rows[4][-1] == KEY
+                            and rows[4][8:11] == ['17', '2', '00'], 'Signature drift')
+    return dict(signer=KEY, default='DSA/SHA-1, undefined trust', reject_sha1='rejected')
+
+
+def report(work, out):
+    require(sha(GIT.read_bytes()) == '19190d277cb154d16a1628aa12eda99373ef6b9a7fa59d817e0d767e367ec6df'
+            and sha(GPG.read_bytes()) == '9d8501878158144e8db80be1454f6c69d62b8a97c21441da3b720081f917f8ac',
+            'Tool drift')
+    shells = inputs(work, HERE.parent / 'shell-providers',
+                    '7892814835d1e4fa8fd53daa55fc16585bba4b146ba3553808a97a92dbfcc5b7')
+    d = inputs(work, HERE, '48c9161fdb7f6dc13cafb86aa80036b0d4df575bf1bcb07672ff1dd77fbf0e8e')
+    read(ROOT / 'packages/base/zlib/1.4/source.kv', 4096,
+         '1530767d74c9591aaec8546bf546e9910774dc403a638670a75d5bb078729d7f')
+    read(ROOT / 'packages/base/zsh/5.9.2/source.kv', 4096,
+         '9cd3e2cd4bc0684ace62057915b725d41939c0d76dff9babdbd4dec7cad34687')
+    data = d['original']
+    require(data == d['alpsrc'] and len(data) == 1507140 and sha(data) == DIGEST
+            and hashlib.sha512(data).hexdigest().encode() in d['alpine']
+            and DIGEST.encode() in d['homebrew'] and base64.b64encode(bytes.fromhex(DIGEST)) in d['nix'],
+            'Custody drift')
+    assets = {a['name']: a['digest'] for a in json.loads(d['release'])['assets']}
+    for name, k in [('gz', 'original'), ('gz.asc', 'sig'), ('xz', 'xz'), ('xz.asc', 'xzsig')]:
+        require(assets['zlib-1.4.tar.' + name] == 'sha256:' + sha(d[k]), 'Release asset drift')
+    tag = json.loads(d['tag'])['verification']
+    payload, signature = tag['payload'].encode(), tag['signature'].encode()
+    export, root = objects(d, payload, signature)
+    subject = ('base/zlib', '1.4', DIGEST, REV)
+    rows = [dict(controller=owner, role=role, evidence=sha(d[k]), derivation='creator-archive',
+                 subject=subject, status='bytes', authority=None, issued=None, expires=None)
+            for owner, role, k in [('zlib', 'creator', 'release'), ('alpine', 'distribution', 'alpine')]]
+    review = assess(subject, rows, dict.fromkeys(GATES, False), None, 'legacy')
+    require(review['confidence'] == 'corroborated' and review['route'] is None
+            and review['decision'] == 'hold', 'Admission boundary drift')
+    return dict(shell_records=len(shells), zlib_records=len(d), review=review, root=root,
+                comparison=compare(d, export), signatures=signatures(d, out, payload, signature))
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    work, out = map(Path, sys.argv[1:])
+    require(work.is_absolute() and out.is_absolute(), 'Absolute paths required')
+    out.mkdir(mode=0o700)
+    print(json.dumps(report(work, out), sort_keys=True, indent=2))

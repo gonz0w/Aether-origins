@@ -52,8 +52,8 @@ record exact bytes/seed and reproduction, then make a fresh attempt after the fi
 Retries are diagnostic; intermittent required failures block until understood.
 The maintainer owns triage; no exception or independent review is created here.
 Authority bypass, unexplained data loss, effects outside owned roots and unauthenticated
-release inputs block the relevant claim. Current open owner gates remain in ROADMAP
-and STATE, with explicit inventory gaps; this policy is not another backlog.
+release inputs block the relevant claim. Track open owner gates in
+[GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) and keep inventory gaps explicit.
 
 Retain all attempts and public synthetic fixture records through any eventual release
 support/investigation period (not yet defined). Until a reviewed retention policy

@@ -29,6 +29,7 @@ local package mapping. Never infer a recipe or installation from their presence.
 | phases.sh.in | POSIX-shell phase draft; .in marks unintegrated code, not an expansion/substitution language |
 | miniconfig | Toybox-only actual upstream configuration, retained as a build input |
 | files/gpl-2.0.txt | Verbatim GPL text for notice/source-tool review, shared by reference for wc; upstream notices remain separately required |
+| files/grep-status.patch | GNU Make 4.4.1 bootstrap experiment only, excluded from the default recipe |
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
@@ -56,7 +57,7 @@ Split only at the first equals sign; no expansion, quoting language or evaluatio
 Require each of record_type, source_uri, source_kind, source_hash_alg, source_hash,
 source_size, verification_result and result_label exactly once; reject unknown or
 duplicate keys. These initial records use record_type=source, source_kind=release-archive, source_hash_alg=sha256, 64 lowercase
-hex digits and decimal source_size within the 80 MiB private store cap.
+hex digits and decimal source_size within the 1 GiB private store cap.
 The URI is a bounded opaque provenance string, not a selected transport policy.
 This narrows the existing owner format for these drafts; it does not amend that
 format's parser or authorize a generic key/value loader. Its eight existing fields retain
@@ -82,8 +83,9 @@ These drafts deliberately reject extract and test with exit2: safe archive intak
 and exact target oracles have not been bound. Unknown phases/arguments reject with
 exit64. The wc draft also blocks native linking and staging pending owner
 bindings. GNU Make, dash and multicall Toybox have concrete configure/build/stage drafts.
-No upstream code has run through these drafts. Separate synthetic host
-controls are described below.
+The [Make research run](../evidence/make-bootstrap/RESULTS.md) used
+separate, exact-pin intake and selected phases in isolated scratch.
+Ordinary checks still use only synthetic host controls.
 The owner must complete extract/test integration before its phase chain can finish;
 there is no environment flag to turn those blocked phases into success.
 
@@ -99,7 +101,7 @@ seam, not a drop-in compatibility claim or permission to change sibling code.
 | WRKDIR/source | Owner-validated extracted source in its private work tree, original source identity already checked; no symlink/host fallback |
 | ORIGINS_PACKAGE_DIR | Absolute stable materialized recipe/input directory; bind every helper/config/license hash |
 | ROOT, STAGEDIR | Owner's checked private root and exactly ROOT/stage/ followed by the chosen local name; stage install never uses a live prefix |
-| MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CC_FOR_BUILD, HOSTCC, SED, AR, RANLIB | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
+| MAKE, BUILD_SHELL, BASH_FOR_BUILD, CC, CXX, CC_FOR_BUILD, HOSTCC, SED, AR, RANLIB | Bind applicable executable/wrapper identities and transitive host/SDK inputs; no implicit compiler/tool lookup accepted as provenance |
 | BUILD_TRIPLE, HOST_TRIPLE | Actual agreed build-machine and produced-program conventions; a GNU triple is not a native-runtime support claim |
 | CFLAGS/CPPFLAGS/LDFLAGS and generator flags | Explicit applicable values, possibly empty; exact argv/environment recorded; no host CPU auto-selection |
 | OPTIMIZE, LDOPTIMIZE, CPUS | Toybox requires explicit target policy and parallel budget 1..256; preserve unstripped artifact with NOSTRIP=1 |
@@ -119,12 +121,16 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 ## Options, payloads and dependencies
 
 Use actual upstream switches/config files as the first explicit selections. Package
-README tables identify fixed, selectable and unsupported choices. No USE/EAPI/Ports
-DSL is imported. Unknown requested features must be rejected by the future consumer;
-this tree offers no general option CLI that silently ignores them.
+README tables identify fixed, selectable and unsupported choices. The
+[local catalog](../../packages/choices.json) binds the five drafts to the
+[read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
+keeps fixed options separate and emits the existing manual stage variable.
+It has no dependency resolver. Consumer validation remains required.
 
 [GNU Make](../../packages/base/make/4.4.1/README.md) selects its man page with
-ORIGINS_DOCS=yes (default) or no. COPYING remains mandatory.
+ORIGINS_DOCS=yes (default) or no. COPYING remains mandatory. The private
+stage uses 0755 for make and 0644 for both data files when present.
+Configure requires explicit CXX. Use false for C-only probes.
 Dash implements one narrow payload choice in its stage draft: ORIGINS_DOCS=yes
 (default) or no, controlling install-data independently of install-exec. Legal
 notices are always staged. Toybox uses its committed miniconfig and keeps uncompressed
@@ -151,6 +157,10 @@ multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
 Keep original source archives unchanged. All default drafts remain vanilla.
 The [toybox-dev development build](../../packages/base/toybox-dev/0.8.14/README.md#development-build-inputs)
 has a separate approved correction. Presence under files/ never selects it.
+The host preview checks an explicitly requested correction or a pinned
+[user series](../../packages/CHOICES.md#keep-a-patch-series-outside-the-base).
+Recipe patch phases remain empty. An overlay preview cannot substitute
+for a required correction, even when it names the same file.
 Necessary native/correctness/security exceptions need exact licensed ordered patches,
 reason, tests, owner/upstream/removal path and explicit patched identity. User feature
 patches follow the existing exact-base overlay contract, not copied baseline trees.

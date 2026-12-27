@@ -1,5 +1,5 @@
 .\" SPDX-License-Identifier: BSD-2-Clause
-.Dd December 13, 2026
+.Dd December 21, 2026
 .Dt SOURCE-STORE 1
 .Os Aether-origins 0.1.0
 .Sh NAME
@@ -78,8 +78,8 @@ Input must be a regular file with exactly one hard link.
 .It Ar SHA256
 Exactly 64 lowercase hexadecimal characters specifying the expected digest.
 .It Ar SIZE
-Expected byte count as canonical unsigned decimal, from 0 through 83886080
-inclusive (80 MiB).
+Expected byte count as canonical unsigned decimal, from 0 through 1073741824
+inclusive (1 GiB).
 Use no sign or leading zeros except the value 0.
 .El
 .Pp

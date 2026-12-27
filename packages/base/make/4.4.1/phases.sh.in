@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: BSD-2-Clause
-# Unintegrated draft for synthetic checks only. See packages/README.md.
+# Unintegrated draft for isolated tests only. See packages/README.md.
 set -eu
 
 test "$#" -eq 1 || exit 64
@@ -31,7 +31,7 @@ case $1 in
         unset OUTDIR
         export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
         if test "$1" = configure; then
-            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CC:?required}" "${CXX:?set a pinned compiler or false}" "${AR:?required}" "${RANLIB:?required}"
             : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
             : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
             "$BUILD_SHELL" ./configure --prefix=/usr \
@@ -60,8 +60,10 @@ case $1 in
         cp make "$usr/bin/make"
         chmod 0755 "$usr/bin/make"
         cp COPYING "$usr/share/licenses/make/copying.txt"
+        chmod 0644 "$usr/share/licenses/make/copying.txt"
         if test "${ORIGINS_DOCS-yes}" = yes; then
             mkdir -p "$usr/share/man/man1"
             cp doc/make.1 "$usr/share/man/man1/make.1"
+            chmod 0644 "$usr/share/man/man1/make.1"
         fi ;;
 esac

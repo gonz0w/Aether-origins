@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Offline observations for the pinned originals only. Never materialize members."""
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tarfile
+import tempfile
+from collections import Counter
+
+if not __debug__:
+    sys.exit('Enable assertions')
+os.umask(0o077)
+base = Path('work/or04-llvm')
+evidence = Path('docs/evidence')
+old = json.loads((evidence / 'llvm/observations.json').read_bytes())
+core = json.loads((evidence / 'llvm-core/observations.json').read_bytes())
+prior = json.loads((evidence / 'llvm/inspection.json').read_bytes())
+sizes = {name: row['tar_stream_bytes'] for name, row in prior.items()}
+sizes.update(llvm=1180579840, clang=380241920)
+assert set(sizes) == set(old['measured']) | set(core['measured'])
+assert len(sizes) == 10
+signer = old['observed_fingerprint']
+assert signer == core['observed_fingerprint'] == 'FFB3368980F3E6BB5737145A316C56D064CACBA5'
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def checked(raw, row):
+    if len(raw) != row['bytes'] or sha(raw) != row['sha256']:
+        raise ValueError('changed input')
+
+
+class Limited:
+    def __init__(self, stream, limit):
+        self.stream = stream
+        self.remaining = limit
+
+    def read(self, size):
+        data = self.stream.read(min(size, self.remaining + 1))
+        self.remaining -= len(data)
+        if self.remaining < 0:
+            raise ValueError('unexpected expansion')
+        return data
+
+
+def inspect(package, raw, root):
+    counts = Counter()
+    examples, notices, build_files, links, folded = {}, {}, {}, {}, {}
+    comments, large_tests = set(), {}
+    largest = 0
+
+    def flag(issue, name):
+        counts[issue] += 1
+        examples.setdefault(issue, name)
+
+    with lzma.LZMAFile(io.BytesIO(raw), format=lzma.FORMAT_XZ) as stream:
+        reader = Limited(stream, sizes[package])
+        with tarfile.open(fileobj=reader, mode='r|', bufsize=65536) as archive:
+            for member in archive:
+                counts['members'] += 1
+                assert counts['members'] <= 200000
+                name = member.name
+                parts = name.split('/')
+                assert parts[0] == root and not set(parts) & {'', '.', '..'}
+                assert '\\' not in name and member.size >= 0
+                key = name.casefold()
+                if key in folded:
+                    flag('duplicate' if folded[key] == name else 'case_collision', name)
+                else:
+                    folded[key] = name
+                if len(name) > 240 or len(parts) > 16 or max(map(len, parts)) > 64:
+                    flag('long_path', name)
+                if not name.isascii() or not name.isprintable():
+                    flag('non_printable_or_non_ascii', name)
+                if member.mode & 0o7000:
+                    flag('special_mode', name)
+                assert set(member.pax_headers) == {'comment'}
+                comments.add(member.pax_headers['comment'])
+                rel = '/'.join(parts[1:])
+                if member.issym() or member.islnk():
+                    flag('symlink' if member.issym() else 'hardlink', name)
+                    links[rel] = member.linkname
+                elif member.isdir():
+                    counts['directories'] += 1
+                elif member.type in (tarfile.REGTYPE, tarfile.AREGTYPE) and not member.sparse:
+                    counts['files'] += 1
+                    counts['file_bytes'] += member.size
+                    largest = max(largest, member.size)
+                    if member.size > 1048576:
+                        flag('large_file', name)
+                        if package == 'compiler-rt':
+                            large_tests[rel] = member.size
+                    if package == 'compiler-rt' and rel.startswith('lib/builtins/'):
+                        counts['builtins_files'] += 1
+                        counts['builtins_bytes'] += member.size
+                    if parts[-1].lower().split('.')[0] in {'license', 'licence', 'notice', 'copying', 'copyright'}:
+                        target = notices
+                    elif package == 'compiler-rt' and rel in {
+                        'CMakeLists.txt', 'cmake/base-config-ix.cmake',
+                        'cmake/Modules/CompilerRTUtils.cmake', 'cmake/builtin-config-ix.cmake',
+                        'lib/builtins/CMakeLists.txt', 'lib/CMakeLists.txt',
+                        'lib/builtins/divti3.c', 'lib/builtins/udivmodti4.c',
+                        'lib/builtins/aarch64/emupac.cpp'}:
+                        target = build_files
+                    else:
+                        continue
+                    assert member.size <= 1048576
+                    data = archive.extractfile(member).read()
+                    assert len(data) == member.size
+                    target[rel] = sha(data)
+                else:
+                    flag('other', name)
+        while reader.read(65536):
+            pass
+        assert reader.remaining == 0
+    if package in prior:
+        assert counts['members'] == prior[package]['members']
+    return dict(tar_bytes=sizes[package], counts=dict(counts), largest_file=largest,
+                first_examples=examples, links=links, pax_comments=sorted(comments),
+                compiler_rt_large_files=large_tests,
+                notice_names=notices, selected_builtins_inputs=build_files)
+
+
+def main():
+    keys = base / 'release-keys.asc'
+    assert sha(keys.read_bytes()) == old['key_bundle_sha256']
+    report = {}
+    with tempfile.TemporaryDirectory(dir='work/or04-llvm-review') as temp:
+        home = Path(temp).resolve()
+        ring = home / 'observed.gpg'
+        subprocess.run(['gpg', '--no-options', '--homedir', home, '--batch', '--dearmor',
+                        '--output', ring, keys], check=True, timeout=20)
+        for package, row in (old['measured'] | core['measured']).items():
+            print(package, file=sys.stderr, flush=True)
+            source = Path('work/or04-llvm-core') if package in core['measured'] else base
+            record = Path('packages/base') / package / '21.1.8/source.kv'
+            assert sha(record.read_bytes()) == row['record_sha256']
+            path = source / row['archive']
+            signature = source / (path.name + '.sig')
+            assert path.is_file() and not path.is_symlink() and path.stat().st_size == row['bytes']
+            raw = path.read_bytes()
+            checked(raw, row)
+            for invalid in (memoryview(raw)[:-1], bytes([raw[0] ^ 1]) + raw[1:]):
+                try:
+                    checked(invalid, row)
+                except ValueError:
+                    continue
+                raise AssertionError('invalid input accepted')
+            sig = row.get('signature_sha256') or row['signature']['sha256']
+            assert signature.is_file() and not signature.is_symlink()
+            assert signature.stat().st_size == row.get('signature', {}).get('bytes', 119)
+            assert sha(signature.read_bytes()) == sig
+            result = subprocess.run(['gpgv', '--homedir', home, '--keyring', ring,
+                                     '--status-fd', '1', signature, '-'], input=raw,
+                                    capture_output=True, timeout=20, check=True)
+            valid = [line for line in result.stdout.decode().splitlines()
+                     if line.startswith('[GNUPG:] VALIDSIG ')]
+            assert len(valid) == 1 and valid[0].split()[2] == signer
+            signal.alarm(120)
+            try:
+                report[package] = dict(archive_sha256=sha(raw), signature_sha256=sig,
+                                       observed_signature=valid[0],
+                                       **inspect(package, raw, path.name.removesuffix('.tar.xz')))
+            finally:
+                signal.alarm(0)
+            del invalid, raw
+    print(json.dumps(report, sort_keys=True, indent=2))
+
+
+if __name__ == '__main__':
+    main()

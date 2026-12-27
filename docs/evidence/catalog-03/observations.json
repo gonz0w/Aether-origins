@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-17",
+  "scope": "Vanilla source inputs only. Source authenticity deferred. No builds or tests.",
+  "tools": {
+    "rust": {
+      "name": "rust",
+      "version": "1.100.1",
+      "source": "https://codeload.github.com/rust-lang/rust/tar.gz/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "sha256": "f998bcb12a22a44cdf14f7e54c8171347ea024fff12137da7ce4e923776faf2a",
+      "bytes": 40344563,
+      "comparison": "commit",
+      "expected": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "record_sha256": "0f982808a009ee895ab6fe3519a1aa37595323792b1ada4e152a5b547016d011"
+    },
+    "cargo": {
+      "name": "cargo",
+      "version": "0.101.0",
+      "source": "https://codeload.github.com/rust-lang/cargo/tar.gz/3acc79c0c841844675bc53a605922dbfc441e750",
+      "sha256": "f2893d0562f9445fb2510f84ead290919f80b978e38432d91615b70f5033bf41",
+      "bytes": 4492492,
+      "comparison": "commit",
+      "expected": "3acc79c0c841844675bc53a605922dbfc441e750",
+      "record_sha256": "dc6ce356bfba0ec88ce10359310f8c4a817d97f8e63e69c226287f4ab474c53a"
+    },
+    "go": {
+      "name": "go",
+      "version": "1.27.5",
+      "source": "https://go.dev/dl/go1.27.5.src.tar.gz",
+      "sha256": "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779",
+      "bytes": 35216288,
+      "comparison": "sha256",
+      "expected": "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779",
+      "record_sha256": "5fe2ea4597fa7d482a159918dc951719b62cef6fb794f44bc07945ef0dbbf18e"
+    }
+  },
+  "comparisons": {
+    "rust-stable.toml": {
+      "url": "https://static.rust-lang.org/dist/channel-rust-stable.toml",
+      "sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273"
+    },
+    "go-releases.json": {
+      "url": "https://go.dev/dl/?mode=json",
+      "sha256": "0f0446ed18ef65dcd404c0ffcbfcec0d9bdd24b9dd32d18b1a75265afdd8dfe5"
+    },
+    "cargo-submodule.json": {
+      "url": "https://api.github.com/repos/rust-lang/rust/contents/src/tools/cargo?ref=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "sha256": "bb0990281d341dcc2b6d85793af50406657a3954db31f1be57f547f0692991e4"
+    },
+    "backtrace.json": {
+      "url": "https://api.github.com/repos/rust-lang/rust/contents/library/backtrace?ref=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "sha256": "967772ff941dd3696db7ed881630f72b444f0e16f382e927b296fc4826661187"
+    },
+    "llvm-project.json": {
+      "url": "https://api.github.com/repos/rust-lang/rust/contents/src/llvm-project?ref=20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "sha256": "209fa30198da5f66c72d8e79c2e1bccc5804c88134ee932f99cd4aa79d927b48"
+    }
+  },
+  "rust_backtrace": {
+    "name": "backtrace-rs",
+    "version": "d902726a1dcdc1e1c66f73d1162181b5423c645b",
+    "source": "https://codeload.github.com/rust-lang/backtrace-rs/tar.gz/d902726a1dcdc1e1c66f73d1162181b5423c645b",
+    "sha256": "51fc2a0f549f1f57594c310885c59c2f1ecf86cc13169a0193819fd80bda2ffb",
+    "bytes": 99341,
+    "comparison": "commit",
+    "expected": "d902726a1dcdc1e1c66f73d1162181b5423c645b"
+  },
+  "rust_llvm_uncollected": "0a5579eb649d3634a9c30ac873300cc2944fa070",
+  "consumers": {
+    "bat": {
+      "record": "packages/base/bat/0.26.1/source.kv",
+      "archive_sha256": "4474de87e084953eefc1120cf905a79f72bbbf85091e30cf37c9214eafcaa9c9",
+      "manifests": {
+        "Cargo.lock": "31e1c61987a824608c3f5f90c69c829d4514bf92e85ec20d9e63a2be4605d05b",
+        "Cargo.toml": "235ab95201df5e339012295f439bb1cb5e488e16d8d133ff4fa7b3c6be3080f9"
+      }
+    },
+    "bottom": {
+      "record": "packages/base/bottom/0.15.0/source.kv",
+      "archive_sha256": "9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d",
+      "manifests": {
+        "Cargo.lock": "7a9abd066808b3657be832c28aff954ad725ac94798129d4a2296b268fff259d",
+        "Cargo.toml": "6c3153bee19cff393832400bbc78e15d64e444b2efd3ebbf0da2c69b9011bc88"
+      }
+    },
+    "cargo": {
+      "record": "packages/base/cargo/0.101.0/source.kv",
+      "archive_sha256": "f2893d0562f9445fb2510f84ead290919f80b978e38432d91615b70f5033bf41",
+      "manifests": {
+        "Cargo.lock": "2b9db4db7db3ea508a28203eb0507520d6e21314301464b77ae5efed36d88bcf",
+        "Cargo.toml": "c1fade281841d17942a618fc4f43a893502436e47969c9f5fb86f5cfa02e8bdb"
+      }
+    },
+    "direnv": {
+      "record": "packages/base/direnv/2.38.2/source.kv",
+      "archive_sha256": "02c5e873e9ebcf2798513f7dd3775e5b8aace99bfa1e0c1b93091b6d4cbcaffb",
+      "manifests": {
+        "go.mod": "fc4298626d96df67803d698fe3be441435908f3752eff3340980461d5988a4bd",
+        "go.sum": "9816719825a8c8b348e6cdd375e3813f680f9d13040a6c7364c60f0fae75c9de"
+      }
+    },
+    "duf": {
+      "record": "packages/base/duf/0.9.1/source.kv",
+      "archive_sha256": "1334d8c1a7957d0aceebe651e3af9e1c1e0c6f298f1feb39643dd0bd8ad1e955",
+      "manifests": {
+        "go.mod": "b8cadd95849b73f432731d0a932199350233f93e4992b7a2c07ff6f251f164aa",
+        "go.sum": "1c4ea66269f401b8dc2669b398095eb1011faa26d465363962ee90e65ebb0a60"
+      }
+    },
+    "dust": {
+      "record": "packages/base/dust/1.2.8/source.kv",
+      "archive_sha256": "2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e",
+      "manifests": {
+        "Cargo.lock": "f5280d370d63b2261126a8aa94ac8b54bc891238f18ed3b99c8cce9dca17ee9d",
+        "Cargo.toml": "12253792a5eadfe3503cad78bc8d22597f42d5fedbdf49546033d54fb497ce51"
+      }
+    },
+    "eza": {
+      "record": "packages/base/eza/0.23.5/source.kv",
+      "archive_sha256": "bbf179f2611c904014431740b559e8055276c12fcf978a7e31c271663548337f",
+      "manifests": {
+        "Cargo.lock": "0129ecd4d40b5a511c5f8ce81852171719678509ac942ea42ca9998525431ce2",
+        "Cargo.toml": "7267a56f919608cb4f5186ab207a5f5dd7b711b523e11920ba7efbb2c879aa28",
+        "rust-toolchain.toml": "ebdf707fbd277f1fc80ef23667f7becb3da8abf88e54ca327e9357c27c81b558"
+      }
+    },
+    "fd": {
+      "record": "packages/base/fd/10.5.0/source.kv",
+      "archive_sha256": "e6d9e90730bf316101691e49d59cc02565278dc3779d33a77423801569484851",
+      "manifests": {
+        "Cargo.lock": "8c22b09b075dd5b1a2016ec657ca9d47dec0215f04a6fa201dbd43dadf5247ea",
+        "Cargo.toml": "b5a1ab9c57bd47f0ef9d7557ca142f47dc3352063f5a79176a837e2f027db62f"
+      }
+    },
+    "fzf": {
+      "record": "packages/base/fzf/0.74.3/source.kv",
+      "archive_sha256": "5b142217c3068647a7d8faa9c678cffada100b5f11a48609aa79c94ce04b28ef",
+      "manifests": {
+        "go.mod": "5b5ca4b57c52be23bf81e1f89b5baac602c28af4e251d849ae69fc2540125180",
+        "go.sum": "200cc81fcf6878ab1e2a946d8dded328837ca828a1d7cb96451fca1b0bf30cd0"
+      }
+    },
+    "go": {
+      "record": "packages/base/go/1.27.5/source.kv",
+      "archive_sha256": "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779",
+      "manifests": {}
+    },
+    "helix": {
+      "record": "packages/base/helix/25.07.1/source.kv",
+      "archive_sha256": "27c8bc3eba46bc7bab1e3629c6b28ff94882eeff17366b3ea69cd8ceffba7541",
+      "manifests": {
+        "Cargo.lock": "7af457d8e3dddc98803cd6fe4ba0c85719bcf13ff203a342856c6eb8e40afa60",
+        "Cargo.toml": "9180e8695b796c7e5106b2564ca68670c7d2c068032ff5c9a291b3545d8e1215",
+        "languages.toml": "128aa00d5ab81f8e61b75babc4b7c2bb5086528eea641c24813fa6a855e4d696",
+        "rust-toolchain.toml": "a7c0686bf97af008a45cec1a19516f7bd454bb3463c6ff9db82210841e8b73f4"
+      }
+    },
+    "hyperfine": {
+      "record": "packages/base/hyperfine/2.0.0/source.kv",
+      "archive_sha256": "f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721",
+      "manifests": {
+        "Cargo.lock": "190e5ac0a53fb5ceb73136b275f21ac9591fddfadcdc28dd0bb4a67dd84b3d83",
+        "Cargo.toml": "0073da9ab06c2d547622e8043fd5d1d2ef7dacb64628b982083e01f1154f5250"
+      }
+    },
+    "procs": {
+      "record": "packages/base/procs/0.14.12/source.kv",
+      "archive_sha256": "f2fab583fe98a9ae9505c5eecf4f3d9d4ad9bcb5d478a8222d52c87aa1ac602e",
+      "manifests": {
+        "Cargo.lock": "3f920f07de5b75726c6e064fbf36b71e11b95daf55b4ce2dcd957067b5cb704f",
+        "Cargo.toml": "7906b78149a9dcddfcdf62f58726470eabfc9eac5c24a5c32727a9d60057e3db"
+      }
+    },
+    "rclone": {
+      "record": "packages/base/rclone/1.76.1/source.kv",
+      "archive_sha256": "5fc4291ed3323bf39ea073b030b02afecf0b016d9e465b66d59f03781877cdaf",
+      "manifests": {
+        "go.mod": "524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64",
+        "go.sum": "35b193a4ae8edfa80d01b8f161c48868f73f52a832674ab3776b27ca7f2c8723"
+      }
+    },
+    "ripgrep": {
+      "record": "packages/base/ripgrep/15.2.0/source.kv",
+      "archive_sha256": "7605249d3eb0d5f170e3414498e3344e26b1e7a147aec518b57090b80036a562",
+      "manifests": {
+        "Cargo.lock": "7a7d39cda8a03930e578f1dbb724e055771901842eca239e03b01e19da946a64",
+        "Cargo.toml": "c7918574de41825502c6e6e923cd26c88e3f5a07bf42106406af8f5277c939ab"
+      }
+    },
+    "rust": {
+      "record": "packages/base/rust/1.100.1/source.kv",
+      "archive_sha256": "f998bcb12a22a44cdf14f7e54c8171347ea024fff12137da7ce4e923776faf2a",
+      "manifests": {
+        ".gitmodules": "0f9d35b4321ab622a83b40ea3ac792b75ff746e7e8b4cc6a1869ce219177276b",
+        "Cargo.lock": "2d8c141daa104234798c6785558ed10ef936125133d7e14c52790f49e0f0c8fb",
+        "Cargo.toml": "fe07d777814f31cda0e7548d8a90ece0d91ff7a935c1da3a692c487b4a471c6a"
+      }
+    },
+    "rust-bootstrap": {
+      "record": "packages/base/rust/1.100.1/source.kv",
+      "archive_sha256": "f998bcb12a22a44cdf14f7e54c8171347ea024fff12137da7ce4e923776faf2a",
+      "manifests": {
+        "src/bootstrap/Cargo.lock": "9b443f9802a2ad6edf47be372d12d18a6e1fc4f415f6a76b3c8e3b27cff4e154"
+      }
+    },
+    "rust-library": {
+      "record": "packages/base/rust/1.100.1/source.kv",
+      "archive_sha256": "f998bcb12a22a44cdf14f7e54c8171347ea024fff12137da7ce4e923776faf2a",
+      "manifests": {
+        "library/Cargo.lock": "45e36114b9fbeb1a778c470ea4e3a6e31b9ac2029de0d9a7077abac757ec0b29"
+      }
+    },
+    "shfmt": {
+      "record": "packages/base/shfmt/3.15.0/source.kv",
+      "archive_sha256": "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35",
+      "manifests": {
+        "go.mod": "bd5c9810ebc4b52a8b2c8baab2c14603c7e989f52a28b199d6bf254dbde22dea",
+        "go.sum": "a45e2b7980f5f6d34a69eda3e15b16d135fc3170b83c8df540e3eb93c87ebe1e"
+      }
+    },
+    "yq": {
+      "record": "packages/base/yq/4.55.1/source.kv",
+      "archive_sha256": "5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678",
+      "manifests": {
+        "go.mod": "2023234aa2244508a8a57d11be13f6ae646d7f8ce6a598807e9885d3d432dfca",
+        "go.sum": "a909621d0d2741128ee73aa19fcd4e93b0f63097aebd5e918281b6dd9ebeb363"
+      }
+    }
+  },
+  "indices": {
+    "packages/inputs/crates.json": "a3aa82ef044dce7c07359b5279977afc6e6daec4948f4b47c3af1a7f798487dc",
+    "packages/inputs/go-sums.json": "941fdab392d2c4866ca24db8a46ccb111d4c98e4a5b6f90df328e316ed8314b9",
+    "packages/inputs/helix-grammars.json": "e99f3266f784f53a81c9b125b951bb07c916bc9a59e84012ecc7e7061c08f858",
+    "packages/inputs/modules.json": "31a561924347d939d76ab3c91ed089845a3ef4bf939b7bfb2368ebd28b685de4"
+  },
+  "unique_objects": 3158,
+  "total_bytes": 970414480
+}

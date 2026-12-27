@@ -1,0 +1,121 @@
+# Choose features and preview a patch overlay
+
+SPDX-License-Identifier: BSD-2-Clause.
+
+Run these read-only commands from the Origins checkout with Python 3.10+.
+Start with the package alone to see its upstream pin, supported choices,
+fixed settings and unpatched selection.
+
+```sh
+python3 -B tools/package_choices.py base/make
+python3 -B tools/package_choices.py base/make --use=-docs,+grep-status
+python3 -B tools/package_choices.py base/dash --profile lean --use=+docs
+python3 -B tools/package_choices.py base/toybox-dev --use=+line-read
+```
+
+Each command prints one JSON preview. No command runs a recipe, downloads
+a source, applies a patch, installs a program or changes a saved setting.
+`vanilla` means an empty patch list. The build can still have deliberate
+upstream settings. Source authenticity remains deferred.
+
+## Available flags
+
+| Package | Default | Effect of changing it |
+| --- | --- | --- |
+| [base/dash](base/dash/0.5.13.5/README.md) | +docs | -docs skips install-data and keeps install-exec and both notices. |
+| [base/make](base/make/4.4.1/README.md) | +docs, -grep-status | -docs omits make.1 and keeps COPYING. +grep-status selects the research correction for build.sh read failures. |
+| [base/toybox-dev](base/toybox-dev/0.8.14/README.md#development-build-inputs) | -line-read | +line-read selects the reviewed grep/cut read-error correction. |
+| [base/toybox](base/toybox/0.8.14/README.md), [base/wc](base/wc/0.8.14/README.md) | Fixed | Inspect the existing applet choices. Neither accepts a development correction by name. |
+
+Start with the [package defaults](choices.json). The optional `lean`
+profile changes only declared docs choices to no. Explicit per-package
+flags override the profile. Use one comma-separated `--use=` argument
+(up to 256 characters after the equals sign). Prefix each flag with
+`+` or `-`. Unknown, repeated or contradictory flags fail. No ambient USE,
+ORIGINS_DOCS, compiler variables or host library probes influence the plan.
+The two manuals choices map to ORIGINS_DOCS=yes or no in existing stage
+drafts. The corrections are separate research selections. A vanilla preview
+does not waive correctness requirements for a supported image. Keep the
+[development image's required correction](base/toybox-dev/0.8.14/README.md#development-build-inputs)
+and its existing gates. None of these choices adds a dependency provider.
+
+## Keep a patch series outside the base
+
+For a working example with a separate guest recipe, see the
+[Toybox comm overlay](overlays/aether-comm/README.md). Its preparation
+helper checks the recipe and port output in addition to the series.
+
+The following example reuses the existing Make correction as a local
+overlay. The example digest pins the exact reviewed manifest. Use a fresh
+physical directory you own. Keep it for inspection.
+
+```sh
+umask 077
+series_dir=$(mktemp -d /private/tmp/origins-series.XXXXXXXX) &&
+cp docs/evidence/choices/series.json packages/base/make/4.4.1/files/grep-status.patch "$series_dir/" &&
+python3 -B tools/package_choices.py base/make --use=-docs \
+    --overlay "$series_dir/series.json" 9e925f34aa89cfaacf122e67babf5677cf597b879d0bfc5af5b5232f4e150c0c
+```
+
+For your own series, start from the [example](../docs/evidence/choices/series.json).
+
+1. Inspect the package without an overlay. Record the exact package,
+   version and base_sha256. Review its sources, recipe and notices.
+2. Set the overlay owner and name. Place each patch beside the manifest.
+   Record each filename, SHA-256 and license label in application order.
+   Review the patch contents, provenance, applicable terms, tests and
+   retirement conditions separately. Keep the original archive unchanged.
+3. Review the manifest and retain its SHA-256 independently. Pass that
+   pin to `--overlay` with the absolute manifest path. Never recompute the
+   expected pin from an incoming file as a substitute for review.
+4. Check the order and resulting selection_sha256. A changed base needs
+   a fresh review. A changed patch or order needs a new manifest pin.
+   Omit the overlay to return to the unpatched preview. There is no
+   priority search, repository enablement, automatic merge or rollback.
+
+Only one series is accepted. Combining it with a named correction or
+another series fails. Review a single explicit composition instead.
+Patch files are opaque here. Matching hashes do not establish that a
+patch is safe, applicable, licensed or equivalent to a named correction.
+
+## Local file and output rules
+
+Use stable, physical absolute paths under the [store path rules](../docs/contracts/LOCAL-STORE.md).
+No links or special files. Files must have one hard link. The
+`origins-overlay-v1` manifest is 1–8,192 bytes of ASCII JSON. Whitespace
+is part of the pin. Use exactly the seven fields in the example. Reject
+duplicate fields, unknown keys and versions. The owner and name are
+[lowercase tokens](../docs/contracts/SOURCE-RECORDS.md), with owner
+`base` reserved. They are labels, not verified identities. Supply 1–16
+patches. Each entry has exactly file, sha256 and license strings. Use
+distinct token basenames ending in .patch, distinct lowercase SHA-256
+digests and 1–1,048,576 bytes per patch. License labels are 1–64 ASCII
+letters, digits, dots, plus or minus signs, starting with a letter or
+digit. A label does not replace a license review. Check all inputs again
+at use time. This reader assumes a stable checkout and overlay directory.
+
+The tool pins the entire local catalog (at most 16 KiB). On a recipe
+change, review the affected fields, exact file hashes and tests before
+updating the catalog pin in the tool. Each listed base input is bounded
+at 64 KiB. Use paths relative to the package version directory except
+for wc's shared notice, whose base/ path starts under packages/. Fixed
+entries describe configure switches or applets. They are never executed.
+
+The `origins-choices-v1` JSON result always has status `preview-only`.
+It includes the deferred source record, profile, modification label,
+decisions (default, value and from), selection and two SHA-256 values.
+The base covers the selection's package, version, inputs and fixed fields.
+The full selection also covers effective options, stage environment,
+ordered patches and, when supplied, the overlay owner, name and manifest
+digest. Hash each of these two objects independently using sorted ASCII
+keys, compact JSON separators and a single final LF. Equivalent effective
+choices share an identity regardless of profile or argument order.
+The hashes omit SDK and dependency closure. Never use them as a build
+cache key, signed source record or replacement approval.
+
+Exit 0 means preview, help or version succeeded. Exit 64 means invalid
+arguments. Exit 2 means an input or combination was rejected. Exit 1
+means an I/O failure. Interrupting with Ctrl-C exits 130. Inspect stderr,
+correct the inputs and rerun. Discard incomplete output on failure.
+See the [comparison](../docs/evidence/choices/RESULTS.md) and
+[pkg-mgr handoff](../docs/PKG-MGR.md#package-choice-preview).

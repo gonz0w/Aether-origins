@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Verify the fixed #34 developer originals offline. No fetch or extraction."""
+import hashlib
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+from package_choices import require
+import source_review
+import source_store
+
+# The order and exact versions are part of this observation, not a build order.
+INPUTS = """
+make/4.4.1 ninja/1.13.2 pkgconf/3.0.11 musl/1.2.6 autoconf/2.73 automake/1.20
+libtool/2.6.2 m4/1.4.21 perl/5.44.0 bison/3.8.2 flex/2.7.22 re2c/4.6
+gperf/3.3 swig/4.5.1 texinfo/7.3 gmp/6.3.0 mpfr/4.2.2 libmpc/1.4.1
+
+libxml2/2.15.4 libxslt/1.1.45 libuv/1.53.0 libffi/3.8.3 curl/8.24.0
+openssl/3.5.10 nghttp2/1.71.0 sqlite/3.55.0 expat/2.11.0 libarchive/3.8.11
+bzip2/1.0.8 xz/5.8.5 zlib/1.4 zstd/1.6.0 gzip/1.15 tar/1.35 cmake/4.5.1
+meson/1.12.1 python/3.14.11
+
+libiconv/1.19.1 gettext/1.0 patch/2.8.1 sed/4.10 gawk/5.4.2 grep/3.12
+findutils/4.11.0 diffutils/3.12 pcre2/10.49 libedit/20260512-3.1 ncurses/6.6
+libidn2/2.3.8 libpsl/0.23.3 libunistring/1.5 brotli/1.2.1 lz4/1.11.1 libb2/0.98.1
+""".split()
+PIN = '990f9e58af1c87cbae26e0bf083fcb9dace30c0a8efb7eb14fbbd36b4e62d90b'
+
+
+def replay(store):
+    records = source_review.sources()
+    manifest = hashlib.sha256()
+    for key in INPUTS:
+        row = records['base/' + key]
+        manifest.update(f"{key} {row['source_size']} {row['source_hash']}\n".encode())
+    require(manifest.hexdigest() == PIN, 'Developer record drift')
+    total = 0
+    for key in INPUTS:
+        record = records['base/' + key]
+        source_store.operate('verify', store, record['source_hash'], record['source_size'])
+        total += int(record['source_size'])
+    print(f'{len(INPUTS)} original archives verified, {total} bytes. Admission deferred.')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2:
+        sys.exit('Usage: python3 -B docs/evidence/developer-originals/replay.py.txt STORE')
+    try:
+        replay(sys.argv[1])
+    except (KeyError, ValueError, OSError, source_store.StoreError) as error:
+        sys.exit('Verification stopped. ' + ascii(str(error)))

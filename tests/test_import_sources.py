@@ -35,6 +35,27 @@ def private_fixture(test):
 
 
 class ImportSourcesTests(unittest.TestCase):
+    def test_compiler_image_fixture(self):
+        # Compare as data only. Never invoke Make or a host compiler.
+        fixture = ROOT / 'tests/fixtures/developer-build'
+        receipt = ROOT / 'docs/evidence/developer-bootstrap/observations.json'
+        inputs = json.loads(receipt.read_text())['inputs']
+        self.assertEqual(set(inputs), {'main.c', 'answer.c', 'answer.h'})
+        for name, digest in inputs.items():
+            self.assertEqual(hashlib.sha256((fixture / name).read_bytes()).hexdigest(), digest)
+
+        # Only these four direct calls have the required header grants and
+        # unindexed archive. Extra commands or Make expansions need review.
+        rules = (fixture / 'Makefile.cc').read_bytes().decode('ascii')
+        self.assertEqual(rules.split('\n'), [
+            '# SPDX-License-Identifier: BSD-2-Clause',
+            'program: main.o libanswer.a', '\t/bin/cc main.o libanswer.a -o program',
+            'libanswer.a: answer.o', '\t/bin/cc -ar answer.o -o libanswer.a',
+            'main.o: main.c answer.h', '\t/bin/cc -c main.c answer.h -o main.o',
+            'answer.o: answer.c answer.h', '\t/bin/cc -c answer.c answer.h -o answer.o',
+            '',
+        ])
+
     def test_developer_sources_match_observed_records(self):
         evidence = ROOT / 'docs/evidence/build-tools/observations.json'
         records = json.loads(evidence.read_text())['packages']
@@ -100,14 +121,12 @@ class ImportSourcesTests(unittest.TestCase):
                 self.assertEqual(intake.store.identity(item['sha256'], str(item['bytes'])),
                                  item['bytes'])
 
-    def test_llvm_oversize_is_metadata_only(self):
+    def test_llvm_prior_combined_archive_stays_unselected(self):
         evidence = ROOT / 'docs/evidence/llvm/observations.json'
         blocked = json.loads(evidence.read_text())['remote_only']
         self.assertEqual(set(blocked), {'llvm', 'clang', 'llvm-project'})
         item = blocked['llvm-project']
-        with self.assertRaises(intake.store.StoreError) as caught:
-            intake.store.identity(item['sha256'], str(item['bytes']))
-        self.assertEqual(caught.exception.code, 'LIMIT-EXCEEDED')
+        self.assertEqual(intake.store.identity(item['sha256'], str(item['bytes'])), 158958576)
         record = ROOT / 'packages/base/llvm-project/21.1.8/source.kv'
         self.assertFalse(record.exists())
 

@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Fixed #29 scope checks. Verify release and log signatures separately."""
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[2] / 'tools'))
+from package_choices import read, require, unique
+from reconstruction import object_id
+from verify_cpython import SOURCE, REV, TAG
+
+XZ = '700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335'
+
+
+def parse(raw):
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def records(folder):
+    pins = parse(read(HERE / 'inputs.json', 11000,
+                      'e7de1ffbe6fcf5b17717cb5a10e1dad0948fe95ea2a18ff3ccefd640666e422a'))
+    data = {k: read(folder / k, v['bytes'], v['sha256']) for k, v in pins.items() if 'bytes' in v}
+    old = parse(read(HERE.parent / 'build-source/inputs.json', 12000,
+                     'c636feb2494f6ede5041ec8b974de02786bd326b02b7fd3315510747a68e8ad5'))
+    for k, before in [('proof', 'pyproof'), ('sbom', 'pysbom'), ('ref', 'pyref'),
+                      ('git_commit', 'commit'), ('git_tag', 'pytag'), ('release', 'pyrelease'),
+                      ('signature_guide', 'pyidentity')]:
+        require(pins[k]['sha256'] == old[before]['sha256'], 'changed creator record')
+    return data
+
+
+def packaging_commit(row, expected):
+    # Reproduce the packaging object's Git ID. No signer enrollment or verification.
+    verify = row['commit']['verification']
+    head, message = verify['payload'].split('\n\n', 1)
+    signature = verify['signature'].replace('\n', '\n ')
+    raw = f'{head}\ngpgsig {signature}\n\n{message}'.encode()
+    require(row['sha'] == expected == object_id('commit', raw)
+            and REV.encode() not in raw, 'reassess packaging statement')
+
+
+def check(d):
+    tag, commit = parse(d['git_tag']), parse(d['git_commit'])
+    require(parse(d['ref'])['object']['sha'] == TAG == tag['sha']
+            and tag['object']['sha'] == REV == commit['sha']
+            and all(r['verification']['reason'] == 'unsigned' for r in [tag, commit]),
+            'reassess Git authorities')
+    packages = [p for p in parse(d['sbom'])['packages'] if p['name'] == 'CPython']
+    require(len(packages) == 1 and packages[0]['versionInfo'] == '3.14.11'
+            and packages[0]['packageFileName'] == 'Python-3.14.11.tgz'
+            and packages[0]['checksums'] == [{'algorithm': 'SHA256', 'checksumValue': SOURCE}]
+            and REV.encode() not in d['sbom'] and parse(d['sbomsearch']) == [],
+            'reassess SBOM evidence')
+    for name, oid, path in [
+        ('brew', '02369b4c7eb8173e3cbab1d950dd1a6df4a7686d', 'Formula/p/python@3.14.rb'),
+        ('env', '95ad98b5f4715b8aa99ab57d2cd21afe9b6417e3',
+         'plugins/python-build/share/python-build/3.14.11')
+    ]:
+        change, recipe = parse(d[name + '_change']), d[name + '_record']
+        packaging_commit(change, oid)
+        files = [f for f in change['files'] if f['filename'] == path]
+        require(len(files) == 1 and object_id('blob', recipe) == files[0]['sha']
+                and SOURCE in files[0]['patch'] and SOURCE.encode() in recipe
+                and b'Python-3.14.11.tgz' in recipe, 'recipe mismatch')
+    spack = 'fb9edcc5b6d58ff52640355c7fdaaa46a7a9592f'
+    packaging_commit(next(r for r in parse(d['spacklog']) if r['sha'] == spack), spack)
+    require(f'version("3.14.11", sha256="{SOURCE}")'.encode() in d['spack'], 'Spack selection')
+    for k in ('brew_change', 'env_change', 'brew_record', 'env_record', 'brew_pr',
+              'env_pr', 'spack', 'brew_attest', 'pyenv_builder'):
+        require(REV.encode() not in d[k], 'reassess revision evidence')
+    for k in ('dockerfile', 'macports', 'astral_record'):
+        require(XZ.encode() in d[k] and SOURCE.encode() not in d[k], 'reassess archive')
+    print('hold: no independently authenticated mappings credited for the reviewed selection')
+
+
+if __name__ == '__main__':
+    check(records(Path(sys.argv[1])))

@@ -1,0 +1,137 @@
+{
+  "2014-9485": {
+    "bytes": 2584,
+    "sha256": "8ab7023daedd5bbf25246f69d3f6e6bc66a2ce44b908ee2b407677bc5c03d02e",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2014-9485"
+  },
+  "2016-9840": {
+    "bytes": 14243,
+    "sha256": "0dc05bb4aeeef25fa76a000c402f4e2f60416b45a9e36706a6d8ded1d86d1686",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2016-9840"
+  },
+  "2016-9841": {
+    "bytes": 15386,
+    "sha256": "1b70cf9fa7a85961d1491fca58a1353b3b5e587374b263320d33d9bd5326d437",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2016-9841"
+  },
+  "2016-9842": {
+    "bytes": 14807,
+    "sha256": "51badc5031cb64bf50616a339f4cd3429b1385dd654f22b3021cf4d5d6dbdf77",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2016-9842"
+  },
+  "2016-9843": {
+    "bytes": 14618,
+    "sha256": "9b691e146d1c8357fb27c214dfaff8ebe93414f46f7c0a53f4de287205b44ed3",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2016-9843"
+  },
+  "2018-25032": {
+    "bytes": 11706,
+    "sha256": "c19f4bf9e034c18fed052323dc5993b98159aa3c04e2c9b47dd93589e616f077",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2018-25032"
+  },
+  "2022-37434": {
+    "bytes": 12818,
+    "sha256": "b475b645a4808f1db7eb229159916a05233239f39b924932158dffbbcc64ae5c",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2022-37434"
+  },
+  "2023-45853": {
+    "bytes": 6653,
+    "sha256": "1a6464a6411966f3e98a6b85d838a39b4d083d08c26f1ed4b17c7ec9a5f70ad3",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2023-45853"
+  },
+  "2023-6992": {
+    "bytes": 4445,
+    "sha256": "6eb929012137eb73da13272d33cbb977958868c8bb9d1ff05604817aa42b1541",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2023-6992"
+  },
+  "2026-22184": {
+    "bytes": 49415,
+    "sha256": "633febc8af339431662d26c51751163d0ad35d868aadb9515eca40b8675fbb95",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-22184"
+  },
+  "2026-27171": {
+    "bytes": 3792,
+    "sha256": "e7f7e4191c9925e6c5c7e32823643a1a06991326472363d6810a3884aae0eeaf",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-27171"
+  },
+  "2026-4738": {
+    "bytes": 3125,
+    "sha256": "09cd12d11948b68d64ddec964ccc1bff0a912d3b6898d97ec51743d92d1fd7b4",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-4738"
+  },
+  "2026-85091": {
+    "bytes": 5097,
+    "sha256": "557accd75a2ccfc6a48f0cb22a8fe442ca71de031ddacbcac63bd784dd9894d8",
+    "url": "https://cveawg.mitre.org/api/cve/CVE-2026-85091"
+  },
+  "alpine": {
+    "bytes": 989,
+    "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+    "url": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/zlib/APKBUILD"
+  },
+  "alps": {
+    "bytes": 106450,
+    "sha256": "7ff22a15b3b8f079861cf7f452e3ede7965891624fc379746b5549925039c0f3",
+    "url": "https://secdb.alpinelinux.org/edge/main.json"
+  },
+  "brew": {
+    "bytes": 2119,
+    "sha256": "aecd474d0c69661e7af6af302090fb48355bed006bd8eb63226ecc7dea092f77",
+    "url": "https://raw.githubusercontent.com/Homebrew/homebrew-core/HEAD/Formula/z/zlib.rb"
+  },
+  "buildroot": {
+    "bytes": 236,
+    "sha256": "af44cf3f19e3cf6673af3fb0b21c96e04da745799ecaae9bd82ea72576d771be",
+    "url": "https://raw.githubusercontent.com/buildroot/buildroot/master/package/libzlib/libzlib.hash"
+  },
+  "deb45853": {
+    "bytes": 6221,
+    "sha256": "52e5c5e76e71f15b844147332c723a4512c0241a059d51f42d86131d22f8b461",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2023-45853"
+  },
+  "debian": {
+    "bytes": 5226,
+    "sha256": "59e9c3366df7ecba29dfaa6c876dcda9415cbe7a58df5b7efceee8811b659ced",
+    "url": "https://security-tracker.debian.org/tracker/source-package/zlib"
+  },
+  "gentoo": {
+    "bytes": 1820,
+    "sha256": "8cbea04a73c21bbfe07d0bed8fee202b400f6daa677a0e21b9cac4536a7e14fa",
+    "url": "https://raw.githubusercontent.com/gentoo/gentoo/master/sys-libs/zlib/Manifest"
+  },
+  "minizip": {
+    "bytes": 2039,
+    "sha256": "c90d44b1aedb178fd043659df15ad4da7c2b6f1a28550fae0568d44294ad86c4",
+    "url": "https://security-tracker.debian.org/tracker/source-package/minizip"
+  },
+  "mirror": {
+    "bytes": 6748,
+    "sha256": "597e2b558970cdfee4ed955639b5e3b4f4e795e34a9bad414f76f60296c8e91a",
+    "url": "https://fuchsia.googlesource.com/third_party/github.com/madler/zlib/+/refs/tags/v1.4?format=JSON"
+  },
+  "mirrorref": {
+    "bytes": 149,
+    "sha256": "1593220a0146fed247226bf040da28bad36c3deb5ccf3a6a9f18cb35703c4f94",
+    "url": "https://fuchsia.googlesource.com/third_party/github.com/madler/zlib/+refs/tags/v1.4?format=JSON"
+  },
+  "nix": {
+    "bytes": 6069,
+    "sha256": "7b0cdb8bb7db1681365776e183f66249cb968d09d1a3eb065b870df79c66aa17",
+    "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/development/libraries/zlib/default.nix"
+  },
+  "notices": {
+    "bytes": 5,
+    "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "url": "https://api.github.com/repos/madler/zlib/security-advisories"
+  },
+  "release": {
+    "bytes": 19991,
+    "sha256": "c0194ed18df98ac53bc5caccc0614b35a39675132524eeb1400181a4149591eb",
+    "url": "https://api.github.com/repos/madler/zlib/releases/tags/v1.4"
+  },
+  "tagcheck": {
+    "bytes": 356,
+    "sha256": "e91f310c1fa1716a405f5bd218d2b64d83ed36836d0b8c1f015e8f986ed04024",
+    "url": "https://api.github.com/repos/madler/zlib/git/ref/tags/v1.4"
+  }
+}

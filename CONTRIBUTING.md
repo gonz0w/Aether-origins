@@ -1,7 +1,7 @@
 # Contributing
 
 Read [project policy](PROJECT.md), the [pinned method](.agent-temper/METHOD.md),
-the selected [ROADMAP work item](.planning/ROADMAP.md), [development](docs/DEVELOPMENT.md),
+the selected [GitHub issue](https://github.com/gonz0w/Aether-origins/issues) and discussion, [development](docs/DEVELOPMENT.md),
 [standards](docs/STANDARDS.md) and architecture before changes. Original contributions
 use BSD-2-Clause; preserve upstream terms. Package recipes never relicense upstream
 payloads.
@@ -34,6 +34,6 @@ state/ownership, failure/cleanup and total dependency/operator/maintenance cost 
 relevant. “None now” is a valid removal answer with a reason. Preserve correctness,
 authority, resource bounds and compatibility. No line-count metric or rewrite quota.
 Routine small fixes keep the existing proportionate workflow; no separate review
-record is required. Triage concrete existing complexity in ROADMAP by delivery impact
+record is required. Triage concrete existing complexity in GitHub Issues by delivery impact
 and risk, and assess the next real design change rather than declaring blanket
 implementation conformance from this process adoption.

@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: BSD-2-Clause
+// Offline #29 replay on the retained host. No signer enrollment.
+'use strict'
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const crypto = require('node:crypto')
+const dir = '/opt/homebrew/lib/node_modules/npm/node_modules/@sigstore/'
+const { Verifier, toSignedEntity, toTrustMaterial } = require(dir + 'verify')
+const { bundleFromJSON } = require(dir + 'bundle')
+const { TrustedRoot } = require(dir + 'protobuf-specs')
+
+function pinned(path, hash) {
+  const data = fs.readFileSync(path)
+  assert.equal(crypto.createHash('sha256').update(data).digest('hex'), hash)
+  return data
+}
+
+const digest = 'f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4'
+const gzip = pinned('../build-source-29/pyarchive', digest)
+const root = pinned('../provenance-18/sigstore.public',
+  '6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66')
+const verifier = new Verifier(toTrustMaterial(TrustedRoot.fromJSON(JSON.parse(root))))
+const release = JSON.parse(pinned('proof',
+  '1648fa4ee1399dd73d428a221eafe6bb04ba017d3ce1bdc2f6901215db97b54f'))
+const cert = new crypto.X509Certificate(pinned('crt',
+  '1c06ec6baff1c39aa7f3faaa27cff7dad243095e4228432b978f78759eb9740a'))
+assert.equal(cert.raw.toString('base64'), release.verificationMaterial.certificate.rawBytes)
+assert.equal(pinned('sig', '2727a30a76240ca772a46923768c1ba92a8b46e314798d5429c642cab5f3dc63')
+  .toString().trim(), release.messageSignature.signature)
+const ids = JSON.parse(pinned('rekor',
+  '59202d9672f0f969090b37613a9b1a7581f9bc1ea08800cf76aa71a06f9b7aef'))
+assert.equal(ids.length, 1)
+const policy = { subjectAlternativeName: '^hugo@python\\.org$',
+  extensions: { issuer: 'https://github.com/login/oauth' } }
+
+function verify(record) {
+  const entity = toSignedEntity(bundleFromJSON(record), gzip)
+  const { identity } = verifier.verify(entity, policy)
+  assert.equal(identity.subjectAlternativeName, 'hugo@python.org')
+  assert.equal(identity.extensions.issuer, policy.extensions.issuer)
+}
+
+verify(release)
+assert.equal(release.verificationMaterial.tlogEntries.length, 1)
+const original = release.verificationMaterial.tlogEntries[0]
+const body = JSON.parse(Buffer.from(original.canonicalizedBody, 'base64'))
+assert.equal(body.kind, 'hashedrekord')
+assert.deepEqual(body.spec.data.hash, { algorithm: 'sha256', value: digest })
+assert.equal(body.spec.signature.content, release.messageSignature.signature)
+const encode = value => Buffer.from(value, 'hex').toString('base64')
+
+for (const [path, hash] of [
+  ['entry', '5c430a787e5e26c48c65b7ed916d937e66d854de35ef5f7de08465d6df0892f2'],
+  ['entryuuid', '72a3a399fcb8c417f1f9ea7972f34bcdef823528edbd17855165d611b2c6ac13']
+]) {
+  const response = JSON.parse(pinned(path, hash))
+  assert.deepEqual(Object.keys(response), ids)
+  const row = response[ids[0]]
+  assert.equal(row.body, original.canonicalizedBody)
+  assert.equal(encode(row.logID), original.logId.keyId)
+  assert.equal(String(row.logIndex), original.logIndex)
+  assert.equal(String(row.integratedTime), original.integratedTime)
+  // Use each response's own receipt. Never combine a new body with an old proof.
+  const copy = structuredClone(release)
+  const log = copy.verificationMaterial.tlogEntries[0]
+  const proof = row.verification.inclusionProof
+  assert.equal(String(proof.logIndex), original.inclusionProof.logIndex)
+  log.inclusionPromise = { signedEntryTimestamp: row.verification.signedEntryTimestamp }
+  log.inclusionProof = {
+    logIndex: String(proof.logIndex), treeSize: String(proof.treeSize),
+    rootHash: encode(proof.rootHash), hashes: proof.hashes.map(encode),
+    checkpoint: { envelope: proof.checkpoint }
+  }
+  verify(copy)
+  console.log(path, row.logIndex, proof.treeSize, 'same signed archive, same log body')
+  const changed = structuredClone(copy)
+  changed.verificationMaterial.tlogEntries[0].inclusionPromise.signedEntryTimestamp = 'AA=='
+  assert.throws(() => verify(changed), { code: 'TLOG_INCLUSION_PROMISE_ERROR' })
+  log.inclusionProof.hashes.pop()
+  assert.throws(() => verify(copy), { code: 'TLOG_INCLUSION_PROOF_ERROR' })
+}
+console.log('hold: one archive signature, no revision binding')

@@ -14,6 +14,10 @@ or assume that a matching basename authorizes replacement.
 | /usr/bin/grep | [GNU Make bootstrap](../../make/4.4.1/README.md#bootstrap-utilities) | Match the disabled-header row in config.status with exit 0. An enabled row gives 1. A missing input gives 2 and a diagnostic. |
 | /usr/bin/cut | [pkg-mgr manifest](https://github.com/gonz0w/Aether/blob/b46c1bb921b07675b62d8b12ed5a258eb3650151/pkg-mgr/mk/phase.sh) | With -f3, project tab-separated hash rows to exact newline-terminated paths, retaining spaces. Reject a missing or partially read input. |
 
+The [actual Make probes](../../make/4.4.1/README.md#bootstrap-utilities)
+need config.status by pathname and the alloca, fnmatch and glob decisions.
+The native STDIO_H stdin fixture only checks a sample pattern.
+
 ## Selection and cost
 
 Start [miniconfig](miniconfig) from allnoconfig with the pinned

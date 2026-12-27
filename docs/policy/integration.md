@@ -25,6 +25,6 @@ required evidence failures. Leave affected work blocked when a gate is unmet.
 Local integration does not authorize a release, deployment, remote setup/push,
 homelab/service activation, credential or trust-root changes, nightly commits,
 real-prefix mutation or destructive cleanup. Those actions need their own
-explicit scope and authority. No remote tracker, PR review, hosted CI or Forgejo
-service is configured by this adoption; local hooks are bypassable helpers.
+explicit scope and authority. Use GitHub Issues as directed in PROJECT.md. Tracking work
+confers no publishing authority. Local hooks are bypassable helpers.
 Use [SECURITY.md](../../SECURITY.md) for reporting limits and keep secrets out of records.

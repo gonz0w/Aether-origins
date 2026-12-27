@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-22",
+  "scope": "Unmodified originals. Comparison values and license hints from retained package metadata. No authentication or license approval.",
+  "archives": [
+    {
+      "record": "packages/base/dhcpcd/10.5.3/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/dhcpcd/APKBUILD",
+      "metadata_sha256": "a41cb010ef102858e9b902cae10fc7f0574e3123cbd9d2555710f59ab5570103",
+      "compared_digest": "sha512:50e75346d3d101b56295eebe7fce13b2cba71f555673390b98ee09a221d93dfdb1270d304caa74662e11274b348423c0bb987a70575eede44b652d421795fb62",
+      "license_hint": "BSD-2-Clause"
+    },
+    {
+      "record": "packages/base/iperf3/3.22.2/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/iperf3.json",
+      "metadata_sha256": "e071fefb8b5423669b457bc9862831c4d8bb0a13b7a61fa3a38654503d25a094",
+      "compared_digest": "sha256:b9c1cc6c7e16152e0fff7921bd3a88d9d242c4670edf4df6ef815e89d9b260a4",
+      "license_hint": "BSD-3-Clause"
+    },
+    {
+      "record": "packages/base/ldns/1.9.2/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/ldns.json",
+      "metadata_sha256": "94357537aecafb195e7e2d355598bb3a8a19c47b7e4d93e5f33baf89c53c703f",
+      "compared_digest": "sha256:b524fa21994b6e834200ceb8c27f1b84bda5982fe35706f058196c079db94d5d",
+      "license_hint": "BSD-3-Clause"
+    },
+    {
+      "record": "packages/base/ngtcp2/1.27.0/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/libngtcp2.json",
+      "metadata_sha256": "6e88d97f470801d39707cb65d40af17891cbd4823f0cd36c0eaac8af9d568af3",
+      "compared_digest": "sha256:47a45831928b84f6829834326820b25ecc5728a4971dd1b0cbd7dd4aed99c4d7",
+      "license_hint": "MIT"
+    },
+    {
+      "record": "packages/base/p11-kit/0.26.6/source.kv",
+      "comparison": "https://formulae.brew.sh/api/formula/p11-kit.json",
+      "metadata_sha256": "9395db0c57e3e2730e773c75c4d8c80804ece8e6af4cb3f885643d5d7546953b",
+      "compared_digest": "sha256:5fda95dc89964af32dbd8e01b139c166717cf96c4fee3d601bcd60bdb23d23c6",
+      "license_hint": "BSD-3-Clause"
+    },
+    {
+      "record": "packages/base/wpa_supplicant/2.12.2/source.kv",
+      "comparison": "https://raw.githubusercontent.com/alpinelinux/aports/master/main/wpa_supplicant/APKBUILD",
+      "metadata_sha256": "8273c0a8b7bff2f740a5a6ec9a3a4c2e42e10548286b2201596f41c09738d541",
+      "compared_digest": "sha512:8ec95f7cd215ab310d569fb2dc63fb822d93d24cf93dd34c829b620b313c6912f82b33228d6d377beb47e63d430b0314e220febb47b1400ec90bbe89742dd8c1",
+      "license_hint": "BSD-3-Clause"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "package": "make",
+    "choice": "grep-status",
+    "selection_sha256": "c9b6234f42ec5bd59944ecf4ad03b968976deecb8a9f8888b5086bce6c7c2bbe",
+    "patch": "f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588",
+    "before": {
+      "build.sh": "21f5b940e68da33ce933cfe11a7778ef40c42a23b331a855931e9495aecee618"
+    },
+    "after": {
+      "build.sh": "e96802576fa4ab509c800437e05675d367257ee209446cf93a2d4509ce8b0db1"
+    }
+  },
+  {
+    "package": "make",
+    "choice": "overlay",
+    "selection_sha256": "30c473e020de60f346715875c399a963c6dca1c7b42eba053d3a3527c0c260f8",
+    "patch": "f3f07bed39b032edbfd1fc1ae2565ce58081f2a07e364ebeff0cd9bcd5981588",
+    "before": {
+      "build.sh": "21f5b940e68da33ce933cfe11a7778ef40c42a23b331a855931e9495aecee618"
+    },
+    "after": {
+      "build.sh": "e96802576fa4ab509c800437e05675d367257ee209446cf93a2d4509ce8b0db1"
+    }
+  },
+  {
+    "package": "toybox-dev",
+    "choice": "line-read",
+    "selection_sha256": "572f98554d5b6345a8b3082494b4b9f4d2475d13e797653fcfd04282c7796669",
+    "patch": "15a45881354a030f3a9b5b7fe9c28f5a6a54ce20453cc9b51e0bdc2971db2462",
+    "before": {
+      "lib/lib.c": "b01c3ff78efe2b7d3e9501949229e8088bbdf9d5fade3c2abaa7fc25fc316579",
+      "toys/posix/grep.c": "a4af55f98c96af7a83264ea1921f0f13eadeb1ca511577ab5e71861ef2955fc6"
+    },
+    "after": {
+      "lib/lib.c": "9a70f75a17c3e039252e272252f080d1d2c26e9a4b7db6c663c2585b7e9e8540",
+      "toys/posix/grep.c": "fe629a74b356333c03d092f828041a700458ae43d1646d0b477c13b995d7ac29"
+    }
+  }
+]

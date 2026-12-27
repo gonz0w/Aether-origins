@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: BSD-2-Clause
+"""Compare the pinned archive with the retained top-level Gitiles listing."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'tools'))
+import research_intake as intake
+from package_choices import read, require
+
+refs = json.loads(read(ROOT / 'docs/evidence/dash-dossier/references.json', 32768,
+                       'b1df9dc80b0f8b1b213f907d9a71127a37a96920de7408f41a16e2ba1f63f531'))
+
+
+def response(key):
+    row = refs[key]
+    raw = gzip.decompress(read(ROOT / row['path'], 16384, row['sha256']))
+    require(hashlib.sha256(raw).hexdigest() == row['content_sha256'], 'Response mismatch')
+    return json.loads(raw.split(b'\n', 1)[1])
+
+
+commit = response('kernel-release-commit')
+tree = response('kernel-release-object')
+tag = response('kernel-refs')['refs/tags/v0.5.13.5']['value']
+require(tag == commit['commit'] and commit['tree'] == tree['id'], 'Reference mismatch')
+reference = {r['name']: r for r in tree['entries']}
+archive = intake.read_archive(sys.argv[1])
+entries, _ = intake.archive_plan(archive)
+files = {}
+for parts, data, mode, directory in entries:
+    if directory:
+        continue
+    path = '/'.join(parts)
+    row = dict(sha256=hashlib.sha256(data).hexdigest(), executable=bool(mode & 0o100))
+    files[path] = row
+    if len(parts) > 1:
+        row['comparison'] = 'subtree-unavailable'
+    elif path not in reference:
+        row['comparison'] = 'archive-only'
+    else:
+        blob = subprocess.run(['git', 'hash-object', '--stdin'], cwd=ROOT, input=data,
+                              capture_output=True, check=True, timeout=10).stdout.decode().strip()
+        target = reference[path]
+        row['comparison'] = 'same' if (target['type'] == 'blob' and blob == target['id']
+            and bool(target['mode'] & 0o100) == row['executable']) else 'different'
+print(json.dumps(dict(decision='hold', observed_commit=tag, observed_tree=tree['id'],
+                      git_only=sorted(k for k, v in reference.items()
+                                      if v['type'] == 'blob' and k not in files),
+                      archive_sha256=hashlib.sha256(archive).hexdigest(), files=files),
+                 indent=2, sort_keys=True))

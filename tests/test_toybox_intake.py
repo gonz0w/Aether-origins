@@ -15,6 +15,8 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import package_choices as choices  # noqa: E402
+import prepare_comm as comm  # noqa: E402
 import research_intake as intake  # noqa: E402
 
 PROFILE = intake.TOYBOX
@@ -57,6 +59,51 @@ def archive(*, comment=COMMENT, links=LINKS, missing=False, extra=None):
 
 
 class ToyboxIntakeTests(unittest.TestCase):
+    def test_comm_overlay_and_recipe(self):
+        before = choices.preview('base/toybox', [])
+        self.assertEqual(before['selection']['patches'], [])
+        patch, recipe = comm.inputs()
+        self.assertEqual(recipe, b'# SPDX-License-Identifier: BSD-2-Clause\n'
+                         b'comm: comm.c\n\t/bin/cc $< -o $@\n')
+        self.assertTrue(patch.startswith(b'--- a/toys/posix/comm.c\n+++ b/toys/posix/comm.c\n'))
+        with scratch() as parent:
+            overlay = parent / 'overlay'
+            shutil.copytree(comm.OVERLAY, overlay)
+            with mock.patch.object(comm, 'OVERLAY', overlay):
+                for name in ('series.json', 'comm.patch', 'Makefile.cc', 'LICENSE.aether'):
+                    with self.subTest(name=name):
+                        path = overlay / name
+                        original = path.read_bytes()
+                        path.write_bytes(original + b'!')
+                        with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                            comm.inputs()
+                        path.write_bytes(original)
+        self.assertEqual(before, choices.preview('base/toybox', []))
+
+    def test_comm_rejects_wrong_archive_and_result(self):
+        with scratch() as parent:
+            path = parent / 'bad.gz'
+            path.write_bytes(b'x' * PROFILE.size)
+            with self.assertRaisesRegex(intake.IntakeError, 'SHA256'):
+                comm.prepare(str(path), str(parent))
+            self.assertEqual(list(parent.iterdir()), [path])
+            (parent / 'comm.c').write_bytes(b'wrong port')
+            with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                comm.verify_port(parent)
+
+    def test_comm_requires_private_parent(self):
+        with scratch() as parent:
+            public = parent / 'public'
+            public.mkdir()
+            public.chmod(0o755)
+            with self.assertRaises(intake.store.StoreError):
+                comm.prepare('not-opened', str(public))
+            link = parent / 'link'
+            link.symlink_to(parent)
+            with self.assertRaises(OSError):
+                comm.prepare('not-opened', str(link))
+            self.assertEqual(list(public.iterdir()), [])
+
     def test_exact_links_and_private_source_receipt(self):
         plan = intake.tar_plan(archive(), PROFILE)
         with scratch() as parent:

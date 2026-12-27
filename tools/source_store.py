@@ -9,7 +9,7 @@ import secrets
 import stat
 import sys
 
-MAX_SIZE = 80 * 1024 * 1024
+MAX_SIZE = 1 << 30
 CHUNK = 64 * 1024
 MARKER = b'origins-private-store-v1\n'
 HELP = '''Preserve and verify exact bytes in a private host fixture.
@@ -24,7 +24,7 @@ Options:
   --version                    Show the fixture version.
 Examples:
   sh tools/source-store.sh init /absolute/private-parent/store
-Limits: absolute paths without links; 80 MiB objects; owner-controlled store.
+Limits: absolute paths without links; 1 GiB objects; owner-controlled store.
 No authenticity, extraction, installation or power-loss durability claim.
 Recovery: docs/contracts/LOCAL-STORE.md; failed temporary files are retained.
 '''
@@ -114,7 +114,7 @@ def copy_verified(source, destination, digest, size):
 def identity(digest, size):
     if not re.fullmatch('[0-9a-f]{64}', digest):
         reject('IDENTITY-INVALID', 'SHA-256 must be 64 lowercase hex digits.')
-    if not re.fullmatch('0|[1-9][0-9]{0,8}', size):
+    if not re.fullmatch('0|[1-9][0-9]{0,9}', size):
         reject('IDENTITY-INVALID', 'Size must be a canonical decimal integer.')
     count = int(size)
     if count > MAX_SIZE:

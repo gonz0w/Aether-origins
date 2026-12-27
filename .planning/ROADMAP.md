@@ -1,5 +1,364 @@
 # Roadmap
 
+> Archived on 2026-12-17 by [#1](https://github.com/gonz0w/Aether-origins/issues/1).
+> [GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) owns all current priorities, decisions
+> and continuation. Earlier status and next-action text below is historical.
+> See [#2](https://github.com/gonz0w/Aether-origins/issues/2) for paused package work.
+
+## OR-02 / OR-05 / OR-06 — Source approval research
+
+2026-12-17. Research complete. Cam asked how Origins could select upstream
+versions, resist compromised releases, track advisories and approve
+sources. Codex leads a documentation-only comparison and pilot proposal
+from `ed93012` on `codex/origins-source-review-research`. Ground the
+recommendation in published distribution practices and actual catalog
+coverage. Distinguish missing evidence, affected inputs and supported
+exclusions. Include hosting, model boundaries, later build evidence,
+withdrawal, authority and next decisions.
+
+No adopted policy, package scans, package changes, tests, builds,
+deployment, credential access, new dependency, push or sibling work.
+Check references, inventory, catalog counts and whitespace. Require
+separate read-only review before local integration. Retain compact
+research checks in ignored `work/source-review-research` under 2 MiB.
+The [comparison and pilot](../docs/research/SOURCE-APPROVAL.md) propose
+an inventory report before infrastructure. A local report reuses
+existing metadata, keeps approval separate and avoids an additional
+service. No model or network scanner receives approval authority.
+Locally integrated `160541f53e93f45f8d2bb2feaff42f5d8d1e5678`.
+The lead checked cited practices, catalog counts, inventory, local file
+links and whitespace. A separate read-only `temper_reviewer` peer agent
+found no blockers on tree `2360afeb488dbeeb80ea0915438d24e3760a8e53`.
+The proposed next item is a report-only pilot for fzf, Helix and dash.
+Cam retains policy and deployment decisions. No scan or clearance occurred.
+
+## OR-04-B05 — Rust, Go and Helix source catalog batch 3
+
+2026-12-17. Complete. Cam requests vanilla dependencies for the
+cataloged Rust and Go programs and offline Helix grammar sources.
+Codex leads on `codex/origins-catalog-03` from `eca6267`. Read the
+pinned release manifests as data. Keep exact upstream versions, hashes,
+revisions, grammar subdirectories and consumer relationships. Group
+dependency inputs separately from top-level package choices. Document
+unavailable inputs and distinguish upstream checksums from measured bytes.
+No patches, new resolver, package execution, toolchain installation,
+sibling work, push or change to trust or base membership.
+
+Cam defers builds and tests, including the ordinary suite. Review only
+source identity, catalog consistency, scope, inventory and whitespace.
+Require separate review before local integration. Lead retains compact
+receipts (32 MiB) and offline inputs (up to 4 GiB) in private ignored
+`work/catalog-03` for the later batch. Limit each archive to 80 MiB,
+eight simultaneous transfers, 60 seconds each and 1 GiB transient.
+Keep failures, release only verified disposable copies and preserve
+unique inputs.
+
+[Batch 3](../packages/inputs/README.md) records 1,680 crate versions,
+329 required Go module versions and 233 more versions with checksum
+history. The 247 Helix grammars share 243 revision archives. The
+original gotmpl URL returned 404. The upstream repository supplied
+the exact commit. The Rust source bundle exceeded the object limit.
+Keep the release commit archive, matching Cargo and backtrace sources
+and the [recorded LLVM revision](../docs/evidence/catalog-03/observations.json).
+No inferred compatibility with the earlier LLVM candidates.
+
+Use inert indexes because crate versions and module paths overlap across
+consumers. Individual top-level package selections would lose the locked
+relationships. Keep the existing store and defer resolver, vendor layout
+and native build work.
+
+Locally integrated `8fb1db445299ef05a155fb9bbec85b13740fe425`.
+A separate read-only `temper_reviewer` peer agent found no blockers on
+tree `cf93ef6273e900be1226adecde220a9324d8f3ac`. The lead verified
+the 13 staged files, consumer mappings, stored bytes, local links,
+inventory and whitespace. Retained 3,158 private objects (970,414,480
+bytes) in `work/catalog-03/store` and verified them again after
+releasing temporary duplicates. No builds or test suites ran. Next
+source work is Rust bootstrap and remaining submodule inputs within
+the object budget. Review the vendor layouts before the combined job.
+
+## OR-04-B04 / B05 — Headless source catalog batch 2
+
+2026-12-16. Complete. Cam requested vanilla developer dependencies,
+shell utilities, diagnostics and system administration packages. Codex
+leads from `e2d524b` on `codex/origins-catalog-02`. Add source-only
+candidates in those four groups under the existing package contract.
+Keep overlapping providers optional and preserve prior pins. No new
+base selection, service activation, patches, recipes, sibling work or push.
+
+Check each unmodified upstream archive against a comparison digest,
+record its size and SHA-256, and omit unverified or oversized inputs.
+Review the inert records, catalog links, counts, inventory and staged
+diff together. Cam explicitly defers builds and testing, including the
+ordinary test suite for this batch. Require separate review before local
+integration. Do not infer eligibility, authentication or native support.
+
+Lead owns `work/catalog-02` with 16 MiB for retained metadata, commands,
+hashes and failures. Stream archives without retaining them, at most
+80 MiB each, four requests at once and 60 seconds per transfer. No
+extraction or execution.
+
+The [second catalog](../packages/HEADLESS-CATALOG.md) covers 36 developer
+dependencies, 20 shell utilities, 16 diagnostics and 12 administration
+tools. All 84 [measured archives](../docs/evidence/catalog-02/observations.json)
+matched the expected digests. GNU mirror transfers recovered 13 direct
+download timeouts. Versioned source records stay independent of the five
+recipe drafts. Keep licensing, offline dependencies, recipe work and the
+combined build and execution job open.
+
+Locally integrated `510d1285bccb15ecd33ae2806df4cee20efd2e9d`.
+A separate read-only `temper_reviewer` peer agent found no blockers on
+tree `6dcb647c3be7e731f53ff462b8523232bf353fd9`. The lead matched the
+90 staged files to the reviewed tree, checked the 84 measurements,
+catalog links, inventory, counts and whitespace, and retained private
+receipts under `work/catalog-02`. No builds or test suites ran.
+
+## OR-04-B04 / B05 — Headless source catalog batch 1
+
+2026-12-16. Complete. Cam prioritizes populating Origins and defers
+package builds and execution tests to a later combined job. Codex leads
+on `codex/origins-catalog` from `88f6660`. Cover the selected interactive
+tools (B05-20–24), pager and elevation candidates, Python, CMake, Meson,
+archive, compression, patch and transfer candidates (B05-10, 12–16)
+and direct support libraries. Use the existing source-only layout and
+guide. Preserve upstream bytes, every older pin and deferred authenticity.
+No new schema, recipe execution, package admission, desktop, installer,
+sibling changes, external publication or guest work.
+
+Require an exact upstream archive size and SHA-256 with comparison
+evidence. Omit mismatches and unmeasured inputs. Check records, links,
+inventory, whitespace and the ordinary offline gate once per delivery.
+No per-package builds. Require separate review and local integration.
+Lead owns ignored `work/catalog-01` with 512 MiB transient, 80 MiB per
+archive, 16 MiB compact evidence. Stream for measurement where possible.
+Keep commands, identities, observations and failures, remove only owned
+inactive intermediates after verification.
+
+[Catalog batch 1](../packages/README.md#headless-source-candidates) adds
+32 source-only candidates. All 32 streamed archives matched comparison
+digests. The bundled Helix release exceeded the size limit. The smaller
+25.07.1 tag matched Flathub, with grammar sources still outstanding.
+The original Readline archive is 8.3 without downstream updates.
+Use the existing eight fields and one [comparison record](../docs/evidence/catalog-01/observations.json)
+for the batch. There is no new runtime, option language or test harness.
+The next catalog work is offline inputs for the Rust and Go tools and
+Helix grammars. Keep build qualification in a later combined job.
+
+Locally integrated `96e97242d408eab15b331611f9b799c93dcfe5a7`.
+A separate read-only `temper_reviewer` peer agent examined all 37 files
+on tree `c0582c8dfb0485af23ad6675f52d52dc8a71abae` without findings.
+The lead checked 32 records against the comparison inputs, verified
+the staged and integrated tree identities and retained compact receipts
+in `work/catalog-01`. The ordinary offline gate, coverage, local links
+and whitespace passed. No archives were saved or executed.
+
+## OR-04-B02d / OR-07-B01d — GNU Make guest handoff
+
+2026-12-16. Complete. Cam approved merging [Aether PR #346](https://github.com/gonz0w/Aether/pull/346)
+for [#341](https://github.com/gonz0w/Aether/issues/341). Codex leads the local
+handoff on `codex/make-guest-handoff` from `5eccf2d`. Update the pkg-mgr
+guide and DOC-45. Compare all four current previews with the registered
+records, payloads and disk identities for the reviewed squash tree.
+Distinguish the earlier guest trial from the merged host and linked checks.
+Run the focused choices tests, ordinary gate, coverage, links and whitespace
+within 300 seconds. Require separate review before local integration.
+Keep compact receipts in `work/origins-choices/merged346-*` within the
+existing 16 MiB budget. No recipe, installer, trust or release changes,
+new guest runs or Origins publication.
+
+[Ready PR checks](https://github.com/gonz0w/Aether/actions/runs/49892081479)
+and [main checks](https://github.com/gonz0w/Aether/actions/runs/49892446956)
+passed. The [squash commit](https://github.com/gonz0w/Aether/commit/eff79426912fbcf0638cdb1aed3373df692617f4)
+matches reviewed tree `9edea522d0fb84f889bb6c8ae276ac1002160687`.
+All four previews matched the retained stage receipts, distinct v2
+registrations and the independently checked disk and stored-object
+hash pairs. The executables matched across builds. Lean alone omitted
+the manual. Only corrected selected the patch. The [guest handoff](../docs/PKG-MGR.md#configurable-gnu-make-in-a-development-guest)
+separates the 16 successful boots on `45497de` from the final host and
+linked checks. Replacement, arbitrary overlays and recipe execution
+remain outside this profile. The compiler and installer retain their
+separate scopes.
+
+Local handoff `cb419bfd9f3dbcdba9ef686848cfe9e38ff025f5` passed nine
+focused cases, 86 ordinary tests, local link checks, coverage (44 rows
+mapping 127 tests) and whitespace checks. A separate read-only
+`temper_reviewer` peer agent found no blockers on patch SHA-256
+`685d245d2b2f8fc404944748996ab26b738ffb9ccf85ef25d878b98370dcf6b6`.
+The lead verified the inputs, tools and check logs. Keep the compact
+comparison and check records under `work/origins-choices/merged346-*`.
+Further guest runs require a new decision. The remaining dash, Toybox,
+dependency and user overlay cases require separate scope.
+
+## OR-04-B02c / OR-07-B01c — GNU Make registration handoff
+
+2026-12-16. Cam approved merging [Aether PR #321](https://github.com/gonz0w/Aether/pull/321)
+for [#319](https://github.com/gonz0w/Aether/issues/319). Codex owns the
+local handoff on `codex/make-registration-handoff` from `b8cf49c`.
+Update the [pkg-mgr guide](../docs/PKG-MGR.md#private-gnu-make-registration)
+and DOC-45. Check the merged tree, all four current previews and the
+retained receipts against the v2 records, staged files, modes and
+unchanged world. Confirm distinct records even for identical executables.
+Run focused choices, the ordinary gate, coverage, links and whitespace
+within 300 seconds. Require separate review before local integration.
+Retain compact evidence in the existing 16 MiB budget under
+`work/origins-choices/merged321-*`. No package edits, guest execution,
+installer work, release changes or Origins publication.
+
+[Ready PR checks](https://github.com/gonz0w/Aether/actions/runs/49857923749)
+and [main checks](https://github.com/gonz0w/Aether/actions/runs/49858279304)
+passed. The [squash commit](https://github.com/gonz0w/Aether/commit/e9415cf48fb281bc5ca2066bb6be4bda8a9be053)
+matches reviewed tree `f8ccd992350ba7668b115b455a16a92da410ff21`.
+The Make builder, registration helper, publisher and state script match
+the four offline trials. All four previews matched the retained receipts
+and their v2 records. The executable was identical across builds, lean
+alone omitted the manual and each record had a distinct digest. The
+registration left world unchanged. These host checks grant no native
+installation or overlay replacement authority. The remaining dash,
+Toybox, dependency and user overlay cases below stay open.
+
+Local handoff `3a393844cb8b433f188a320cf607973fbb6c67bf` is complete.
+Nine focused cases, the 86-test ordinary gate, local file links,
+coverage (44 rows mapping 127 tests) and whitespace passed. A separate
+read-only `temper_reviewer` peer agent reviewed patch SHA-256
+`6d5c0d438d7ad9676bed4f342200712f1da95cbd05b4ba61fedbd2c54fcb15e5`
+without findings. The lead verified the input, tool and log hashes.
+Keep the comparison and check records under `work/origins-choices/merged321-*`.
+
+## OR-04-B02b / OR-07-B01b — GNU Make choice handoff
+
+2026-12-16. Cam approved merging [Aether PR #316](https://github.com/gonz0w/Aether/pull/316)
+for [#313](https://github.com/gonz0w/Aether/issues/313). Codex owns the
+local handoff on `codex/choices-make-handoff` from `dc4f510`. Update the
+[pkg-mgr guide](../docs/PKG-MGR.md#private-gnu-make-build) and DOC-45.
+Compare the merged tree to the reviewed candidate and four current
+Make previews to the retained private build receipts. Check the
+manual, executable, COPYING and selected correction. Run focused cases,
+the ordinary gate, coverage, links and whitespace within 300 seconds,
+with separate review before local integration. Use the existing ignored
+evidence budget under `work/origins-choices`. No package, installer,
+runtime, release, policy or remote Origins changes.
+
+The [ready PR checks](https://github.com/gonz0w/Aether/actions/runs/49814440944)
+and [main checks](https://github.com/gonz0w/Aether/actions/runs/49814857844)
+passed. Squash commit `aa844874781726336f25dfad340f1651a1fb4d21` matches
+the reviewed tree `8e8de881d6a8cb26e78ed1dadbb70283ed24f7ed`.
+The merged builder matches the one used for four offline cross-builds
+on the earlier Aether base `185fe18`. All four previews from `dc4f510`
+matched the retained inputs and selections. Default kept upstream
+`build.sh`, lean omitted only the manual and explicit `+docs` restored
+it. Only `+grep-status` changed the script. In the error probe it
+propagated statuses 2 and 127 before compilation. The four staged
+executables matched. No guest or installation test used these stages.
+
+Local handoff `f0310627ff5ef25c41efaa3eb766b85612b19a43` passed the
+nine focused cases, ordinary gate (86 tests), local links, coverage
+(44 rows mapping 127 tests) and whitespace. A separate read-only
+`temper_reviewer` peer agent approved patch SHA-256
+`ea0637879549d51f472075b49e52163bdf449b20a8a43af98f9dda032629f5b9`
+without findings. The lead verified the input, tool and log hashes.
+Keep the comparison and check receipts under
+`work/origins-choices/merged316-*`.
+
+This covers one named correction and a manual choice. OR-04-B02 still
+needs the dash and Toybox cases and dependency checks. OR-07-B01 still
+needs a user series with explicit replacement approval and rejection
+tests. Select a separate pkg-mgr case before registration or execution
+of user overlays. The earlier inspection handoff follows.
+
+## OR-04-B02a / OR-07-B01a — Package flags and patch overlays
+
+2026-12-16. The read-only consumer is on Aether main. Cam approved
+[PR #312](https://github.com/gonz0w/Aether/pull/312), which closed
+[#306](https://github.com/gonz0w/Aether/issues/306) and
+[#310](https://github.com/gonz0w/Aether/issues/310). Codex owns the
+local handoff update on `codex/choices-consumer-handoff` from `cce1f2c`.
+Acceptance requires matching the merged tree and paired preview results
+to [the consumer guide](../docs/PKG-MGR.md#package-choice-preview),
+the ordinary gate, coverage, link and whitespace checks within
+300 seconds and separate review before local integration.
+Use the existing private evidence budget below. No changes to packages,
+the installer, build policy or release pins.
+
+The [PR checks](https://github.com/gonz0w/Aether/actions/runs/49799392001)
+and [main checks](https://github.com/gonz0w/Aether/actions/runs/49799673081)
+passed. Squash commit `185fe181fed9778626bd8310c1c12f2734aaf484` has
+the reviewed tree `8773ee8e5a6df88f1a96a635c7160c6a0782bc9f`.
+Local checks paired 15 previews across five drafts with pkg-mgr and
+rejected a changed overlay patch under both default and lean profiles.
+These results cover inspection. The GNU Make handoff above records
+the subsequent build evidence and remaining work.
+
+Origins handoff `0714db3a8f7e5688e3349087c9f5bb02cbc2b42a` passed
+the nine focused cases and the ordinary gate (86 tests), local links,
+44 coverage rows mapping 127 tests and whitespace. The separate
+read-only `temper_reviewer` peer agent found no issues on patch SHA-256
+`c43751a2444c39fbf31487ff31c4ebaf758eed11b2620ba6a7b61e31f40d114d`.
+The lead checked input, tool and log hashes. Receipts are under
+`work/origins-choices/merged312-*`. No native or release acceptance.
+
+2026-12-15. Local preview complete. Cam requested USE-style choices and explicit
+patch overlays while retaining vanilla defaults and protecting installer
+work. Codex leads on `codex/origins-use-overlays` from `da32f43`.
+Deliver one local authoring preview for the five existing drafts. Expose
+package defaults, a lean manuals choice and per-package overrides,
+fixed upstream settings, the two named research corrections and one
+explicit, externally pinned, user-maintained patch series per preview.
+Bind exact package, source record, recipe, configuration, notice inputs,
+options and ordered patches. Keep patch selection separate from execution.
+No package code during inspection, new dependency solver, release format,
+trust, replacement, cache, installation, build, sibling or installer changes.
+
+First write failing host controls. Expect no patches or ambient selection
+by default, deterministic output, explicit reasons and unchanged inputs.
+Compare manual choices with private synthetic dash and Make stage effects,
+including mandatory notices. Check both corrections against existing pins.
+Reject unknown, conflicting or constrained flags, wrong package, stale
+base, changed order or bytes, missing or duplicate patches, link/path
+escapes, malformed metadata, excessive inputs and implicit composition
+without emitting a plan. Exercise only the existing first-party synthetic
+phase scope. Run focused tests, ordinary checks, coverage, links and diff
+within the 300-second gate and obtain separate review before local
+integration. Stop for repeated unexplained failure. Codex owns 16 MiB of
+logs under ignored `work/origins-choices` and 1 MiB of checked evidence
+(645 GiB free). Retain compact receipts and failures for review. Clean
+only successful disposable test roots. Next compare the handoff against
+pkg-mgr ownership and identify remaining consumer decisions.
+
+Verify the patch handoff independently of the preview. Use the existing
+reviewed Make and Toybox corrections, previously pinned host patch tool,
+exact retained preimages and recorded result hashes only. Replay one
+user series example and both named selections against disposable copies,
+with one 15-second call per selected patch, no fuzz, no offsets and no
+package execution. Retain failure roots and logs within the same budget.
+Recheck untouched originals and compare selected patch order before
+acceptance. Do not enable application of arbitrary user patches.
+
+The [preview](../packages/CHOICES.md) borrows explicit package-level
+toggles from Portage. Raw environment variables alone cannot explain
+defaults, reject conflicting choices or bind overlay order. One pinned
+catalog and the existing stage controls avoid another recipe language,
+dependency resolver or copied package tree. No existing path can be
+removed because the consumer still needs its original recipe inputs.
+The [three comparisons](../docs/evidence/choices/RESULTS.md) matched
+the prior file hashes. The initial test recorded the missing preview.
+
+The [consumer boundary](../docs/PKG-MGR.md#package-choice-preview)
+was checked against public Aether `8a3ad71` using read-only Git objects.
+At that checkpoint [Aether #47](https://github.com/gonz0w/Aether/issues/47)
+still required a scoped child issue for consumer work.
+
+Accepted Origins revision `9a0b27d4dbcded5ce413c9ad5b3d6bf1d04e10d3`.
+The separate read-only Codex `temper_reviewer` peer agent (Sol/high
+requested, runtime settings and client version unverified) reported no
+blockers on patch SHA-256
+`1b91148944e241ed5abb9fe67d3346bb160289791da545d625cca4c5a1aa89d9`.
+Lead confirmed the committed patch, 18 changed inputs, log and tool
+hashes, five vanilla previews and all three patch comparisons. The nine
+focused cases passed, as did 86 ordinary tests, 44 coverage rows mapping
+127 tests, links and whitespace. The private red run, comparison logs and
+gate manifests remain under `work/origins-choices`. No public issue,
+installer or consumer change followed from this local review.
+
 ## OR-04-B05 — Developer package issues
 
 2026-12-13. Cam requested a developer package queue and the first package
@@ -16,29 +375,183 @@ live-prefix, desktop, service, platform or admission changes follow here.
 | Issue | Package and state | Next work, dependencies and acceptance |
 | --- | --- | --- |
 | B05-01 | C build witness, host link checked | Map the target SDK and prove two source files, a static library and a link. Repeat natively after 02–05 with known output, no host fallback and a failed build. |
-| B05-02 | LLVM source intake, ten archives pinned | Size and authenticate one matched upstream release for 03–05 and 09. Apply the approved 80 MiB archive limit and verify LLVM and Clang separately. |
+| B05-02 | LLVM source intake, [ten archives inspected](../docs/evidence/llvm-review/RESULTS.md) | Resolve signer authorization and licensing for 03–05 and 09. Review bounded xz intake for compiler-rt first. |
 | B05-03 | Clang and resource headers, planned | After 02, separate bootstrap tools from the Aether compiler. Compile 01 using only declared target headers. Reject ambient host includes. |
 | B05-04 | LLD, llvm-ar and llvm-ranlib, planned | After 02, bind linker and archive tools to 03. Check indexed archive, static link and rejection of missing symbols in 01. |
-| B05-05 | musl development files and compiler-rt, planned | Reconcile the existing musl pin with userland startup objects, headers, guarded libc, builtins and ABI providers. Link 01 without host objects. |
-| B05-06 | GNU Make 4.4.1, recipe drafted | Qualify the bootstrap from the existing pin. After 01, 03–05 and 07, build offline and repeat 01 with no-op, header-change and failure cases. |
+| B05-05 | musl and compiler-rt, [SDK receipts compared](../docs/evidence/make-disk/RESULTS.md#guarded-sdk) | Check the [vanilla builtins proposal](../packages/LLVM.md#vanilla-compiler-rt-builtins) and ABI providers for the C witness. Qualify the target headers, guarded libc and startup objects, then link 01 without host objects. |
+| B05-06 | GNU Make 4.4.1, development import and cold version probe passed | See [B05-06b](#b05-06b--make-disk-handoff). Native builds need the shell, toolchain and build-directory access for the C witness. |
 | B05-07 | Shell and build utilities, grep and cut tested on home input | Follow the [native handoff](#b05-07c--toybox-package-inputs-and-native-handoff). Require fail-closed Make and manifest callers before build use. Prove quoting, exit status and usable generated headers with the existing dash, mawk and Toybox inputs. |
 | B05-08 | pkgconf 3.0.11, host reference checked | Draft the C build after 05–07. Test pkg-config compatibility, static private dependencies, version failure and isolated target search. |
 | B05-09 | libc++, libc++abi and unwind runtime, planned | After 02–05, bind a matching C++ runtime and test linking and exception handling for the chosen toolchain. |
-| B05-10 | Python, planned | After 03–07, pin interpreter and required modules. Keep build Python distinct. Run an offline generator and reject missing modules. |
+| B05-10 | Python 3.14.11, source pinned | After 03–07, close the interpreter and module dependencies. Keep build Python distinct. Run an offline generator and reject missing modules. |
 | B05-11 | Ninja 1.13.2, source pinned | After 09–10, separate host bootstrap from installed Ninja. Rebuild a changed input in a small graph and propagate failed commands. |
-| B05-12 | CMake, planned | After 06 and 09, pin bootstrap dependencies. Configure 01 offline without downloading or probing host libraries and drive a Make or Ninja build. |
-| B05-13 | Meson, planned | After 08, 10 and 11, pin Python requirements. Build 01 with wrap downloads disabled and reject missing dependencies. |
-| B05-14 | Archive, compression and patch tools, planned | Audit actual recipes for tar, gzip, xz, zstd and patch needs. Verify exact extracted content and reject path escapes and stale patch bases. |
-| B05-15 | curl, planned | After 05–08, identify TLS and CA inputs. Check an authorized local transfer and failed certificate validation without enabling recipe downloads. |
-| B05-16 | SSH client, planned | Identify crypto, terminal and key inputs. Require host verification and key-only client checks with an isolated peer. Exclude daemon setup. |
+| B05-12 | CMake 4.5.1, source pinned | After 06 and 09, pin bootstrap dependencies. Configure 01 offline without downloading or probing host libraries and drive a Make or Ninja build. |
+| B05-13 | Meson 1.12.1, source pinned | After 08, 10 and 11, pin Python requirements. Build 01 with wrap downloads disabled and reject missing dependencies. |
+| B05-14 | Archive, compression and patch tools, candidate sources pinned | Audit actual recipes for tar, gzip, xz, zstd and patch needs. Verify exact extracted content and reject path escapes and stale patch bases. |
+| B05-15 | curl 8.24.0, source pinned | After 05–08, identify TLS and CA inputs. Check an authorized local transfer and failed certificate validation without enabling recipe downloads. |
+| B05-16 | SSH client, OpenSSH 10.6p2 source pinned | Identify crypto, terminal and key inputs. Require host verification and key-only client checks with an isolated peer. Exclude daemon setup. |
 | B05-17 | Git, conditional | Keep outside the default base unless a required workflow needs it. Evaluate a local repository first and identify optional 15/16 transports. |
-| B05-18 | Rust toolchain, planned | Resolve bootstrap compiler, LLVM, target standard library and C runtime. Compile and run a tiny offline Rust program on Aether. |
-| B05-19 | Cargo, planned | After 18, pin dependencies and test a vendored build with offline and locked resolution. Reject missing crate inputs. |
-| B05-20 | Helix, planned | Extend OR-08-P15 after 19. Package grammar and runtime assets for offline editing without plugins or language servers. |
-| B05-21 | ripgrep, planned | Extend OR-08-P02 after 19. Check recursive matches, ignore rules and optional PCRE2 selection. |
-| B05-22 | fd, planned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
-| B05-23 | bat, planned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
-| B05-24 | fzf, planned | Extend OR-08-P05. Resolve Go bootstrap and vendored modules first. Check terminal restoration on selection and cancellation. |
+| B05-18 | Rust 1.100.1 release commit and three locks collected | Resolve bootstrap compiler, LLVM, remaining submodules, target standard library and C runtime. Compile and run a tiny offline Rust program on Aether. |
+| B05-19 | Cargo 0.101.0 source and locked crates collected | After 18, prepare a vendor tree and test offline locked resolution. Reject missing crate inputs. |
+| B05-20 | Helix 25.07.1, grammar sources and locked crates collected | Extend OR-08-P15 after 19. Build selected grammars and stage runtime data for offline editing without plugins or language servers. |
+| B05-21 | ripgrep 15.2.0, source pinned | Extend OR-08-P02 after 19. Check recursive matches, ignore rules and optional PCRE2 selection. |
+| B05-22 | fd 10.5.0, source pinned | Extend OR-08-P03 after 19. Check traversal, link handling and denied paths. |
+| B05-23 | bat 0.26.1, source pinned | Extend OR-08-P04 after 19. Check offline syntax assets and pager-free output without a Git requirement. |
+| B05-24 | fzf 0.74.3, Go source and module inputs collected | Extend OR-08-P05. Resolve Go bootstrap and offline module layout. Check terminal restoration on selection and cancellation. |
+
+### B05-02a / B05-05 — LLVM archive and builtins review
+
+2026-12-15. Archive review complete. Codex led from `b480114` on
+`codex/or04-llvm-archive-review`. Following the Make disk handoff,
+determine what the ten pinned 21.1.8 archives actually contain and what
+the x86-64 compiler-rt builtins would require. Use existing local
+archive, signature and key snapshots only. Compare sizes and digests
+before inspection, recheck signatures offline, inventory member types,
+paths, links, case collisions and notices, and read build definitions as
+data. Reject changed or truncated originals before streaming. Compare
+observations with the existing intake limits and record mismatches.
+Do not materialize a source tree, execute upstream code, change pins,
+enroll a key, decide licensing, build or install packages, or touch Aether.
+
+Use the existing host tools. Bound each xz scan by its recorded tar size,
+200,000 members and 120 seconds. Codex owns up to 16 MiB of compact
+logs under ignored `work/or04-llvm-review` and 1 MiB of checked evidence
+under `docs/evidence/llvm-review` (633 GiB free). Keep historical and
+failed evidence. Remove only disposable test inputs created for this
+review. Stop on source drift or repeated unexplained failure. Require
+focused comparisons, ordinary checks and coverage within the 300-second
+gate, link and diff checks, and separate review before local integration.
+Identify what can proceed and what requires owner approval.
+
+The [measurements](../docs/evidence/llvm-review/RESULTS.md) identify
+per-package limits without adding an extractor. The existing upstream
+[standalone build](../packages/LLVM.md#vanilla-compiler-rt-builtins)
+offers a smaller first test than a new recipe or patch. Retain the
+offline replay as evidence only. Reuse the existing source checks.
+B05-02 and B05-05 remain open. Obtain owner agreement on source use
+and review the license and extraction plan before any build.
+
+Accepted Origins revision `fd0b35cdb5842c031c44685b27f7fb89dc23e2b5`.
+The independent `temper_reviewer` peer agent (Sol/high requested,
+runtime settings and client version unverified) suggested aligning the
+replay instructions with the Python 3.10 minimum. After that correction,
+the reviewer found no blockers on patch SHA-256
+`c07f14f422e0f83c6d7b4017c84aa67f5cc472f572a1ea62680762a43abf462c`.
+Lead verified the committed diff, all seven inputs, tool and log hashes,
+byte-identical replay, independent compiler-rt listing, 12 import tests,
+77 ordinary tests, 42 coverage rows mapping 118 tests, links and whitespace.
+Private manifests and logs remain under `work/or04-llvm-review`.
+
+### B05-06b — Make disk handoff
+
+2026-12-15. Handoff complete. Codex led on `codex/or04-make-disk-handoff`
+from `2d8d11d` following the approved Aether PR #296 merge. Reconcile the
+Origins package guide and consumer handoff with the verified system tree.
+Check the exact inert source record against the independent trial pin.
+An edit that preserves the archive digest but changes record bytes must
+fail that comparison. Keep the original bootstrap evidence, default
+recipe, pins and source deferral. No installer, new guest, upstream
+execution, distribution or runtime changes.
+
+Verify the merged tree, intake receipt, four-boot disk lineage and
+detached version result. Run the Make intake tests, ordinary suite and
+coverage within the 300-second total gate, check links and whitespace, then
+obtain separate review before local integration. Codex owns private
+logs under `work/or04-make-disk` (8 MiB, retain compact evidence after
+review). Identify the remaining native build prerequisites by comparing
+the retained SDK member hashes with the service and Make receipts and
+the Origins musl source pin. Check that omitting a startup object changes
+the manifest digest. This is a read-only comparison for B05-05.
+
+[Results](../docs/evidence/make-disk/RESULTS.md) cover Aether's
+[merged consumer](https://github.com/gonz0w/Aether/pull/296) and the
+detached cold boot at `50f2505`. The previous field checks accepted
+reordered metadata. Checking the reviewed digest in the existing test
+catches drift without a new format, runner or sibling dependency.
+The SDK and service agree on 231 entries. B05-06 remains blocked for
+builds by the version-only launch policy, child process and build-tree
+access, and B05-02–05 and 07. Resolve LLVM signer and license review
+before using compiler sources. No general native execution is selected.
+
+Accepted Origins revision `3a230e2aa8939327a3f54faac011ea7528a70909`.
+An independent read-only `temper_reviewer` peer agent (Sol/high
+requested, runtime settings unverified) found no blockers on patch
+SHA-256 `61de6a4429030dbf6d2a40026889d8c63675758b2959bfb2762e2febb875ed3d`.
+Lead confirmed the committed patch, 11 changed inputs, receipt checks,
+reordered-record rejection, both Make tests, 77 ordinary tests, 42
+coverage rows mapping 118 tests, links and whitespace. The earlier
+field-only result and corrected rejection remain in the private logs.
+Source authentication and the parent native build remain open.
+
+### B05-06a — GNU Make 4.4.1 source and bootstrap
+
+2026-12-13. Cam requested GNU Make as the next package. Research complete, native use blocked.
+Codex led on `codex/or04-gnu-make-bootstrap` from b7337e5.
+Use the existing archive pin and intake code. Check the detached
+signature and independently compare the fingerprint. Keep signer
+authority, recipe exceptions and native admission separate. Require
+approval for any new trust or patch decision. No sibling edits,
+installation, deployment, publication or implicit host fallback.
+
+Cam approved isolated offline research builds of the exact pinned
+4.4.1 bytes despite EXPKEYSIG and testing an opt-in grep correction
+on a separate copy. Preserve vanilla. No signer enrollment, default
+patch, distribution or release approval. Compare the C witness with
+the guarded SDK and existing development provider profile, link only.
+
+Reject tampered archives and signatures, links, unsafe paths, changed
+bootstrap inputs and unexpected header decisions. Preserve vanilla.
+Test the real bootstrap with a prior header, match, miss and error
+before accepting a correction. After source and execution gates, use
+the existing recipe and C witness in private scratch. Require version,
+notices, docs on/off, 42, no-op, changed header 43, compiler failure
+and absent header. Distinguish host proof from a guarded Aether SDK
+fit and actual native execution. No substitute syscall providers.
+
+The first configure picked up host g++ and staging under umask 077
+left the license and manual at 0600. Require an explicit CXX input
+(false for C-only), no ambient compiler, 0755 binary and 0644 data
+under the private stage. Test missing CXX and both docs choices before
+repeating the C-only builds. Check the ELF with the owner parser only.
+
+Lead owns work/or04-make (1 GiB, 660 GiB free) and compact evidence
+under docs/evidence/make-bootstrap (8 MiB). Retain signed inputs,
+commands, identities, logs and failures. Remove only generated scratch
+after review. Bound fetches to 60 s each, build stages to 300 s each
+and ordinary checks plus coverage to 300 s. Inspect any failure before
+one explained correction and checkpoint repeated uncertainty. Require
+focused tests, whitespace, affected lint and separate review before
+local integration. B05-03–05 and B05-07 still gate native use.
+
+[Results and failures](../docs/evidence/make-bootstrap/RESULTS.md).
+Host 4.4.1 completed the offline witness. The guarded SDK linked both
+the fixture and Make. Corrected and vanilla target bytes matched. Make passed
+layout before and after stripping (98 backing pages). No target execution.
+Aether must approve a fourth record, capacity and launch policy. The 296,016-byte stripped Make exceeds 176 KiB
+before notices. No installer changes or increases approved. Require
+an owner path for recipe processes, build-tree I/O, timestamps and
+failure handling. Retain signer, license, B05-03–05 and 07 gates.
+
+**Accepted for local integration** at
+`3a44b701f1a15bf811fca69a3e75d6a2dc440d6e`. Separate read-only
+`temper_reviewer` peer review (Sol/high requested, actual settings
+unverified) found no blocking defects on diff SHA-256
+`cc13729b76a085952a2593b6cf1f9a0c8b233639bd8212fdc58a655d665e7087`.
+The committed diff matched. The reviewer inspected the logs, binaries
+and 76 inputs (manifest retained locally, see the [public summary](../docs/evidence/make-bootstrap/RESULTS.md)) without
+rerunning upstream. Lead verified those hashes, 77 ordinary tests,
+coverage (42 rows, 118 discovered tests), shell lint and whitespace.
+A first post-check looked for raw configure logs in the normalized
+copies. Reading the three original probe logs under work/or04-make
+verified all 33 raw digests and their normalized copies.
+
+Keep the signed inputs, generated trees, private payloads and failed
+evidence for owner review. The root remains within budget at 190 MiB.
+Automatic approval review declined deletion of the two generated Zig
+caches without a specific owner cleanup boundary. Nothing was removed.
+The unchanged upstream script is simplest but replaces a valid header
+after a read error. The optional one-branch fix avoids a second
+bootstrap, custom extractor and patch selector.
 
 ### B05-07c — Toybox package inputs and native handoff
 

@@ -62,13 +62,16 @@ class StoreTests(unittest.TestCase):
         self.assertFalse((self.base / 'NEVER').exists())
 
     def test_empty_and_exact_limit(self):
-        for size in (0, 16777216, 83886080):
+        # Exercise the upper bound without allocating a GiB in every run.
+        self.assertEqual(STORE.identity(self.digest, '1073741824'), 1 << 30)
+        for size in (0, 16777216, 83886081):
             with self.subTest(size=size):
                 with self.source.open('wb') as source:
                     source.truncate(size)
                 digest = hashlib.sha256()
                 for _ in range(size // 65536):
                     digest.update(bytes(65536))
+                digest.update(bytes(size % 65536))
                 self.digest = digest.hexdigest()
                 self.run_cli('put', str(self.root), self.digest, str(size), str(self.source))
                 self.run_cli('verify', str(self.root), self.digest, str(size))
@@ -76,7 +79,7 @@ class StoreTests(unittest.TestCase):
                 self.assertEqual(list((self.root / 'tmp').iterdir()), [])
 
     def test_over_limit_and_invalid_identity(self):
-        for digest, size, error in [('a'*64, '83886081', 'LIMIT-EXCEEDED'),
+        for digest, size, error in [('a'*64, '1073741825', 'LIMIT-EXCEEDED'),
                                     ('../escape', '1', 'IDENTITY-INVALID'),
                                     ('A'*64, '1', 'IDENTITY-INVALID'),
                                     ('a'*64, '01', 'IDENTITY-INVALID'),
@@ -84,7 +87,7 @@ class StoreTests(unittest.TestCase):
             self.run_cli('put', str(self.root), digest, size, str(self.source),
                          code=2, error=error)
         for command in ('verify', 'get'):
-            self.run_cli(command, str(self.root), self.digest, '83886081',
+            self.run_cli(command, str(self.root), self.digest, '1073741825',
                          code=2, error='LIMIT-EXCEEDED')
         self.assertEqual(list((self.root / 'tmp').iterdir()), [])
         self.assertEqual(list((self.root / 'objects').iterdir()), [])

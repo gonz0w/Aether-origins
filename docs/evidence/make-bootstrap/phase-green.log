@@ -1,0 +1,9 @@
+test_make_bootstrap_without_target_make (__main__.PackageDraftTests.test_make_bootstrap_without_target_make) ... ok
+test_make_requires_toolchain (__main__.PackageDraftTests.test_make_requires_toolchain) ... ok
+test_make_stage_payload (__main__.PackageDraftTests.test_make_stage_payload) ... ok
+test_make_stage_rejects_bad_inputs (__main__.PackageDraftTests.test_make_stage_rejects_bad_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.479s
+
+OK

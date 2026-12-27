@@ -4,8 +4,9 @@ Use the [project reading route](PROJECT.md#stage-specific-guidance) to find
 applicable requirements before each step.
 
 Read [PROJECT.md](PROJECT.md), the [pinned Agent Temper method](.agent-temper/METHOD.md#start-here)
-and the selected finite item in [.planning/ROADMAP.md](.planning/ROADMAP.md) first.
-PROJECT.md records the local tracker, selected Codex profile, persistent decisions,
+and the selected finite issue and discussion in
+[GitHub Issues](https://github.com/gonz0w/Aether-origins/issues) first.
+PROJECT.md records the GitHub tracker, selected Codex profile, persistent decisions,
 checks, separate review and local integration authority. Upstream updates do not
 change that policy automatically.
 
@@ -30,8 +31,8 @@ build/evidence, trust or presentation changes. Aether-standards is canonical for
 shared rules; never edit immutable vendor bytes to make a check pass.
 
 Use .planning/PROJECT.md for product intent and ARCHITECTURE for boundaries.
-ROADMAP alone owns live work, acceptance, priority, dependencies and continuation;
-STATE preserves dated evidence history and links back to the current work record.
+GitHub Issues owns live work, acceptance, priority, dependencies and continuation.
+ROADMAP and STATE preserve historical context and evidence.
 Do not introduce generated planning trees or a parallel backlog. Preserve failed
 evidence and user work.
 

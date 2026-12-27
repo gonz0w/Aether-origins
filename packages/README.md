@@ -3,21 +3,226 @@
 SPDX-License-Identifier: BSD-2-Clause.
 
 Start with the [local v1 contract](../docs/contracts/PACKAGE-TREE.md).
-Origins tracks 19 upstream archives. GNU Make, dash and Toybox supply five **unintegrated recipe drafts**.
-All 19 still need Origins package admission.
 Repository checks never download, build or install an upstream package.
+The base catalog tracks 170 distinct upstream archives across 172 package
+directories. The separate [desktop development ledger](desktop/README.md)
+adds fifteen source records with explicit offline input checks. Its
+[parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
+and records the manager, Go helper, window check and private owner payloads.
+GNU Make, dash and Toybox supply five **unintegrated recipe drafts**.
+All candidates still need Origins package admission.
+[Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
+to distinguish recorded pins from locally available archives.
+
+The [standalone comm overlay](overlays/aether-comm/README.md) uses the
+existing Toybox archive and a separate guest Makefile. Select it explicitly
+for the Aether compiler image. The default Toybox draft stays unchanged.
+
+## System shell and utilities
+
+See the [normal and rescue command map](SHELL-CORE.md) for Zsh invocation,
+Toybox applets and individual GNU and mawk programs selected by userland.
+The [rescue source inventory](SHELL-CORE.md#rescue-source-inventory)
+accounts for the original archives. The import profile and recipe drafts
+remain separate.
+
+## Full toolchain sources
+
+These are separate, vanilla build-tool candidates. Neither selects a provider,
+replaces a package or adds an executable recipe. Follow each record for the
+creator URL, exact SHA-256 and deferred authenticity decision.
+
+| Original | Bytes | Scope still to review |
+| --- | ---: | --- |
+| [LLVM project 23.1.8](base/llvm-project/23.1.8/source.kv) | 179,149,036 | Clang and LLVM build inputs, runtimes, Apache-2.0 WITH LLVM-exception and component notices. Keep the [split 21.1.8 inputs](LLVM.md) separate. |
+| [Rust compiler 1.100.1](base/rustc-src/1.100.1/source.kv) | 263,344,852 | Bootstrap compiler, bundled LLVM, crates, MIT OR Apache-2.0 and third-party terms. The [Git and Cargo inventory](inputs/README.md) covers different inputs. |
+
+On 2026-12-21 both originals matched previously recorded release checksums
+and passed private store `put` and `verify` ([#31](https://github.com/gonz0w/Aether-origins/issues/31)).
+The [LLVM release bundle](../docs/evidence/build-source/inputs.json) also
+verified offline against an unenrolled root. Rust has a checksum match only.
+Dependency and advisory coverage remain unknown. Keep both on hold.
+
+For another original, compare its bytes with a separately recorded pin,
+then follow the [private store procedure](../docs/contracts/LOCAL-STORE.md).
+Keep archive bytes outside Git. Add a source-only directory, document the
+review gaps here and update the [offline inventory](../docs/DEVELOPMENT.md#offline-source-inventory)
+pin and counts together. The 1 GiB limit applies to each original archive.
+It grants no extraction, build or publication authority.
+
+## Developer toolchain dependencies
+
+[Verify 54 developer archives offline](../docs/evidence/developer-originals/RESULTS.md)
+for the existing build utilities, generators and supporting libraries.
+The intake host keeps those originals in a separate private store.
+
+The [compiler bootstrap sources](inputs/README.md#compiler-bootstrap-sources)
+include the pinned Rust LLVM fork and earlier Rust and Go compiler sources.
+The [Python build tools](inputs/README.md#python-build-tools) cover Meson's
+backend and a candidate offline wheel workflow. Five [system library
+options](inputs/README.md#system-library-options) support CPython, Cargo
+and CMake. All fourteen are vanilla source records. The default toolchains
+and rescue set stay unchanged.
+
+### Toybox build host
+
+The existing [Toybox](base/toybox/0.8.14/README.md), [wc](base/wc/0.8.14/README.md)
+and [development commands](base/toybox-dev/0.8.14/README.md) drafts require
+host tools before their target applets exist. The following two source
+candidates grant no shell, alias, command replacement or installation.
+
+| Source | Static evidence from Toybox 0.8.14 |
+| --- | --- |
+| [GNU Bash 5.3](base/bash/5.3/source.kv) | Both `scripts/genconfig.sh` and `scripts/make.sh` request Bash. |
+| [GNU coreutils 9.12](base/coreutils/9.12/source.kv) | The generators use commands including `sort -s`, `tr`, `head` and `readlink -f`. Keep the normal and rescue command sets separate. |
+
+Both original archives matched the recorded Homebrew formula digests.
+The Bash formula reported 5.3.20 while the original `bash-5.3.tar.gz`
+declares `PATCHLEVEL 0` in patchlevel.h. Only the unpatched 5.3 base is
+recorded. Review upstream fixes, both projects' GPL-3.0-or-later terms,
+bundled components and build configuration before use.
+
+[Issue 35](https://github.com/gonz0w/Aether-origins/issues/35) preserved both
+originals plus the existing Toybox and [mawk](base/mawk/1.3.4-20260302/source.kv)
+inputs in the private `work/toybox-host-35/store`. The [developer archive
+set](../docs/evidence/developer-originals/RESULTS.md) supplies candidate
+sources for Make, GNU sed, grep, cmp, xargs and gzip. Confirm host egrep
+compatibility, the awk provider, generated helpers, host compiler, SDK and
+target library probes separately. Git is conditional on a Git checkout.
+The release archive requires no checkout.
+
+## Headless source candidates
+
+The [developer toolchain and Helix inventory](inputs/README.md) covers
+[Rust 1.100.1](base/rust/1.100.1/source.kv),
+[Cargo 0.101.0](base/cargo/0.101.0/source.kv) and
+[Go 1.27.5](base/go/1.27.5/source.kv). Dependency versions and grammar
+archives are grouped by consumer outside the top-level package count.
+
+Browse the [developer and administration catalog](HEADLESS-CATALOG.md)
+for 99 more source records, grouped by purpose.
+
+- [Developer dependencies](HEADLESS-CATALOG.md#developer-dependencies)
+- [Shell utilities](HEADLESS-CATALOG.md#shell-utilities)
+- [Diagnostics](HEADLESS-CATALOG.md#diagnostics)
+- [System administration](HEADLESS-CATALOG.md#system-administration)
+- [Administration inputs](HEADLESS-CATALOG.md#administration-inputs)
+- [Network administration](HEADLESS-CATALOG.md#network-administration)
+- [Storage administration](HEADLESS-CATALOG.md#storage-administration)
+
+The 31 entries below are vanilla source records. Each link opens a
+source.kv file with the upstream URL, byte count and SHA-256. The groups
+describe possible uses.
+No donor patches or build instructions were imported. Provider choices
+and optional dependencies remain open.
+
+### Interactive tools
+
+| Source record | Purpose |
+| --- | --- |
+| [helix 25.07.1](base/helix/25.07.1/source.kv) | Editor with [offline grammar sources](inputs/README.md#helix-grammars) and runtime data in the pinned tag |
+| [ripgrep 15.2.0](base/ripgrep/15.2.0/source.kv) | Recursive text search (rg) |
+| [fd 10.5.0](base/fd/10.5.0/source.kv) | File search |
+| [bat 0.26.1](base/bat/0.26.1/source.kv) | Syntax-aware file display |
+| [fzf 0.74.3](base/fzf/0.74.3/source.kv) | Interactive fuzzy selection |
+| [less 692](base/less/692/source.kv) | Pager candidate |
+
+### Development
+
+| Source record | Purpose |
+| --- | --- |
+| [python 3.14.11](base/python/3.14.11/source.kv) | CPython interpreter and build tooling |
+| [cmake 4.5.1](base/cmake/4.5.1/source.kv) | C and C++ project configuration |
+| [meson 1.12.1](base/meson/1.12.1/source.kv) | Python-based build configuration |
+| [patch 2.8.1](base/patch/2.8.1/source.kv) | GNU patch for explicit patch series |
+| [gettext 1.0](base/gettext/1.0/source.kv) | Translation tools and runtime libraries |
+
+### Archives and compression
+
+| Source record | Purpose |
+| --- | --- |
+| [tar 1.35](base/tar/1.35/source.kv) | GNU tar |
+| [libarchive 3.8.11](base/libarchive/3.8.11/source.kv) | Multi-format archive library and tools, including ZIP support |
+| [gzip 1.15](base/gzip/1.15/source.kv) | Gzip streams |
+| [bzip2 1.0.8](base/bzip2/1.0.8/source.kv) | Bzip2 streams |
+| [xz 5.8.5](base/xz/5.8.5/source.kv) | XZ utilities and liblzma |
+| [zstd 1.6.0](base/zstd/1.6.0/source.kv) | Zstandard |
+| [lz4 1.11.1](base/lz4/1.11.1/source.kv) | LZ4 |
+| [zlib 1.4](base/zlib/1.4/source.kv) | Deflate library, [vanilla puff](base/zlib/1.4/README.md) and [bin-writer](base/zlib/1.4/README.md#vanilla-bin-writer) |
+| [brotli 1.2.1](base/brotli/1.2.1/source.kv) | Brotli library and tools |
+
+### Transfer and administration
+
+| Source record | Purpose |
+| --- | --- |
+| [curl 8.24.0](base/curl/8.24.0/source.kv) | Transfer client and libcurl |
+| [openssh 10.6p2](base/openssh/10.6p2/source.kv) | Portable OpenSSH, client and server source |
+| [opendoas 6.8.2](base/opendoas/6.8.2/source.kv) | Portable doas candidate |
+| [openssl 3.5.10](base/openssl/3.5.10/source.kv) | TLS and cryptographic libraries |
+| [nghttp2 1.71.0](base/nghttp2/1.71.0/source.kv) | HTTP/2 support for curl |
+
+### Supporting libraries
+
+| Source record | Purpose |
+| --- | --- |
+| [expat 2.11.0](base/expat/2.11.0/source.kv) | XML parsing |
+| [libffi 3.8.3](base/libffi/3.8.3/source.kv) | Foreign function calls |
+| [sqlite 3.55.0](base/sqlite/3.55.0/source.kv) | SQLite amalgamation with configure script |
+| [pcre2 10.49](base/pcre2/10.49/source.kv) | Optional regular expression engine for ripgrep |
+| [libiconv 1.19.1](base/libiconv/1.19.1/source.kv) | Character encoding conversion |
+| [libedit 20260512-3.1](base/libedit/20260512-3.1/source.kv) | Alternative line editor |
+
+The [archive measurements](../docs/evidence/catalog-01/observations.json)
+record which checksums matched Void, Homebrew or Flathub. These comparisons
+establish byte identity only. Review signer authority, upstream notices,
+offline inputs and the target recipe before any build or distribution.
+Recheck moving references on updates and keep the recorded hashes fixed.
+
+- Helix uses the upstream tag archive because the bundled release exceeded
+  the earlier 80 MiB object limit. Its grammar archives are stored separately.
+- The Python archive uses the upstream capitalized filename.
+- The network and administration sources grant no access. TLS trust data,
+  key-only SSH policy and elevation rules stay with the system owners.
 
 See [headless tools](HEADLESS.md) for the development pair, proposed
 disk and process diagnostics and isolated library discovery tests.
 
+## Retired sources
+
+[Issue 22](https://github.com/gonz0w/Aether-origins/issues/22) removed six
+unapproved sources from discovery. None of the five recipe drafts or the
+[first C build](BUILD-TOOLS.md#first-c-build) requires them. The original
+[screen](../docs/evidence/provenance-screen/RESULTS.md) recorded SHA-1
+signature packets for the last five. This does not establish compromise.
+
+| Archived record | Why it can wait |
+| --- | --- |
+| [c-ares](../docs/evidence/retired-sources/base/c-ares/1.34.9/source.kv) | [curl 8.24.0](https://github.com/curl/curl/blob/curl-8_24_0/CMakeLists.txt#L171) defaults ENABLE_ARES to OFF. Its native resolver and secure DNS still need qualification. |
+| [ed](../docs/evidence/retired-sources/base/ed/1.22.6/source.kv) | Helix is the selected editor. No recipe needs ed scripts. |
+| [lzip](../docs/evidence/retired-sources/base/lzip/1.26/source.kv) | ed was the only top-level .lz archive. |
+| [file](../docs/evidence/retired-sources/base/file/5.46/source.kv) | No selected build requires standalone file or libmagic. |
+| [help2man](../docs/evidence/retired-sources/base/help2man/1.49.3/source.kv) | No draft generates manuals from command help. |
+| [readline](../docs/evidence/retired-sources/base/readline/8.3/source.kv) | No selected recipe requires GNU Readline. [Python 3.14](https://docs.python.org/3.14/using/configure.html#cmdoption-with-readline) supports other choices. |
+
+These pins serve historical replay only. Reconsider a source when a named
+consumer needs it, with fresh review under the [same policy](../docs/contracts/SOURCE-CONFIDENCE.md).
+
+## Preview flags and patches
+
+Run `python3 -B tools/package_choices.py base/make --use=-docs` to
+preview Make without its manual. The [flag and overlay guide](CHOICES.md)
+shows the five vanilla defaults, lean profile, named corrections and
+an example user patch series. Previewing never changes a recipe.
+
 ## Developer tools
 
-The [native build plan](BUILD-TOOLS.md) starts with a small C program, then
-a Makefile. The [LLVM 21.1.8 source review](LLVM.md) covers ten
+The [first offline C build](BUILD-TOOLS.md#first-c-build) uses the compiler
+image's built-in tools, then repeats with Make. The separate
+[LLVM 21.1.8 source review](LLVM.md) covers ten
 compiler, linker and runtime inputs including LLVM core and Clang. Developer sources stay separate from the five
 inputs to the script trial below.
 
-- [GNU Make 4.4.1](base/make/4.4.1/source.kv) for the package workflow
+- [GNU Make 4.4.1](base/make/4.4.1/README.md) passed development import and `--version` after cold boot without the package disk. That disk profile cannot run recipes.
 - [pkgconf 3.0.11](base/pkgconf/3.0.11/source.kv) for library discovery
 - [Ninja 1.13.2](base/ninja/1.13.2/source.kv) for generated build graphs
 
@@ -64,7 +269,7 @@ cannot build the full image or install a program.
 The helper requires the exact five pinned records before reading their
 digest and size fields. It reads single-link regular files through the
 [store's path and byte checks](../docs/contracts/LOCAL-STORE.md) with the
-80 MiB per-object cap. It creates a fresh 0700 child, copies into 0600
+1 GiB per-object cap. It creates a fresh 0700 child, copies into 0600
 files in `pending`, then renames that directory to `sources` after all five
 copies verify and close. Allow 13 MiB per attempt. It never runs recipes,
 unpacks, downloads or removes data. Assume stable ancestors and no competing
