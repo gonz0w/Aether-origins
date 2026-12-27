@@ -294,6 +294,88 @@ class DesktopInputs(unittest.TestCase):
 
 
 class InstalledInputs(unittest.TestCase):
+    SLATE = 'packages/inputs/aether-desktop-installed-visible-slate.json'
+
+    def slate_fixture(self, root):
+        shutil.copytree(ROOT / 'packages/desktop', root / 'packages/desktop')
+        for name in (self.SLATE,
+                     'packages/inputs/installed/aether-slate-manager.argv',
+                     'packages/inputs/installed/aether-decorations.fvwm'):
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+
+    def test_slate_preserves_the_frozen_visible_selection(self):
+        result = desktop.validate(manifest=self.SLATE)
+        base = json.loads((ROOT / 'packages/inputs/aether-desktop-installed-visible.json').read_bytes())
+        expected = copy.deepcopy(base)
+        manager, command = expected['packages'][1], expected['packages'][3]
+        manager['files'][1]['input'] = 'installed/aether-slate-manager.argv'
+        manager['files'].insert(2, dict(input='installed/aether-decorations.fvwm',
+            path='usr/local/share/fvwm3/aether-decorations.fvwm', mode='0644'))
+        command['files'][0].update(input='installed/FvwmCommand', path='usr/local/bin/FvwmCommand')
+        command['files'].append(dict(input='notices/go-command-client/COPYING.desktop',
+            path='usr/share/licenses/go-command-client/COPYING.desktop', mode='0644'))
+        data = json.loads((ROOT / self.SLATE).read_bytes())
+        self.assertEqual(data, expected)
+        self.assertEqual(sum(len(p['files']) for p in data['packages']), 131)
+        self.assertEqual(result['packages'], [p['name'] for p in base['packages']])
+        self.assertEqual(result['desktop'], 'prebuilt-unchecked')
+        self.assertEqual(result['activation'], 'not-run')
+        self.assertEqual(result['installation'], 'not-run')
+        argv = (ROOT / 'packages/inputs/installed/aether-slate-manager.argv').read_bytes()
+        prior = (ROOT / 'packages/inputs/installed/aether-visible-manager.argv').read_bytes()
+        self.assertEqual(argv, prior +
+            b'-c\nRead /usr/local/share/fvwm3/aether-decorations.fvwm\n')
+        fragment = (ROOT / 'packages/inputs/installed/aether-decorations.fvwm').read_bytes()
+        self.assertEqual(len(fragment), 1372)
+        self.assertEqual(hashlib.sha256(fragment).hexdigest(),
+            '428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3')
+
+    def test_slate_rejects_mixed_inputs_and_omitted_notices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            self.slate_fixture(root)
+            path = root / self.SLATE
+            raw = path.read_bytes()
+            for before, after in (
+                    (b'installed/FvwmCommand', b'installed/go-command-client'),
+                    (b'usr/local/bin/FvwmCommand', b'usr/libexec/aether/go-command-client'),
+                    (b'COPYING.desktop', b'LICENSE.desktop'),
+                    (b'"fvwm-mfl"', b'"xvfb-aether"'),
+                    (b'aether-installed-af-unix-v1', b'aether-development'),
+                    (b'installed/aether-slate-manager.argv', b'installed/aether-visible-manager.argv')):
+                with self.subTest(change=before):
+                    path.write_bytes(raw.replace(before, after))
+                    with self.assertRaisesRegex(ValueError, 'sha256 mismatch'):
+                        desktop.validate(root, manifest=self.SLATE)
+            data = json.loads(raw)
+            data['packages'][3]['files'].pop()
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, 'sha256 mismatch'):
+                desktop.validate(root, manifest=self.SLATE)
+
+    def test_slate_requires_exact_physical_fragment_and_arguments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            self.slate_fixture(root)
+            self.assertEqual(desktop.validate(root, manifest=self.SLATE)['installation'], 'not-run')
+            for name in ('aether-slate-manager.argv', 'aether-decorations.fvwm'):
+                path = root / 'packages/inputs/installed' / name
+                raw = path.read_bytes()
+                for data in (raw[:-1], raw + b'\n', b'!' + raw[1:]):
+                    path.write_bytes(data)
+                    with self.assertRaisesRegex(ValueError, 'size mismatch|sha256 mismatch'):
+                        desktop.validate(root, manifest=self.SLATE)
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, 'missing regular input'):
+                    desktop.validate(root, manifest=self.SLATE)
+                path.symlink_to(ROOT / 'packages/inputs/installed' / name)
+                with self.assertRaisesRegex(ValueError, 'symlink'):
+                    desktop.validate(root, manifest=self.SLATE)
+                path.unlink()
+                path.write_bytes(raw)
+
     def test_installed_selection(self):
         manifest = 'packages/inputs/aether-desktop-installed.json'
         result = desktop.validate(manifest=manifest)

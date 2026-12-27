@@ -253,3 +253,50 @@ is incomplete. Headless launch and notice ownership remain unchanged.
 
 See the [visible build input comparison](visible-abi.md) for the Desktop
 source pins, Aether ABI, notice checks and outstanding receipt gaps.
+
+## Slate window decoration candidate
+
+The separate selection for Desktop [#541](https://github.com/gonz0w/aether-desktop/issues/541)
+is `packages/inputs/aether-desktop-installed-visible-slate.json`.
+It starts from the 130-file [Origins #49](https://github.com/gonz0w/Aether-origins/issues/49)
+ledger at `b78480a`, SHA-256
+`d4a2835b2d0eae06dbe3dbb9d98ba472b7bf7102400db21203a26c5bea9c6778`.
+That input selects FvwmCommand at `/usr/local/bin/FvwmCommand` and retains
+its Go license and Desktop COPYING notice. The existing 129-file visible
+report, terminal-53 receipts and headless selection retain their original
+inputs. This candidate adds no upstream source archive, program or dependency.
+
+The 131-file ledger has SHA-256
+`04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98`.
+Its manager package owns both inert inputs below with mode `0644`.
+
+| Payload input | Installed path | Bytes |
+| --- | --- | ---: |
+| `installed/aether-slate-manager.argv` | `/usr/local/share/fvwm3/aether-visible-manager.argv` | 173 |
+| `installed/aether-decorations.fvwm` | `/usr/local/share/fvwm3/aether-decorations.fvwm` | 1372 |
+
+The bytes come from Desktop `75f72e02d` and its
+[visible-decorations command](https://github.com/gonz0w/aether-desktop/blob/75f72e02d/tools/maintenance/AETHER-PACKAGING.md#preview-visible-decorations).
+Preserve all nine literal argv entries and their LF terminators. The appended
+Read command loads only the stock title, border, button and window controls.
+The fragment keeps automatic placement, click focus and recoverable icons.
+It launches no panel, wallpaper or worker. Apply any trusted personal rules
+after the fragment. Never read commands from the temporary socket directory.
+
+Run the metadata and input checks from the Origins checkout.
+
+```sh
+python3 -B tools/desktop_inputs.py --manifest packages/inputs/aether-desktop-installed-visible-slate.json
+python3 -B tests/test_desktop_inputs.py
+```
+
+The checker requires exact ledger, fragment and argv bytes. It does not build,
+install or activate the candidate. Source authenticity remains deferred.
+For a fresh Aether #246 payload receipt, bind this ledger digest and all 131
+distinct input names and hashes to the selected paired Desktop build. Copy
+the two inputs above as ordinary files and check their installed ownership,
+mode and digest through pkg-mgr. Keep the receipt separate from the frozen
+installed-visible.json record. The Aether launch must use the nine entries
+and match Desktop's complete packed-record digest. The existing visible v1
+verifier still requires its original seven entries. Installed focus, controls,
+personal override and headless checks remain with #541 and Aether #246.
