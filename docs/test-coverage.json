@@ -2252,10 +2252,10 @@
       "id": "DESKTOP-02",
       "owner": "Aether-origins",
       "milestone": "#53",
-      "requirement": "Keep headless and visible ledgers distinct and require exact manager argv bytes.",
+      "requirement": "Keep headless and visible ledgers distinct and require exact manager argv and Slate fragment bytes.",
       "forbidden": "Accepting missing or changed inputs, mixed profiles or diskless substitution.",
       "status": "partial",
-      "gap": "Host metadata only. No installation or source authentication.",
+      "gap": "Host metadata only. Frozen visible report stays on 129 files; the separate 131-file Slate candidate needs Aether payload and installed checks.",
       "family": "desktop",
       "layer": "offline inputs",
       "stage": "local/before-merge",
@@ -2280,6 +2280,18 @@
         {
           "path": "tests/test_desktop_inputs.py",
           "id": "InstalledInputs.test_reject_diskless_substitution"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_slate_preserves_the_frozen_visible_selection"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_slate_rejects_mixed_inputs_and_omitted_notices"
+        },
+        {
+          "path": "tests/test_desktop_inputs.py",
+          "id": "InstalledInputs.test_slate_requires_exact_physical_fragment_and_arguments"
         }
       ],
       "evidence": "tests/test_desktop_inputs.py"
