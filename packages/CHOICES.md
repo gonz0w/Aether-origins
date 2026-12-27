@@ -7,6 +7,11 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/pkgconf --profile lean
+python3 -B tools/package_choices.py base/ninja --use=+pselect,-docs
+python3 -B tools/package_choices.py base/autoconf --profile lean
+python3 -B tools/package_choices.py base/automake --profile lean
+python3 -B tools/package_choices.py base/libtool --profile lean
 python3 -B tools/package_choices.py base/tar --profile lean
 python3 -B tools/package_choices.py base/libarchive --use=+zlib,-docs
 python3 -B tools/package_choices.py base/libzip --profile lean
@@ -40,6 +45,11 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/pkgconf](base/pkgconf/3.0.11/README.md) | +docs | Stage pkgconf without a pkg-config alias. |
+| [base/ninja](base/ninja/1.13.2/README.md) | +docs, -pselect | +pselect forces pselect instead of probing for ppoll. |
+| [base/autoconf](base/autoconf/2.73/README.md) | +docs | Retain all seven scripts and macro data. |
+| [base/automake](base/automake/1.20/README.md) | +docs | Keep versioned commands and aclocal macros. |
+| [base/libtool](base/libtool/2.6.2/README.md) | +docs | Stage Libtool and Libtoolize with support files. |
 | [base/tar](base/tar/1.35/README.md) | +docs | Stage GNU tar without rmt. |
 | [base/libarchive](base/libarchive/3.8.11/README.md) | +docs, -zlib | +zlib requires target zlib for the static library. |
 | [base/libzip](base/libzip/1.12.1/README.md) | +docs | The static library always requires target zlib. |
@@ -73,6 +83,10 @@ Manual choices map to ORIGINS_DOCS=yes or no in existing stage
 drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
 The other feature switches are ORIGINS_DISPATCH for xxHash,
 ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
+Only Ninja maps +pselect to ORIGINS_PSELECT=yes. Its default allows
+the upstream probe. Lean [build tools](../docs/contracts/PACKAGE-TREE.md#build-tools)
+retain required scripts, macro data and notices while dropping manuals.
+
 Only libarchive maps the zlib switch to ORIGINS_ZLIB. Both library
 drafts retain headers and license notices in lean mode. Their overview
 manuals are optional. A preview cannot approve a dependency.

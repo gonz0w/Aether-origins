@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'd06629749225c7bcdeb776c1a0626b7e9b286c675fd6f7a3e3354d51270a0001'
+CATALOG = 'fe9c67223485a61fac933b97e9d84193a313c376c6ef0af2ccabe65e99351e91'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -23,7 +23,8 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/bzip2, base/gzip, base/xz, base/zstd,
           base/patch, base/diffutils, base/sed, base/m4,
           base/grep, base/findutils, base/gawk, base/less, base/tree,
-          base/tar, base/libarchive, base/libzip
+          base/tar, base/libarchive, base/libzip,
+          base/pkgconf, base/ninja, base/autoconf, base/automake, base/libtool
 Options:
   --profile default|lean     Lean omits optional manuals. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.
@@ -146,7 +147,7 @@ def preview(package, args):
         values[name], reasons[name] = ('yes' if flag[0] == '+' else 'no'), 'explicit'
 
     env = {'ORIGINS_DOCS': values['docs']} if 'docs' in values else {}
-    for feature in ('threads', 'dispatch', 'recover', 'small', 'merge', 'i18n', 'changeword', 'lint', 'secure', 'zlib'):
+    for feature in ('threads', 'dispatch', 'recover', 'small', 'merge', 'i18n', 'changeword', 'lint', 'secure', 'zlib', 'pselect'):
         if feature in values:
             env['ORIGINS_' + feature.upper()] = values[feature]
     selected = dict(base, environment=env, options=values, patches=[])

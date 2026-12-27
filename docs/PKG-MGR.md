@@ -276,9 +276,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 23 drafts default to vanilla. The earlier inspector
+patch order. All 28 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [build tools](contracts/PACKAGE-TREE.md#build-tools), check generated
+script paths, interpreter identities, versioned aliases and complete support
+trees before accepting any payload. Keep host tools separate from target ones.
 For the [static libraries](contracts/PACKAGE-TREE.md#static-archive-libraries),
 bind the target toolchain and dependency identities and verify headers
 and archive ownership together. Neither library supplies a tar command.

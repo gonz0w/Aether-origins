@@ -1,0 +1,126 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build|stage-install)
+        if test "$1" = stage-install; then
+            private_path "${ROOT:?owner root required}"
+            test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/automake" || exit 64
+            test ! -L "$ROOT/stage" && test ! -e "$STAGEDIR" && test ! -L "$STAGEDIR" || exit 64
+        fi
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        bound_tool "${PERL:?pinned PERL wrapper required}"
+        bound_tool "${AUTOCONF:?pinned AUTOCONF wrapper required}"
+        bound_tool "${AUTOM4TE:?pinned AUTOM4TE wrapper required}"
+        export PERL AUTOCONF AUTOM4TE
+        if test "$1" = configure; then
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            regular_file configure
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE"
+        elif test "$1" = build; then
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            regular_file Makefile
+            test -d bin && test ! -L bin || exit 64
+            test -d lib && test ! -L lib || exit 64
+            for file in bin/automake bin/aclocal lib/Automake/Config.pm; do
+                test ! -e "$file" && test ! -L "$file" || exit 64
+            done
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" \
+                bin/automake bin/aclocal lib/Automake/Config.pm
+            for file in bin/automake bin/aclocal lib/Automake/Config.pm; do
+                regular_file "$file"
+            done
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            regular_file Makefile
+            for file in bin/automake bin/aclocal lib/Automake/Config.pm; do
+                regular_file "$file"
+            done
+            regular_file COPYING
+            regular_file lib/COPYING
+            if test "${ORIGINS_DOCS-yes}" = yes; then
+                test -d doc && test ! -L doc || exit 64
+                for manual in automake.info automake.info-1 automake.info-2 automake.info-3 automake-history.info; do
+                    regular_file "doc/$manual"
+                done
+            fi
+            mkdir -p "$ROOT/stage"
+            mkdir "$STAGEDIR" # Exclusive, reject partial stages on retry.
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" DESTDIR="$STAGEDIR" \
+                install-exec-am install-dist_amDATA \
+                install-dist_automake_acDATA install-dist_automake_internal_acDATA \
+                install-dist_perllibDATA install-dist_pkgvdataDATA \
+                install-dist_scriptDATA install-dist_system_acDATA \
+                install-nodist_perllibDATA install-data-hook
+            usr=$STAGEDIR/usr
+            test -d "$usr" && test ! -L "$usr" || exit 64
+            test -d "$usr/bin" && test ! -L "$usr/bin" || exit 64
+            for command in automake aclocal; do
+                regular_file "$usr/bin/$command"
+                test -x "$usr/bin/$command" || exit 64
+            done
+            regular_file "$usr/bin/automake-1.20"
+            regular_file "$usr/bin/aclocal-1.20"
+            regular_file "$usr/share/automake-1.20/Automake/Config.pm"
+            regular_file "$usr/share/automake-1.20/am/header-vars.am"
+            regular_file "$usr/share/aclocal-1.20/init.m4"
+            regular_file "$usr/share/automake-1.20/COPYING"
+            regular_file "$usr/share/automake-1.20/install-sh"
+            test -x "$usr/share/automake-1.20/install-sh" || exit 64
+            test -d "$usr/share" && test ! -L "$usr/share" || exit 64
+            test ! -L "$usr/share/licenses" || exit 64
+            test ! -L "$usr/share/licenses/automake" || exit 64
+            mkdir -p "$usr/share/licenses/automake"
+            cp COPYING "$usr/share/licenses/automake/copying.txt"
+            cp lib/COPYING "$usr/share/licenses/automake/lib-copying.txt"
+            chmod 0644 "$usr/share/licenses/automake/"*.txt
+            if test "${ORIGINS_DOCS-yes}" = yes; then
+                test ! -L "$usr/share/info" || exit 64
+                mkdir -p "$usr/share/info"
+                for manual in automake.info automake.info-1 automake.info-2 automake.info-3 automake-history.info; do
+                    cp "doc/$manual" "$usr/share/info/$manual"
+                    chmod 0644 "$usr/share/info/$manual"
+                done
+            fi
+        fi ;;
+esac

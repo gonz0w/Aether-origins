@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 23 package drafts.
+The **local authoring layout** now includes 28 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 23 drafts to the
+[local catalog](../../packages/choices.json) binds the 28 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,26 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Build tools
+
+Keep host wrappers and target runtime paths distinct. Bind pkgconf to
+target metadata directories and review its libpkgconf linkage. It supplies
+no pkg-config alias. Ninja needs a pinned CMAKE wrapper, CMAKE_TOOLCHAIN_FILE
+and host MAKE for Unix Makefiles. Check C++ SDK probes and runtime support
+for the chosen wait primitive. Keep the build offline.
+
+Bind PERL and M4 for Autoconf, PERL, AUTOCONF and AUTOM4TE for Automake,
+and the target toolchain for Libtool. Use stable paths that also resolve
+correctly in installed scripts. Inspect shebangs, embedded tool and data
+paths, generated configuration and every staged entry before use.
+
+These three GNU tools use named upstream install targets in a fresh private
+DESTDIR. Confine all hooks and subprocesses. Preserve failed stages for
+inspection and retry in fresh work. The scripts check representative files.
+The owner must verify the full manifest, modes, aliases and path ownership.
+Keep required macros, modules, helpers and notices even in lean mode.
+Libtool includes libltdl source support without installing a runtime library.
 
 ### Static archive libraries
 
