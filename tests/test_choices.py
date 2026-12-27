@@ -9,7 +9,8 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
+from test_package_drafts import (GENERATORS, GENERATOR_SUPPORT, generator_inputs,
+                                 BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
                                  SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
                                  TEXT_TOOLS, TREE_UNITS, fixture, source_tool_inputs, text_tool_inputs)
@@ -66,7 +67,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in ('make', 'dash'):
+            elif name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -222,6 +223,100 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(path.stat().st_mode & 0o7777,
                                  0o755 if key.startswith('bin/') else 0o644)
         self.assertEqual(actual, payload)
+
+    def test_generator_previews(self):
+        self.check_tool_previews({'bison': {}, 'flex': {}, 'gperf': {}, 're2c': {}}, {})
+
+    def generator_commands(self, case):
+        name = case.package
+        cfg = ['./configure', '--prefix=/usr', '--build=build-fixture', '--host=target-fixture']
+        make = ['-j1', 'SHELL=' + str(case.tool)]
+        if name == 'gperf':
+            return [cfg, make + ['-C', 'lib', 'all'], make + ['-C', 'src', 'gperf']]
+        cfg.append('--disable-dependency-tracking')
+        if name == 'flex':
+            return [cfg + ['--disable-nls', '--disable-bootstrap', '--disable-libfl'],
+                    make + ['-C', 'src', 'flex']]
+        if name == 'bison':
+            return [cfg + ['--enable-cross-guesses=conservative', '--disable-nls', '--disable-yacc'],
+                    make + ['-f', 'Makefile', '-f', '-', 'origins-bison-headers'],
+                    make + ['src/bison'],
+                    make + ['DESTDIR=' + str(case.stage), 'install-dist_pkgdataDATA',
+                            'install-dist_skeletonsDATA', 'install-dist_m4sugarDATA',
+                            'install-dist_xsltDATA']]
+        disabled = ('libs docs syntax lexers parsers dlang golang haskell java js ocaml '
+                    'python rust swift vlang zig').split()
+        return [cfg + ['--disable-' + key for key in disabled], make + ['all']]
+
+    def test_generator_phases(self):
+        for name in GENERATORS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    generator_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes=env)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    events = case.events()
+                    self.assertEqual([row['argv'] for row in events], self.generator_commands(case))
+                    config = events[0]['environment']
+                    if name == 'bison':
+                        self.assertEqual(events[1]['stdin'],
+                                         'origins-bison-headers: $(filter lib/%,$(BUILT_SOURCES))\n')
+                    if name == 'flex':
+                        for key in ('M4', 'ac_cv_path_M4', 'LEX', 'YACC'):
+                            self.assertEqual(config[key], str(case.tool))
+                    if name == 're2c':
+                        self.assertIsNone(config['JAVA_HOME'])
+                        self.assertEqual(config['PYTHON'], str(case.tool))
+                    notice = 'LICENSE' if name == 're2c' else 'COPYING'
+                    payload = {'bin/' + name: case.env['FIXTURE_BUILD_FILES'].encode(),
+                               f'share/licenses/{name}/{notice.lower()}.txt': (case.source / notice).read_bytes()}
+                    for item in GENERATOR_SUPPORT[name]:
+                        dest = item
+                        if name == 'flex':
+                            dest = 'include/FlexLexer.h'
+                        if name == 're2c':
+                            dest = 'share/re2c/stdlib/' + item.split('/')[-1]
+                        payload[dest] = item.encode()
+                    if profile == 'default':
+                        path = 'doc/' + name + '.1'
+                        payload['share/man/man1/' + name + '.1'] = (('bootstrap/' if name == 're2c' else '') + path).encode()
+                    self.assert_payload(case, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertEqual(case.events(), events)
+
+    def test_generator_rejections(self):
+        required = {'bison': ('M4', 'LEX', 'YACC', 'CXX'), 'flex': ('LEX', 'CC_FOR_BUILD', 'CXX'),
+                    're2c': ('PYTHON', 'CXX'), 'gperf': ('CXX', 'CXXFLAGS')}
+        for name, bindings in required.items():
+            with self.subTest(name=name), fixture(name) as case:
+                generator_inputs(case)
+                for binding in bindings:
+                    self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                self.assertEqual(case.events(), [])
+                self.assertEqual(case.run('configure').returncode, 0)
+                output = case.source / case.env['FIXTURE_BUILD_FILES']
+                output.symlink_to('missing')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+                output.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                notice = case.source / ('LICENSE' if name == 're2c' else 'COPYING')
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                notice.write_bytes(b'notice')
+                if name == 'bison':
+                    self.assertNotEqual(case.run('stage-install', changes={'FIXTURE_STAGE_FILES': 'share/bison/README.md'}).returncode, 0)
+                    self.assertTrue(case.stage.exists())
+                elif name == 'gperf':
+                    case.stage.mkdir(parents=True)
+                else:
+                    (case.source / GENERATOR_SUPPORT[name][-1]).unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.stage / 'usr/bin' / name).exists())
 
     def test_build_tool_previews(self):
         self.check_tool_previews({'pkgconf': {}, 'ninja': {'pselect': 'no'},

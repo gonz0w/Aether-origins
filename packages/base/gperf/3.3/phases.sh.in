@@ -1,0 +1,98 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            private_path "${CXX:?required}"
+            : "${CXXFLAGS?required}"
+            private_path "$CC"
+            private_path "$AR"
+            private_path "$RANLIB"
+            regular_file configure
+            test ! -e Makefile && test ! -L Makefile || exit 64
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE"
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            regular_file Makefile
+            for dir in lib src; do
+                test -d "$dir" && test ! -L "$dir" || exit 64
+                regular_file "$dir/Makefile"
+            done
+            for file in lib/libgp.a src/gperf; do
+                test ! -e "$file" && test ! -L "$file" || exit 64
+            done
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" -C lib all
+            regular_file lib/libgp.a
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" -C src gperf
+            regular_file src/gperf
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/gperf" || exit 64
+        test ! -L "$ROOT/stage" && test ! -e "$STAGEDIR" && test ! -L "$STAGEDIR" || exit 64
+        test -d src && test ! -L src || exit 64
+        regular_file src/gperf
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            test -d doc && test ! -L doc || exit 64
+            regular_file doc/gperf.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/gperf"
+        cp src/gperf "$usr/bin/gperf"
+        chmod 0755 "$usr/bin/gperf"
+        cp COPYING "$usr/share/licenses/gperf/copying.txt"
+        chmod 0644 "$usr/share/licenses/gperf/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp doc/gperf.1 "$usr/share/man/man1/gperf.1"
+            chmod 0644 "$usr/share/man/man1/gperf.1"
+        fi ;;
+esac

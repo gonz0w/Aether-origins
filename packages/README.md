@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [28 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [32 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,10 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/flex 2.7.22](base/flex/2.7.22/README.md) — Keep FlexLexer.h with the scanner generator.
+- [base/bison 3.8.2](base/bison/3.8.2/README.md) — Keep parser skeletons, macros and transforms.
+- [base/gperf 3.3](base/gperf/3.3/README.md) — Stage only the command, notice and optional manual.
+- [base/re2c 4.6](base/re2c/4.6/README.md) — Retain syntax files and Unicode tables.
 - [base/pkgconf 3.0.11](base/pkgconf/3.0.11/README.md) Stage pkgconf without a pkg-config alias.
 - [base/ninja 1.13.2](base/ninja/1.13.2/README.md) +pselect forces pselect instead of probing for ppoll.
 - [base/autoconf 2.73](base/autoconf/2.73/README.md) Retain all seven scripts and macro data.
