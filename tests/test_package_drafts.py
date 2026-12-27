@@ -19,7 +19,12 @@ COMPRESSION = {'bzip2': '1.0.8', 'gzip': '1.15', 'xz': '5.8.5', 'zstd': '1.6.0'}
 SOURCE_TOOLS = {'patch': '2.8.1', 'diffutils': '3.12', 'sed': '4.10', 'm4': '1.4.21'}
 SOURCE_COMMANDS = {'patch': ['patch'], 'diffutils': ['cmp', 'diff', 'diff3', 'sdiff'],
                    'sed': ['sed'], 'm4': ['m4']}
-PACKAGES = {**SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+TEXT_TOOLS = {'grep': '3.12', 'findutils': '4.11.0', 'gawk': '5.4.2', 'less': '692', 'tree': '2.3.2'}
+TEXT_OUTPUTS = {'grep': ['src/grep'], 'findutils': ['find/find', 'xargs/xargs'],
+                'gawk': ['gawk'], 'less': ['less'], 'tree': ['tree']}
+TREE_UNITS = ('color.c file.c filter.c hash.c html.c info.c json.c list.c tree.c unix.c '
+              'util.c xml.c strverscmp.c').split()
+PACKAGES = {**TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -67,6 +72,9 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if os.environ.get('FIXTURE_TEXT') and not os.environ.get('FIXTURE_EXIT'):
+    for output in json.loads(os.environ['FIXTURE_TEXT']).get(sys.argv[-1], []):
+        pathlib.Path(output).write_bytes(output.encode())
 if sys.argv[-1:] in (['src'], ['sed/sed']) and not os.environ.get('FIXTURE_EXIT'):
     for output in os.environ.get('FIXTURE_COMMANDS', '').split():
         pathlib.Path(output).write_bytes(output.encode())
@@ -179,6 +187,31 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+def text_tool_inputs(case):
+    name = case.package
+    outputs = TEXT_OUTPUTS[name]
+    targets = {path.split('/')[0]: [path] for path in outputs}
+    if name == 'tree':
+        case.env['CC'] = str(case.tool)
+        files = TREE_UNITS + ['tree.h']
+    else:
+        files = ['configure', 'Makefile']
+    if name == 'grep':
+        targets['grep.1'] = ['doc/grep.1']
+        files.append('doc/grep.in.1')
+    if name == 'gawk':
+        files.append('missing_d/COPYING.LIB')
+    for folder in {'grep': ['lib', 'src'], 'findutils': ['gl/lib', 'lib', 'find', 'xargs'],
+                   'gawk': ['support']}.get(name, []):
+        (case.source / folder).mkdir(parents=True)
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+    case.env['FIXTURE_TEXT'] = json.dumps(targets)
+    return outputs
 
 
 def source_tool_inputs(case):
@@ -690,11 +723,13 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in TEXT_TOOLS:
+                            text_tool_inputs(case)
                         if package in SOURCE_TOOLS:
                             source_tool_inputs(case)
                         if package in COMPRESSION:
                             compression_inputs(case)
-                        if package in ('lz4', 'xxhash', 'bzip2', 'zstd'):
+                        if package in ('lz4', 'xxhash', 'bzip2', 'zstd', 'tree'):
                             if phase == 'configure':
                                 self.assertEqual(case.run(phase, changes=changes).returncode, 0)
                                 self.assertEqual(case.events(), [])

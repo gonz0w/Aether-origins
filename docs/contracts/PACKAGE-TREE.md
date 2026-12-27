@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes fifteen package drafts.
+The **local authoring layout** now includes twenty package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -33,6 +33,9 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
+The grep, findutils, gawk, less and tree drafts use their directory names
+as local package names. Findutils owns find and xargs only. Keep GNU grep
+separate from the Toybox applet and reject unresolved ownership conflicts.
 The patch, diffutils, sed, m4, bzip2, gzip, xz and zstd drafts use their directory names as local
 package names. GNU diffutils always supplies cmp, diff, diff3 and
 sdiff. The bzip2 recover option adds a second command.
@@ -126,7 +129,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the fifteen drafts to the
+[local catalog](../../packages/choices.json) binds the twenty drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -136,6 +139,12 @@ Each uses a single absolute CC wrapper that owns compiler, SDK, flags
 and link policy. Bind its identity and options separately from the preview.
 Use a fresh source and stage per selection. Never reuse a prior binary.
 The preview has no dependency resolver. Consumer validation remains required.
+
+GNU grep, findutils, gawk and less use release configure scripts and serial
+Make targets. Bind the shell, build tools, target SDK and probe inputs.
+Only grep generates its selected manual during the build. Bind the same
+manual choice through staging. Tree passes its C inputs directly to the
+pinned compiler wrapper. All five retain notices with manuals off.
 
 GNU patch, diffutils, sed and M4 use the release configure scripts and
 serial Make calls. Bind the shell, compiler, archiver, ranlib, Make,

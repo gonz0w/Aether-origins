@@ -7,6 +7,11 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/grep --profile lean
+python3 -B tools/package_choices.py base/findutils --use=-docs
+python3 -B tools/package_choices.py base/gawk --use=-lint
+python3 -B tools/package_choices.py base/less --use=+secure
+python3 -B tools/package_choices.py base/tree --profile lean
 python3 -B tools/package_choices.py base/patch --use=-merge
 python3 -B tools/package_choices.py base/diffutils --profile lean
 python3 -B tools/package_choices.py base/sed --use=-i18n,-docs
@@ -32,6 +37,11 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/grep](base/grep/3.12/README.md) | +docs | This draft stages GNU grep without PCRE or aliases. |
+| [base/findutils](base/findutils/4.11.0/README.md) | +docs | This draft stages find and xargs together. |
+| [base/gawk](base/gawk/5.4.2/README.md) | +docs, +lint | This draft can omit lint checking with -lint. |
+| [base/less](base/less/692/README.md) | +docs, -secure | This draft can compile in secure mode with +secure. |
+| [base/tree](base/tree/2.3.2/README.md) | +docs | This draft stages tree with an optional manual. |
 | [base/patch](base/patch/2.8.1/README.md) | +docs, +merge | -merge omits merge support from GNU patch. |
 | [base/diffutils](base/diffutils/3.12/README.md) | +docs | -docs omits manuals for cmp, diff, diff3 and sdiff. |
 | [base/sed](base/sed/4.10/README.md) | +docs, +i18n | -i18n disables the upstream i18n option. Translated messages are disabled in both modes. |
@@ -57,6 +67,10 @@ Manual choices map to ORIGINS_DOCS=yes or no in existing stage
 drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
 The other feature switches are ORIGINS_DISPATCH for xxHash,
 ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
+GNU grep is separate from the Toybox development applet. The catalog
+does not resolve overlapping command paths. gawk maps lint to ORIGINS_LINT
+and less maps secure to ORIGINS_SECURE. Secure mode limits pager features
+and grants no additional system permissions.
 GNU patch, sed and M4 use ORIGINS_MERGE, ORIGINS_I18N and
 ORIGINS_CHANGEWORD respectively. Choosing GNU patch does not apply a
 patch overlay. All switches accept yes or no. The owner must separately

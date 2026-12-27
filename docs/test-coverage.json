@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "TEXT-TOOLS-72",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind text and file options to tool arguments and exclusive command, notice and manual payloads.",
+      "forbidden": "Stale commands or generated manual, implicit aliases, missing notices or unrequested commands.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_text_tool_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_text_tool_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_text_tool_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "SOURCE-TOOLS-70",
       "owner": "Aether-origins",
       "milestone": "OR-04",

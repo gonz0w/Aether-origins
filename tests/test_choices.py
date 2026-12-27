@@ -11,7 +11,7 @@ import unittest
 
 from test_package_drafts import (BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
                                  SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
-                                 fixture, source_tool_inputs)
+                                 TEXT_TOOLS, TREE_UNITS, fixture, source_tool_inputs, text_tool_inputs)
 
 TOOL = ROOT / 'tools/package_choices.py'
 
@@ -62,7 +62,7 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if name in SOURCE_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash'):
+            if name in TEXT_TOOLS or name in SOURCE_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash'):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -221,14 +221,22 @@ class ChoiceTests(unittest.TestCase):
                                  0o755 if key.startswith('bin/') else 0o644)
         self.assertEqual(actual, payload)
 
+    def test_text_tool_previews(self):
+        self.check_tool_previews({'grep': {}, 'findutils': {}, 'tree': {},
+                                  'less': {'secure': 'no'}, 'gawk': {'lint': 'yes'}},
+                                 {'findutils': ['find', 'xargs']})
+
     def test_source_tool_previews(self):
         defaults = {'patch': {'merge': 'yes'}, 'diffutils': {},
                     'sed': {'i18n': 'yes'}, 'm4': {'changeword': 'no'}}
+        self.check_tool_previews(defaults, SOURCE_COMMANDS)
+
+    def check_tool_previews(self, defaults, commands):
         for name, flags in defaults.items():
             pkg = 'base/' + name
             default = self.plan(pkg)
             self.assertEqual(default['selection']['options'], {'docs': 'yes', **flags})
-            self.assertEqual(default['selection']['fixed'], SOURCE_COMMANDS[name])
+            self.assertEqual(default['selection']['fixed'], commands.get(name, [name]))
             lean = self.plan(pkg, '--profile', 'lean')
             self.assertEqual(lean['selection']['options'], {'docs': 'no', **flags})
             for bad in ('+threads', '-licenses', '+docs,-docs'):
@@ -244,6 +252,94 @@ class ChoiceTests(unittest.TestCase):
                                  {'ORIGINS_' + k.upper(): v for k, v in options.items()})
                 self.assertNotIn(plan['selection_sha256'], identities)
                 identities.add(plan['selection_sha256'])
+
+    def text_commands(self, name, env):
+        if name == 'tree':
+            return [['-std=c11', '-DLARGEFILE_SOURCE', '-D_FILE_OFFSET_BITS=64',
+                     *TREE_UNITS, '-o', 'tree']]
+        configure = ['./configure', '--prefix=/usr', '--build=build-fixture',
+                     '--host=target-fixture']
+        if name == 'less':
+            configure += ['--with-regex=posix', '--with-secure=' + env['ORIGINS_SECURE']]
+            return [configure, ['-j1', 'less']]
+        configure.append('--disable-dependency-tracking')
+        if name == 'gawk':
+            configure += ['--disable-nls', '--disable-extensions', '--disable-mpfr',
+                          '--disable-pma', '--without-readline', '--enable-lint=' + env['ORIGINS_LINT']]
+            return [configure, ['-j1', '-C', 'support'], ['-j1', 'gawk']]
+        configure += ['--enable-cross-guesses=conservative', '--disable-nls']
+        if name == 'findutils':
+            configure.append('--without-selinux')
+            return [configure] + [['-j1', '-C', d] for d in ('gl/lib', 'lib', 'find', 'xargs')]
+        configure.append('--disable-perl-regexp')
+        commands = [configure, ['-j1', '-C', 'lib'], ['-j1', '-C', 'src']]
+        if env['ORIGINS_DOCS'] == 'yes':
+            commands.append(['-j1', '-C', 'doc', 'grep.1'])
+        return commands
+
+    def test_text_tool_phases(self):
+        manuals = {'grep': ['doc/grep.1'], 'findutils': ['find/find.1', 'xargs/xargs.1'],
+                   'gawk': ['doc/gawk.1'], 'tree': ['doc/tree.1'], 'less': ['less.nro']}
+        extras = {'less': '+secure', 'gawk': '-lint'}
+        for name in TEXT_TOOLS:
+            profiles = [(), ('--profile', 'lean')]
+            if name in extras:
+                profiles.append(('--use=' + extras[name],))
+            for args in profiles:
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    outputs = text_tool_inputs(case)
+                    env = self.plan('base/' + name, *args)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual([e['argv'] for e in case.events()], self.text_commands(name, env))
+                    payload = {}
+                    for output, manual in zip(outputs, manuals[name], strict=True):
+                        cmd = (case.source / output).name
+                        payload['bin/' + cmd] = output.encode()
+                        if env['ORIGINS_DOCS'] == 'yes':
+                            if name != 'grep':
+                                path = case.source / manual
+                                path.parent.mkdir(exist_ok=True)
+                                path.write_bytes(manual.encode())
+                            payload[f'share/man/man1/{cmd}.1'] = manual.encode()
+                    notices = {'tree': ['LICENSE'], 'less': ['COPYING', 'LICENSE'],
+                               'gawk': ['COPYING', 'missing_d/COPYING.LIB']}.get(name, ['COPYING'])
+                    for notice in notices:
+                        path = case.source / notice
+                        payload[f'share/licenses/{name}/{path.name.lower()}.txt'] = path.read_bytes()
+                    run = case.run('stage-install', changes=env)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assert_payload(case, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_text_tool_rejections(self):
+        for name in TEXT_TOOLS:
+            with self.subTest(name=name), fixture(name) as case:
+                outputs = text_tool_inputs(case)
+                for key in self.plan('base/' + name)['selection']['environment']:
+                    self.assertEqual(case.run('build', changes={key: 'auto'}).returncode, 64)
+                if name == 'grep':
+                    manual = case.source / 'doc/grep.1'
+                    manual.write_bytes(b'stale')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    manual.unlink()
+                last = case.source / outputs[-1]
+                last.symlink_to('absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(case.events(), [])
+                last.unlink()
+                for output in outputs:
+                    (case.source / output).write_bytes(b'command')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                notice = case.source / {'tree': 'LICENSE', 'less': 'LICENSE',
+                                        'gawk': 'missing_d/COPYING.LIB'}.get(name, 'COPYING')
+                notice.unlink()
+                lean = {'ORIGINS_DOCS': 'no'}
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                notice.symlink_to(last)
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                self.assertFalse(case.stage.exists())
 
     def test_source_tool_phases(self):
         flags = {'patch': '-merge', 'diffutils': '', 'sed': '-i18n', 'm4': '+changeword'}
