@@ -941,16 +941,52 @@ class ChoiceTests(unittest.TestCase):
             self.command('base/make', '--overlay', ancestor / path.name, args[-1], code=2)
             self.command('base/make', *args)
 
+    def copy_make_preview(self, case):
+        tools = case.root / 'tools'
+        tools.mkdir()
+        for f in (TOOL, TOOL.with_name('source_store.py')):
+            shutil.copyfile(f, tools / f.name)
+        pkg = case.root / 'packages/base/make/4.4.1'
+        shutil.copytree(case.recipe, pkg)
+        catalog = case.root / 'packages/choices.json'
+        shutil.copyfile(ROOT / 'packages/choices.json', catalog)
+        return tools / TOOL.name, pkg, catalog
+
+    def test_catalog_capacity(self):
+        with fixture('make') as case:
+            tool, _, catalog = self.copy_make_preview(case)
+            original = catalog.read_bytes()
+            script = tool.read_text()
+            pin = digest(original)
+            self.assertIn(pin, script)
+
+            def repin(data):
+                catalog.write_bytes(data)
+                tool.write_text(script.replace(pin, digest(data)))
+
+            # JSON whitespace grows the catalog without changing any selection.
+            limit = 131072
+            row = json.loads(original)['base/make']
+            exact = json.dumps({'base/make': row}).encode().ljust(limit)
+            self.assertEqual(len(exact), limit)
+            repin(exact)
+            self.assertEqual(self.command('base/make', tool=tool), self.command('base/make'))
+
+            catalog.write_bytes(exact[:-1] + b'\n')
+            self.command('base/make', code=2, tool=tool)
+            repin(exact + b' ')
+            self.command('base/make', code=2, tool=tool)
+            repin(b'{"base/make":{},' + exact.rstrip()[1:])
+            self.command('base/make', code=2, tool=tool)
+            repin(exact)
+            target = catalog.with_suffix('.real')
+            catalog.rename(target)
+            catalog.symlink_to(target)
+            self.command('base/make', code=2, tool=tool)
+
     def test_changed_recipe_is_never_run(self):
         with fixture('make') as case:
-            tools = case.root / 'tools'
-            tools.mkdir()
-            for f in (TOOL, TOOL.with_name('source_store.py')):
-                shutil.copyfile(f, tools / f.name)
-            pkg = case.root / 'packages/base/make/4.4.1'
-            shutil.copytree(case.recipe, pkg)
-            shutil.copyfile(ROOT / 'packages/choices.json', case.root / 'packages/choices.json')
-            tool = tools / TOOL.name
+            tool, pkg, catalog = self.copy_make_preview(case)
             self.command('base/make', tool=tool)
             canary = case.root / 'ran'
             for name in ('files/grep-status.patch', 'package.mk.in', 'source.kv', 'phases.sh.in'):
@@ -960,7 +996,6 @@ class ChoiceTests(unittest.TestCase):
                 self.command('base/make', '--use=+grep-status', code=2, tool=tool)
                 self.assertFalse(canary.exists())
                 path.write_bytes(initial)
-            catalog = case.root / 'packages/choices.json'
             catalog.write_bytes(catalog.read_bytes().replace(b'"grep-status": "no"', b'"grep-status": "yes"'))
             self.command('base/make', code=2, tool=tool)
 

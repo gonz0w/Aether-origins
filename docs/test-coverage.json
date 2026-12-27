@@ -1540,8 +1540,8 @@
       "id": "CHOICES-01",
       "owner": "Aether-origins",
       "milestone": "OR-04-B02a",
-      "requirement": "Preview explicit flags, fixed settings and vanilla defaults. Verify manual stage effects and exact named corrections.",
-      "forbidden": "Ambient or conflicting selection, unsupported options, missing notices or implicit patches.",
+      "requirement": "Preview explicit flags, fixed settings and vanilla defaults from a pinned catalog of at most 128 KiB. Verify manual stage effects and exact named corrections.",
+      "forbidden": "Oversized, modified, linked or duplicate-key catalogs, ambient or conflicting selection, unsupported options, missing notices or implicit patches.",
       "status": "covered-host",
       "gap": "Local authoring only. No consumer eligibility, patch execution or native installation.",
       "family": "Package choices",
@@ -1549,6 +1549,10 @@
       "stage": "local/before-merge",
       "contract": "packages/CHOICES.md",
       "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_catalog_capacity"
+        },
         {
           "path": "tests/test_choices.py",
           "id": "ChoiceTests.test_vanilla_and_identity"

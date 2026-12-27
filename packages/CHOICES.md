@@ -166,8 +166,10 @@ letters, digits, dots, plus or minus signs, starting with a letter or
 digit. A label does not replace a license review. Check all inputs again
 at use time. This reader assumes a stable checkout and overlay directory.
 
-The tool pins the entire local catalog (at most 16 KiB). On a recipe
-change, review the affected fields, exact file hashes and tests before
+The local preview accepts up to 128 KiB (131,072 bytes) for choices.json.
+It reads at most one extra byte to detect overflow and checks the pinned
+SHA-256 before parsing JSON. This limit applies only to the catalog.
+On a recipe change, review the affected fields, exact file hashes and tests before
 updating the catalog pin in the tool. Each listed base input is bounded
 at 64 KiB. Use paths relative to the package version directory except
 for wc's shared notice, whose base/ path starts under packages/. Fixed

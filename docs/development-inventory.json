@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "Source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "Source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
