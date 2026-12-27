@@ -77,6 +77,41 @@ The [actual comparison](../../../../docs/evidence/wc-intake/real.json)
 checked all 639 members including the root. This private copy carries no
 execution approval. The owner recipe extract phase remains blocked.
 
+## Preflight the owner extraction inputs
+
+Run the opt-in source preflight from the Origins root with the same physical
+absolute archive path used above. It reads the archive into the existing
+validated Toybox plan and writes only one JSON object to standard output.
+
+```sh
+python3 -B tools/prepare_toybox.py --wc-preflight "$archive"
+```
+
+The [preflight](../../../../tools/wc_preflight.py) requires the exact
+source.kv, miniconfig, package.mk.in and phases.sh.in bytes for this draft.
+It checks the archive pin and complete member policy before checking twelve
+regular members. These include wc.c, LICENSE, the upstream wc tests,
+main.c, toys.h, Config.in, lib/toyflags.h, genconfig.sh, make.sh,
+portability.sh, kconfig.c and mkflags.c. Paths, sizes and SHA-256 digests
+appear in sorted recipe and member rows. Required members cannot be replaced
+with directories or links. The result is deterministic for the selected inputs.
+
+The owner_extraction object maps the archive root toybox-0.8.14 to the
+literal destination WRKDIR/source. It is a fact for the later
+[pkg-mgr binding](../../../../docs/contracts/PACKAGE-TREE.md#owner-environment-and-confinement-seam).
+The preflight creates no work tree and does not run extraction, generators,
+Make or a recipe phase. Its status is source-preflight-only. Source authority
+remains not-enrolled and the SDK remains unbound. The member list identifies
+required source inputs without claiming a complete compiler or SDK closure.
+
+Keep the JSON with the command, selected recipe revision and archive identity
+when proposing an isolated pkg-mgr extract. That later plan must bind an owned
+private WRKDIR, preserve the whole validated archive tree and its six links,
+and retain the existing source and native gates. Recipe extract still exits 2.
+Usage exits 64, rejected inputs 2, I/O failures 1 and interruption 130.
+The [synthetic tests](../../../../tests/test_toybox_intake.py) exercise these
+refusals and check that ordinary research intake keeps its existing path.
+
 ## Selected producer contracts
 
 This comparison uses public Aether revision

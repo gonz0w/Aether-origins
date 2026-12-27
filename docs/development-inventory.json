@@ -20,13 +20,15 @@
     },
     {
       "id": "DOC-02",
-      "surface": "Offline checks",
+      "surface": "Local and hosted offline checks",
       "kind": "command",
       "owner": "Aether-origins",
       "status": "draft",
       "revision": null,
       "documents": [
-        "docs/DEVELOPMENT.md"
+        "docs/DEVELOPMENT.md",
+        "docs/TESTING.md",
+        ".github/workflows/offline.yml"
       ],
       "evidence": [
         "tests/test_markdown_links.py"
@@ -615,7 +617,7 @@
     },
     {
       "id": "DOC-34",
-      "surface": "Private Toybox source preparation and dash compatibility",
+      "surface": "Private Toybox source preparation, standalone wc source preflight and dash compatibility",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -623,12 +625,15 @@
       "documents": [
         "packages/base/wc/0.8.14/README.md",
         "docs/contracts/DASH-INTAKE.md",
-        "docs/DEVELOPMENT.md"
+        "docs/DEVELOPMENT.md",
+        "tools/prepare_toybox.py",
+        "tools/wc_preflight.py"
       ],
       "evidence": [
         "docs/evidence/wc-intake/real.json",
         "docs/evidence/wc-intake/dash.json",
-        "docs/evidence/wc-intake/focused-green.log"
+        "docs/evidence/wc-intake/focused-green.log",
+        "tests/test_toybox_intake.py"
       ],
       "reviewer": null,
       "exclusion": null

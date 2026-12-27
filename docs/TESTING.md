@@ -20,12 +20,35 @@ property, especially stale-cache rollback; it never grants release eligibility.
 | Scheduled intent | Same bounded extended workload daily while actively changing the store; weekly rerun all affected host suites and matrix | Before a candidate, extended results at most 24 h old and matrix at most 7 days old, with identical relevant inputs |
 | Release | Owner-agreed full target, dependency, recovery, manual and source-closure plan | Blocked pending actual inputs/owners; host evidence cannot replace it |
 
-These are local evidence-age ceilings, not uptime or security guarantees. No scheduler,
-CI service or automation has been activated. The maintainer must arrange the schedule;
-a missed required run is not-run and blocks the corresponding release claim.
+These are local evidence-age ceilings, not uptime or security guarantees. The maintainer must arrange any scheduled runs separately.
+A missed required run is not-run and blocks the corresponding release claim.
 Changes to runtime, Python/shell, dependencies, platform, plan or fixture invalidate
 affected results immediately regardless of age. Documentation-only changes need
 link/inventory/manual checks; retain exact prior runtime evidence with an impact note.
+
+## GitHub Actions
+
+[Origins CI](../.github/workflows/offline.yml) runs **Offline checks** on
+pushes to main and on opening, updating the head, reopening or marking a
+pull request to main ready for review. Drafts are included. Check the
+logged checkout SHA against the proposed merge, especially after main moves.
+A missing or cancelled run gives no passing result.
+
+The disposable Ubuntu 24.04 runner checks out with read-only access and
+leaves no Git credentials for the test step. It records the installed
+tool versions and runs `sh tests/check.sh` with a five-minute step limit
+and a ten-minute job limit. The ordinary gate includes coverage, pinned
+references and synthetic recipe fixtures. It needs no private archives.
+It does not enforce network isolation. There are no shared caches, artifact
+uploads, release jobs or scheduled runs. Review the public job log on
+failure and reproduce locally with the same command. Preserve failure
+evidence privately before the hosted log expires.
+
+The only action dependency is [actions/checkout](https://github.com/actions/checkout/tree/d23441a48e516b6c34aea4fa41551a30e30af803)
+(v6, MIT), pinned by commit. It needs network access for checkout.
+Review its source and runtime requirements before updating the pin.
+Removing the workflow leaves the local gate intact. The separate TUF,
+manual, extended and release checks above still apply when required.
 
 ## Bounded workloads and triage
 
