@@ -77,43 +77,92 @@ The [actual comparison](../../../../docs/evidence/wc-intake/real.json)
 checked all 639 members including the root. This private copy carries no
 execution approval. The owner recipe extract phase remains blocked.
 
-## What the system owners need
+## Selected producer contracts
 
-These are the original pre-integration requirements at Aether 7e10276.
-See the [updated results and limits](../../../../docs/PKG-MGR.md#second-command-standalone-wc)
-for the later system build, revised size bounds and remaining Origins work.
+This comparison uses public Aether revision
+[`61e74f0`](https://github.com/gonz0w/Aether/tree/61e74f08eb072273a8d5db2456c6087fcf6f6506).
+It describes the system development path for Toybox 0.8.14. Origins still
+needs to materialize its own recipe through pkg-mgr. Track that work in
+[#59](https://github.com/gonz0w/Aether-origins/issues/59).
 
-1. Resolve [source authentication, updates and license review](../../../../docs/contracts/FIRST-HANDOFF.md#toybox-vanilla-source-and-concrete-selections).
-   The [archive inspection](../../../../docs/evidence/wc/observations.json)
-   found 596 files, 37 directories and six relative symlinks under tests
-   and www. The PAX comment matches the creator commit. The website PNG is
-   1,273,196 bytes. Keep the original archive. The dash-only extractor
-   rejects this layout. Agree a bounded Toybox materialization with pkg-mgr
-   before execution. Never silently discard members or follow links.
-2. In userland, add a standalone development target. The [native Toybox builder](https://github.com/gonz0w/Aether/blob/7e1027638d7d82fafde63b9ccf60a156f2592ee8/userland/experiments/package-hash-fit/build.py)
-   exposes only dirname and sha256sum as standalone choices. Its state-import
-   profile includes wc in a 19-command dispatcher. Use the wc table above,
-   main.c, toys/posix/wc.c and reviewed lib sources. Bind generated headers,
-   host tools, version, actual compiler and linker flags, static x86_64
-   Aether startup objects, guarded libc and the development descriptor
-   providers. Check symbol closure, stack, allocation, locale, umask,
-   input reads, diagnostics, buffered output and exit status. Deny extra
-   filesystem, process, device and network authority.
-3. Measure the final ELF. Under the current 49,152-byte limit, subtract
-   the 64-byte header and upstream 666-byte LICENSE. At most **48,422 bytes**
-   remain for the ELF, descriptor, record, target and modes together.
-   Keep the [17,986-byte GPL text](../../toybox/0.8.14/files/gpl-2.0.txt)
-   available for legacy kconfig source and build-tool review. If also
-   carried in the guest, the remaining budget drops to 30,436 bytes
-   before any added framing. The current envelope has one notice slot.
-   Actual fit and notice placement are open.
-4. pkg-mgr and sys-init need a distinct wc record, complete bundle digest
-   and second image input. Userland needs separate installed state and an
-   exact launcher rule. Maintain verified disk rereads, fail closed on
-   partial imports or corruption, and keep the bytecount record intact.
-   Run the [guest checks](../../../../docs/PKG-MGR.md#second-command-standalone-wc)
-   after owner integration. No new installer, distribution protocol or
-   source trust root is selected here.
+### Standalone build and source identity
+
+The [userland builder](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/userland/experiments/package-hash-fit/build.py)
+has a `development-wc` profile. It requires a single `APPLET(wc)`, emits
+package members and binds the stripped ELF to the tool and source receipt.
+The [0.8.14 source lock](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/userland/experiments/toybox-reference/source.lock.json)
+selects the unchanged Toybox archive with no patches. Its source hash
+matches this recipe. The builder's separate candidate option selects a
+later source and does not select it for this draft.
+
+Origins must bind its generated headers, host generators, target compiler,
+startup objects, providers and link inputs to a reviewed recipe run.
+The historical copied headers and recording tests below remain limited
+host evidence. Keep source authentication, updates and license review under
+[the source handoff](../../../../docs/contracts/FIRST-HANDOFF.md#toybox-vanilla-source-and-concrete-selections).
+
+### Frame and notice limits
+
+The [package composer](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/pkg-mgr/development_bundle.py)
+and [Owner parser](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/pkg-mgr/development.rs)
+use these limits for the unconfigured base development reference.
+
+| Package | Frame tag | Maximum frame bytes | Notice bytes |
+| --- | --- | ---: | ---: |
+| bytecount | AEDEV001 | 49,152 | 1,286 |
+| wc | AEDEVWC1 | 102,400 | 666 |
+| toybox-dev | AEDEVGC1 | 200,704 | 18,652 |
+
+Each frame has a 64-byte header and six nonempty members in order, the ELF,
+notice, descriptor, package record, native target and file modes. All three
+frames together may use 352,256 bytes. The wc frame leaves at most
+**101,670 bytes** for its ELF and four metadata members after subtracting
+the header and notice from 102,400. The actual members determine fit.
+The old 49,152-byte wc proposal is historical.
+
+The wc notice must be exactly the pinned 666-byte LICENSE. Appending the
+[17,986-byte GPL text](../../toybox/0.8.14/files/gpl-2.0.txt) to that member
+would fail its length and digest checks. Keep the GPL text available for
+legacy kconfig and build-tool review, then resolve any additional source
+or distribution notice obligations with the owner. Frame fit cannot settle
+license obligations.
+
+The composer records the wc executable as `usr/local/bin/wc` at 0755 and
+its LICENSE as `usr/local/share/licenses/wc/LICENSE` at 0644. This draft
+still declares `PREFIX := /usr`. Before staging, the consumer must bind
+that authoring prefix to the selected record layout and verify one wc
+command owner with pkg-mgr's complete sorted owners export. Include
+controls for another provider, an alias and a changed executable mode.
+
+### Import, execution and installed identity
+
+The reference contains three packages. The launcher imports bytecount and
+wc in the first session, imports toybox-dev in the install session and
+reopens all three in the cold session. Its restricted wc invocation is
+`/pkg/wc -l` with redirected home input. Inspect the
+[launcher checks](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/sys-init/scripts/run-development.py)
+and [ticket controls](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/userland/experiments/filesystem-service/development-store.rs)
+for the selected profile. Denied forms must obtain no tool ticket or
+package execution. Reclaim every shell child created before refusal.
+
+The [installed identity reader](https://github.com/gonz0w/Aether/blob/61e74f08eb072273a8d5db2456c6087fcf6f6506/sys-init/docs/DEVELOPMENT-IMAGE.md#inspect-installed-package-identities)
+is opt-in. It binds independent ISO, envelope, instrumented Owner and
+reference pins. It verifies bytecount before wc import, then both packages
+after import, during install and after cold reopen. Installed identity
+covers the six members without the frame header and requires successful
+comparison and handle close. A future campaign still needs approval,
+per-command timing, clean export, stopped-media identity and full cleanup.
+
+### Remaining recipe phases
+
+The [research intake](#private-source-inspection) can prepare a checked
+private source copy. Recipe extraction still returns exit 2. Configure
+and table checks have synthetic coverage. Build returns exit 2 before
+target link, and target tests and stage-install also remain blocked.
+The system development builder does not execute these Origins phases.
+Require a bounded pkg-mgr extraction/build plan with matching inputs,
+fresh generated headers, reviewed native link, target tests and registered
+staging evidence before claiming that this recipe produces a package.
 
 ## Host evidence
 

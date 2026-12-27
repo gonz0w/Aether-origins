@@ -148,6 +148,12 @@ and cold boots on the same disk verified both and produced 6 bytes, 2 lines,
 distinguishes those pre-rebase guest runs from hosted checks. The system
 builder did not consume the Origins draft recipe.
 
+The [selected producer comparison](../packages/base/wc/0.8.14/README.md#selected-producer-contracts)
+at public Aether 61e74f0 records the current three-package reference,
+100 KiB wc frame, exact notice, restricted invocation and opt-in installed
+identity reader. It also records the remaining Origins phase and prefix
+bindings. The numbers above retain the earlier system trial identity.
+
 Keep the following acceptance cases for any future Origins-built replacement.
 Expect `2` followed by LF for `one\ntwo\ntail` and `0` followed by LF for empty input. Verify
 the 12-byte sample independently with bytecount. Do not infer coverage of
@@ -157,7 +163,7 @@ every case from the development boot.
 | --- | --- |
 | Import into a disposable system with bytecount already installed | Both records list and verify independently. Existing bytecount bytes and identity stay unchanged. |
 | Redirect an unterminated line, then 4,096 LF bytes in separate files | Exactly `0\n` and `4096\n` with success. Count LF bytes only. |
-| Omit `-l`, use `-w`, append a file, or request another path | Reject before spawning. Grant only the declared descriptors. |
+| Omit `-l`, use `-w`, append a file, or request another path | Issue no tool ticket and execute no package. Fully reclaim any shell child created before refusal. Grant only the declared descriptors. |
 | Force a short read followed by an error or fail the final output flush | Require failure even if a partial count was printed. |
 | Corrupt wc payload or metadata, or interrupt its import | No execution of incomplete or changed bytes. Preserve evidence and the independent bytecount installation. |
 | Clean shutdown and cold boot from the same disk | Repeat list, verify and both redirected commands without reimport. |

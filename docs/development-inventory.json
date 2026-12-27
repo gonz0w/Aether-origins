@@ -580,7 +580,7 @@
     },
     {
       "id": "DOC-33",
-      "surface": "Standalone Toybox wc source recipe and development handoff",
+      "surface": "Standalone Toybox wc source recipe, pinned producer frame and notice limits, restricted invocation, installed identities and remaining phase bindings",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
