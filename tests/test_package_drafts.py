@@ -24,7 +24,8 @@ TEXT_OUTPUTS = {'grep': ['src/grep'], 'findutils': ['find/find', 'xargs/xargs'],
                 'gawk': ['gawk'], 'less': ['less'], 'tree': ['tree']}
 TREE_UNITS = ('color.c file.c filter.c hash.c html.c info.c json.c list.c tree.c unix.c '
               'util.c xml.c strverscmp.c').split()
-PACKAGES = {**TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+ARCHIVES = {'tar': '1.35', 'libarchive': '3.8.11', 'libzip': '1.12.1'}
+PACKAGES = {**ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -72,6 +73,20 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
+    name = os.environ['FIXTURE_LIBRARY']
+    if sys.argv[1] == '-S':
+        build = pathlib.Path(sys.argv[4])
+        (build / 'CMakeCache.txt').write_text('fixture')
+        if name == 'libzip':
+            (build / 'zipconf.h').write_text('#define ZIP_STATIC')
+        else:
+            enabled = '-DENABLE_ZLIB=ON' in sys.argv and not os.environ.get('FIXTURE_NO_ZLIB')
+            (build / 'config.h').write_text('#define HAVE_LIBZ 1' if enabled else '/* #undef HAVE_LIBZ */')
+    elif sys.argv[1] == '--build':
+        out = pathlib.Path(sys.argv[2]) / 'out'
+        out.mkdir(exist_ok=True)
+        (out / (name + '.a')).write_bytes(name.encode())
 if os.environ.get('FIXTURE_TEXT') and not os.environ.get('FIXTURE_EXIT'):
     for output in json.loads(os.environ['FIXTURE_TEXT']).get(sys.argv[-1], []):
         pathlib.Path(output).write_bytes(output.encode())
@@ -187,6 +202,29 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+def archive_inputs(case):
+    name = case.package
+    if name == 'tar':
+        for folder in ('gnu', 'lib', 'src'):
+            (case.source / folder).mkdir()
+        case.env['FIXTURE_COMMANDS'] = 'src/tar'
+        files = ['configure', 'Makefile', 'doc/tar.1']
+    else:
+        toolchain = case.root / 'target toolchain.cmake'
+        toolchain.write_bytes(b'fixture')
+        case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
+                        FIXTURE_LIBRARY=name)
+        files = ['CMakeLists.txt']
+        if name == 'libarchive':
+            files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
+        else:
+            files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
 
 
 def text_tool_inputs(case):
@@ -723,6 +761,11 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in ARCHIVES:
+                            archive_inputs(case)
+                            if phase == 'build' and package != 'tar':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
                         if package in TEXT_TOOLS:
                             text_tool_inputs(case)
                         if package in SOURCE_TOOLS:

@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "ARCHIVES-74",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind GNU tar and static archive libraries to explicit tool arguments, public headers, notices and optional manuals.",
+      "forbidden": "Reused outputs, missing headers, silent zlib fallback or merged payloads.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_archive_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_archive_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_archive_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "TEXT-TOOLS-72",
       "owner": "Aether-origins",
       "milestone": "OR-04",

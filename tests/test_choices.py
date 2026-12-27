@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
+from test_package_drafts import (ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
                                  SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
                                  TEXT_TOOLS, TREE_UNITS, fixture, source_tool_inputs, text_tool_inputs)
 
@@ -62,7 +62,8 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if name in TEXT_TOOLS or name in SOURCE_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash'):
+            if (name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
+                    or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -220,6 +221,109 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(path.stat().st_mode & 0o7777,
                                  0o755 if key.startswith('bin/') else 0o644)
         self.assertEqual(actual, payload)
+
+    def test_archive_previews(self):
+        self.check_tool_previews({'tar': {}, 'libarchive': {'zlib': 'no'}, 'libzip': {}},
+                                 {'libarchive': ['libarchive.a', 'archive.h', 'archive_entry.h'],
+                                  'libzip': ['libzip.a', 'zip.h', 'zipconf.h', 'zlib-required']})
+        self.command('base/libzip', '--use=-zlib', code=64)
+
+    def archive_commands(self, case, env):
+        if case.package == 'tar':
+            return [['./configure', '--prefix=/usr', '--build=build-fixture',
+                     '--host=target-fixture', '--disable-dependency-tracking',
+                     '--enable-cross-guesses=conservative', '--disable-nls', '--disable-acl',
+                     '--without-posix-acls', '--without-selinux', '--without-xattrs'],
+                    ['-j1', '-C', 'gnu'], ['-j1', '-C', 'lib'], ['-j1', '-C', 'src']]
+        build = str(case.source.parent / 'build')
+        configure = ['-S', '.', '-B', build, '-G', 'Ninja',
+                     '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
+                     '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out',
+                     '-DCMAKE_INSTALL_PREFIX=/usr', '-DBUILD_SHARED_LIBS=OFF']
+        if case.package == 'libarchive':
+            target = 'archive_static'
+            disabled = ('INSTALL TEST TAR CPIO CAT UNZIP MBEDTLS NETTLE OPENSSL MD LIBB2 '
+                        'LZ4 LZO LZMA ZSTD BZip2 LIBXML2 BSDXML EXPAT PCREPOSIX PCRE2POSIX '
+                        'LIBGCC XATTR ACL ICONV')
+            configure += ['-DENABLE_' + key + '=OFF' for key in disabled.split()]
+            configure.append('-DENABLE_ZLIB=' + ('ON' if env['ORIGINS_ZLIB'] == 'yes' else 'OFF'))
+        else:
+            target = 'zip'
+            disabled = ('LIBZIP_DO_INSTALL BUILD_TOOLS BUILD_DOC BUILD_REGRESS BUILD_OSSFUZZ '
+                        'BUILD_EXAMPLES ENABLE_COMMONCRYPTO ENABLE_GNUTLS ENABLE_OPENSSL '
+                        'ENABLE_WINDOWS_CRYPTO ENABLE_BZIP2 ENABLE_LZMA ENABLE_ZSTD')
+            configure += ['-D' + key + '=OFF' for key in disabled.split()]
+        return [configure, ['--build', build, '--parallel', '1', '--target', target]]
+
+    def test_archive_phases(self):
+        for name in ARCHIVES:
+            profiles = [(), ('--profile', 'lean')]
+            if name == 'libarchive':
+                profiles += [('--use=+zlib',), ('--use=+zlib,-docs',)]
+            for args in profiles:
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    archive_inputs(case)
+                    env = self.plan('base/' + name, *args)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertEqual([e['argv'] for e in case.events()], self.archive_commands(case, env))
+                    notice = 'LICENSE' if name == 'libzip' else 'COPYING'
+                    payload = {f'share/licenses/{name}/{notice.lower()}.txt': (case.source / notice).read_bytes()}
+                    if name == 'tar':
+                        payload['bin/tar'] = b'src/tar'
+                    else:
+                        payload['lib/' + name + '.a'] = name.encode()
+                        if name == 'libarchive':
+                            payload['include/archive.h'] = b'libarchive/archive.h'
+                            payload['include/archive_entry.h'] = b'libarchive/archive_entry.h'
+                        else:
+                            payload['include/zip.h'] = b'lib/zip.h'
+                            payload['include/zipconf.h'] = b'#define ZIP_STATIC'
+                    if env['ORIGINS_DOCS'] == 'yes':
+                        section = '1' if name == 'tar' else '3'
+                        manual = {'tar': b'doc/tar.1', 'libarchive': b'libarchive/libarchive.3',
+                                  'libzip': b'man/libzip.man'}[name]
+                        payload[f'share/man/man{section}/{name}.{section}'] = manual
+                    self.assert_payload(case, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), len(self.archive_commands(case, env)))
+
+    def test_archive_rejections(self):
+        with fixture('libarchive') as case:
+            archive_inputs(case)
+            self.assertEqual(case.run('configure', changes={'ORIGINS_ZLIB': 'auto'}).returncode, 64)
+            self.assertEqual(case.events(), [])
+            env = {'ORIGINS_ZLIB': 'yes', 'FIXTURE_NO_ZLIB': '1'}
+            self.assertEqual(case.run('configure', changes=env).returncode, 64)
+            self.assertEqual(case.run('build', changes=env).returncode, 64)
+            self.assertEqual(len(case.events()), 1)
+        for name in ARCHIVES:
+            with self.subTest(name=name), fixture(name) as case:
+                archive_inputs(case)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                if name != 'tar':
+                    self.assertNotEqual(case.run('configure', omit=('CMAKE_TOOLCHAIN_FILE',)).returncode, 0)
+                    self.assertEqual(case.events(), [])
+                self.assertEqual(case.run('configure').returncode, 0)
+                if name != 'tar':
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                self.assertEqual(case.run('build').returncode, 0)
+                lean = {'ORIGINS_DOCS': 'no'}
+                notice = case.source / ('LICENSE' if name == 'libzip' else 'COPYING')
+                data = notice.read_bytes()
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                notice.write_bytes(data)
+                path = case.source / {'tar': 'src/tar', 'libarchive': 'libarchive/archive_entry.h',
+                                      'libzip': '../build/zipconf.h'}[name]
+                path.unlink()
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                path.symlink_to(notice)
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                self.assertFalse(case.stage.exists())
 
     def test_text_tool_previews(self):
         self.check_tool_previews({'grep': {}, 'findutils': {}, 'tree': {},

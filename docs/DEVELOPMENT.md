@@ -339,7 +339,9 @@ requirements with scoped reasons. Existing small-fix and test commands remain un
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in the ordinary gate. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. For text and file utilities, source preparation,
+tests check the selected manual and notice payloads. For archive recipes they also check
+serial tool arguments, generated headers and static library payloads.
+For text and file utilities, source preparation,
 compression and checksum drafts they also record compiler or configure and Make
 arguments. The fixtures use synthetic files and tools throughout. The
 [two-correction comparison](evidence/choices/RESULTS.md) uses private

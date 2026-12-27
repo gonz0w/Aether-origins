@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes twenty package drafts.
+The **local authoring layout** now includes 23 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -33,6 +33,8 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
+The tar, libarchive and libzip drafts use their directory names as
+local package names. Only GNU tar stages usr/bin/tar.
 The grep, findutils, gawk, less and tree drafts use their directory names
 as local package names. Findutils owns find and xargs only. Keep GNU grep
 separate from the Toybox applet and reject unresolved ownership conflicts.
@@ -129,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the twenty drafts to the
+[local catalog](../../packages/choices.json) binds the 23 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -183,6 +185,26 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Static archive libraries
+
+The libarchive and libzip drafts require absolute paths to a pinned
+CMAKE wrapper and a reviewed CMAKE_TOOLCHAIN_FILE. The owner must bind
+Ninja, compilers, archiver, flags, target SDK and every probe input.
+Confine package and library discovery to the target, disable ambient
+registries and network access, and review any cross-compile probe answers.
+Neither a generated header nor the preview proves dependency identity.
+
+Use a fresh WRKDIR for each selection. Configure creates WRKDIR/build
+exclusively next to source. Build only archive_static or zip, serially,
+with output in build/out. Never run an upstream install target. Keep
+the archive, both headers and notices together under the private usr
+tree. Lean drops only the section 3 overview. These drafts omit shared
+objects, command suites, CMake exports and pkg-config metadata.
+
+Bind target zlib for libzip and for libarchive with +zlib. Retain its
+identity and downstream link requirements separately. A failed configure
+or build leaves its directory for inspection. Start again in fresh work.
 
 ## Vanilla patches and overlays
 

@@ -1,0 +1,102 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libzip.a
+
+check_config() {
+    test -d "$build" && test ! -L "$build" || exit 64
+    regular_file "$build/CMakeCache.txt"
+    regular_file "$build/zipconf.h"
+    grep -Eq '^#define ZIP_STATIC[[:space:]]*$' "$build/zipconf.h" || exit 64
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_SHARED_LIBS=OFF \
+            -DLIBZIP_DO_INSTALL=OFF -DBUILD_TOOLS=OFF -DBUILD_DOC=OFF \
+            -DBUILD_REGRESS=OFF -DBUILD_OSSFUZZ=OFF -DBUILD_EXAMPLES=OFF \
+            -DENABLE_COMMONCRYPTO=OFF -DENABLE_GNUTLS=OFF -DENABLE_OPENSSL=OFF \
+            -DENABLE_WINDOWS_CRYPTO=OFF -DENABLE_BZIP2=OFF -DENABLE_LZMA=OFF \
+            -DENABLE_ZSTD=OFF
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target zip
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libzip" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        test -d lib && test ! -L lib || exit 64
+        regular_file LICENSE
+        regular_file lib/zip.h
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            test -d man && test ! -L man || exit 64
+            regular_file man/libzip.man
+        fi
+        mkdir -p "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir "$usr"
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libzip"
+        cp "$library" "$usr/lib/libzip.a"
+        cp lib/zip.h "$build/zipconf.h" "$usr/include/"
+        cp LICENSE "$usr/share/licenses/libzip/license.txt"
+        chmod 0644 "$usr/lib/libzip.a" "$usr/include/"*.h "$usr/share/licenses/libzip/license.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man3"
+            cp man/libzip.man "$usr/share/man/man3/libzip.3"
+            chmod 0644 "$usr/share/man/man3/libzip.3"
+        fi ;;
+esac

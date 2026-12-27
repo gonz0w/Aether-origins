@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = '1206a3e7ddffc70ac526386cecf3d2e34020be4cf79d699f807f1a1ab75a957a'
+CATALOG = 'd06629749225c7bcdeb776c1a0626b7e9b286c675fd6f7a3e3354d51270a0001'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -22,7 +22,8 @@ Usage: python3 -B tools/package_choices.py PACKAGE [OPTIONS]
 Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4, base/xxhash,
           base/bzip2, base/gzip, base/xz, base/zstd,
           base/patch, base/diffutils, base/sed, base/m4,
-          base/grep, base/findutils, base/gawk, base/less, base/tree
+          base/grep, base/findutils, base/gawk, base/less, base/tree,
+          base/tar, base/libarchive, base/libzip
 Options:
   --profile default|lean     Lean omits optional manuals. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.
@@ -145,7 +146,7 @@ def preview(package, args):
         values[name], reasons[name] = ('yes' if flag[0] == '+' else 'no'), 'explicit'
 
     env = {'ORIGINS_DOCS': values['docs']} if 'docs' in values else {}
-    for feature in ('threads', 'dispatch', 'recover', 'small', 'merge', 'i18n', 'changeword', 'lint', 'secure'):
+    for feature in ('threads', 'dispatch', 'recover', 'small', 'merge', 'i18n', 'changeword', 'lint', 'secure', 'zlib'):
         if feature in values:
             env['ORIGINS_' + feature.upper()] = values[feature]
     selected = dict(base, environment=env, options=values, patches=[])
