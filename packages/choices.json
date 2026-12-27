@@ -186,5 +186,67 @@
       "docs": "yes",
       "threads": "no"
     }
+  },
+  "base/patch": {
+    "version": "2.8.1",
+    "inputs": {
+      "source.kv": "7875f027633f3885059699a3c64b00722798222c6c4084a004ee1fa1743bfb03",
+      "package.mk.in": "d18c85784b017df2b296509072c5580f3cf44077aa4315ef994366f43fedab59",
+      "phases.sh.in": "c606e66f17833e4b62bb4eb745a1c403c782509f58bd273ddc131112c626710e"
+    },
+    "fixed": [
+      "patch"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "merge": "yes"
+    }
+  },
+  "base/diffutils": {
+    "version": "3.12",
+    "inputs": {
+      "source.kv": "71621b83089c41d06271e9ddb808bd91a1a03f0f18d525cdb4e4fa79d8e3f843",
+      "package.mk.in": "f11aac508f914c0f5d22e4c7f6b4b6dd252ca5efcc3452019dca4ae5df58a063",
+      "phases.sh.in": "a0896185b5e7fd1db3cdc3ff46c937657988472e11419deb2025d42f1a6e852d"
+    },
+    "fixed": [
+      "cmp",
+      "diff",
+      "diff3",
+      "sdiff"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/sed": {
+    "version": "4.10",
+    "inputs": {
+      "source.kv": "aece3d0dbf950c54968f8024754d370eeb8971c9258e9ec36e8180e496a0e7c9",
+      "package.mk.in": "521dec09c1eb1fbf8faf6d490b9a0916f74265beded6989a1dce32eadc7e9106",
+      "phases.sh.in": "7f9e941ff6ba8d704d9bdd7bc9f53a0bf69a19a2c60f021c32aba44a27949bff"
+    },
+    "fixed": [
+      "sed"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "i18n": "yes"
+    }
+  },
+  "base/m4": {
+    "version": "1.4.21",
+    "inputs": {
+      "source.kv": "edd071c523137e557d596bf0d80b5f87465fe9f3c169b69e9cb91f0c39267db8",
+      "package.mk.in": "560c534d7461b5cff6bb3131cf94e4b17029271d381321b076b3aa891ef87e8e",
+      "phases.sh.in": "75029691e2c9ab4c14cff3b3c91cf7419b15e333aaf96b2f2cff7497e84051cf"
+    },
+    "fixed": [
+      "m4"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "changeword": "no"
+    }
   }
 }

@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "SOURCE-TOOLS-70",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind vanilla source tool options to configure and Make arguments and exact staged command sets.",
+      "forbidden": "Incorrect feature switches, omitted commands, lost notices, stale outputs or merged stages.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_source_tool_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_source_tool_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_source_tool_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "COMPRESSION-68",
       "owner": "Aether-origins",
       "milestone": "OR-04",

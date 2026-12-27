@@ -10,7 +10,8 @@ import sys
 import unittest
 
 from test_package_drafts import (BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
-                                 cli_inputs, compression_inputs, fixture)
+                                 SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
+                                 fixture, source_tool_inputs)
 
 TOOL = ROOT / 'tools/package_choices.py'
 
@@ -61,7 +62,7 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if name in COMPRESSION or name in ('lz4', 'xxhash'):
+            if name in SOURCE_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash'):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -208,6 +209,105 @@ class ChoiceTests(unittest.TestCase):
                 self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
                 self.assertFalse((case.source / 'usr').exists())
 
+    def assert_payload(self, case, payload):
+        root = case.stage / 'usr'
+        actual = {}
+        for path in root.rglob('*'):
+            self.assertFalse(path.is_symlink())
+            if path.is_file():
+                key = str(path.relative_to(root))
+                actual[key] = path.read_bytes()
+                self.assertEqual(path.stat().st_mode & 0o7777,
+                                 0o755 if key.startswith('bin/') else 0o644)
+        self.assertEqual(actual, payload)
+
+    def test_source_tool_previews(self):
+        defaults = {'patch': {'merge': 'yes'}, 'diffutils': {},
+                    'sed': {'i18n': 'yes'}, 'm4': {'changeword': 'no'}}
+        for name, flags in defaults.items():
+            pkg = 'base/' + name
+            default = self.plan(pkg)
+            self.assertEqual(default['selection']['options'], {'docs': 'yes', **flags})
+            self.assertEqual(default['selection']['fixed'], SOURCE_COMMANDS[name])
+            lean = self.plan(pkg, '--profile', 'lean')
+            self.assertEqual(lean['selection']['options'], {'docs': 'no', **flags})
+            for bad in ('+threads', '-licenses', '+docs,-docs'):
+                self.command(pkg, '--use=' + bad, code=64)
+            identities = set()
+            for values in itertools.product(('no', 'yes'), repeat=len(flags) + 1):
+                options = dict(zip(['docs', *flags], values))
+                use = ','.join(('+' if v == 'yes' else '-') + k for k, v in options.items())
+                plan = self.plan(pkg, '--use=' + use)
+                self.assertEqual(plan['modification'], 'vanilla')
+                self.assertEqual(plan['base_sha256'], default['base_sha256'])
+                self.assertEqual(plan['selection']['environment'],
+                                 {'ORIGINS_' + k.upper(): v for k, v in options.items()})
+                self.assertNotIn(plan['selection_sha256'], identities)
+                identities.add(plan['selection_sha256'])
+
+    def test_source_tool_phases(self):
+        flags = {'patch': '-merge', 'diffutils': '', 'sed': '-i18n', 'm4': '+changeword'}
+        for name, override in flags.items():
+            profiles = [(), ('--profile', 'lean')]
+            if override:
+                profiles.append(('--use=' + override,))
+            for args in profiles:
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    outputs = source_tool_inputs(case)
+                    env = self.plan('base/' + name, *args)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build'):
+                        result = case.run(phase, changes=env)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    configure = ['./configure', '--prefix=/usr', '--build=build-fixture',
+                                 '--host=target-fixture', '--disable-dependency-tracking',
+                                 '--enable-cross-guesses=conservative']
+                    if name != 'patch':
+                        configure.append('--disable-nls')
+                    if override:
+                        flag = override[1:]
+                        configure.append('--enable-' + flag + '=' + env['ORIGINS_' + flag.upper()])
+                    builds = [['-j1', '-C', 'lib'], ['-j1', '-C', 'src']]
+                    if name == 'sed':
+                        builds = [['-j1', 'sed/sed']]
+                    self.assertEqual([e['argv'] for e in case.events()], [configure, *builds])
+                    payload = {f'share/licenses/{name}/copying.txt': (case.source / 'COPYING').read_bytes()}
+                    for output in outputs:
+                        cmd = (case.source / output).name
+                        payload['bin/' + cmd] = output.encode()
+                        if env['ORIGINS_DOCS'] == 'yes':
+                            folder = 'man' if name == 'diffutils' else 'doc'
+                            manual = case.source / ('patch.man' if name == 'patch'
+                                                    else f'{folder}/{cmd}.1')
+                            manual.parent.mkdir(exist_ok=True)
+                            manual.write_bytes(cmd.encode())
+                            payload[f'share/man/man1/{cmd}.1'] = cmd.encode()
+                    result = case.run('stage-install', changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assert_payload(case, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_source_tool_rejections(self):
+        for name in SOURCE_TOOLS:
+            with self.subTest(name=name), fixture(name) as case:
+                outputs = source_tool_inputs(case)
+                for key in self.plan('base/' + name)['selection']['environment']:
+                    self.assertEqual(case.run('configure', changes={key: 'auto'}).returncode, 64)
+                last = case.source / outputs[-1]
+                last.symlink_to('absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(case.events(), [])
+                last.unlink()
+                for path in outputs:
+                    (case.source / path).write_bytes(b'command')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                lean = {'ORIGINS_DOCS': 'no'}
+                notice = case.source / 'COPYING'
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                notice.symlink_to(last)
+                self.assertNotEqual(case.run('stage-install', changes=lean).returncode, 0)
+                self.assertFalse(case.stage.exists())
+
     def test_compression_previews(self):
         features = {'bzip2': ['recover'], 'gzip': [], 'xz': ['small', 'threads'],
                     'zstd': ['threads']}
@@ -262,16 +362,7 @@ class ChoiceTests(unittest.TestCase):
                         payload['share/man/man1/' + name + '.1'] = b'manual'
                     result = case.run('stage-install', changes=env)
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    root = case.stage / 'usr'
-                    actual = {}
-                    for path in root.rglob('*'):
-                        self.assertFalse(path.is_symlink())
-                        if path.is_file():
-                            key = str(path.relative_to(root))
-                            actual[key] = path.read_bytes()
-                            self.assertEqual(path.stat().st_mode & 0o7777,
-                                             0o755 if key.startswith('bin/') else 0o644)
-                    self.assertEqual(actual, payload)
+                    self.assert_payload(case, payload)
                     self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
 
     def assert_compression_commands(self, name, env, commands):

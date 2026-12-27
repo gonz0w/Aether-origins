@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [eleven draft recipes](#recipe-drafts) include compression and checksum tools.
+The [fifteen draft recipes](#recipe-drafts) include source preparation, compression and checksum tools.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,10 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/patch 2.8.1](base/patch/2.8.1/README.md) -merge omits merge support from GNU patch.
+- [base/diffutils 3.12](base/diffutils/3.12/README.md) -docs omits manuals for cmp, diff, diff3 and sdiff.
+- [base/sed 4.10](base/sed/4.10/README.md) -i18n disables the upstream i18n option. Translated messages are disabled in both modes.
+- [base/m4 1.4.21](base/m4/1.4.21/README.md) +changeword enables the upstream extension.
 - [base/bzip2 1.0.8](base/bzip2/1.0.8/README.md) can add the separate recovery command.
 - [base/gzip 1.15](base/gzip/1.15/README.md) stages gzip with an optional manual.
 - [base/xz 5.8.5](base/xz/5.8.5/README.md) offers small mode and POSIX threads independently.

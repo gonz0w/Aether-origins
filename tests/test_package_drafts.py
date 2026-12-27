@@ -16,7 +16,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPRESSION = {'bzip2': '1.0.8', 'gzip': '1.15', 'xz': '5.8.5', 'zstd': '1.6.0'}
-PACKAGES = {**COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+SOURCE_TOOLS = {'patch': '2.8.1', 'diffutils': '3.12', 'sed': '4.10', 'm4': '1.4.21'}
+SOURCE_COMMANDS = {'patch': ['patch'], 'diffutils': ['cmp', 'diff', 'diff3', 'sdiff'],
+                   'sed': ['sed'], 'm4': ['m4']}
+PACKAGES = {**SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -64,6 +67,9 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if sys.argv[-1:] in (['src'], ['sed/sed']) and not os.environ.get('FIXTURE_EXIT'):
+    for output in os.environ.get('FIXTURE_COMMANDS', '').split():
+        pathlib.Path(output).write_bytes(output.encode())
 if os.environ.get('FIXTURE_COMPRESSION'):
     outputs = {'bzip2': 'bzip2', 'bzip2recover': 'bzip2recover', 'zstd': 'zstd',
                'gzip': 'gzip', 'all': 'src/xz/xz'}
@@ -173,6 +179,17 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+def source_tool_inputs(case):
+    folder = 'sed' if case.package == 'sed' else 'src'
+    (case.source / folder).mkdir()
+    (case.source / 'lib').mkdir()
+    for path in ('configure', 'Makefile'):
+        (case.source / path).write_bytes(b'fixture')
+    outputs = [folder + '/' + cmd for cmd in SOURCE_COMMANDS[case.package]]
+    case.env['FIXTURE_COMMANDS'] = ' '.join(outputs)
+    return outputs
 
 
 def compression_inputs(case):
@@ -673,6 +690,8 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in SOURCE_TOOLS:
+                            source_tool_inputs(case)
                         if package in COMPRESSION:
                             compression_inputs(case)
                         if package in ('lz4', 'xxhash', 'bzip2', 'zstd'):

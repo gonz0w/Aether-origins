@@ -276,11 +276,13 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All eleven drafts default to vanilla. The earlier inspector
-evidence covers the original five. Validate the [compression and checksum
+patch order. All fifteen drafts default to vanilla. The earlier inspector
+evidence covers the original five. Validate the [source tool, compression and checksum
 previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
-Account for the extra bzip2recover command only when selected. Make and toybox-dev each have an opt-in correction.
+Reserve cmp, diff, diff3 and sdiff together for diffutils. Check command
+ownership against the chosen base before staging. No utility replacement
+is implicit. Account for the extra bzip2recover command only when selected. Make and toybox-dev each have an opt-in correction.
 A named correction cannot be combined with an overlay. On rejection,
 discard the output and check the inputs against the reviewed selection.
 
