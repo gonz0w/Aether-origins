@@ -14,7 +14,8 @@ and Clang. The trial used the existing TinyCC development image.
 ## First source inputs
 
 These are vanilla candidates for the [development base](../docs/BASE-PACKAGES.md).
-GNU Make has a draft recipe. Ninja and pkgconf have source records only.
+GNU Make, Ninja, pkgconf, Autoconf, Automake and Libtool have
+[draft recipes](README.md#recipe-drafts).
 The [Make experiment](../docs/evidence/make-bootstrap/RESULTS.md) built
 vanilla on the host and cross-linked an Aether ELF. A separate opt-in
 correction handles grep errors. The [development guest](../docs/evidence/make-disk/RESULTS.md)
@@ -185,7 +186,8 @@ python3 -B docs/evidence/developer-bootstrap/observe.py.txt ../Aether/.deps/hash
    Test a private .pc pair, version rejection, static private dependencies
    and absence of host search paths. Require compatibility before mapping
    the command name.
-4. **Ninja.** The Python bootstrap uses a C++14 compiler on its Unix path
+4. **Ninja.** The [draft](base/ninja/1.13.2/README.md) uses CMake with
+   host Make and the shipped parsers. The alternative Python bootstrap uses a C++14 compiler on its Unix path
    and runs the generated bootstrap tool. Pin the build machine's Python,
    C++ toolchain and generator separately. Do not execute a cross-built
    Ninja on the build host. Aether needs a C++ runtime and working process,

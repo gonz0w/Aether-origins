@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "BUILD-TOOLS-78",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind pkgconf, Ninja, Autoconf, Automake and Libtool to vanilla choices, named tools, required support files and optional manuals.",
+      "forbidden": "Silent option fallback, reused stages or missing required support files and notices.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_build_tool_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_build_tool_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_build_tool_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "ARCHIVES-74",
       "owner": "Aether-origins",
       "milestone": "OR-04",

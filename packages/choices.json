@@ -369,5 +369,84 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/pkgconf": {
+    "version": "3.0.11",
+    "inputs": {
+      "source.kv": "75b80e5a5e4a44714d73c356f92fbce99adec2dfa25ec3f5ecf630d3d6aa4386",
+      "package.mk.in": "3b957e692089cdee4af5905f75b60c07fbc9fe0c471efdf0c94a88582aca179a",
+      "phases.sh.in": "3189487ded035efe4e0039dc5d31a7e435a55e9acfe41ae8c604370cec9df044"
+    },
+    "fixed": [
+      "pkgconf"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/ninja": {
+    "version": "1.13.2",
+    "inputs": {
+      "source.kv": "ee58e42950af7fd3e279472fe7a92b7fe65ac165c74f6522579f4411fa980860",
+      "package.mk.in": "bf11f4e2c2f8687666622638553b5b7bc86bb7b55b10cd9d7641689fc59ec011",
+      "phases.sh.in": "8988f50b89898fe0d2c871d6af56565215957489d7542d15dbcc1044eaa10343"
+    },
+    "fixed": [
+      "ninja"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "pselect": "no"
+    }
+  },
+  "base/autoconf": {
+    "version": "2.73",
+    "inputs": {
+      "source.kv": "0126982951e3e2c1241df29ecc5072498a3c1a50239871b08393938c17bb9be9",
+      "package.mk.in": "9e6a33ad0e32c6dd1182da494ba6fba6ec17bda973176ef460d8c59338ec9d4c",
+      "phases.sh.in": "936d4c485059e8bed115b8c9e541a1fccc67017c57648af5d3236b23d65e7344"
+    },
+    "fixed": [
+      "autoconf",
+      "autoheader",
+      "autom4te",
+      "autoreconf",
+      "autoscan",
+      "autoupdate",
+      "ifnames"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/automake": {
+    "version": "1.20",
+    "inputs": {
+      "source.kv": "c9d0f245b00ecdb21a72bb73c3b7b4c5634ace12102b14931a259cfef99fd68f",
+      "package.mk.in": "e282ca7cb439993d852b671387c4bf23c4d1ebc956dd41f0aabf9b864a3f529f",
+      "phases.sh.in": "60ca8b4f31c6ad639229478ed4d1adb1fb0b13a6e26cb031e8a67869489f368e"
+    },
+    "fixed": [
+      "automake",
+      "aclocal"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libtool": {
+    "version": "2.6.2",
+    "inputs": {
+      "source.kv": "726cc3ecfe2ce48d0cb33c5ff8a07908ab9c46102e535e505543d79621fc5ee7",
+      "package.mk.in": "4e7606add255d9ae17bc99570ad9cc6d35e5ffa55e90e913f5141e0383a2989a",
+      "phases.sh.in": "bd712d293d4622259aa99c72097f6e05ccf9d3b5edbfa5c8e2b244f1e19bd991"
+    },
+    "fixed": [
+      "libtool",
+      "libtoolize"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

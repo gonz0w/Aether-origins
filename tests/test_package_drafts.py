@@ -25,7 +25,9 @@ TEXT_OUTPUTS = {'grep': ['src/grep'], 'findutils': ['find/find', 'xargs/xargs'],
 TREE_UNITS = ('color.c file.c filter.c hash.c html.c info.c json.c list.c tree.c unix.c '
               'util.c xml.c strverscmp.c').split()
 ARCHIVES = {'tar': '1.35', 'libarchive': '3.8.11', 'libzip': '1.12.1'}
-PACKAGES = {**ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+BUILD_TOOLS = {'pkgconf': '3.0.11', 'ninja': '1.13.2', 'autoconf': '2.73',
+               'automake': '1.20', 'libtool': '2.6.2'}
+PACKAGES = {**BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -73,6 +75,34 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
+    name = os.environ['FIXTURE_BUILDER']
+    if name == 'ninja':
+        if sys.argv[1] == '-S':
+            choice = sys.argv[-1].removeprefix('-D')
+            (pathlib.Path(sys.argv[4]) / 'CMakeCache.txt').write_text(choice)
+        else:
+            (pathlib.Path(sys.argv[2]) / 'ninja').write_bytes(b'ninja')
+    else:
+        root = pathlib.Path.cwd()
+        if sys.argv[1] == './configure':
+            paths = ['Makefile']
+            if name == 'autoconf':
+                paths.append('lib/autoconf_version.m4')
+            if name == 'libtool':
+                paths.append('libtool')
+        elif any(arg.startswith('DESTDIR=') for arg in sys.argv):
+            assert 'DESTDIR=' + os.environ['STAGEDIR'] in sys.argv
+            root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
+            paths = os.environ['FIXTURE_STAGE_FILES'].split()
+        else:
+            paths = os.environ['FIXTURE_BUILD_FILES'].split()
+        for path in paths:
+            output = root / path
+            output.parent.mkdir(exist_ok=True, parents=True)
+            output.write_bytes(path.encode())
+            if path.startswith('bin/') or path.endswith(('/install-sh', '/missing', '/compile', '/ltmain.sh', '/configure')):
+                output.chmod(0o755)
 if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
     name = os.environ['FIXTURE_LIBRARY']
     if sys.argv[1] == '-S':
@@ -202,6 +232,62 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+BUILD_FILES = {
+    'pkgconf': 'pkgconf',
+    'ninja': 'ninja',
+    'autoconf': ('bin/autoconf bin/autoheader bin/autom4te bin/autoreconf bin/autoscan '
+                 'bin/autoupdate bin/ifnames lib/autom4te.cfg lib/autoconf/autoconf.m4f '
+                 'lib/m4sugar/m4sugar.m4f lib/m4sugar/m4sh.m4f lib/autotest/autotest.m4f '
+                 'lib/autoscan/autoscan.list'),
+    'automake': 'bin/automake bin/aclocal lib/Automake/Config.pm',
+    'libtool': 'libtool libtoolize',
+}
+STAGE_FILES = {
+    'autoconf': ('bin/autoconf bin/autoheader bin/autom4te bin/autoreconf bin/autoscan '
+                 'bin/autoupdate bin/ifnames share/autoconf/autom4te.cfg '
+                 'share/autoconf/autoconf/autoconf.m4f share/autoconf/Autom4te/FileUtils.pm '
+                 'share/autoconf/autoconf_version.m4 share/autoconf/m4sugar/m4sugar.m4 '
+                 'share/autoconf/m4sugar/m4sugar.m4f share/autoconf/m4sugar/m4sh.m4f '
+                 'share/autoconf/autotest/autotest.m4f share/autoconf/autoscan/autoscan.list '
+                 'share/autoconf/build-aux/install-sh'),
+    'automake': ('bin/automake bin/aclocal bin/automake-1.20 bin/aclocal-1.20 '
+                 'share/automake-1.20/Automake/Config.pm share/automake-1.20/am/header-vars.am '
+                 'share/automake-1.20/install-sh share/aclocal-1.20/init.m4 '
+                 'share/automake-1.20/COPYING share/aclocal/README'),
+    'libtool': ('bin/libtool bin/libtoolize share/aclocal/libtool.m4 '
+                'share/libtool/build-aux/ltmain.sh share/libtool/configure '
+                'share/libtool/ltdl.h share/libtool/COPYING.LIB'),
+}
+
+
+def builder_inputs(case):
+    name = case.package
+    tool = str(case.tool)
+    case.env.update(PERL=tool, M4=tool, AUTOCONF=tool, AUTOM4TE=tool, SED=tool,
+                    FIXTURE_BUILDER=name, FIXTURE_BUILD_FILES=BUILD_FILES[name],
+                    FIXTURE_STAGE_FILES=STAGE_FILES.get(name, ''))
+    if name == 'ninja':
+        toolchain = case.root / 'SDK tools.cmake'
+        toolchain.write_bytes(b'fixture')
+        case.env.update(CMAKE=tool, CMAKE_TOOLCHAIN_FILE=str(toolchain))
+    files = {
+        'pkgconf': 'configure AUTHORS man/pkgconf.1',
+        'ninja': 'CMakeLists.txt src/depfile_parser.cc src/lexer.cc doc/manual.asciidoc',
+        'libtool': 'configure libltdl/COPYING.LIB doc/libtool.1 doc/libtoolize.1',
+        'autoconf': ('configure COPYING.EXCEPTION COPYINGv3 man/autoconf.1 man/autoheader.1 '
+                     'man/autom4te.1 man/autoreconf.1 man/autoscan.1 man/autoupdate.1 man/ifnames.1'),
+        'automake': ('configure lib/COPYING doc/automake.info doc/automake.info-1 '
+                     'doc/automake.info-2 doc/automake.info-3 doc/automake-history.info'),
+    }
+    for directory in ('bin', 'lib/Automake', 'lib/autoconf', 'lib/m4sugar', 'lib/autotest', 'lib/autoscan'):
+        if name in ('autoconf', 'automake'):
+            (case.source / directory).mkdir(parents=True)
+    for file in files[name].split():
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
 
 
 def archive_inputs(case):
@@ -761,6 +847,11 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in BUILD_TOOLS:
+                            builder_inputs(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
                         if package in ARCHIVES:
                             archive_inputs(case)
                             if phase == 'build' and package != 'tar':

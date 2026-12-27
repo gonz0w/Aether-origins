@@ -9,7 +9,8 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
+from test_package_drafts import (BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
+                                 ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
                                  SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
                                  TEXT_TOOLS, TREE_UNITS, fixture, source_tool_inputs, text_tool_inputs)
 
@@ -62,7 +63,7 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if (name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
+            if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in ('make', 'dash'):
@@ -221,6 +222,124 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(path.stat().st_mode & 0o7777,
                                  0o755 if key.startswith('bin/') else 0o644)
         self.assertEqual(actual, payload)
+
+    def test_build_tool_previews(self):
+        self.check_tool_previews({'pkgconf': {}, 'ninja': {'pselect': 'no'},
+                                  'autoconf': {}, 'automake': {}, 'libtool': {}},
+                                 {'autoconf': ['autoconf', 'autoheader', 'autom4te', 'autoreconf',
+                                               'autoscan', 'autoupdate', 'ifnames'],
+                                  'automake': ['automake', 'aclocal'],
+                                  'libtool': ['libtool', 'libtoolize']})
+
+    def builder_commands(self, case, env):
+        name = case.package
+        if name == 'ninja':
+            build = str(case.source.parent / 'build')
+            force = 'ON' if env['ORIGINS_PSELECT'] == 'yes' else 'OFF'
+            return [['-S', '.', '-B', build, '-G', 'Unix Makefiles',
+                     '-DCMAKE_MAKE_PROGRAM=' + str(case.tool),
+                     '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
+                     '-DCMAKE_INSTALL_PREFIX=/usr', '-DBUILD_TESTING=OFF',
+                     '-DFETCHCONTENT_FULLY_DISCONNECTED=ON', '-DRE2C:FILEPATH=OFF',
+                     '-DNINJA_BUILD_BINARY=ON', '-DNINJA_FORCE_PSELECT:BOOL=' + force],
+                    ['--build', build, '--parallel', '1', '--target', 'ninja']]
+        configure = ['./configure', '--prefix=/usr', '--build=build-fixture', '--host=target-fixture']
+        if name == 'pkgconf':
+            configure += ['--disable-dependency-tracking', '--enable-static', '--disable-shared',
+                          '--with-pkg-config-dir=/usr/lib/pkgconfig:/usr/share/pkgconfig',
+                          '--with-system-libdir=/usr/lib', '--with-system-includedir=/usr/include',
+                          '--with-personality-dir=/usr/share/pkgconfig/personality.d']
+            return [configure, ['-j1', 'pkgconf']]
+        shell = 'SHELL=' + str(case.tool)
+        build = ['-j1', shell, *BUILD_FILES[name].split()]
+        if name == 'libtool':
+            configure += ['--disable-dependency-tracking', '--enable-cross-guesses=conservative',
+                          '--disable-ltdl-install']
+            build = ['-j1', 'libtool', 'libtoolize']
+            install = 'bin_SCRIPTS=libtool install-binSCRIPTS install-data-local'
+        elif name == 'autoconf':
+            install = ('install-binSCRIPTS install-dist_autoconflibDATA install-dist_autotestlibDATA '
+                       'install-dist_buildauxDATA install-dist_m4sugarlibDATA install-dist_perllibDATA '
+                       'install-nodist_autoconflibDATA install-nodist_autoscanlibDATA '
+                       'install-nodist_autotestlibDATA install-nodist_m4sugarlibDATA '
+                       'install-nodist_pkgdataDATA install-pkgdataDATA install-data-hook')
+        else:
+            install = ('install-exec-am install-dist_amDATA install-dist_automake_acDATA '
+                       'install-dist_automake_internal_acDATA install-dist_perllibDATA '
+                       'install-dist_pkgvdataDATA install-dist_scriptDATA install-dist_system_acDATA '
+                       'install-nodist_perllibDATA install-data-hook')
+        return [configure, build, ['-j1', shell, 'DESTDIR=' + str(case.stage), *install.split()]]
+
+    def test_build_tool_phases(self):
+        notices = {'pkgconf': ['AUTHORS'], 'ninja': [], 'autoconf': ['COPYINGv3', 'COPYING.EXCEPTION'],
+                   'automake': ['lib/COPYING'], 'libtool': ['libltdl/COPYING.LIB']}
+        for name in BUILD_TOOLS:
+            profiles = [(), ('--profile', 'lean')]
+            if name == 'ninja':
+                profiles += [('--use=+pselect',), ('--use=+pselect,-docs',)]
+            for args in profiles:
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    builder_inputs(case)
+                    env = self.plan('base/' + name, *args)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    commands = self.builder_commands(case, env)
+                    self.assertEqual([e['argv'] for e in case.events()], commands)
+                    root = case.stage / 'usr'
+                    if name in STAGE_FILES:
+                        for path in STAGE_FILES[name].split():
+                            self.assertEqual((root / path).read_bytes(), path.encode())
+                    else:
+                        self.assertEqual((root / 'bin' / name).read_bytes(), name.encode())
+                    self.assertEqual(sorted(p.name for p in (root / 'bin').iterdir()),
+                                     sorted(p[4:] for p in STAGE_FILES.get(name, 'bin/' + name).split()
+                                            if p.startswith('bin/')))
+                    for item in ['COPYING', *notices[name]]:
+                        filename = 'lib-copying' if item == 'lib/COPYING' else item.split('/')[-1].lower()
+                        path = root / 'share/licenses' / name / (filename + '.txt')
+                        self.assertEqual(path.read_bytes(), (case.source / item).read_bytes())
+                        self.assertEqual(path.stat().st_mode & 0o7777, 0o644)
+                    manuals = {}
+                    for folder, dest in [('doc', 'info' if name == 'automake' else 'man/man1'),
+                                         ('man', 'man/man1')]:
+                        for path in (case.source / folder).glob('*'):
+                            if name == 'ninja':
+                                dest = 'doc/ninja'
+                            manuals['share/' + dest + '/' + path.name] = path.read_bytes()
+                    actual = {str(p.relative_to(root)): p.read_bytes()
+                              for folder in ('man', 'info', 'doc')
+                              for p in (root / 'share' / folder).rglob('*') if p.is_file()}
+                    self.assertEqual(actual, manuals if env['ORIGINS_DOCS'] == 'yes' else {})
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), len(commands))
+
+    def test_build_tool_rejections(self):
+        bindings = {'pkgconf': 'CC', 'ninja': 'CMAKE_TOOLCHAIN_FILE', 'autoconf': 'M4',
+                    'automake': 'AUTOM4TE', 'libtool': 'SED'}
+        for name, binding in bindings.items():
+            with self.subTest(name=name), fixture(name) as case:
+                builder_inputs(case)
+                self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                self.assertEqual(case.events(), [])
+                self.assertEqual(case.run('configure').returncode, 0)
+                if name == 'ninja':
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    self.assertEqual(case.run('build', changes={'ORIGINS_PSELECT': 'yes'}).returncode, 64)
+                self.assertEqual(case.run('build').returncode, 0)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(len(case.events()), 2)
+                notice = case.source / 'COPYING'
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                if name in STAGE_FILES:
+                    notice.write_bytes(b'notice')
+                    self.assertNotEqual(case.run('stage-install', changes={'FIXTURE_STAGE_FILES': 'bin/one'}).returncode, 0)
+                    self.assertTrue((case.stage / 'usr/bin/one').is_file())
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    self.assertEqual(len(case.events()), 3)
 
     def test_archive_previews(self):
         self.check_tool_previews({'tar': {}, 'libarchive': {'zlib': 'no'}, 'libzip': {}},
