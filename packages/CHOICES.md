@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/jq --profile lean
+python3 -B tools/package_choices.py base/oniguruma --profile lean
+python3 -B tools/package_choices.py base/time --profile lean
+python3 -B tools/package_choices.py base/which --profile lean
 python3 -B tools/package_choices.py base/expat --profile lean
 python3 -B tools/package_choices.py base/libyaml --profile lean
 python3 -B tools/package_choices.py base/jsoncpp --profile lean
@@ -53,6 +57,10 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/jq](base/jq/1.8.2/README.md) | +docs +decnum | Require external Oniguruma. Use -decnum to disable decimal support. |
+| [base/oniguruma](base/oniguruma/6.9.10/README.md) | +docs | Keep libonig.a and both public headers. |
+| [base/time](base/time/1.10/README.md) | +docs | Stage GNU time with optional Info manual. |
+| [base/which](base/which/2.23/README.md) | +docs | Require the internal allocator and keep the manual optional. |
 | [base/expat](base/expat/2.11.0/README.md) | +docs | Keep the generated configuration header with both XML headers. |
 | [base/libyaml](base/libyaml/0.2.7/README.md) | +docs | Keep yaml.h and the static YAML library. |
 | [base/jsoncpp](base/jsoncpp/1.9.8/README.md) | +docs | Keep all ten public C++ headers. |

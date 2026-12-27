@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+from test_package_drafts import (SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
@@ -66,7 +66,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in SHELL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -437,6 +437,98 @@ class ChoiceTests(unittest.TestCase):
                     self.assertNotEqual(case.run('stage-install').returncode, 0)
                     self.assertEqual(len(case.events()), 3)
 
+    def shell_commands(self, case, env):
+        if case.package == 'oniguruma':
+            return self.archive_commands(case, env)
+        configure = ['./configure', '--prefix=/usr', '--build=build-fixture',
+                     '--host=target-fixture', '--disable-dependency-tracking']
+        make = ['-j1', 'SHELL=' + str(case.tool)]
+        if case.package == 'time':
+            return [configure + ['--enable-cross-guesses=conservative'], make + ['INFO_DEPS=', 'all']]
+        if case.package == 'which':
+            return [configure + ['--disable-maintainer-mode', '--disable-libcwd'], make + ['which']]
+        return [configure + ['--disable-maintainer-mode', '--disable-docs', '--enable-static',
+                             '--disable-shared', '--no-recursion', '--enable-decnum=' + env['ORIGINS_DECNUM'],
+                             '--with-oniguruma=' + case.env['ONIG_PREFIX']],
+                make + ['src/builtin.inc', 'src/config_opts.inc', 'src/version.h'], make + ['jq']]
+
+    def test_shell_tool_phases(self):
+        docs = {'time': ('doc/time.info', 'info/time.info'), 'which': ('which.1', 'man/man1/which.1'),
+                'jq': ('jq.1', 'man/man1/jq.1'), 'oniguruma': ('README.md', 'doc/oniguruma/README.md')}
+        for name in SHELL_TOOLS:
+            for profile, flag in itertools.product(('default', 'lean'), ('+decnum', '-decnum') if name == 'jq' else ('',)):
+                with self.subTest(name=name, profile=profile, flag=flag), fixture(name) as case:
+                    shell_inputs(case)
+                    args = ['--use=' + flag] if flag else []
+                    env = self.plan('base/' + name, '--profile', profile, *args)['selection']['environment']
+                    manual, dest = docs[name]
+                    if profile == 'lean':
+                        (case.source / manual).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    payload = {f'share/licenses/{name}/copying.txt': b'COPYING'}
+                    if name == 'jq':
+                        for notice in ('copying.txt', 'authors.txt'):
+                            payload['share/licenses/jq/oniguruma-' + notice] = ('share/licenses/oniguruma/' + notice).encode()
+                    else:
+                        payload[f'share/licenses/{name}/authors.txt'] = b'AUTHORS'
+                    if name == 'oniguruma':
+                        payload.update({'lib/libonig.a': b'oniguruma', 'include/oniguruma.h': b'src/oniguruma.h',
+                                        'include/oniggnu.h': b'src/oniggnu.h'})
+                    else:
+                        payload['bin/' + name] = b'src/time' if name == 'time' else name.encode()
+                    if profile == 'default':
+                        payload['share/' + dest] = manual.encode()
+                    self.assert_payload(case, payload)
+                    for phase in ('stage-install', 'build'):
+                        self.assertNotEqual(case.run(phase, changes=env).returncode, 0)
+                    self.assertEqual([e['argv'] for e in case.events()], self.shell_commands(case, env))
+
+    def test_shell_tool_rejections(self):
+        for name, binding in [('time', 'CC'), ('which', 'CXX'), ('jq', 'ONIG_PREFIX'),
+                              ('oniguruma', 'CMAKE_TOOLCHAIN_FILE')]:
+            with self.subTest(name=name), fixture(name) as case:
+                shell_inputs(case)
+                self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                if name == 'jq':
+                    self.assertEqual(case.run('configure', changes={'ORIGINS_DECNUM': 'auto'}).returncode, 64)
+                self.assertEqual(case.events(), [])
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                if name in ('jq', 'which'):
+                    path = case.source / ('Makefile' if name == 'jq' else 'config.h')
+                    original = path.read_text()
+                    path.write_text(original.replace('#SUBDIRS', 'SUBDIRS').replace('XMALLOC 1', 'XMALLOC 0'))
+                    self.assertEqual(case.run('build').returncode, 64)
+                    path.write_text(original)
+                if name == 'jq':
+                    self.assertEqual(case.run('build', changes={'ORIGINS_DECNUM': 'no'}).returncode, 64)
+                self.assertEqual(len(case.events()), 1)
+                self.assertEqual(case.run('build').returncode, 0)
+                (case.source / 'COPYING').unlink()
+                self.assertEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 64)
+                self.assertFalse(case.stage.exists())
+                (case.source / 'COPYING').write_bytes(b'COPYING')
+                if name == 'jq':
+                    notice = case.root / 'onig/share/licenses/oniguruma/copying.txt'
+                    notice.unlink()
+                    self.assertEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 64)
+                    self.assertFalse(case.stage.exists())
+                    notice.write_bytes(b'restored')
+                case.stage.mkdir(parents=True)
+                partial = case.stage / 'partial'
+                partial.write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual(partial.read_bytes(), b'preserve')
+                self.assertFalse((case.stage / 'usr').exists())
+
+    def test_shell_tool_previews(self):
+        self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
+                                 {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
+                                  'jq': ['jq', 'external-oniguruma']})
+
     def test_data_library_previews(self):
         self.check_tool_previews({'expat': {}, 'jsoncpp': {}, 'libyaml': {}, 'utf8proc': {}},
                                  {'expat': ['libexpat.a', 'expat.h', 'expat_external.h', 'expat_config.h'],
@@ -462,8 +554,10 @@ class ChoiceTests(unittest.TestCase):
                      '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
                      '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out',
                      '-DCMAKE_INSTALL_PREFIX=/usr', '-DBUILD_SHARED_LIBS=OFF']
-        if case.package in DATA_LIBS:
+        if case.package in DATA_LIBS or case.package == 'oniguruma':
             target, flags = {
+                'oniguruma': ('onig', 'BUILD_TEST=OFF ENABLE_POSIX_API=OFF ENABLE_BINARY_COMPATIBLE_POSIX_API=OFF '
+                              'INSTALL_DOCUMENTATION=OFF INSTALL_EXAMPLES=OFF'),
                 'expat': ('expat', 'EXPAT_SHARED_LIBS=OFF EXPAT_BUILD_TOOLS=OFF EXPAT_BUILD_EXAMPLES=OFF '
                           'EXPAT_BUILD_TESTS=OFF EXPAT_BUILD_DOCS=OFF EXPAT_BUILD_FUZZERS=OFF '
                           'EXPAT_BUILD_PKGCONFIG=OFF EXPAT_OSSFUZZ_BUILD=OFF EXPAT_ENABLE_INSTALL=OFF'),

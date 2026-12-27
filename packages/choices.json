@@ -566,5 +566,65 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/jq": {
+    "version": "1.8.2",
+    "inputs": {
+      "source.kv": "dcda2d3b8399369668eec37a7fcf435a14753b33e2c6c82e9522fdc70233269c",
+      "package.mk.in": "b8ed700b4383614652cc60bd359a3c6c5d356e116f02792235c5bd2688055fec",
+      "phases.sh.in": "79c753a18e8148df1335e55421987b3e127d96ed957ba450607169b6967c0116"
+    },
+    "fixed": [
+      "jq",
+      "external-oniguruma"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "decnum": "yes"
+    }
+  },
+  "base/oniguruma": {
+    "version": "6.9.10",
+    "inputs": {
+      "source.kv": "41b6cf6393e495766b349961827164cde9e0c98bc7b7c6f50f8471ee6aa73828",
+      "package.mk.in": "4b35fd16fc506258953e6faa291caaced20ee6e7e4032830342c72475e890485",
+      "phases.sh.in": "19acdb7a10c812a0ffbfc05774101e6246f1faf567d565558bb529d4ebb487d3"
+    },
+    "fixed": [
+      "libonig.a",
+      "oniguruma.h",
+      "oniggnu.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/time": {
+    "version": "1.10",
+    "inputs": {
+      "source.kv": "ec4d4ef9152000e6b516048a922ec3ee52e72602d699bce188b89b9cdf8973d0",
+      "package.mk.in": "b230744c038ea0d439e43951ff3227364ea4d5f16329198466e1ea1c58d37ba3",
+      "phases.sh.in": "60e3e24c78df50ae1ecbeaff2f07dcec5b99c4aa105acfe00b7b117db93f24a9"
+    },
+    "fixed": [
+      "time"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/which": {
+    "version": "2.23",
+    "inputs": {
+      "source.kv": "0c80b8b30eaca898c2a8ba45022eddea9f03e681a3b4d5c38deeb8e55fdc01e0",
+      "package.mk.in": "c8e7ad1f1c82b0ce52eb384b6c72c8f95fc88e0e54f0d33b44789ee9cdb0acfe",
+      "phases.sh.in": "fab20714403d26a28e67a3f77fc8c2aa23e6e26327d24147d7672a30ad58d161"
+    },
+    "fixed": [
+      "which"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
