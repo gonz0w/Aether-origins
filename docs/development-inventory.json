@@ -12,7 +12,11 @@
       "documents": [
         "README.md",
         "AGENTS.md",
-        "PROJECT.md"
+        "PROJECT.md",
+        "docs/policy/product.md",
+        "docs/policy/retention.md",
+        "docs/policy/integration.md",
+        "docs/policy/verification.md"
       ],
       "evidence": [],
       "reviewer": null,

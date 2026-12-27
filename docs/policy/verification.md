@@ -33,8 +33,8 @@ Check local links and walk one finite item through acceptance, verification,
 separate review and integration. Do not run profile examples merely because
 they are present. A checksum establishes identity, not independent assurance.
 
-Retain executed source identities, tool/environment details, commands, logs and
-failed attempts. Existing source revisions and evidence remain resolvable;
+Retain exact dirty-tree input hashes, executed source identities, tool/environment
+details, commands, logs and failed attempts. Existing source revisions and evidence remain resolvable;
 never refresh an old receipt to new bytes. Preserve `docs/vendor`, release locks,
 review snapshots, approval receipts, package pins and historical evidence.
 Update [the documentation inventory](../../docs/development-inventory.json) for affected
