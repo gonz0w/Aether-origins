@@ -60,3 +60,15 @@ id = "routing"
 path = "docs/policy/routing.md"
 owner = "gonz0w"
 requires = ["project", "temper-codex"]
+
+[[modules]]
+id = "product"
+path = "docs/policy/product.md"
+owner = "gonz0w"
+requires = ["project"]
+
+[[modules]]
+id = "retention"
+path = "docs/policy/retention.md"
+owner = "gonz0w"
+requires = ["project"]
