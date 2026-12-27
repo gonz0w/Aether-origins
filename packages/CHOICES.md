@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/lz4 --profile lean --use=+threads
+python3 -B tools/package_choices.py base/xxhash --use=+dispatch,-docs
 python3 -B tools/package_choices.py base/make
 python3 -B tools/package_choices.py base/make --use=-docs,+grep-status
 python3 -B tools/package_choices.py base/dash --profile lean --use=+docs
@@ -22,6 +24,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/lz4](base/lz4/1.11.1/README.md) | +docs, -threads | +threads requests pthread workers. -docs omits lz4.1. |
+| [base/xxhash](base/xxhash/0.8.4/README.md) | +docs, -dispatch | +dispatch requests x86 runtime dispatch. -docs omits xxhsum.1. |
 | [base/dash](base/dash/0.5.13.5/README.md) | +docs | -docs skips install-data and keeps install-exec and both notices. |
 | [base/make](base/make/4.4.1/README.md) | +docs, -grep-status | -docs omits make.1 and keeps COPYING. +grep-status selects the research correction for build.sh read failures. |
 | [base/toybox-dev](base/toybox-dev/0.8.14/README.md#development-build-inputs) | -line-read | +line-read selects the reviewed grep/cut read-error correction. |
@@ -33,8 +37,11 @@ flags override the profile. Use one comma-separated `--use=` argument
 (up to 256 characters after the equals sign). Prefix each flag with
 `+` or `-`. Unknown, repeated or contradictory flags fail. No ambient USE,
 ORIGINS_DOCS, compiler variables or host library probes influence the plan.
-The two manuals choices map to ORIGINS_DOCS=yes or no in existing stage
-drafts. The corrections are separate research selections. A vanilla preview
+Manual choices map to ORIGINS_DOCS=yes or no in existing stage
+drafts. LZ4 maps threads to ORIGINS_THREADS and xxHash maps dispatch
+to ORIGINS_DISPATCH. Both accept yes or no. The owner must separately
+verify target support before building. Lean never removes legal notices.
+The corrections are separate research selections. A vanilla preview
 does not waive correctness requirements for a supported image. Keep the
 [development image's required correction](base/toybox-dev/0.8.14/README.md#development-build-inputs)
 and its existing gates. None of these choices adds a dependency provider.
@@ -99,13 +106,13 @@ change, review the affected fields, exact file hashes and tests before
 updating the catalog pin in the tool. Each listed base input is bounded
 at 64 KiB. Use paths relative to the package version directory except
 for wc's shared notice, whose base/ path starts under packages/. Fixed
-entries describe configure switches or applets. They are never executed.
+entries describe configure switches, commands or applets. They are never executed.
 
 The `origins-choices-v1` JSON result always has status `preview-only`.
 It includes the deferred source record, profile, modification label,
 decisions (default, value and from), selection and two SHA-256 values.
 The base covers the selection's package, version, inputs and fixed fields.
-The full selection also covers effective options, stage environment,
+The full selection also covers effective options, phase environment,
 ordered patches and, when supplied, the overlay owner, name and manifest
 digest. Hash each of these two objects independently using sorted ASCII
 keys, compact JSON separators and a single final LF. Equivalent effective

@@ -1054,7 +1054,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "Package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "LZ4 and xxHash CLI recipe options, package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -1063,6 +1063,8 @@
         "packages/README.md",
         "packages/CHOICES.md",
         "packages/choices.json",
+        "packages/base/lz4/1.11.1/README.md",
+        "packages/base/xxhash/0.8.4/README.md",
         "packages/overlays/aether-comm/README.md",
         "packages/overlays/aether-comm/Makefile.cc",
         "packages/overlays/aether-comm/series.json",

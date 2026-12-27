@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "CLI-62",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind vanilla LZ4 and xxHash choices to compiler arguments and exact staged payloads.",
+      "forbidden": "Ambient feature selection, lost notices, linked outputs or merging into an occupied stage.",
+      "status": "covered-host",
+      "gap": "Synthetic compiler only. No target SDK, execution or admission.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_selections_drive_build_and_stage"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_invalid_inputs_stop"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "RECOVERY-01",
       "owner": "Aether-origins",
       "milestone": "OR-05",

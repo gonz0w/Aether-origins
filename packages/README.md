@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-GNU Make, dash and Toybox supply five **unintegrated recipe drafts**.
+GNU Make, dash, Toybox, LZ4 and xxHash supply seven **unintegrated recipe drafts**.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -190,7 +190,7 @@ disk and process diagnostics and isolated library discovery tests.
 ## Retired sources
 
 [Issue 22](https://github.com/gonz0w/Aether-origins/issues/22) removed six
-unapproved sources from discovery. None of the five recipe drafts or the
+unapproved sources from discovery. None of the recipe drafts or the
 [first C build](BUILD-TOOLS.md#first-c-build) requires them. The original
 [screen](../docs/evidence/provenance-screen/RESULTS.md) recorded SHA-1
 signature packets for the last five. This does not establish compromise.
@@ -211,7 +211,7 @@ consumer needs it, with fresh review under the [same policy](../docs/contracts/S
 
 Run `python3 -B tools/package_choices.py base/make --use=-docs` to
 preview Make without its manual. The [flag and overlay guide](CHOICES.md)
-shows the five vanilla defaults, lean profile, named corrections and
+shows the vanilla defaults, lean profile, named corrections and
 an example user patch series. Previewing never changes a recipe.
 
 ## Developer tools
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/lz4 1.11.1](base/lz4/1.11.1/README.md) stages the compression command with optional worker threads.
+- [base/xxhash 0.8.4](base/xxhash/0.8.4/README.md) stages xxhsum with optional x86 dispatch.
 - [base/make 4.4.1](base/make/4.4.1/README.md) bootstraps via the release shell script and stages an optional manual.
 - [base/dash 0.5.13.5](base/dash/0.5.13.5/README.md): small shell, explicit configure
   arguments and manual payload choice.

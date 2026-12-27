@@ -29,7 +29,7 @@ The [package tree](packages/README.md) tracks 170 top-level upstream archives.
 See [Rust, Go and offline Helix inputs](packages/inputs/README.md),
 [developer dependencies, shell utilities, diagnostics and administration](packages/HEADLESS-CATALOG.md),
 [headless tools and libraries](packages/README.md#headless-source-candidates)
-and [developer tools](packages/BUILD-TOOLS.md). It has draft recipes for [GNU Make](packages/base/make/4.4.1/README.md), dash, Toybox, [grep and cut](packages/base/toybox-dev/0.8.14/README.md) and [standalone wc](packages/base/wc/0.8.14/README.md). [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
+and [developer tools](packages/BUILD-TOOLS.md). It has draft recipes for [LZ4](packages/base/lz4/1.11.1/README.md), [xxHash](packages/base/xxhash/0.8.4/README.md), [GNU Make](packages/base/make/4.4.1/README.md), dash, Toybox, [grep and cut](packages/base/toybox-dev/0.8.14/README.md) and [standalone wc](packages/base/wc/0.8.14/README.md). [Prepare five offline archives](packages/README.md#prepare-the-native-import-sources)
 for Aether's native package tools or [see what the development image can install](docs/PKG-MGR.md#development-image).
 No binaries are distributed by this project in the initial scope.
 

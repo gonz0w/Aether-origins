@@ -1,0 +1,78 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+case ${ORIGINS_THREADS-no} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch|configure) : ;; # Vanilla sources, with no generated configuration.
+    build)
+        private_path "${CC:?pinned compiler wrapper required}"
+        test -f "$CC" && test -x "$CC" && test ! -L "$CC" || exit 64
+        test ! -e lz4 && test ! -L lz4 || exit 64
+        for directory in lib programs; do
+            test -d "$directory" && test ! -L "$directory" || exit 64
+        done
+        set -- lib/lz4.c lib/lz4file.c lib/lz4frame.c lib/lz4hc.c lib/xxhash.c \
+            programs/bench.c programs/lorem.c programs/lz4cli.c programs/lz4io.c \
+            programs/threadpool.c programs/timefn.c programs/util.c
+        for file do regular_file "$file"; done
+        case ${ORIGINS_THREADS-no} in
+            yes) set -- -DLZ4IO_MULTITHREAD=1 -DLZ4F_MULTITHREAD=1 -pthread "$@" ;;
+            no) set -- -DLZ4IO_MULTITHREAD=0 -DLZ4F_MULTITHREAD=0 "$@" ;;
+        esac
+        # The pinned wrapper owns target, SDK, compiler flags and optional cache.
+        "$CC" -Ilib -DXXH_NAMESPACE=LZ4_ "$@" -o lz4
+        regular_file lz4 ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/lz4" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        for directory in lib programs; do
+            test -d "$directory" && test ! -L "$directory" || exit 64
+        done
+        for file in lz4 programs/COPYING lib/LICENSE LICENSE; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file programs/lz4.1; fi
+        mkdir -p "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir "$usr" # Exclusive, never merge into an existing payload.
+        mkdir -p "$usr/bin" "$usr/share/licenses/lz4"
+        cp lz4 "$usr/bin/lz4"
+        chmod 0755 "$usr/bin/lz4"
+        cp programs/COPYING "$usr/share/licenses/lz4/copying.txt"
+        cp lib/LICENSE "$usr/share/licenses/lz4/license.txt"
+        cp LICENSE "$usr/share/licenses/lz4/overview.txt"
+        chmod 0644 "$usr/share/licenses/lz4/"*.txt
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp programs/lz4.1 "$usr/share/man/man1/lz4.1"
+            chmod 0644 "$usr/share/man/man1/lz4.1"
+        fi ;;
+esac

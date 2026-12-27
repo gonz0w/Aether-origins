@@ -8,8 +8,8 @@ and SHA-256. The [first 79 archives](../docs/evidence/catalog-02/observations.js
 matched checksums from Homebrew or Void. The [13 administration inputs](../docs/evidence/admin-inputs/observations.json)
 and [six network sources](../docs/evidence/network-inputs/observations.json)
 matched Homebrew or Alpine checksums. The [storage source](#storage-administration)
-matched Aether's research pin. No downstream patches,
-recipes or binaries are included. Signatures, licensing, offline inputs,
+matched Aether's research pin. The [xxhsum draft](base/xxhash/0.8.4/README.md) uses the recorded
+source unchanged. No binaries are included. Signatures, licensing, offline inputs,
 builds and native behavior remain to be reviewed.
 
 [Developer dependencies](#developer-dependencies) ·
