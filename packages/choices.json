@@ -671,5 +671,48 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/brotli": {
+    "version": "1.2.1",
+    "inputs": {
+      "source.kv": "2d9681a1b5492ae2f4408204d7b345b970dce833223b441c16c01baec0d48daf",
+      "package.mk.in": "b7f8614aeb5cf842fe7b0775d4aeb9c8d9c17dc2d5bf3d0711408940db237513",
+      "phases.sh.in": "1c6c70f45b8e6de79367bc69a5bdb0d4f44cf0bb42671ca8cee567b6937c96b8"
+    },
+    "fixed": [
+      "libbrotlidec.a",
+      "libbrotlicommon.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/nghttp2": {
+    "version": "1.71.0",
+    "inputs": {
+      "source.kv": "c8621112ea24b6e0ab50d36cc9dab5ae02313023a2465174daa5a31f4a942548",
+      "package.mk.in": "1ec53c264280781a01e8f6e9dcfe5b4a7e07fdbd678cd697a766e237cece161f",
+      "phases.sh.in": "e2d5fa98b6e1b011aa14f72b866da3c0269a37443eb55d95bc2a3098e05b6e34"
+    },
+    "fixed": [
+      "libnghttp2.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/nghttp3": {
+    "version": "1.19.0",
+    "inputs": {
+      "source.kv": "78c94bf332f026e73cc303d0c6e31bb7efed4dd34ec57e8d81933c73b045ad91",
+      "package.mk.in": "6ab192a1d38e03df609fc06dae7906bce30fa1dd03216af457a94ef443e4b63d",
+      "phases.sh.in": "fa17171fb97abc2e49cac80e5cabeca53fa4a75b02b458cb829f7a8fc9210ed6"
+    },
+    "fixed": [
+      "libnghttp3.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

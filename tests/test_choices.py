@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+from test_package_drafts import (HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
@@ -66,7 +66,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in SHELL_TOOLS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in SHELL_TOOLS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -715,6 +715,132 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def http_commands(self, case):
+        name = case.package
+        build = str(case.source.parent / 'build')
+        configure = ['-S', '.', '-B', build, '-G', 'Ninja',
+                     '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
+                     '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out',
+                     '-DCMAKE_INSTALL_PREFIX=/usr']
+        if name == 'brotli':
+            configure += ['-DBUILD_SHARED_LIBS=OFF', '-DCMAKE_BUILD_TYPE=None',
+                          '-DBROTLI_BUILD_FOR_PACKAGE=OFF', '-DBROTLI_BUILD_TOOLS=OFF',
+                          '-DBROTLI_DISABLE_TESTS=ON']
+            targets = ['brotlidec', 'brotlicommon']
+        else:
+            configure += ['-DCMAKE_INSTALL_LIBDIR=lib', '-DCMAKE_BUILD_TYPE=None',
+                          '-DSTATIC_LIB_SUFFIX=', '-DENABLE_LIB_ONLY=ON']
+            if name == 'nghttp2':
+                configure += ['-DBUILD_SHARED_LIBS=OFF', '-DBUILD_STATIC_LIBS=ON']
+                configure += ['-D' + flag + '=OFF' for flag in (
+                    'ENABLE_APP ENABLE_HPACK_TOOLS ENABLE_EXAMPLES ENABLE_FAILMALLOC '
+                    'ENABLE_THREADS ENABLE_HTTP3 ENABLE_DOC BUILD_TESTING WITH_LIBXML2 '
+                    'WITH_JEMALLOC WITH_MRUBY WITH_NEVERBLEED WITH_LIBBPF WITH_WOLFSSL').split()]
+                configure += ['-DCMAKE_DISABLE_FIND_PACKAGE_' + dependency + '=ON' for dependency in (
+                    'Python3 OpenSSL Libngtcp2 Libnghttp3 Systemd Jansson Libevent LibXml2 '
+                    'Jemalloc Threads').split()]
+            else:
+                configure += ['-DENABLE_SHARED_LIB=OFF', '-DENABLE_STATIC_LIB=ON',
+                              '-DBUILD_TESTING=OFF', '-DENABLE_ASAN=OFF']
+            targets = [name + '_static']
+        return [configure, ['--build', build, '--parallel', '1', '--target', *targets]]
+
+    def test_http_library_previews(self):
+        self.check_tool_previews({name: {} for name in HTTP_LIBS}, HTTP_ARCHIVES)
+
+    def test_http_library_phases(self):
+        for name in HTTP_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    http_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    manual = 'README.md' if name == 'brotli' else 'README.rst'
+                    notice = 'LICENSE' if name == 'brotli' else 'COPYING'
+                    if profile == 'lean':
+                        (case.source / manual).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    payload = {'lib/' + library: name.encode() for library in HTTP_ARCHIVES[name]}
+                    for header in HTTP_HEADERS[name]:
+                        payload['include/' + '/'.join(header.split('/')[-2:])] = header.encode()
+                    if name in HTTP_VERSION:
+                        payload['include/' + HTTP_VERSION[name]] = b'target version'
+                    payload[f'share/licenses/{name}/' + ('license.txt' if name == 'brotli' else 'copying.txt')] = notice.encode()
+                    if name == 'nghttp2':
+                        payload['share/licenses/nghttp2/sfparse-copying.txt'] = b'/*\n * Copyright (c) 2023 sfparse contributors\n */\n'
+                    if name == 'nghttp3':
+                        payload['share/licenses/nghttp3/sfparse-copying.txt'] = b'lib/sfparse/COPYING'
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/{manual}'] = manual.encode()
+                    self.assert_payload(case, payload)
+                    self.assertEqual([event['argv'] for event in case.events()], self.http_commands(case))
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+
+    def test_http_library_rejections(self):
+        for name in HTTP_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                http_inputs(case)
+                for missing in ('CMAKE', 'CMAKE_TOOLCHAIN_FILE'):
+                    self.assertNotEqual(case.run('configure', omit=(missing,)).returncode, 0)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                self.assertFalse(case.events())
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                build = case.source.parent / 'build'
+                (build / 'out').symlink_to(case.source)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                (build / 'out').unlink()
+                self.assertEqual(len(case.events()), 1)
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [case.source / HTTP_HEADERS[name][-1],
+                            case.source / ('LICENSE' if name == 'brotli' else 'COPYING')]
+                if name in HTTP_VERSION:
+                    required.append(build / 'lib/includes' / HTTP_VERSION[name])
+                if name == 'nghttp3':
+                    required.append(case.source / 'lib/sfparse/COPYING')
+                if name == 'nghttp2':
+                    required.append(case.source / 'lib/sfparse.c')
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'toybox')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                header_dir = case.source / ('c/include/brotli' if name == 'brotli' else 'lib/includes/' + name)
+                real_dir = header_dir.with_name(header_dir.name + '-real')
+                header_dir.rename(real_dir)
+                header_dir.symlink_to(real_dir, target_is_directory=True)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                header_dir.unlink()
+                real_dir.rename(header_dir)
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(len(case.events()), 2)
+
+    def test_http_library_failures(self):
+        for name in HTTP_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                http_inputs(case)
+                build = case.source.parent / 'build'
+                self.assertEqual(case.run('configure').returncode, 0)
+                partial = build / 'partial'
+                run = case.run('build', changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                self.assertEqual(run.returncode, 37, run.stderr)
+                self.assertEqual(partial.read_bytes(), b'partial')
+                self.assertFalse((build / 'out').exists())
+                self.assertFalse(case.stage.exists())
+                self.assertEqual(len(case.events()), 2)
 
     def test_data_library_previews(self):
         self.check_tool_previews({'expat': {}, 'jsoncpp': {}, 'libyaml': {}, 'utf8proc': {}},

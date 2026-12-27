@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 43 package drafts.
+The **local authoring layout** now includes 46 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 43 drafts to the
+[local catalog](../../packages/choices.json) binds the 46 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,22 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### HTTP libraries
+
+The brotli, nghttp2 and nghttp3 drafts use their directory names as
+package names. Bind a pinned CMAKE wrapper, Ninja and an absolute
+CMAKE_TOOLCHAIN_FILE for the target SDK. Use private fresh build and stage
+directories. Keep compiler flags and probe answers under owner control.
+Use single-configuration Ninja and only the named static targets. Check
+each archive under build/out. Never run a target probe on the host.
+
+Brotli supplies the decoder and common library only. For each nghttp
+library pair its public source header with the version header generated
+in that same build. Preserve notices in both profiles. The docs flag
+selects only the upstream overview. Consumers must verify the target ABI,
+static definitions, link order, runtime dependencies and actual behavior.
+These drafts enable no curl features and select no TLS or QUIC backend.
 
 ### Terminal and shell tools
 

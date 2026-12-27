@@ -7,6 +7,9 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/brotli --profile lean
+python3 -B tools/package_choices.py base/nghttp2 --use=-docs
+python3 -B tools/package_choices.py base/nghttp3
 python3 -B tools/package_choices.py base/ncurses --profile lean
 python3 -B tools/package_choices.py base/ncurses --use=-terminfo
 python3 -B tools/package_choices.py base/zsh --profile lean
@@ -61,6 +64,9 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/brotli](base/brotli/1.2.1/README.md) | +docs | Decoder and common static libraries only. |
+| [base/nghttp2](base/nghttp2/1.71.0/README.md) | +docs | Static HTTP/2 library and headers. |
+| [base/nghttp3](base/nghttp3/1.19.0/README.md) | +docs | Static HTTP/3 library and headers. Bind QUIC separately. |
 | [base/ncurses](base/ncurses/6.6/README.md) | +docs +terminfo | Lean keeps terminal data. Use -terminfo only with a separate data provider. |
 | [base/zsh](base/zsh/5.9.2/README.md) | +docs | Require target libtinfo. No sh alias. |
 | [base/mawk](base/mawk/1.3.4-20260302/README.md) | +docs | Use the release parser and built-in regex. No awk alias. |
