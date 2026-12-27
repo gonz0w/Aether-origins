@@ -600,7 +600,7 @@
     },
     {
       "id": "DOC-33",
-      "surface": "Standalone Toybox wc source recipe, pinned producer frame and notice limits, restricted invocation, installed identities and remaining phase bindings",
+      "surface": "Standalone Toybox wc recipe, producer limits, private pkg-mgr registration rehearsal, restricted invocation and installed identities",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
