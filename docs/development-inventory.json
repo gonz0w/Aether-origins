@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "Text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "Archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -1067,6 +1067,9 @@
         "packages/README.md",
         "packages/CHOICES.md",
         "packages/choices.json",
+        "packages/base/tar/1.35/README.md",
+        "packages/base/libarchive/3.8.11/README.md",
+        "packages/base/libzip/1.12.1/README.md",
         "packages/base/grep/3.12/README.md",
         "packages/base/findutils/4.11.0/README.md",
         "packages/base/gawk/5.4.2/README.md",

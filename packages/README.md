@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [twenty draft recipes](#recipe-drafts) include text and file utilities, source preparation, compression and checksum tools.
+The [23 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,9 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/tar 1.35](base/tar/1.35/README.md) stages GNU tar without rmt.
+- [base/libarchive 3.8.11](base/libarchive/3.8.11/README.md) offers optional zlib support.
+- [base/libzip 1.12.1](base/libzip/1.12.1/README.md) requires target zlib and a generated header.
 - [base/grep 3.12](base/grep/3.12/README.md) stages GNU grep without PCRE or aliases.
 - [base/findutils 4.11.0](base/findutils/4.11.0/README.md) stages find and xargs together.
 - [base/gawk 5.4.2](base/gawk/5.4.2/README.md) can omit lint checking with -lint.

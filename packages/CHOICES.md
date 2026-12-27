@@ -7,6 +7,9 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/tar --profile lean
+python3 -B tools/package_choices.py base/libarchive --use=+zlib,-docs
+python3 -B tools/package_choices.py base/libzip --profile lean
 python3 -B tools/package_choices.py base/grep --profile lean
 python3 -B tools/package_choices.py base/findutils --use=-docs
 python3 -B tools/package_choices.py base/gawk --use=-lint
@@ -37,6 +40,9 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/tar](base/tar/1.35/README.md) | +docs | Stage GNU tar without rmt. |
+| [base/libarchive](base/libarchive/3.8.11/README.md) | +docs, -zlib | +zlib requires target zlib for the static library. |
+| [base/libzip](base/libzip/1.12.1/README.md) | +docs | The static library always requires target zlib. |
 | [base/grep](base/grep/3.12/README.md) | +docs | This draft stages GNU grep without PCRE or aliases. |
 | [base/findutils](base/findutils/4.11.0/README.md) | +docs | This draft stages find and xargs together. |
 | [base/gawk](base/gawk/5.4.2/README.md) | +docs, +lint | This draft can omit lint checking with -lint. |
@@ -67,6 +73,9 @@ Manual choices map to ORIGINS_DOCS=yes or no in existing stage
 drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
 The other feature switches are ORIGINS_DISPATCH for xxHash,
 ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
+Only libarchive maps the zlib switch to ORIGINS_ZLIB. Both library
+drafts retain headers and license notices in lean mode. Their overview
+manuals are optional. A preview cannot approve a dependency.
 GNU grep is separate from the Toybox development applet. The catalog
 does not resolve overlapping command paths. gawk maps lint to ORIGINS_LINT
 and less maps secure to ORIGINS_SECURE. Secure mode limits pager features

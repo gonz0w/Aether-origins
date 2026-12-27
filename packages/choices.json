@@ -321,5 +321,53 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/tar": {
+    "version": "1.35",
+    "inputs": {
+      "source.kv": "ae99580fab1804c143eed98b4266a474214d642ab54dbf12c77bdfa4e901677e",
+      "package.mk.in": "b1732f75dc685fe58cd14e1b21780b8fbfe7878933aea851c146f7c7fba0eb81",
+      "phases.sh.in": "7b6c4d03eddf5217b6fcf20461217ceec538c0e053aa4964f20913746624ada7"
+    },
+    "fixed": [
+      "tar"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libarchive": {
+    "version": "3.8.11",
+    "inputs": {
+      "source.kv": "220779371c0183d4d945cc85dbed8b5898ca3700a62191bd49082e7482cca9eb",
+      "package.mk.in": "10d222f5f35b235f1d95069d3b48d8c46f82a7616a8029b51d0069a5a092f38b",
+      "phases.sh.in": "b59773c42c725bd31fe6139bf82e5d85785d63bd2f85a7fc1363b79e62ca840e"
+    },
+    "fixed": [
+      "libarchive.a",
+      "archive.h",
+      "archive_entry.h"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "zlib": "no"
+    }
+  },
+  "base/libzip": {
+    "version": "1.12.1",
+    "inputs": {
+      "source.kv": "aa07110632efdc25300605350d14fd9ff4d8366a96c7f1b0ec6309af6da8a640",
+      "package.mk.in": "542a81fe9ceca59ddd77fd910dca5914ad8a1212560b6e08d12d63bdc947ceab",
+      "phases.sh.in": "857d6455ff31b8061598faa30d88ff60b5a5cfd770d11be716b661f6f4de987e"
+    },
+    "fixed": [
+      "libzip.a",
+      "zip.h",
+      "zipconf.h",
+      "zlib-required"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

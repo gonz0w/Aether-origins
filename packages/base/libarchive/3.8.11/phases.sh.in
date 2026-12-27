@@ -1,0 +1,111 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+case ${ORIGINS_ZLIB-no} in yes) zlib=ON ;; no) zlib=OFF ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libarchive.a
+
+check_config() {
+    test -d "$build" && test ! -L "$build" || exit 64
+    regular_file "$build/CMakeCache.txt"
+    regular_file "$build/config.h"
+    if test "$zlib" = ON; then
+        grep -Fxq '#define HAVE_LIBZ 1' "$build/config.h" || exit 64
+    else
+        grep -Fxq '/* #undef HAVE_LIBZ */' "$build/config.h" || exit 64
+    fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_SHARED_LIBS=OFF \
+            -DENABLE_INSTALL=OFF -DENABLE_TEST=OFF -DENABLE_TAR=OFF \
+            -DENABLE_CPIO=OFF -DENABLE_CAT=OFF -DENABLE_UNZIP=OFF \
+            -DENABLE_MBEDTLS=OFF -DENABLE_NETTLE=OFF -DENABLE_OPENSSL=OFF \
+            -DENABLE_MD=OFF -DENABLE_LIBB2=OFF -DENABLE_LZ4=OFF \
+            -DENABLE_LZO=OFF -DENABLE_LZMA=OFF -DENABLE_ZSTD=OFF \
+            -DENABLE_BZip2=OFF -DENABLE_LIBXML2=OFF -DENABLE_BSDXML=OFF \
+            -DENABLE_EXPAT=OFF -DENABLE_PCREPOSIX=OFF -DENABLE_PCRE2POSIX=OFF \
+            -DENABLE_LIBGCC=OFF -DENABLE_XATTR=OFF -DENABLE_ACL=OFF \
+            -DENABLE_ICONV=OFF "-DENABLE_ZLIB=$zlib"
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target archive_static
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libarchive" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        test -d libarchive && test ! -L libarchive || exit 64
+        regular_file COPYING
+        regular_file libarchive/archive.h
+        regular_file libarchive/archive_entry.h
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file libarchive/libarchive.3
+        fi
+        mkdir -p "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir "$usr"
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libarchive"
+        cp "$library" "$usr/lib/libarchive.a"
+        cp libarchive/archive.h libarchive/archive_entry.h "$usr/include/"
+        cp COPYING "$usr/share/licenses/libarchive/copying.txt"
+        chmod 0644 "$usr/lib/libarchive.a" "$usr/include/"*.h "$usr/share/licenses/libarchive/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man3"
+            cp libarchive/libarchive.3 "$usr/share/man/man3/libarchive.3"
+            chmod 0644 "$usr/share/man/man3/libarchive.3"
+        fi ;;
+esac
