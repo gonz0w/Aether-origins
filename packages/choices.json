@@ -248,5 +248,78 @@
       "docs": "yes",
       "changeword": "no"
     }
+  },
+  "base/grep": {
+    "version": "3.12",
+    "inputs": {
+      "source.kv": "b3e4896d36847969ddc14d6d4de13e0f37eeda9d53a00b87a8341b31acb09bf5",
+      "package.mk.in": "626e886c6f872f9e7c4d8b9fb4b86db74b25dc1b76ab1e8fb021f13879388839",
+      "phases.sh.in": "43f618034ca988db61b2ec9f8c1f52c5b9e33eb99ffa3410247408b42c268a00"
+    },
+    "fixed": [
+      "grep"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/findutils": {
+    "version": "4.11.0",
+    "inputs": {
+      "source.kv": "54427223fb3dae22b35e1bd78ed61fc492f25ac468c23049f89c0067d0e61cc0",
+      "package.mk.in": "05427c6919e9c6eee90681d761d164c7049725d3bae1a199173995ea99f389f9",
+      "phases.sh.in": "df361ec5178d125edf291c4551fa8149daca5387c9da01a54e3d3e7c81a3471a"
+    },
+    "fixed": [
+      "find",
+      "xargs"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/gawk": {
+    "version": "5.4.2",
+    "inputs": {
+      "source.kv": "0bb7d1836fcec30efa12db6564226693b9f38799c917ab4c152a78d9f9196e18",
+      "package.mk.in": "b6eb9d8adb84cb800153fddac18cda7d4b81f6115a2b61c14eb513497ca9e255",
+      "phases.sh.in": "891848c6b62acbcb8c5cfd2d30e717e91bdf60008a8237f3dbf2d359b436591a"
+    },
+    "fixed": [
+      "gawk"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "lint": "yes"
+    }
+  },
+  "base/less": {
+    "version": "692",
+    "inputs": {
+      "source.kv": "5cd390ceec1bd962492caa690a073139c06eecd85058331cd6d7a2cd83c44c7d",
+      "package.mk.in": "6a9daa6fec41f7b6228151e48a7712886057dd679bd8ab6da49f6acefd91805d",
+      "phases.sh.in": "b27c8d58cf9981646e233639500356abf9e0813886095e4e30b9ce219a5d2de7"
+    },
+    "fixed": [
+      "less"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "secure": "no"
+    }
+  },
+  "base/tree": {
+    "version": "2.3.2",
+    "inputs": {
+      "source.kv": "e65b4a46989eb728cf45208b3c3a7673b0b8fa90f0636c143a2b11be5d8850a3",
+      "package.mk.in": "85505f722d8cfc64fdc8b88878d890d136b0b7edf41fce8b22c0ffecaf053d8a",
+      "phases.sh.in": "6b9e6e1935b02796774ba65fb9fe2a36f2e6acc135fb7d2b5923b7a4965ae709"
+    },
+    "fixed": [
+      "tree"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
