@@ -1,0 +1,153 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+case ${ORIGINS_TERMINFO-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+for directory in include ncurses misc; do
+    test -d "$directory" && test ! -L "$directory" || exit 64
+done
+test ! -L lib || exit 64
+
+check_config() {
+    for file in Makefile include/Makefile ncurses/Makefile include/ncurses_cfg.h; do
+        regular_file "$file"
+    done
+    grep -Eq '^MODEL[[:space:]]*=[[:space:]]*normal[[:space:]]*$' ncurses/Makefile || exit 64
+    grep -Eq '^LIBRARIES[[:space:]]*=.*\.\./lib/libtinfo\.a([[:space:]]|$)' ncurses/Makefile || exit 64
+}
+
+check_data() {
+    test -d "$WRKDIR/terminfo" && test ! -L "$WRKDIR/terminfo" || exit 64
+    for entry in d/dumb v/vt100 x/xterm-256color; do
+        test ! -L "$WRKDIR/terminfo/${entry%/*}" || exit 64
+        regular_file "$WRKDIR/terminfo/$entry"
+    done
+}
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            : "${BUILD_CFLAGS?required}" "${BUILD_CPPFLAGS?required}"
+            : "${BUILD_LDFLAGS?required}" "${BUILD_LIBS?required}"
+            private_path "$CC"
+            private_path "$AR"
+            private_path "$RANLIB"
+            bound_tool "${HOSTCC:?pinned host compiler wrapper required}"
+            test "$HOSTCC" != "$CC" || exit 64
+            bound_tool "${BUILD_CPP:?pinned host preprocessor wrapper required}"
+            regular_file configure
+            for file in Makefile config.status include/ncurses_cfg.h include/Makefile ncurses/Makefile; do
+                test ! -e "$file" && test ! -L "$file" || exit 64
+            done
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-widec --with-normal --without-shared --without-debug \
+                --with-termlib=tinfo --without-progs --without-tests \
+                --without-cxx --without-cxx-binding --without-ada --disable-termcap \
+                --disable-home-terminfo --without-manpages --disable-db-install \
+                --with-terminfo-dirs=/usr/share/terminfo \
+                --with-default-terminfo-dir=/usr/share/terminfo \
+                --with-build-cc="$HOSTCC" --with-build-cpp="$BUILD_CPP" \
+                --with-build-cflags="$BUILD_CFLAGS" --with-build-cppflags="$BUILD_CPPFLAGS" \
+                --with-build-ldflags="$BUILD_LDFLAGS" --with-build-libs="$BUILD_LIBS"
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            test ! -e lib/libtinfo.a && test ! -L lib/libtinfo.a || exit 64
+            test ! -e "$WRKDIR/terminfo" && test ! -L "$WRKDIR/terminfo" || exit 64
+            if test "${ORIGINS_TERMINFO-yes}" = yes; then
+                bound_tool "${TIC:?pinned host tic wrapper required}"
+                regular_file misc/terminfo.src
+            fi
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" sources
+            "$MAKE" -j1 -C ncurses SHELL="$BUILD_SHELL" ../lib/libtinfo.a
+            regular_file lib/libtinfo.a
+            if test "${ORIGINS_TERMINFO-yes}" = yes; then
+                unset TERMINFO TERMINFO_DIRS
+                "$TIC" -x -e dumb,vt100,xterm-256color -o "$WRKDIR/terminfo" misc/terminfo.src
+                check_data
+            fi
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/ncurses" || exit 64
+        test ! -L "$ROOT/stage" && test ! -e "$STAGEDIR" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        regular_file lib/libtinfo.a
+        for file in curses.h term.h termcap.h unctrl.h ncurses_dll.h; do
+            regular_file "include/$file"
+        done
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file INSTALL; fi
+        if test "${ORIGINS_TERMINFO-yes}" = yes; then
+            bound_tool "${TIC:?pinned host tic wrapper required}"
+            check_data
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/ncurses"
+        cp lib/libtinfo.a "$usr/lib/libtinfo.a"
+        chmod 0644 "$usr/lib/libtinfo.a"
+        for file in curses.h term.h termcap.h unctrl.h ncurses_dll.h; do
+            cp "include/$file" "$usr/include/$file"
+            chmod 0644 "$usr/include/$file"
+        done
+        cp COPYING "$usr/share/licenses/ncurses/copying.txt"
+        chmod 0644 "$usr/share/licenses/ncurses/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/ncurses"
+            cp INSTALL "$usr/share/doc/ncurses/INSTALL"
+            chmod 0644 "$usr/share/doc/ncurses/INSTALL"
+        fi
+        if test "${ORIGINS_TERMINFO-yes}" = yes; then
+            for entry in d/dumb v/vt100 x/xterm-256color; do
+                mkdir -p "$usr/share/terminfo/${entry%/*}"
+                cp "$WRKDIR/terminfo/$entry" "$usr/share/terminfo/$entry"
+                chmod 0644 "$usr/share/terminfo/$entry"
+            done
+        fi ;;
+esac

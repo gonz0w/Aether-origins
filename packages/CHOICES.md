@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/ncurses --profile lean
+python3 -B tools/package_choices.py base/ncurses --use=-terminfo
+python3 -B tools/package_choices.py base/zsh --profile lean
+python3 -B tools/package_choices.py base/mawk --profile lean
 python3 -B tools/package_choices.py base/jq --profile lean
 python3 -B tools/package_choices.py base/oniguruma --profile lean
 python3 -B tools/package_choices.py base/time --profile lean
@@ -57,6 +61,9 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/ncurses](base/ncurses/6.6/README.md) | +docs +terminfo | Lean keeps terminal data. Use -terminfo only with a separate data provider. |
+| [base/zsh](base/zsh/5.9.2/README.md) | +docs | Require target libtinfo. No sh alias. |
+| [base/mawk](base/mawk/1.3.4-20260302/README.md) | +docs | Use the release parser and built-in regex. No awk alias. |
 | [base/jq](base/jq/1.8.2/README.md) | +docs +decnum | Require external Oniguruma. Use -decnum to disable decimal support. |
 | [base/oniguruma](base/oniguruma/6.9.10/README.md) | +docs | Keep libonig.a and both public headers. |
 | [base/time](base/time/1.10/README.md) | +docs | Stage GNU time with optional Info manual. |

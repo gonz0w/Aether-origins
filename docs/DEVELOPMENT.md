@@ -338,8 +338,12 @@ requirements with scoped reasons. Existing small-fix and test commands remain un
 ## Package draft static checks
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay
-checks in the ordinary gate. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. For shell utilities they also
+checks in one process. The ordinary gate alternates the sorted test names
+between two sequential processes to keep the 60-second limit per process.
+Both groups must pass within the existing overall budget. Preview is read-only. Separate synthetic
+tests check the selected manual and notice payloads. For terminal tools they check
+the host generator bindings, explicit terminal data selection, target
+libtinfo dependency and absence of implicit aliases. For shell utilities they also
 check the external regex dependency and GNU which allocator selection.
 For data libraries they verify
 exact CMake arguments, static archives and headers in both profiles.

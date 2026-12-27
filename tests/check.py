@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-2-Clause
 """Offline scaffold checks; not a source-repository trust verifier."""
+import ast
 import hashlib
 import json
 import os
@@ -72,8 +73,17 @@ def main():
     # Intentional first-party phase execution with synthetic inputs/tools only.
     subprocess.run([sys.executable, 'tests/test_package_drafts.py'],
                    check=True, timeout=60, cwd=ROOT)
-    subprocess.run([sys.executable, '-B', 'tests/test_choices.py'],
-                   check=True, timeout=60, cwd=ROOT)
+    # Match check_coverage.py discovery and keep both runs within the per-process limit.
+    choices = 'tests/test_choices.py'
+    names = sorted(cls.name + '.' + method.name
+                   for cls in ast.parse((ROOT / choices).read_text()).body
+                   if isinstance(cls, ast.ClassDef)
+                   for method in cls.body
+                   if isinstance(method, ast.FunctionDef) and method.name.startswith('test_'))
+    require(len(names) >= 2 and len(set(names)) == len(names), 'missing or duplicate choice tests')
+    for group in (names[::2], names[1::2]):
+        subprocess.run([sys.executable, '-B', choices, *group],
+                       check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, '-B', 'tests/test_puff.py'],
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, '-B', 'tests/test_source_review.py'],

@@ -37,8 +37,9 @@ DATA_HEADERS = {
     'utf8proc': ['utf8proc.h'],
 }
 DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
+TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -81,7 +82,8 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
-              'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS')
+              'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
+              'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -89,6 +91,8 @@ if sys.argv[-1:] == ['origins-bison-headers']:
     row['stdin'] = sys.stdin.read()
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if sys.argv[1:2] == ['-x'] and os.environ.get('FIXTURE_TIC_EXIT'):
+    sys.exit(int(os.environ['FIXTURE_TIC_EXIT']))
 if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
     name = os.environ['FIXTURE_BUILDER']
     if name == 'ninja':
@@ -101,8 +105,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
         root = pathlib.Path.cwd()
         if sys.argv[1] == './configure':
             paths = ['Makefile']
-            if name in ('time', 'which'):
+            if name in ('time', 'which', 'zsh', 'mawk', 'ncurses'):
                 paths.append('config.h')
+            if name == 'zsh':
+                paths += ['Src/Makefile', 'config.modules', 'Config/defs.mk']
+            if name == 'ncurses':
+                paths += ['ncurses/Makefile', 'include/Makefile', 'include/ncurses_cfg.h']
             if name == 'bison':
                 paths.append('lib/config.h')
             if name in ('flex', 'gperf'):
@@ -118,7 +126,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'jq' and sys.argv[-1] == 'src/version.h':
+            if name == 'ncurses' and sys.argv[-1] == 'sources':
+                paths = ['include/' + f for f in ('curses.h', 'term.h', 'termcap.h', 'unctrl.h', 'ncurses_dll.h')]
+            elif name == 'jq' and sys.argv[-1] == 'src/version.h':
                 paths = ['src/builtin.inc', 'src/config_opts.inc']
             elif name == 'gperf' and sys.argv[-1] == 'all':
                 paths = ['lib/libgp.a']
@@ -132,6 +142,18 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output.write_bytes(path.encode())
             if name == 'which' and path == 'config.h':
                 output.write_text('#define NEED_XMALLOC 1')
+            if name == 'zsh' and path == 'config.h':
+                output.write_text('#define MULTIBYTE_SUPPORT 1\\n#define HAVE_TIGETFLAG 1\\n')
+            if name == 'zsh' and path == 'Config/defs.mk':
+                output.write_text('LIBS            = ' + os.environ['LIBS'] + '\\n')
+            if name == 'ncurses' and path == 'include/ncurses_cfg.h':
+                output.write_text('#define NCURSES_WIDECHAR 0\\n')
+            if name == 'ncurses' and path == 'ncurses/Makefile':
+                output.write_text('MODEL = normal\\nLIBRARIES = ../lib/libtinfo.a\\n')
+            if name == 'mawk' and path == 'Makefile':
+                output.write_text('BUILD_CC = ' + os.environ['CC_FOR_BUILD'] + '\\n')
+            if name == 'mawk' and path == 'config.h':
+                output.write_text('#define LOCAL_REGEXP 1\\n')
             if name == 'jq' and path == 'Makefile':
                 prefix = os.environ['ONIG_PREFIX']
                 dec = ' -DUSE_DECNUM=1' if '--enable-decnum=yes' in sys.argv else ''
@@ -160,6 +182,12 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         out.mkdir(exist_ok=True)
         archive = os.environ.get('FIXTURE_ARCHIVE', name + '.a')
         (out / archive).write_bytes(name.encode())
+if os.environ.get('FIXTURE_TIC') and '-o' in sys.argv and not os.environ.get('FIXTURE_EXIT'):
+    out = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])
+    for name in ('d/dumb', 'v/vt100', 'x/xterm-256color'):
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(name.encode())
 if os.environ.get('FIXTURE_TEXT') and not os.environ.get('FIXTURE_EXIT'):
     for output in json.loads(os.environ['FIXTURE_TEXT']).get(sys.argv[-1], []):
         pathlib.Path(output).write_bytes(output.encode())
@@ -186,7 +214,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -388,6 +416,40 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def terminal_inputs(case):
+    name = case.package
+    hostcc = case.root / 'hostcc'
+    hostcc.write_bytes(case.tool.read_bytes())
+    hostcc.chmod(0o700)
+    case.env.update(FIXTURE_BUILDER=name, CC_FOR_BUILD=str(hostcc))
+    files = ['configure']
+    if name == 'zsh':
+        files += ['LICENCE', 'Doc/zsh.1']
+        for folder in ('Src', 'Config'):
+            (case.source / folder).mkdir()
+        case.env['FIXTURE_BUILD_FILES'] = 'Src/zsh'
+        prefix = case.root / 'tinfo'
+        for file in ('include/term.h', 'lib/libtinfo.a', 'share/licenses/ncurses/copying.txt'):
+            path = prefix / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(file.encode())
+        case.env['TINFO_PREFIX'] = str(prefix)
+    elif name == 'mawk':
+        files += ['COPYING', 'man/mawk.1', 'parse.c', 'parse.h']
+        case.env['FIXTURE_BUILD_FILES'] = 'mawk'
+    else:
+        files += ['COPYING', 'misc/terminfo.src', 'INSTALL']
+        for folder in ('ncurses', 'include', 'lib'):
+            (case.source / folder).mkdir()
+        case.env.update(FIXTURE_BUILD_FILES='lib/libtinfo.a', TIC=str(hostcc), FIXTURE_TIC='1',
+                        HOSTCC=str(hostcc), BUILD_CPP=str(hostcc), BUILD_CFLAGS='-Og',
+                        BUILD_CPPFLAGS='-Ibuild only', BUILD_LDFLAGS='', BUILD_LIBS='')
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -965,6 +1027,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in TERMINAL_TOOLS:
+                            terminal_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
