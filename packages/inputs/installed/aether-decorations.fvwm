@@ -1,0 +1,42 @@
+Colorset 1 fg #a8b6be, bg #202a31, hi #202a31, sh #202a31
+Colorset 2 fg #e5edf0, bg #26343d, hi #26343d, sh #26343d
+Colorset 3 fg #536570, bg #536570, hi #536570, sh #536570
+Colorset 4 fg #63b7bb, bg #63b7bb, hi #63b7bb, sh #63b7bb
+Style * BorderWidth 1, HandleWidth 4, Colorset 1, HilightColorset 2
+Style * BorderColorset 3, HilightBorderColorset 4
+TitleStyle LeftJustified Height 28 -- Flat
+ButtonStyle All Simple -- Flat
+ButtonStyle 1 Vector 4 35x35@3 65x35@3 35x65@4 65x65@3 -- Flat
+ButtonStyle 2 Vector 4 35x35@3 65x65@3 35x65@4 65x35@3 -- Flat
+ButtonStyle 4 Vector 5 32x32@3 68x32@3 68x68@3 32x68@3 32x32@3 -- Flat
+ButtonStyle 6 Vector 2 32x65@3 68x65@3 -- Flat
+ButtonStyle 1 - MwmDecorMenu
+ButtonStyle 4 - MwmDecorMax
+ButtonStyle 6 - MwmDecorMin
+BorderStyle Simple -- NoInset Flat
+DestroyFunc SlateMove
+AddToFunc SlateMove
++ I Raise
++ M Move
++ D Maximize
+DestroyFunc SlateResize
+AddToFunc SlateResize
++ I Raise
++ M Resize
+DestroyMenu SlateWindow
+AddToMenu SlateWindow "$[gt.Window]" Title
++ "$[gt.Move]" Move
++ "$[gt.Resize]" Resize
++ "$[gt.Minimize / restore]" Iconify
++ "$[gt.Maximize / restore]" Maximize
++ "$[gt.Shade / unshade]" WindowShade
++ "" Nop
++ "$[gt.Close]" Close
+Mouse 1 1 A Menu SlateWindow
+Mouse 1 2 A Close
+Mouse 1 4 A Maximize
+Mouse 1 6 A Iconify
+Mouse 1 T A SlateMove
+Mouse 1 FS A SlateResize
+Mouse 3 T A Menu SlateWindow
+Silent Key F4 A M Close

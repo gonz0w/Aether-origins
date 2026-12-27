@@ -1464,7 +1464,10 @@
         "packages/inputs/aether-desktop-installed.json",
         "packages/inputs/aether-desktop-installed-visible.json",
         "packages/inputs/installed/aether-visible-manager.argv",
-        "packages/inputs/aether-desktop-display.json"
+        "packages/inputs/aether-desktop-display.json",
+        "packages/inputs/aether-desktop-installed-visible-slate.json",
+        "packages/inputs/installed/aether-slate-manager.argv",
+        "packages/inputs/installed/aether-decorations.fvwm"
       ],
       "evidence": [
         "docs/evidence/terminal-53/receipt.json",

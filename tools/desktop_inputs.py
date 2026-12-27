@@ -235,18 +235,30 @@ def validate(root=ROOT, archives=None, desktop=None, host_go=None,
               Path(root).glob('packages/desktop/*/*/source.kv')}
     require(records == actual, 'desktop record membership differs')
     if manifest in ('packages/inputs/aether-desktop-installed.json',
-                    'packages/inputs/aether-desktop-installed-visible.json'):
+                    'packages/inputs/aether-desktop-installed-visible.json',
+                    'packages/inputs/aether-desktop-installed-visible-slate.json'):
         # The two manager images come from a separate reviewed package build.
         # Do not report a diskless source tree or overlay as their provenance.
         require(desktop is None and client_overlay is None, 'installed selection uses prebuilt manager')
-        pin = ('6d7c6d9afaa0de36e5b7f63472b611a53056714b15553ce3d02a1c04b587cb46'
-               if manifest.endswith('-visible.json') else
-               '626066d5f9cdeca1e06aa22f2321d42ef7aa05455fd89f090ef7cf0b5af0c9bd')
+        pins = {
+            'aether-desktop-installed.json':
+                '626066d5f9cdeca1e06aa22f2321d42ef7aa05455fd89f090ef7cf0b5af0c9bd',
+            'aether-desktop-installed-visible.json':
+                '6d7c6d9afaa0de36e5b7f63472b611a53056714b15553ce3d02a1c04b587cb46',
+            'aether-desktop-installed-visible-slate.json':
+                '04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98',
+        }
+        pin = pins[Path(manifest).name]
         require(hashlib.sha256(raw).hexdigest() == pin,
                 'installed selection sha256 mismatch')
         if manifest.endswith('-visible.json'):
             checksum(root, 'packages/inputs/installed/aether-visible-manager.argv',
                      '9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a', 118)
+        elif manifest.endswith('-visible-slate.json'):
+            checksum(root, 'packages/inputs/installed/aether-slate-manager.argv',
+                     '77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd', 173)
+            checksum(root, 'packages/inputs/installed/aether-decorations.fvwm',
+                     '428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3', 1372)
         host = data['host_compiler']
         if host_go is not None:
             checksum(host_go, host['archive'], host['sha256'], host['bytes'])
