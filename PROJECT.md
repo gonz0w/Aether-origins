@@ -16,16 +16,17 @@ Use the sections of the local rules that govern the action.
 
 | Before this action | Local policy |
 | --- | --- |
+| Select, resume or change work | [Source of truth and finite work](#source-of-truth-and-finite-work), [bounded delivery](docs/policy/integration.md#bounded-delivery-and-discoveries), selected issue and owner decisions |
+| Source intake, admission, recipes, trust, or consumer integration | [Product boundaries and source decisions](docs/policy/product.md), affected contracts and [standards](docs/STANDARDS.md) |
+| Generate, retain or retire artifacts and logs | [Artifact retention and test logs](docs/policy/retention.md) |
 | Plan or run verification | [verification](docs/policy/verification.md) |
 | Review, integrate, or prepare a release | [integration and release](docs/policy/integration.md) |
 | Choose or apply an optional role | [optional role selection](docs/policy/routing.md) |
 
 ## Selected policy modules
 
-The root [policy.toml](policy.toml) is the sole declaration of selected modules and dependencies.
-Use the [stage-specific guidance](#stage-specific-guidance) for each action.
-The selected local sections below keep their original requirements and heading
-routes; canonical text now lives in `docs/policy/`. Apply compatible rules together.
+The selected local sections below preserve their heading routes; canonical text
+lives in `docs/policy/`. Apply compatible rules together.
 An unresolved required conflict stops dependent work for the existing owner process;
 manifest order or a passing helper cannot override a clause or grant authority.
 
@@ -94,47 +95,7 @@ local integration, then reconcile its dependencies and parent acceptance.
 
 ## Product, technology and support boundaries
 
-On 2026-12-17 Cam selected [confidence-based source review](docs/contracts/SOURCE-CONFIDENCE.md)
-for [#15](https://github.com/gonz0w/Aether-origins/issues/15).
-Use multiple independent evidence sources. Do not contact upstream maintainers.
-Cam retains individual anchor and source decisions. The review alone cannot
-authorize a build, publication or installation.
-
-Cam parked Dash in [#15](https://github.com/gonz0w/Aether-origins/issues/15)
-on 2026-12-18. Keep its existing evidence and quarantine. Review the
-[system shell role](docs/evidence/shell-providers/RESULTS.md) separately
-from interactive Zsh. An existing base candidate can enter review for
-[#12](https://github.com/gonz0w/Aether-origins/issues/12) independently of
-Dash. All source gates still apply. No alternative provider was selected.
-
-Cam prioritized a usable build system in
-[#22](https://github.com/gonz0w/Aether-origins/issues/22). Before spending
-more effort on a held source, name the selected base role or concrete build
-that needs it. Retire unneeded candidates with unresolved gates from the
-active catalog and preserve their evidence. Missing dependency information
-alone cannot establish that a package is unused. A required source still
-needs the same checks and owner decision.
-
-Origins owns source collection, preservation and publisher/distribution policy.
-pkg-mgr owns execution, local state, trust enforcement and installation;
-userland owns base selection, sys-init lifecycle and Aether native mechanisms.
-Their components now live under the [Aether system repository](../Aether/docs/REPOSITORY.md).
-The source ownership split still needs the OR-02 shared/consumer agreement.
-Method adoption cannot claim that agreement or native acceptance.
-
-Keep POSIX shell, make and inert plain metadata; host tools use Python 3.10+
-and its existing dependencies. Inspect recipe metadata without executing Make
-(including `make -n`), shell phases or package code. Recipes are trusted
-executable code, not inert metadata. The existing synthetic phase tests use
-recording tools and private payloads and have their own explicit test scope.
-Do not add custom cryptography, a resolver, VCS, mandatory daemon/database,
-website or binary distribution to the initial scope.
-
-Host fixtures do not establish authenticated production distribution, native
-package support or power-loss durability. Preserve source-signing, license,
-SDK/generator, consumer and native gates in OR-04; NVIDIA-gated desktop research
-does not authorize builds. Use owned disposable roots and prove cleanup without
-modifying real prefixes, host devices, other owners' artifacts or sibling code.
+See the canonical [policy](docs/policy/product.md#product-technology-and-support-boundaries).
 
 ## Verification, documentation and preserved inputs
 
@@ -154,66 +115,20 @@ See the canonical [routing policy](docs/policy/routing.md#terra-product-routing-
 
 ## Source object budget
 
-On 2026-12-21 Cam approved 1 GiB (1,073,741,824 bytes inclusive) per original
-archive in private storage and package records (#31), replacing the 80 MiB
-limit of 2026-12-13 (OR-04-B05-02). Collection of needed base sources resumes
-with deferred authenticity. In [#45](https://github.com/gonz0w/Aether-origins/issues/45)
-Cam approved the same inclusive ceiling per signed target in the offline
-TUF profile. Metadata, admission and extraction retain separate rules. See [local store](docs/contracts/LOCAL-STORE.md).
+See the canonical [policy](docs/policy/product.md#source-object-budget).
 
 ## Offline verifier selection
 
-Cam selected Python-TUF 7.0.0 for the offline host reference in
-[#56](https://github.com/gonz0w/Aether-origins/issues/56). Require
-consistent snapshots, no delegations or automatic retries, at most seven
-metadata requests including four root probes and 6 MiB reserved in total.
-Limit timestamp to 16 KiB, other roles to 1 MiB each and one payload to
-1 GiB. See the [profile](docs/contracts/TUF-TOP-LEVEL-PROFILE.md).
-Native verifier selection and pkg-mgr limits remain separate decisions.
+See the canonical [policy](docs/policy/product.md#offline-verifier-selection).
 
 ## Offline trust policy
 
-Cam selected the first Origins profile in [#55](https://github.com/gonz0w/Aether-origins/issues/55)
-under #13. Defer trust advances until independently recorded, including
-by offline media. Require two of three independent recovery custodians
-separate from publication for signed checkpoints. New trust decisions and
-signed repairs require independently protected TPM 2.0, trusted boot and
-authenticated time with bounded uncertainty. Otherwise inspect only.
-See [recovery](docs/contracts/ROLLBACK-RECOVERY.md). This sets Origins
-requirements without enrolling authorities or changing pkg-mgr.
+See the canonical [policy](docs/policy/product.md#offline-trust-policy).
 
 ## Artifact retention
 
-Follow the adopted [artifact lifecycle](.agent-temper/docs/reference/artifact-lifecycle.md).
-Before substantial generated output, record the location, storage limit, owner
-and retention trigger in the owning work item. Keep required receipts and unique
-inputs separate from temporary output. Preserve release and recovery assets,
-active work and applicable holds under existing local authority.
+See the canonical [policy](docs/policy/retention.md#artifact-retention).
 
 ## Test log retention
 
-`sh tests/check.sh` captures the offline suite. Extended and optional trust
-experiments retain their separate execution and evidence controls.
-Cam authorizes retirement only for logs created by this runner. The
-[limits](retention.toml) apply to the private POSIX store under
-`$HOME/.temper-test-logs-v1/aether-origins/` across linked checkouts. Reserve
-64 MiB per run, cap project logs at 512 MiB and leave 1 GiB free, in
-addition to existing checks. Estimates cannot reserve concurrent capacity.
-On overflow keep forwarding both streams, mark the private capture truncated
-and block a successful result. An existing failed status survives. Signal
-the complete process group when supervising an interrupted command.
-
-Each suite groups host OS and architecture separately. Count the last three
-completed passes or failures. Keep compact reports, failed logs and interrupted
-logs. Interruptions do not advance the count. Before removing older unheld
-logs, verify a fresh matching plan and the exact file identities and digests.
-Never include earlier output, Git, active work, dependencies, media or caches.
-
-Inspect a group's private directory with
-`python3 -B tools/retention.py inspect "$GROUP"`. Use the helper's
-`set_hold` function with the cycle ID and reason before the next check for
-other holds. Only the authorized owner may release a hold. Stop on refusal,
-partial writes or unexpected files. Preserve remaining evidence for recovery.
-Use `python3 -B tools/test_run_retained.py` for disposable runner tests.
-The retention and storage helpers derive from the pinned Temper source under
-its [BSD-3-Clause license](.agent-temper/LICENSE). No package install is needed.
+See the canonical [policy](docs/policy/retention.md#test-log-retention).
