@@ -1,0 +1,126 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            private_path "$CC"
+            private_path "${CXX:?target C++ probe compiler required}"
+            : "${CXXFLAGS?required}"
+            private_path "$AR"
+            private_path "$RANLIB"
+            bound_tool "${M4:?pinned GNU M4 wrapper required}"
+            bound_tool "${LEX:?pinned host lex wrapper required}"
+            bound_tool "${YACC:?pinned host yacc wrapper required}"
+            export M4 LEX YACC
+            regular_file configure
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-dependency-tracking --enable-cross-guesses=conservative \
+                --disable-nls --disable-yacc
+        else
+            bound_tool "${MAKE:?pinned GNU Make wrapper required}"
+            regular_file Makefile
+            test -d lib && test ! -L lib || exit 64
+            test -d src && test ! -L src || exit 64
+            regular_file lib/config.h
+            for file in src/parse-gram.c src/parse-gram.h src/scan-code.c \
+                src/scan-gram.c src/scan-skel.c; do
+                regular_file "$file"
+            done
+            test ! -e src/bison && test ! -L src/bison || exit 64
+            # Read this rule after Makefile defines its configured header list.
+            # The upstream all target also builds examples that execute Bison.
+            # shellcheck disable=SC2016 # GNU Make expands this literal rule.
+            printf '%s\n' 'origins-bison-headers: $(filter lib/%,$(BUILT_SOURCES))' | \
+                "$MAKE" -j1 SHELL="$BUILD_SHELL" -f Makefile -f - origins-bison-headers
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" src/bison
+            regular_file src/bison
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/bison" || exit 64
+        test ! -L "$ROOT/stage" && test ! -e "$STAGEDIR" && test ! -L "$STAGEDIR" || exit 64
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${MAKE:?pinned GNU Make wrapper required}"
+        regular_file Makefile
+        test -d src && test ! -L src || exit 64
+        regular_file src/bison
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            test -d doc && test ! -L doc || exit 64
+            regular_file doc/bison.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR" # Exclusive, retain partial upstream installs on failure.
+        unset OUTDIR
+        export MAKEFLAGS='' MFLAGS=''
+        "$MAKE" -j1 SHELL="$BUILD_SHELL" DESTDIR="$STAGEDIR" \
+            install-dist_pkgdataDATA install-dist_skeletonsDATA \
+            install-dist_m4sugarDATA install-dist_xsltDATA
+        usr=$STAGEDIR/usr
+        test -d "$usr" && test ! -L "$usr" || exit 64
+        for directory in share share/bison share/bison/skeletons share/bison/m4sugar share/bison/xslt; do
+            test -d "$usr/$directory" && test ! -L "$usr/$directory" || exit 64
+        done
+        for file in README.md bison-default.css skeletons/bison.m4 skeletons/yacc.c \
+            m4sugar/m4sugar.m4 xslt/bison.xsl; do
+            regular_file "$usr/share/bison/$file"
+        done
+        test ! -L "$usr/share/licenses" && test ! -L "$usr/share/licenses/bison" || exit 64
+        mkdir "$usr/bin"
+        mkdir -p "$usr/share/licenses/bison"
+        cp src/bison "$usr/bin/bison"
+        chmod 0755 "$usr/bin/bison"
+        cp COPYING "$usr/share/licenses/bison/copying.txt"
+        chmod 0644 "$usr/share/licenses/bison/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            test ! -L "$usr/share/man" && test ! -L "$usr/share/man/man1" || exit 64
+            mkdir -p "$usr/share/man/man1"
+            cp doc/bison.1 "$usr/share/man/man1/bison.1"
+            chmod 0644 "$usr/share/man/man1/bison.1"
+        fi ;;
+esac

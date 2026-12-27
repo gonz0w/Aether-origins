@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'fe9c67223485a61fac933b97e9d84193a313c376c6ef0af2ccabe65e99351e91'
+CATALOG = '4f1e8410cc7e23a789f2b47ec78aa50a7e6122f37e54975550dc23bb7017c8b0'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -24,7 +24,8 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/patch, base/diffutils, base/sed, base/m4,
           base/grep, base/findutils, base/gawk, base/less, base/tree,
           base/tar, base/libarchive, base/libzip,
-          base/pkgconf, base/ninja, base/autoconf, base/automake, base/libtool
+          base/pkgconf, base/ninja, base/autoconf, base/automake, base/libtool,
+          base/flex, base/bison, base/gperf, base/re2c
 Options:
   --profile default|lean     Lean omits optional manuals. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.

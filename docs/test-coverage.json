@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "GENERATORS-81",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind Flex, Bison, gperf and re2c to vanilla choices, explicit host tools and staged support data.",
+      "forbidden": "Unselected aliases, stale commands, accepted partial stages or lean payloads missing required data.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_generator_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_generator_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_generator_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "BUILD-TOOLS-78",
       "owner": "Aether-origins",
       "milestone": "OR-04",

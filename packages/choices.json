@@ -448,5 +448,61 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/flex": {
+    "version": "2.7.22",
+    "inputs": {
+      "source.kv": "87c35457e3770c2663876d182d51dfd73b2cfb0eee3288313d7128d96024933c",
+      "package.mk.in": "40f4fb1ddefbee11beec2099ae91da82866d8432112a3b86e0af14a319ce2ce3",
+      "phases.sh.in": "aef35902c791ac23e1b3f2cda3b485e31906bf61598033e2e58819665a9c489b"
+    },
+    "fixed": [
+      "flex"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/bison": {
+    "version": "3.8.2",
+    "inputs": {
+      "source.kv": "2ad978e3187da8a87c78e0f4ce3fd958b328dd86842d53bc687493397ca8bf81",
+      "package.mk.in": "dac37b78313f5af48ea15196cc851fcccf0db30cbf42a8168290413b774ec64f",
+      "phases.sh.in": "4cde7fdc4d0e639dfdc23c1785303dd5f49040bdfcdd204d7251fab196c228fd"
+    },
+    "fixed": [
+      "bison"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/gperf": {
+    "version": "3.3",
+    "inputs": {
+      "source.kv": "29c6e400447f7bcee5dbec3b197c621573e5e0cfd6b2b9174d29de0f9b3efc04",
+      "package.mk.in": "e9e2920a4708009fe1b4b52cecd10c9d49d079e2a88d15dc0a51baebbd57cea0",
+      "phases.sh.in": "782dedf6aa46745fc63a10263de7643a73bce149645b72dedb2edc9c9ad39a00"
+    },
+    "fixed": [
+      "gperf"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/re2c": {
+    "version": "4.6",
+    "inputs": {
+      "source.kv": "320e83ab1c731f4ec40a2b1659a4c0c1ff8c11a771271206c0f5d88db8c27c6f",
+      "package.mk.in": "0d97160555ce120cdfe336e6826b4ecdbeee868e0cc9d469a57dad6893e74b47",
+      "phases.sh.in": "ec7d916a534889823369fb87cf6b3b8f51f042324387c887eba04affda58bb7d"
+    },
+    "fixed": [
+      "re2c"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

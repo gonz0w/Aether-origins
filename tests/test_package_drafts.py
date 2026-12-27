@@ -27,7 +27,8 @@ TREE_UNITS = ('color.c file.c filter.c hash.c html.c info.c json.c list.c tree.c
 ARCHIVES = {'tar': '1.35', 'libarchive': '3.8.11', 'libzip': '1.12.1'}
 BUILD_TOOLS = {'pkgconf': '3.0.11', 'ninja': '1.13.2', 'autoconf': '2.73',
                'automake': '1.20', 'libtool': '2.6.2'}
-PACKAGES = {**BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+GENERATORS = {'flex': '2.7.22', 'bison': '3.8.2', 'gperf': '3.3', 're2c': '4.6'}
+PACKAGES = {**GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -69,10 +70,13 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'LDFLAGS', 'CFLAGS_FOR_BUILD', 'CPPFLAGS_FOR_BUILD',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
-              'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE')
+              'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
+              'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
+if sys.argv[-1:] == ['origins-bison-headers']:
+    row['stdin'] = sys.stdin.read()
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
 if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
@@ -87,6 +91,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
         root = pathlib.Path.cwd()
         if sys.argv[1] == './configure':
             paths = ['Makefile']
+            if name == 'bison':
+                paths.append('lib/config.h')
+            if name in ('flex', 'gperf'):
+                paths.append('src/Makefile')
+            if name == 'gperf':
+                paths.append('lib/Makefile')
             if name == 'autoconf':
                 paths.append('lib/autoconf_version.m4')
             if name == 'libtool':
@@ -96,11 +106,18 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            paths = os.environ['FIXTURE_BUILD_FILES'].split()
+            if name == 'gperf' and sys.argv[-1] == 'all':
+                paths = ['lib/libgp.a']
+            elif sys.argv[-1] == 'origins-bison-headers':
+                paths = []
+            else:
+                paths = os.environ['FIXTURE_BUILD_FILES'].split()
         for path in paths:
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'bison' and path.startswith('share/bison/'):
+                output.chmod(0o644)  # Upstream INSTALL_DATA uses -m 644.
             if path.startswith('bin/') or path.endswith(('/install-sh', '/missing', '/compile', '/ltmain.sh', '/configure')):
                 output.chmod(0o755)
 if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
@@ -260,6 +277,39 @@ STAGE_FILES = {
                 'share/libtool/build-aux/ltmain.sh share/libtool/configure '
                 'share/libtool/ltdl.h share/libtool/COPYING.LIB'),
 }
+
+
+GENERATOR_SUPPORT = {
+    'gperf': [],
+    'flex': ['src/FlexLexer.h'],
+    're2c': ['include/syntax/' + lang for lang in
+             'c d go haskell java js ocaml python rust swift v zig'.split()]
+            + ['include/unicode_' + group + '.re' for group in ('blocks', 'categories', 'properties')],
+    'bison': ['share/bison/' + path for path in
+              ('README.md bison-default.css skeletons/bison.m4 skeletons/yacc.c '
+               'm4sugar/m4sugar.m4 xslt/bison.xsl').split()],
+}
+
+
+def generator_inputs(case):
+    name = case.package
+    tool = str(case.tool)
+    case.env.update(CXX=tool, CXXFLAGS='-O2', PYTHON=tool, M4=tool, LEX=tool, YACC=tool,
+                    JAVA_HOME='/unwanted', FIXTURE_BUILDER=name,
+                    FIXTURE_BUILD_FILES='re2c' if name == 're2c' else 'src/' + name,
+                    FIXTURE_STAGE_FILES=' '.join(GENERATOR_SUPPORT['bison']))
+    files = {'gperf': [], 'flex': ['src/scan.c', 'src/parse.c', 'src/parse.h'],
+             'bison': ['src/' + path for path in
+                       'parse-gram.c parse-gram.h scan-code.c scan-gram.c scan-skel.c'.split()],
+             're2c': ['bootstrap/src/parse/lexer.cc', 'bootstrap/src/parse/parser.cc',
+                      'bootstrap/src/msg/help_re2c.cc']}[name]
+    if name != 'bison':
+        files += GENERATOR_SUPPORT[name]
+    manual = ('bootstrap/' if name == 're2c' else '') + 'doc/' + name + '.1'
+    for item in ['configure', manual, *files]:
+        path = case.source / item
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(item.encode())
 
 
 def builder_inputs(case):
@@ -847,8 +897,8 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
-                        if package in BUILD_TOOLS:
-                            builder_inputs(case)
+                        if package in BUILD_TOOLS or package in GENERATORS:
+                            (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

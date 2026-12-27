@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/flex --profile lean
+python3 -B tools/package_choices.py base/bison --profile lean
+python3 -B tools/package_choices.py base/gperf --profile lean
+python3 -B tools/package_choices.py base/re2c --profile lean
 python3 -B tools/package_choices.py base/pkgconf --profile lean
 python3 -B tools/package_choices.py base/ninja --use=+pselect,-docs
 python3 -B tools/package_choices.py base/autoconf --profile lean
@@ -45,6 +49,10 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/flex](base/flex/2.7.22/README.md) | +docs | Keep FlexLexer.h with the scanner generator. |
+| [base/bison](base/bison/3.8.2/README.md) | +docs | Keep parser skeletons, macros and transforms. |
+| [base/gperf](base/gperf/3.3/README.md) | +docs | Stage only the command, notice and optional manual. |
+| [base/re2c](base/re2c/4.6/README.md) | +docs | Retain syntax files and Unicode tables. |
 | [base/pkgconf](base/pkgconf/3.0.11/README.md) | +docs | Stage pkgconf without a pkg-config alias. |
 | [base/ninja](base/ninja/1.13.2/README.md) | +docs, -pselect | +pselect forces pselect instead of probing for ppoll. |
 | [base/autoconf](base/autoconf/2.73/README.md) | +docs | Retain all seven scripts and macro data. |

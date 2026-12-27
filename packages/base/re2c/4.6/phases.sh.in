@@ -1,0 +1,113 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+case $1 in
+    patch) : ;; # Vanilla sources.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        unset OUTDIR
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            : "${CC:?required}" "${AR:?required}" "${RANLIB:?required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            private_path "${CXX:?required}"
+            : "${CXXFLAGS?required}"
+            private_path "$CC"
+            private_path "$AR"
+            private_path "$RANLIB"
+            regular_file configure
+            test ! -e Makefile && test ! -L Makefile || exit 64
+            bound_tool "${PYTHON:?pinned host Python required}"
+            unset JAVA_HOME
+            "$BUILD_SHELL" ./configure --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-dependency-tracking --disable-libs --disable-docs \
+                --disable-syntax --disable-lexers --disable-parsers \
+                --disable-dlang --disable-golang --disable-haskell --disable-java \
+                --disable-js --disable-ocaml --disable-python --disable-rust \
+                --disable-swift --disable-vlang --disable-zig
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            regular_file Makefile
+            regular_file bootstrap/src/parse/lexer.cc
+            regular_file bootstrap/src/parse/parser.cc
+            regular_file bootstrap/src/msg/help_re2c.cc
+            test ! -e re2c && test ! -L re2c || exit 64
+            # all orders the shipped generated headers before compilation.
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" all
+            regular_file re2c
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/re2c" || exit 64
+        test ! -L "$ROOT/stage" && test ! -e "$STAGEDIR" && test ! -L "$STAGEDIR" || exit 64
+        for dir in bootstrap include include/syntax; do
+            test -d "$dir" && test ! -L "$dir" || exit 64
+        done
+        # Upstream install-dist_stdlibDATA flattens the syntax directory.
+        syntax='c d go haskell java js ocaml python rust swift v zig'
+        unicode='unicode_blocks.re unicode_categories.re unicode_properties.re'
+        for file in $syntax; do regular_file "include/syntax/$file"; done
+        for file in $unicode; do regular_file "include/$file"; done
+        regular_file re2c
+        regular_file LICENSE
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            test -d bootstrap/doc && test ! -L bootstrap/doc || exit 64
+            regular_file bootstrap/doc/re2c.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/re2c"
+        cp re2c "$usr/bin/re2c"
+        chmod 0755 "$usr/bin/re2c"
+        cp LICENSE "$usr/share/licenses/re2c/license.txt"
+        chmod 0644 "$usr/share/licenses/re2c/license.txt"
+        lib=$usr/share/re2c/stdlib
+        mkdir -p "$lib"
+        for file in $syntax; do cp "include/syntax/$file" "$lib/$file"; done
+        for file in $unicode; do cp "include/$file" "$lib/$file"; done
+        chmod 0644 "$lib/"*
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp bootstrap/doc/re2c.1 "$usr/share/man/man1/re2c.1"
+            chmod 0644 "$usr/share/man/man1/re2c.1"
+        fi ;;
+esac
