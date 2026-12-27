@@ -276,9 +276,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 36 drafts default to vanilla. The earlier inspector
+patch order. All 40 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [shell utilities](contracts/PACKAGE-TREE.md#shell-utilities), bind
+the exact target Oniguruma inputs to jq and verify the final link.
+Resolve command ownership before installation.
 For [data libraries](contracts/PACKAGE-TREE.md#data-libraries), verify
 header ownership, consumer definitions and SDK linkage as one selection.
 For [source generators](contracts/PACKAGE-TREE.md#source-generators),

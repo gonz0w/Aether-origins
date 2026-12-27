@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "SHELL-TOOLS-87",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind jq to external Oniguruma, preserve decimal choice and check GNU time and GNU which command payloads.",
+      "forbidden": "Bundled regex fallback, incorrect allocator, stale outputs, reused stages or missing notices in lean mode.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_tool_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_tool_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_tool_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "DATA-LIBS-85",
       "owner": "Aether-origins",
       "milestone": "OR-04",

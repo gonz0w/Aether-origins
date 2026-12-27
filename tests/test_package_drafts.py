@@ -37,7 +37,8 @@ DATA_HEADERS = {
     'utf8proc': ['utf8proc.h'],
 }
 DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
-PACKAGES = {**DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
+PACKAGES = {**SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -100,6 +101,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
         root = pathlib.Path.cwd()
         if sys.argv[1] == './configure':
             paths = ['Makefile']
+            if name in ('time', 'which'):
+                paths.append('config.h')
             if name == 'bison':
                 paths.append('lib/config.h')
             if name in ('flex', 'gperf'):
@@ -115,7 +118,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'gperf' and sys.argv[-1] == 'all':
+            if name == 'jq' and sys.argv[-1] == 'src/version.h':
+                paths = ['src/builtin.inc', 'src/config_opts.inc']
+            elif name == 'gperf' and sys.argv[-1] == 'all':
                 paths = ['lib/libgp.a']
             elif sys.argv[-1] == 'origins-bison-headers':
                 paths = []
@@ -125,6 +130,15 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'which' and path == 'config.h':
+                output.write_text('#define NEED_XMALLOC 1')
+            if name == 'jq' and path == 'Makefile':
+                prefix = os.environ['ONIG_PREFIX']
+                dec = ' -DUSE_DECNUM=1' if '--enable-decnum=yes' in sys.argv else ''
+                output.write_text('\\n'.join([
+                    '#am__append_10 = vendor/oniguruma/src/.libs/libonig.la',
+                    '#SUBDIRS = vendor/oniguruma', 'onig_CFLAGS = -I' + prefix + '/include',
+                    'onig_LDFLAGS = -L' + prefix + '/lib', 'DEFS = -DHAVE_LIBONIG=1' + dec]))
             if name == 'bison' and path.startswith('share/bison/'):
                 output.chmod(0o644)  # Upstream INSTALL_DATA uses -m 644.
             if path.startswith('bin/') or path.endswith(('/install-sh', '/missing', '/compile', '/ltmain.sh', '/configure')):
@@ -172,7 +186,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -374,6 +388,41 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def shell_inputs(case):
+    name = case.package
+    files = ['COPYING', 'AUTHORS']
+    if name == 'oniguruma':
+        toolchain = case.root / 'toolchain'
+        toolchain.write_bytes(b'fixture')
+        case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
+                        FIXTURE_LIBRARY=name, FIXTURE_ARCHIVE='libonig.a')
+        files += ['CMakeLists.txt', 'src/oniguruma.h', 'src/oniggnu.h', 'README.md']
+    else:
+        files.append('configure')
+        case.env.update(FIXTURE_BUILDER=name, FIXTURE_BUILD_FILES=name)
+        if name == 'time':
+            files += ['src/time.c', 'doc/time.info']
+            case.env['FIXTURE_BUILD_FILES'] = 'src/time'
+        elif name == 'which':
+            case.env.update(CXX=str(case.tool), CXXFLAGS='-O2')
+            files.append('which.1')
+        else:
+            prefix = case.root / 'onig'
+            for file in ('include/oniguruma.h', 'lib/libonig.a', 'share/licenses/oniguruma/copying.txt',
+                         'share/licenses/oniguruma/authors.txt'):
+                path = prefix / file
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(file.encode())
+            case.env.update(ONIG_PREFIX=str(prefix), YACC=str(case.tool),
+                            FIXTURE_BUILD_FILES='jq .libs/libjq.a')
+            files += ['jq.1', 'scripts/version', 'src/lexer.c', 'src/lexer.h', 'src/parser.c',
+                      'src/parser.h', 'src/builtin.jq', 'src/version.h']
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -919,8 +968,8 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ARCHIVES or package in DATA_LIBS:
-                            archive_inputs(case)
+                        if package in ARCHIVES or package in DATA_LIBS or package in SHELL_TOOLS:
+                            (shell_inputs if package in SHELL_TOOLS else archive_inputs)(case)
                             if phase == 'build' and package != 'tar':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

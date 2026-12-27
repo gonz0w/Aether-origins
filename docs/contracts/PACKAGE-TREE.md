@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 36 package drafts.
+The **local authoring layout** now includes 40 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 36 drafts to the
+[local catalog](../../packages/choices.json) binds the 40 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,21 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Shell utilities
+
+Build the static Oniguruma selection first with the target SDK, host
+CMake and Ninja. Bind its staged usr as jq's ONIG_PREFIX. Confine all
+header and library probes to approved inputs. Record their hashes and
+verify the final link separately. The recipe checks configure output to
+reject bundled Oniguruma even when a failed external probe looks successful.
+Keep jq decimal support unless explicitly disabled with -decnum.
+
+For jq, GNU time and GNU which, bind BUILD_SHELL, GNU MAKE, build and
+host triples, target CC, AR and RANLIB, flags and all host helpers.
+Use a fresh private source tree and stage for each choice. Preserve failed
+work. Lean drops manuals or README files and keeps notices and headers.
+Resolve command conflicts with shells and other providers before selection.
 
 ### Data libraries
 

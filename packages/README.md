@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [36 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [40 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,10 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/jq 1.8.2](base/jq/1.8.2/README.md) — Require external Oniguruma. Use -decnum to disable decimal support.
+- [base/oniguruma 6.9.10](base/oniguruma/6.9.10/README.md) — Keep libonig.a and both public headers.
+- [base/time 1.10](base/time/1.10/README.md) — Stage GNU time with optional Info manual.
+- [base/which 2.23](base/which/2.23/README.md) — Require the internal allocator and keep the manual optional.
 - [base/expat 2.11.0](base/expat/2.11.0/README.md) — Keep the generated configuration header with both XML headers.
 - [base/libyaml 0.2.7](base/libyaml/0.2.7/README.md) — Keep yaml.h and the static YAML library.
 - [base/jsoncpp 1.9.8](base/jsoncpp/1.9.8/README.md) — Keep all ten public C++ headers.
