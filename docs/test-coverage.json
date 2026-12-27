@@ -4,6 +4,50 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "TERMINAL-TOOLS-90",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Separate ncurses and mawk host generators from target inputs, bind Zsh to libtinfo and select terminal data independently.",
+      "forbidden": "Implicit shell or awk aliases, target generator execution, missing notices, stale stages or terminal data despite opt-out.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_tool_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_command_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_command_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_ncurses_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_ncurses_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_ncurses_without_terminfo"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_ncurses_tic_failure"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "SHELL-TOOLS-87",
       "owner": "Aether-origins",
       "milestone": "OR-04",

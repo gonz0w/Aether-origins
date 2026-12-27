@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 40 package drafts.
+The **local authoring layout** now includes 43 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 40 drafts to the
+[local catalog](../../packages/choices.json) binds the 43 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,30 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Terminal and shell tools
+
+Use separate build and host triples, a pinned BUILD_SHELL, GNU MAKE,
+target CC, AR, RANLIB and explicit CFLAGS, CPPFLAGS and LDFLAGS.
+Each draft uses its directory name as the local package name. The docs
+choice never removes required license files. Keep clean source and
+stage directories for every choice.
+
+- ncurses uses host compiler and preprocessor wrappers for generators.
+  Bind a separate host TIC for the three terminal entries unless the
+  preview explicitly sets ORIGINS_TERMINFO=no. Verify the database format,
+  entry paths and actual terminal against the target reader.
+- Zsh consumes the target ncurses stage through TINFO_PREFIX. Bind a
+  physical usr prefix without spaces or shell metacharacters. Check
+  the exact libtinfo archive and notice, linked modules and final SDK
+  closure. Disabling terminal data requires another compatible provider.
+- mawk uses a separate CC_FOR_BUILD and explicit CFLAGS_FOR_BUILD and
+  CPPFLAGS_FOR_BUILD for generators. Bind a simple absolute host wrapper
+  path. Keep the release parser and target configuration consistent.
+
+Only the owner selects shell and awk roles. None of these drafts creates aliases.
+The [system import profile](../../packages/README.md#prepare-the-native-import-sources)
+has separate native adaptations. These drafts do not apply them.
 
 ### Shell utilities
 

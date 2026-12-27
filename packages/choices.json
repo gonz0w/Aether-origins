@@ -626,5 +626,50 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/ncurses": {
+    "version": "6.6",
+    "inputs": {
+      "source.kv": "a9cd62c83b799febb9c5483a192f0b92f9be18a83492b258c780d733b437ce09",
+      "package.mk.in": "2c72113b0c461e8719d9982909d03f563f5538eca75d0a2992267a723ce6da10",
+      "phases.sh.in": "50635e0e3e023e072852e0ba38ee447a849a8fc6bd041e98e1c806e7f5d2e8d4"
+    },
+    "fixed": [
+      "libtinfo.a",
+      "term.h"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "terminfo": "yes"
+    }
+  },
+  "base/zsh": {
+    "version": "5.9.2",
+    "inputs": {
+      "source.kv": "9cd3e2cd4bc0684ace62057915b725d41939c0d76dff9babdbd4dec7cad34687",
+      "package.mk.in": "ca0de68d7b6e6e069656201c26c716aab13af65fee794525e42dcdb36775f9a6",
+      "phases.sh.in": "99483e7c66adcc0326e84b7960f7325a7c1829d19d6c107fac402d157df4caef"
+    },
+    "fixed": [
+      "zsh",
+      "external-libtinfo"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/mawk": {
+    "version": "1.3.4-20260302",
+    "inputs": {
+      "source.kv": "531a92ce2fd2a4bfe4496c6362a721b94d8d3f34a72bf1c57aa3177f851667b6",
+      "package.mk.in": "bbbbddb7ec4c94a54ffb49247f9e34a5bdefdedec1023d0121ddf3af2f6b3a3d",
+      "phases.sh.in": "938dadd852bf45fcf8852db7165e39340207dd8351a07af5f5c1ee8bba01d118"
+    },
+    "fixed": [
+      "mawk"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

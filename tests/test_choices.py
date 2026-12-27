@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+from test_package_drafts import (TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
@@ -66,7 +66,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in SHELL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in SHELL_TOOLS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -523,6 +523,193 @@ class ChoiceTests(unittest.TestCase):
                 self.assertNotEqual(case.run('stage-install').returncode, 0)
                 self.assertEqual(partial.read_bytes(), b'preserve')
                 self.assertFalse((case.stage / 'usr').exists())
+
+    def terminal_commands(self, case):
+        configure = ['./configure', '--prefix=/usr', '--build=build-fixture', '--host=target-fixture']
+        make = ['-j1', 'SHELL=' + str(case.tool)]
+        hostcc = case.env['CC_FOR_BUILD']
+        if case.package == 'zsh':
+            return [configure + ['--disable-dynamic', '--enable-multibyte', '--with-term-lib=tinfo',
+                                 '--disable-pcre', '--disable-gdbm', '--disable-cap', '--enable-etcdir=no'],
+                    make + ['-C', 'Src', 'bin']]
+        if case.package == 'mawk':
+            return [configure + ['--with-builtin-regex', '--with-build-cc=' + hostcc,
+                                 '--with-build-cflags=-Og', '--with-build-cppflags=-Igenerator only'],
+                    make + ['BUILD_CC=' + hostcc, 'mawk']]
+        return [configure + ['--disable-widec', '--with-normal', '--without-shared', '--without-debug',
+                             '--with-termlib=tinfo', '--without-progs', '--without-tests', '--without-cxx',
+                             '--without-cxx-binding', '--without-ada', '--disable-termcap',
+                             '--disable-home-terminfo', '--without-manpages', '--disable-db-install',
+                             '--with-terminfo-dirs=/usr/share/terminfo',
+                             '--with-default-terminfo-dir=/usr/share/terminfo',
+                             '--with-build-cc=' + hostcc, '--with-build-cpp=' + hostcc,
+                             '--with-build-cflags=-Og', '--with-build-cppflags=-Ibuild only',
+                             '--with-build-ldflags=', '--with-build-libs='],
+                make + ['sources'], ['-j1', '-C', 'ncurses', 'SHELL=' + str(case.tool), '../lib/libtinfo.a'],
+                ['-x', '-e', 'dumb,vt100,xterm-256color', '-o', str(case.root / 'work/terminfo'),
+                 'misc/terminfo.src']]
+
+    def test_terminal_command_phases(self):
+        for name in ('zsh', 'mawk'):
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    terminal_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    manual = 'Doc/zsh.1' if name == 'zsh' else 'man/mawk.1'
+                    if profile == 'lean':
+                        (case.source / manual).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes=env)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    notice = 'LICENCE' if name == 'zsh' else 'COPYING'
+                    notice_dest = 'licence.txt' if name == 'zsh' else 'copying.txt'
+                    payload = {f'bin/{name}': b'Src/zsh' if name == 'zsh' else b'mawk',
+                               f'share/licenses/{name}/{notice_dest}': notice.encode()}
+                    if name == 'zsh':
+                        payload['share/licenses/zsh/ncurses-copying.txt'] = b'share/licenses/ncurses/copying.txt'
+                    if profile == 'default':
+                        payload[f'share/man/man1/{name}.1'] = manual.encode()
+                    self.assert_payload(case, payload)
+                    self.assertEqual([e['argv'] for e in case.events()], self.terminal_commands(case))
+                    configure = case.events()[0]['environment']
+                    if name == 'zsh':
+                        self.assertEqual(configure['CPPFLAGS'], '-I' + case.env['TINFO_PREFIX'] + '/include')
+                        self.assertEqual(configure['LIBS'], case.env['TINFO_PREFIX'] + '/lib/libtinfo.a')
+                    else:
+                        self.assertEqual(configure['YACC'], 'false')
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+
+    def test_terminal_command_rejections(self):
+        for name, binding in (('zsh', 'TINFO_PREFIX'), ('mawk', 'CC_FOR_BUILD')):
+            with self.subTest(name=name), fixture(name) as case:
+                terminal_inputs(case)
+                self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                if name == 'mawk':
+                    self.assertNotEqual(case.run('configure', changes={'CC_FOR_BUILD': case.env['CC']}).returncode, 0)
+                self.assertNotEqual(case.run('configure', changes={'HOST_TRIPLE': case.env['BUILD_TRIPLE']}).returncode, 0)
+                self.assertEqual(case.events(), [])
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                if name == 'zsh':
+                    config = case.source / 'config.h'
+                    text = config.read_text()
+                    config.write_text(text.replace('MULTIBYTE_SUPPORT 1', 'MULTIBYTE_SUPPORT 0'))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    config.write_text(text)
+                    defs = case.source / 'Config/defs.mk'
+                    original = defs.read_bytes()
+                    for data in (b'LIBS = -ltinfo\n', b'OTHER = absent\n'):
+                        defs.write_bytes(data)
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    defs.write_bytes(original)
+                output = case.source / ('Src/zsh' if name == 'zsh' else 'mawk')
+                output.symlink_to('absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+                output.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                notice = case.source / ('LICENCE' if name == 'zsh' else 'COPYING')
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                notice.write_bytes(b'restored')
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertFalse((case.stage / 'usr').exists())
+
+    def test_ncurses_phases(self):
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('ncurses') as case:
+                terminal_inputs(case)
+                env = self.plan('base/ncurses', '--profile', profile)['selection']['environment']
+                self.assertEqual(env['ORIGINS_TERMINFO'], 'yes')
+                if profile == 'lean':
+                    (case.source / 'INSTALL').unlink()
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                payload = {'lib/libtinfo.a': b'lib/libtinfo.a', 'share/licenses/ncurses/copying.txt': b'COPYING'}
+                for name in ('curses.h', 'term.h', 'termcap.h', 'unctrl.h', 'ncurses_dll.h'):
+                    payload['include/' + name] = ('include/' + name).encode()
+                for name in ('d/dumb', 'v/vt100', 'x/xterm-256color'):
+                    payload['share/terminfo/' + name] = name.encode()
+                if profile == 'default':
+                    payload['share/doc/ncurses/INSTALL'] = b'INSTALL'
+                self.assert_payload(case, payload)
+                self.assertEqual([e['argv'] for e in case.events()], self.terminal_commands(case))
+                self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_ncurses_rejections(self):
+        with fixture('ncurses') as case:
+            terminal_inputs(case)
+            for binding in ('BUILD_CPP', 'HOSTCC', 'BUILD_CFLAGS'):
+                self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+            self.assertEqual(case.run('configure', changes={'ORIGINS_TERMINFO': 'auto'}).returncode, 64)
+            self.assertEqual(case.events(), [])
+            self.assertEqual(case.run('configure').returncode, 0)
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            self.assertNotEqual(case.run('build', omit=('TIC',)).returncode, 0)
+            self.assertEqual(len(case.events()), 1)
+            self.assertEqual(case.run('build').returncode, 0)
+            term = case.root / 'work/terminfo/d/dumb'
+            term.unlink()
+            term.symlink_to('missing')
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertFalse(case.stage.exists())
+            term.unlink()
+            term.write_bytes(b'd/dumb')
+            notice = case.source / 'COPYING'
+            notice.unlink()
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertFalse(case.stage.exists())
+            notice.write_bytes(b'COPYING')
+            case.stage.mkdir(parents=True)
+            (case.stage / 'partial').write_bytes(b'preserve')
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_ncurses_without_terminfo(self):
+        with fixture('ncurses') as case:
+            terminal_inputs(case)
+            env = self.plan('base/ncurses', '--use=-terminfo,-docs')['selection']['environment']
+            for phase in ('configure', 'build', 'stage-install'):
+                result = case.run(phase, changes=env, omit=('TIC',))
+                self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((case.stage / 'usr/share/terminfo').exists())
+            self.assertFalse((case.stage / 'usr/share/doc').exists())
+            self.assertFalse((case.root / 'work/terminfo').exists())
+            self.assertEqual([event['argv'] for event in case.events()], self.terminal_commands(case)[:-1])
+
+    def test_ncurses_tic_failure(self):
+        with fixture('ncurses') as case:
+            terminal_inputs(case)
+            self.assertEqual(case.run('configure').returncode, 0)
+            self.assertEqual(case.run('build', changes={'FIXTURE_TIC_EXIT': '37'}).returncode, 37)
+            self.assertEqual(len(case.events()), 4)
+            self.assertTrue((case.source / 'lib/libtinfo.a').is_file())
+            self.assertFalse((case.root / 'work/terminfo').exists())
+            self.assertFalse(case.stage.exists())
+
+    def test_terminal_tool_previews(self):
+        for name in TERMINAL_TOOLS:
+            with self.subTest(name=name):
+                default = self.plan('base/' + name)
+                extra = {'terminfo': 'yes'} if name == 'ncurses' else {}
+                self.assertEqual(default['selection']['options'], {'docs': 'yes', **extra})
+                lean = self.plan('base/' + name, '--profile', 'lean')
+                self.assertEqual(lean['selection']['environment'],
+                                 {'ORIGINS_DOCS': 'no', **({'ORIGINS_TERMINFO': 'yes'} if extra else {})})
+                self.assertEqual(default['base_sha256'], lean['base_sha256'])
+                self.assertEqual(default['selection']['fixed'],
+                                 {'ncurses': ['libtinfo.a', 'term.h'], 'zsh': ['zsh', 'external-libtinfo'],
+                                  'mawk': ['mawk']}[name])
+                for flag in ('+threads', '-licenses', '+docs,-docs'):
+                    self.command('base/' + name, '--use=' + flag, code=64)
 
     def test_shell_tool_previews(self):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},

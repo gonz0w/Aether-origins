@@ -278,9 +278,14 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 40 drafts default to vanilla. The earlier inspector
+patch order. All 43 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [terminal and shell tools](contracts/PACKAGE-TREE.md#terminal-and-shell-tools),
+bind the target libtinfo separately from host generators and check the
+terminal data provider. Preserve the historical wc rehearsal's pinned
+Origins revision when replaying it. This expanded catalog changes the
+preview helper digest and requires a separate consumer pin review.
 For [shell utilities](contracts/PACKAGE-TREE.md#shell-utilities), bind
 the exact target Oniguruma inputs to jq and verify the final link.
 Resolve command ownership before installation.
