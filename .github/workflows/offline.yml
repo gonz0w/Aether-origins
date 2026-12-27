@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: BSD-2-Clause
+name: Origins CI
+
+'on':
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Record checkout and tool versions
+        run: |
+          git rev-parse HEAD
+          git --version
+          python3 --version
+          readlink -f /bin/sh
+          shellcheck --version
+      - name: Run repository gate
+        timeout-minutes: 5
+        run: sh tests/check.sh

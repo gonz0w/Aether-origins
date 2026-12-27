@@ -20,13 +20,15 @@
     },
     {
       "id": "DOC-02",
-      "surface": "Offline checks",
+      "surface": "Local and hosted offline checks",
       "kind": "command",
       "owner": "Aether-origins",
       "status": "draft",
       "revision": null,
       "documents": [
-        "docs/DEVELOPMENT.md"
+        "docs/DEVELOPMENT.md",
+        "docs/TESTING.md",
+        ".github/workflows/offline.yml"
       ],
       "evidence": [
         "tests/test_markdown_links.py"
