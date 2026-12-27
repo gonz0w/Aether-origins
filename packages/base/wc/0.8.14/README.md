@@ -116,9 +116,9 @@ refusals and check that ordinary research intake keeps its existing path.
 
 This comparison uses public Aether revision
 [`61e74f0`](https://github.com/gonz0w/Aether/tree/61e74f08eb072273a8d5db2456c6087fcf6f6506).
-It describes the system development path for Toybox 0.8.14. Origins still
-needs to materialize its own recipe through pkg-mgr. Track that work in
-[#59](https://github.com/gonz0w/Aether-origins/issues/59).
+It describes the earlier system development path for Toybox 0.8.14.
+The [private registration rehearsal](#private-registration-rehearsal)
+below used the Origins recipe and a separate pkg-mgr entry point.
 
 ### Standalone build and source identity
 
@@ -130,10 +130,8 @@ selects the unchanged Toybox archive with no patches. Its source hash
 matches this recipe. The builder's separate candidate option selects a
 later source and does not select it for this draft.
 
-Origins must bind its generated headers, host generators, target compiler,
-startup objects, providers and link inputs to a reviewed recipe run.
-The historical copied headers and recording tests below remain limited
-host evidence. Keep source authentication, updates and license review under
+The earlier copied headers and recording tests below cover only host
+behavior. Keep source authentication, updates and license review under
 [the source handoff](../../../../docs/contracts/FIRST-HANDOFF.md#toybox-vanilla-source-and-concrete-selections).
 
 ### Frame and notice limits
@@ -188,16 +186,36 @@ covers the six members without the frame header and requires successful
 comparison and handle close. A future campaign still needs approval,
 per-command timing, clean export, stopped-media identity and full cleanup.
 
+### Private registration rehearsal
+
+On 2026-12-27, [Origins #59](https://github.com/gonz0w/Aether-origins/issues/59)
+reviewed the [f1c7d86 inputs](https://github.com/gonz0w/Aether-origins/tree/f1c7d867e056ac93489bd36849e618c0864bee7a/packages/base/wc/0.8.14)
+against [Aether 6c5ad44](https://github.com/gonz0w/Aether/blob/6c5ad4423e4f07161f4797e89ca3aba6f9f31257/pkg-mgr/docs/ORIGINS-CHOICES.md#rehearse-the-complete-standalone-wc-handoff).
+The approved offline run preceded a Make diagnostics fix. Synthetic
+controls covered that fix. Each fresh run requires separate approval.
+
+Make resolved the pinned draft with an explicit recipe directory and
+local archive. pkg-mgr verified extraction and ran configure and build
+with sandboxed host generators. Six fresh headers matched their pins.
+Only the exact pre-link stop and a single `APPLET(wc)` allowed pkg-mgr
+to continue. It linked a clean copy of the same vanilla source against
+the guarded target SDK with 54 ordered inputs including startup objects,
+Aether providers and libc. Both ELF files passed the host loader checks.
+
+The private root mapped `/usr` to `stage/wc/usr/local`. The v2 record,
+staged bytes, modes and sorted owners matched the two paths above.
+Only wc owned the command. No package dependencies were declared.
+Controls rejected a competing provider, another wc path, an alias and
+mode drift. The 97,360-byte stripped ELF, 666-byte notice, four metadata
+members and header totaled 100,134 bytes by calculation, leaving 2,266
+bytes under the development limit. No frame was published.
+
 ### Remaining recipe phases
 
-The [research intake](#private-source-inspection) can prepare a checked
-private source copy. Recipe extraction still returns exit 2. Configure
-and table checks have synthetic coverage. Build returns exit 2 before
-target link, and target tests and stage-install also remain blocked.
-The system development builder does not execute these Origins phases.
-Require a bounded pkg-mgr extraction/build plan with matching inputs,
-fresh generated headers, reviewed native link, target tests and registered
-staging evidence before claiming that this recipe produces a package.
+Generic extraction, target tests and stage-install still return exit 2.
+The draft alone stops before linking. The owner rehearsal ends at private
+registration. It does not establish guest behavior, source admission,
+redistribution approval or a release.
 
 ## Host evidence
 
@@ -206,5 +224,5 @@ use synthetic tools only. A separate [host replay](../../../../docs/evidence/wc/
 copied retained reference text into private scratch, replaced both
 upstream generators with true and used Clang only as a preprocessor.
 The adjusted config matched byte for byte and the table contained only
-wc. The historical headers came from a reference build. Repeat with
-fresh target-generated headers and the selected SDK before admission.
+wc. The historical headers came from a reference build. The private
+registration rehearsal used fresh headers instead.

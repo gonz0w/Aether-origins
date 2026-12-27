@@ -204,10 +204,12 @@ distinguishes those pre-rebase guest runs from hosted checks. The system
 builder did not consume the Origins draft recipe.
 
 The [selected producer comparison](../packages/base/wc/0.8.14/README.md#selected-producer-contracts)
-at public Aether 61e74f0 records the current three-package reference,
+at public Aether 61e74f0 describes the earlier three-package reference,
 100 KiB wc frame, exact notice, restricted invocation and opt-in installed
-identity reader. It also records the remaining Origins phase and prefix
-bindings. The numbers above retain the earlier system trial identity.
+identity reader. The later [private registration rehearsal](../packages/base/wc/0.8.14/README.md#private-registration-rehearsal)
+used the Origins draft through pkg-mgr and verified the prefix mapping
+and sole command ownership. The earlier guest results apply only to the
+system build.
 
 Keep the following acceptance cases for any future Origins-built replacement.
 Expect `2` followed by LF for `one\ntwo\ntail` and `0` followed by LF for empty input. Verify
