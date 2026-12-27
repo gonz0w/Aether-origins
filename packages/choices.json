@@ -126,5 +126,65 @@
       "docs": "yes",
       "dispatch": "no"
     }
+  },
+  "base/bzip2": {
+    "version": "1.0.8",
+    "inputs": {
+      "source.kv": "df8fc992a543612f2b393fddd334aebc55e9476b3004e66be9aba34544e07474",
+      "package.mk.in": "703180baab6ba2024aaf7aff81a4232a76a1f26d0b51f5980ccb0fc704865ad3",
+      "phases.sh.in": "d03813324e77ef2acfaae765008f5fb5b1aa682152fe7a2dedaf90f3823912a1"
+    },
+    "fixed": [
+      "bzip2"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "recover": "no"
+    }
+  },
+  "base/gzip": {
+    "version": "1.15",
+    "inputs": {
+      "source.kv": "f03caa5ae6da3fb0e92f82f5b62ed52b5867b7155962805c3a14cfe826437735",
+      "package.mk.in": "6c79e0f2ec69ebfc1fdb56ee0b23da90bafb6e79408b209fd19c1250b3a9a944",
+      "phases.sh.in": "988668cde2a3bea9aa39905a1103e38b19b6ee2efa2907073d912506dfcaf440"
+    },
+    "fixed": [
+      "gzip"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/xz": {
+    "version": "5.8.5",
+    "inputs": {
+      "source.kv": "3e49d0ea73e9a7651eeec8ade2e8de0075d166d4ad5e1709dab138db89b5db2b",
+      "package.mk.in": "d139c0b16a010cf78fa9afab926a5ef8ca33812a1ed0525315a36e458bf282bc",
+      "phases.sh.in": "f711c862c1ac62755bdf7ad511db874c7abfa82b90d635d24ea058730add2ed0"
+    },
+    "fixed": [
+      "xz"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "threads": "no",
+      "small": "no"
+    }
+  },
+  "base/zstd": {
+    "version": "1.6.0",
+    "inputs": {
+      "source.kv": "9507ef69b67add20773a2ad9daf5934aba0907e6572bea0a1d24f2a376b9c828",
+      "package.mk.in": "fdde7b43b11cdae34bd104cbd616d0024a22c3a4a08e34694591ccf2b919cbde",
+      "phases.sh.in": "123dcec8870a789ca3ba8ce17c7bce13120cf29d2e160fa26322513379d0a490"
+    },
+    "fixed": [
+      "zstd"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "threads": "no"
+    }
   }
 }

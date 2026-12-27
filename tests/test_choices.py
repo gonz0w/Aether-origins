@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """Read-only package authoring checks and synthetic manual staging."""
 import hashlib
+import itertools
 import json
 import os
 import shutil
@@ -8,7 +9,8 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import PACKAGES, ROOT, cli_inputs, fixture
+from test_package_drafts import (BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
+                                 cli_inputs, compression_inputs, fixture)
 
 TOOL = ROOT / 'tools/package_choices.py'
 
@@ -59,7 +61,7 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if name in ('lz4', 'xxhash'):
+            if name in COMPRESSION or name in ('lz4', 'xxhash'):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -205,6 +207,127 @@ class ChoiceTests(unittest.TestCase):
                 case.stage.symlink_to(case.source)
                 self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
                 self.assertFalse((case.source / 'usr').exists())
+
+    def test_compression_previews(self):
+        features = {'bzip2': ['recover'], 'gzip': [], 'xz': ['small', 'threads'],
+                    'zstd': ['threads']}
+        for name, flags in features.items():
+            pkg = 'base/' + name
+            default = self.plan(pkg)
+            self.assertEqual(default['selection']['options'], dict.fromkeys(flags, 'no') | {'docs': 'yes'})
+            self.assertEqual(default['selection_sha256'],
+                             self.plan(pkg, '--profile', 'lean', '--use=+docs')['selection_sha256'])
+            identities = set()
+            for values in itertools.product(('no', 'yes'), repeat=len(flags) + 1):
+                options = dict(zip(['docs'] + flags, values))
+                use = ','.join(('+' if v == 'yes' else '-') + k for k, v in options.items())
+                plan = self.plan(pkg, '--use=' + use)
+                self.assertEqual(plan['modification'], 'vanilla')
+                self.assertEqual(plan['base_sha256'], default['base_sha256'])
+                self.assertEqual(plan['selection']['environment'],
+                                 {'ORIGINS_' + k.upper(): v for k, v in options.items()})
+                self.assertNotIn(plan['selection_sha256'], identities)
+                identities.add(plan['selection_sha256'])
+            for invalid in ('+dispatch', '-licenses', '+docs,-docs'):
+                self.command(pkg, '--use=' + invalid, code=64)
+
+    def test_compression_phases(self):
+        features = {'bzip2': '+recover', 'gzip': '', 'xz': '+threads,+small', 'zstd': '+threads'}
+        notices = {'bzip2': ['LICENSE'], 'gzip': ['COPYING'], 'zstd': ['LICENSE', 'COPYING'],
+                   'xz': ['COPYING', 'COPYING.0BSD', 'COPYING.GPLv2', 'COPYING.GPLv3', 'COPYING.LGPLv2.1']}
+        for name in COMPRESSION:
+            profiles = [(), ('--profile', 'lean')]
+            if features[name]:
+                profiles.append(('--use=-docs,' + features[name],))
+            if name == 'xz':
+                profiles.extend([('--use=+small',), ('--use=+threads',)])
+            for args in profiles:
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    compression_inputs(case)
+                    env = self.plan('base/' + name, *args)['selection']['environment']
+                    for phase in ('patch', 'configure', 'build'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    commands = [event['argv'] for event in case.events()]
+                    self.assert_compression_commands(name, env, commands)
+                    payload = {'bin/' + name: b'all' if name == 'xz' else name.encode()}
+                    if env.get('ORIGINS_RECOVER') == 'yes':
+                        payload['bin/bzip2recover'] = b'bzip2recover'
+                    for notice in notices[name]:
+                        (case.source / notice).write_bytes(notice.encode())
+                        payload[f'share/licenses/{name}/{notice.lower()}.txt'] = notice.encode()
+                    if env['ORIGINS_DOCS'] == 'yes':
+                        folder = {'xz': 'src/xz', 'zstd': 'programs'}.get(name, '.')
+                        (case.source / folder / (name + '.1')).write_bytes(b'manual')
+                        payload['share/man/man1/' + name + '.1'] = b'manual'
+                    result = case.run('stage-install', changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    root = case.stage / 'usr'
+                    actual = {}
+                    for path in root.rglob('*'):
+                        self.assertFalse(path.is_symlink())
+                        if path.is_file():
+                            key = str(path.relative_to(root))
+                            actual[key] = path.read_bytes()
+                            self.assertEqual(path.stat().st_mode & 0o7777,
+                                             0o755 if key.startswith('bin/') else 0o644)
+                    self.assertEqual(actual, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def assert_compression_commands(self, name, env, commands):
+        threads = env.get('ORIGINS_THREADS') == 'yes'
+        if name == 'bzip2':
+            expected = [['-D_FILE_OFFSET_BITS=64', *BZIP2_UNITS, '-o', 'bzip2']]
+            if env['ORIGINS_RECOVER'] == 'yes':
+                expected.append(['-D_FILE_OFFSET_BITS=64', 'bzip2recover.c', '-o', 'bzip2recover'])
+            self.assertEqual(commands, expected)
+        elif name == 'zstd':
+            flags = ['-Ilib', '-Ilib/common', '-DXXH_NAMESPACE=ZSTD_', '-DDEBUGLEVEL=0',
+                     '-DZSTD_DISABLE_ASM', '-DZSTD_LEGACY_SUPPORT=0', '-DBACKTRACE_ENABLE=0']
+            if threads:
+                flags += ['-DZSTD_MULTITHREAD', '-pthread']
+            self.assertEqual(commands, [[*flags, *ZSTD_UNITS, '-o', 'zstd']])
+        else:
+            configure = ['./configure', '--prefix=/usr', '--build=build-fixture',
+                         '--host=target-fixture', '--disable-dependency-tracking']
+            if name == 'gzip':
+                configure += ['--enable-cross-guesses=conservative', '--disable-dfltcc']
+                builds = [['-j1', '-C', 'lib'], ['-j1', 'version.h', 'version.c'], ['-j1', 'gzip']]
+            else:
+                configure += ['--disable-shared', '--enable-static', '--disable-nls', '--disable-scripts',
+                              '--disable-xzdec', '--disable-lzmadec', '--disable-lzmainfo',
+                              '--disable-lzma-links', '--disable-doc',
+                              '--enable-threads=' + ('posix' if threads else 'no'),
+                              '--enable-small=' + env['ORIGINS_SMALL']]
+                builds = [['-j1', 'all']]
+            self.assertEqual(commands, [configure, *builds])
+
+    def test_compression_rejections(self):
+        for name in COMPRESSION:
+            with self.subTest(name=name), fixture(name) as case:
+                compression_inputs(case)
+                env = self.plan('base/' + name, '--profile', 'lean')['selection']['environment']
+                for option in env:
+                    self.assertEqual(case.run('build', changes={option: 'auto'}).returncode, 64)
+                binding = 'MAKE' if name in ('gzip', 'xz') else 'CC'
+                self.assertNotEqual(case.run('build', omit=(binding,)).returncode, 0)
+                output = case.source / ('src/xz/xz' if name == 'xz' else name)
+                output.symlink_to('absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(case.events(), [])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                output.unlink()
+                output.write_bytes(b'command')
+                if name == 'xz':
+                    for suffix in ('0BSD', 'GPLv2', 'GPLv3', 'LGPLv2.1'):
+                        (case.source / ('COPYING.' + suffix)).write_bytes(b'notice')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)  # no manual
+                notice = case.source / ('LICENSE' if name == 'bzip2' else 'COPYING')
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                notice.symlink_to(output)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertFalse(case.stage.exists())
 
     def test_reject_choices(self):
         for args in [(), ('base/../make',), ('base/llvm',), ('base/make', '--use='),

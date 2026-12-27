@@ -15,8 +15,24 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {'lz4': '1.11.1', 'xxhash': '0.8.4',
+COMPRESSION = {'bzip2': '1.0.8', 'gzip': '1.15', 'xz': '5.8.5', 'zstd': '1.6.0'}
+PACKAGES = {**COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
+ZSTD_UNITS = '''
+lib/common/debug.c lib/common/entropy_common.c lib/common/error_private.c
+lib/common/fse_decompress.c lib/common/pool.c lib/common/threading.c lib/common/xxhash.c
+lib/common/zstd_common.c lib/compress/fse_compress.c lib/compress/hist.c lib/compress/huf_compress.c
+lib/compress/zstd_compress.c lib/compress/zstd_compress_literals.c
+lib/compress/zstd_compress_sequences.c lib/compress/zstd_compress_superblock.c
+lib/compress/zstd_double_fast.c lib/compress/zstd_fast.c lib/compress/zstd_lazy.c
+lib/compress/zstd_ldm.c lib/compress/zstd_opt.c lib/compress/zstd_preSplit.c
+lib/compress/zstdmt_compress.c lib/decompress/huf_decompress.c lib/decompress/zstd_ddict.c
+lib/decompress/zstd_decompress.c lib/decompress/zstd_decompress_block.c lib/dictBuilder/cover.c
+lib/dictBuilder/divsufsort.c lib/dictBuilder/fastcover.c lib/dictBuilder/zdict.c programs/benchfn.c
+programs/benchzstd.c programs/datagen.c programs/dibio.c programs/fileio.c programs/fileio_asyncio.c
+programs/lorem.c programs/timefn.c programs/util.c programs/zstdcli.c programs/zstdcli_trace.c
+'''.split()
 DEV_INPUT = """CONFIG_TOYBOX=y
 CONFIG_TOYBOX_HELP=y
 CONFIG_TOYBOX_HELP_DASHDASH=y
@@ -48,6 +64,11 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if os.environ.get('FIXTURE_COMPRESSION'):
+    outputs = {'bzip2': 'bzip2', 'bzip2recover': 'bzip2recover', 'zstd': 'zstd',
+               'gzip': 'gzip', 'all': 'src/xz/xz'}
+    if sys.argv[-1] in outputs and not os.environ.get('FIXTURE_EXIT'):
+        pathlib.Path(outputs[sys.argv[-1]]).write_bytes(sys.argv[-1].encode())
 if os.environ.get('FIXTURE_OUTPUT'):
     pathlib.Path(os.environ['FIXTURE_OUTPUT']).write_bytes(b'command')
 if os.environ.get('FIXTURE_PARTIAL'):
@@ -152,6 +173,22 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+def compression_inputs(case):
+    case.env.update(CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool),
+                    FIXTURE_COMPRESSION='1')
+    if case.package == 'bzip2':
+        names = BZIP2_UNITS + ['bzip2recover.c']
+    elif case.package == 'zstd':
+        names = ZSTD_UNITS
+    else:
+        names = ['configure', 'Makefile']
+        (case.source / ('src/xz' if case.package == 'xz' else 'lib')).mkdir(parents=True)
+    for name in names:
+        path = case.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'fixture')
 
 
 def cli_inputs(case, enabled):
@@ -636,12 +673,15 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
-                        if package in ('lz4', 'xxhash'):
+                        if package in COMPRESSION:
+                            compression_inputs(case)
+                        if package in ('lz4', 'xxhash', 'bzip2', 'zstd'):
                             if phase == 'configure':
                                 self.assertEqual(case.run(phase, changes=changes).returncode, 0)
                                 self.assertEqual(case.events(), [])
                                 continue
-                            cli_inputs(case, False)
+                            if package in ('lz4', 'xxhash'):
+                                cli_inputs(case, False)
                             changes['CC'] = str(case.tool)
                         result = case.run(phase, changes=changes)
                         self.assertEqual(result.returncode, 37)

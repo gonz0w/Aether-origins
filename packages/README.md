@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-GNU Make, dash, Toybox, LZ4 and xxHash supply seven **unintegrated recipe drafts**.
+The [eleven draft recipes](#recipe-drafts) include compression and checksum tools.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,10 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/bzip2 1.0.8](base/bzip2/1.0.8/README.md) can add the separate recovery command.
+- [base/gzip 1.15](base/gzip/1.15/README.md) stages gzip with an optional manual.
+- [base/xz 5.8.5](base/xz/5.8.5/README.md) offers small mode and POSIX threads independently.
+- [base/zstd 1.6.0](base/zstd/1.6.0/README.md) can enable pthread workers.
 - [base/lz4 1.11.1](base/lz4/1.11.1/README.md) stages the compression command with optional worker threads.
 - [base/xxhash 0.8.4](base/xxhash/0.8.4/README.md) stages xxhsum with optional x86 dispatch.
 - [base/make 4.4.1](base/make/4.4.1/README.md) bootstraps via the release shell script and stages an optional manual.
