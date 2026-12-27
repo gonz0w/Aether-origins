@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes eleven package drafts.
+The **local authoring layout** now includes fifteen package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -33,8 +33,9 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
-The bzip2, gzip, xz and zstd drafts use their directory names as local
-package names. Only the bzip2 recover option adds a second command.
+The patch, diffutils, sed, m4, bzip2, gzip, xz and zstd drafts use their directory names as local
+package names. GNU diffutils always supplies cmp, diff, diff3 and
+sdiff. The bzip2 recover option adds a second command.
 The `base/lz4` and `base/xxhash` drafts propose local names `lz4` and `xxhash`.
 Repository IDs `base/make`, `base/dash`, `base/toybox`, `base/toybox-dev` and `base/wc` propose the local names
 `make`, `dash`, `toybox`, `toybox-dev` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
@@ -125,7 +126,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the eleven drafts to the
+[local catalog](../../packages/choices.json) binds the fifteen drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -135,6 +136,12 @@ Each uses a single absolute CC wrapper that owns compiler, SDK, flags
 and link policy. Bind its identity and options separately from the preview.
 Use a fresh source and stage per selection. Never reuse a prior binary.
 The preview has no dependency resolver. Consumer validation remains required.
+
+GNU patch, diffutils, sed and M4 use the release configure scripts and
+serial Make calls. Bind the shell, compiler, archiver, ranlib, Make,
+SDK, build and host triples and flags. The lean profile omits manuals
+and retains COPYING. Keep the patch merge, sed i18n and M4 changeword
+choices independent of manual selection and any overlay.
 
 The [compression choices](../../packages/CHOICES.md#available-flags) also
 control the bzip2 recovery command, XZ small mode and XZ or Zstandard

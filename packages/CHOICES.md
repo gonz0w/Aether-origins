@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/patch --use=-merge
+python3 -B tools/package_choices.py base/diffutils --profile lean
+python3 -B tools/package_choices.py base/sed --use=-i18n,-docs
+python3 -B tools/package_choices.py base/m4 --use=+changeword
 python3 -B tools/package_choices.py base/bzip2 --use=+recover
 python3 -B tools/package_choices.py base/gzip --profile lean
 python3 -B tools/package_choices.py base/xz --use=+small,-threads,-docs
@@ -28,6 +32,10 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/patch](base/patch/2.8.1/README.md) | +docs, +merge | -merge omits merge support from GNU patch. |
+| [base/diffutils](base/diffutils/3.12/README.md) | +docs | -docs omits manuals for cmp, diff, diff3 and sdiff. |
+| [base/sed](base/sed/4.10/README.md) | +docs, +i18n | -i18n disables the upstream i18n option. Translated messages are disabled in both modes. |
+| [base/m4](base/m4/1.4.21/README.md) | +docs, -changeword | +changeword enables the upstream extension. |
 | [base/bzip2](base/bzip2/1.0.8/README.md) | +docs, -recover | +recover adds bzip2recover. -docs omits bzip2.1. |
 | [base/gzip](base/gzip/1.15/README.md) | +docs | -docs omits gzip.1. The command stays enabled. |
 | [base/xz](base/xz/5.8.5/README.md) | +docs, -threads, -small | +small favors library size over speed. +threads requests POSIX threads. -docs omits xz.1. |
@@ -49,7 +57,9 @@ Manual choices map to ORIGINS_DOCS=yes or no in existing stage
 drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
 The other feature switches are ORIGINS_DISPATCH for xxHash,
 ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
-All accept yes or no. The owner must separately
+GNU patch, sed and M4 use ORIGINS_MERGE, ORIGINS_I18N and
+ORIGINS_CHANGEWORD respectively. Choosing GNU patch does not apply a
+patch overlay. All switches accept yes or no. The owner must separately
 verify target support before building. Lean never removes legal notices.
 The corrections are separate research selections. A vanilla preview
 does not waive correctness requirements for a supported image. Keep the
