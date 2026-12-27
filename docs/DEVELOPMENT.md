@@ -57,6 +57,16 @@ verification and storage. The ordinary project gate has no TUF dependency.
 Run this affected suite explicitly on TUF fixture or dependency changes. Missing or
 mismatched dependencies fail. No native or production trust behavior is advertised.
 
+## Standalone wc source preflight
+
+Use the [wc preflight](../packages/base/wc/0.8.14/README.md#preflight-the-owner-extraction-inputs)
+to compare the fixed recipe inputs and required source members before proposing
+an owner extraction. Run `python3 -B tools/prepare_toybox.py --wc-preflight ARCHIVE`
+with a physical absolute archive path. The command reads the validated archive
+plan and emits deterministic facts, including the WRKDIR/source mapping.
+It creates no source directory. Source eligibility and recipe execution keep
+their existing gates.
+
 ## Offline source inventory
 
 From a stable checkout, run the following command with Python 3.10 or later.

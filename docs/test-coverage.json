@@ -910,8 +910,14 @@
       "stage": "local/before-merge",
       "contract": "packages/base/make/4.4.1/README.md",
       "tests": [
-        {"path": "tests/test_make_intake.py", "id": "MakeIntakeTests.test_archive_and_recipe_match"},
-        {"path": "tests/test_make_intake.py", "id": "MakeIntakeTests.test_no_links_or_escape"}
+        {
+          "path": "tests/test_make_intake.py",
+          "id": "MakeIntakeTests.test_archive_and_recipe_match"
+        },
+        {
+          "path": "tests/test_make_intake.py",
+          "id": "MakeIntakeTests.test_no_links_or_escape"
+        }
       ]
     },
     {
@@ -2141,6 +2147,38 @@
         }
       ],
       "evidence": "tests/test_desktop_inputs.py"
+    },
+    {
+      "id": "WC-PREFLIGHT-01",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind the fixed standalone wc recipe to the pinned validated Toybox plan and required source facts before proposing owner extraction.",
+      "forbidden": "Execute recipes or sources, materialize output, accept changed recipe or required members, or imply source authority and native readiness.",
+      "status": "covered-host",
+      "gap": "Synthetic source facts only. Actual owner extraction, generation, target link and native qualification remain open.",
+      "family": "Toybox research preparation",
+      "layer": "host metadata and inert tar fixtures",
+      "stage": "local/before-merge",
+      "contract": "packages/base/wc/0.8.14/README.md",
+      "tests": [
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "WcPreflightTests.test_deterministic_source_facts_without_effects"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "WcPreflightTests.test_member_changes_and_missing_generators_reject"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "WcPreflightTests.test_recipe_drift_rejects_before_archive_read"
+        },
+        {
+          "path": "tests/test_toybox_intake.py",
+          "id": "WcPreflightTests.test_opt_in_cli_and_bad_archive_preserve_ordinary_intake"
+        }
+      ],
+      "evidence": "tests/test_toybox_intake.py"
     }
   ]
 }
