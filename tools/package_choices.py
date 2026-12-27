@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = '4f1e8410cc7e23a789f2b47ec78aa50a7e6122f37e54975550dc23bb7017c8b0'
+CATALOG = '8be03296cb9c974f4993a8710c0acb944dd3dd7f79a37eb32bbc83d51a612fcf'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -25,9 +25,10 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/grep, base/findutils, base/gawk, base/less, base/tree,
           base/tar, base/libarchive, base/libzip,
           base/pkgconf, base/ninja, base/autoconf, base/automake, base/libtool,
-          base/flex, base/bison, base/gperf, base/re2c
+          base/flex, base/bison, base/gperf, base/re2c,
+          base/expat, base/jsoncpp, base/libyaml, base/utf8proc
 Options:
-  --profile default|lean     Lean omits optional manuals. Default keeps them.
+  --profile default|lean     Lean omits optional docs. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.
   --overlay FILE SHA256      Absolute series file and independently pinned hash.
 Examples:

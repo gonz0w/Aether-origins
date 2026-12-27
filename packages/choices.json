@@ -504,5 +504,67 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/expat": {
+    "version": "2.11.0",
+    "inputs": {
+      "source.kv": "71c039fc5bd75a562ab17114000a801385a5e87d4f6edb3eea94343c86990417",
+      "package.mk.in": "42cdc08bc7b903be7c68ce092301b21a62ebf47ec842325f9e1284313449ab4f",
+      "phases.sh.in": "f4f63d45784ae83f9e3756aadb7f47682a0d248d1e3fe2a6fc63a672a26c351c"
+    },
+    "fixed": [
+      "libexpat.a",
+      "expat.h",
+      "expat_external.h",
+      "expat_config.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/jsoncpp": {
+    "version": "1.9.8",
+    "inputs": {
+      "source.kv": "26473c3bf0e6f713f630bcbf32f62f29877559fbb6257e4a25195a571a9f34fb",
+      "package.mk.in": "eb6ac32b4b7af9f0acdd7c9ac7476c565c73f75d46b994e47ef3e225815928ad",
+      "phases.sh.in": "f861e9698b89f8cba7f0a5f28ce12a2e6aa551206c8ba04acce2ddd6a720542d"
+    },
+    "fixed": [
+      "libjsoncpp.a",
+      "json/json.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libyaml": {
+    "version": "0.2.7",
+    "inputs": {
+      "source.kv": "b28b196aa16e209f722a981917eaa0326b2dc3da13e03a4584dd857137b0a26a",
+      "package.mk.in": "cd39c530dac5a6997e07e9bdaf443e345f9f8a9b8decee0a7c9334d33528ba99",
+      "phases.sh.in": "1fb0f2b2667d48baa94958db3239ae9728858963ffa8007cc16fd0432b1c511f"
+    },
+    "fixed": [
+      "libyaml.a",
+      "yaml.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/utf8proc": {
+    "version": "2.12.0",
+    "inputs": {
+      "source.kv": "e576faa546aa87b8b8d21e5d0fc59f2920cabb4cfbe7c94f5ed36e269885b942",
+      "package.mk.in": "6574d658bba12d20c9cdd074cf366c4a7e7b173f0e210fa6b4623b4c9ccd5cee",
+      "phases.sh.in": "a9aa85e96fc93ca2bd586b773a765d3a3c3c8f4020eb08036967ecf06f079070"
+    },
+    "fixed": [
+      "libutf8proc.a",
+      "utf8proc.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

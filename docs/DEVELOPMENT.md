@@ -339,7 +339,9 @@ requirements with scoped reasons. Existing small-fix and test commands remain un
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in the ordinary gate. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. For generators they check
+tests check the selected manual and notice payloads. For data libraries they verify
+exact CMake arguments, static archives and headers in both profiles.
+For generators they check
 host tool bindings, the Bison header rule and lean runtime data.
 For build tools they check
 pinned arguments, optional manuals, support data and partial stage rejection.

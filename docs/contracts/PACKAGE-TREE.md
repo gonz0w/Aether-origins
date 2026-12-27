@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 32 package drafts.
+The **local authoring layout** now includes 36 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 32 drafts to the
+[local catalog](../../packages/choices.json) binds the 36 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,25 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Data libraries
+
+Expat, libyaml, JsonCpp and utf8proc use a pinned host CMAKE wrapper,
+Ninja and an absolute CMAKE_TOOLCHAIN_FILE. Bind the target compilers,
+archiver, flags, SDK, probe results and runtime libraries explicitly.
+Confine discovery to approved inputs and block network access. In
+particular, utf8proc test configuration can download Unicode data.
+
+Give each selection a fresh WRKDIR/build and private stage. Build only
+the named static target, serially. Copy its archive from build/out,
+the public headers and required notices together. Lean drops only the
+upstream README. Preserve failed directories for inspection. These drafts
+omit shared libraries, command suites, package metadata and CMake exports.
+
+Check target definitions for static consumers and inspect the generated
+Expat configuration against the SDK. Verify JsonCpp header and library ABI
+agreement. The pinned Expat README warns of unfixed security issues.
+Keep that warning in the admission review even for lean selections.
 
 ### Source generators
 
