@@ -120,7 +120,7 @@ def options(args):
 
 def preview(package, args):
     profile, flags, overlay = options(args)
-    catalog = json.loads(read(PACKAGES / 'choices.json', 16384, CATALOG), object_pairs_hook=unique)
+    catalog = json.loads(read(PACKAGES / 'choices.json', 128 * 1024, CATALOG), object_pairs_hook=unique)
     if package not in catalog:
         raise Usage('Unknown draft package. See --help.')
     row = catalog[package]
