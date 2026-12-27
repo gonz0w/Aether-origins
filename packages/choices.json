@@ -96,5 +96,35 @@
       "wc"
     ],
     "defaults": {}
+  },
+  "base/lz4": {
+    "version": "1.11.1",
+    "inputs": {
+      "source.kv": "abc53a02b464c7073a9d7b67b663708d92e6e0751af19a98f9a8eaed7827d607",
+      "package.mk.in": "3aba9ba94bcad8c10de79f821f9509aee66525594730d0baae62de1631289e08",
+      "phases.sh.in": "a1157ccc5360914a29723189488885b6f891fe00a8929c3192ee6eb712b99de1"
+    },
+    "fixed": [
+      "lz4"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "threads": "no"
+    }
+  },
+  "base/xxhash": {
+    "version": "0.8.4",
+    "inputs": {
+      "source.kv": "444badcceba45255eb8368dcd07ca846e3f3b253fb4eea67a341ce4c4e01bbec",
+      "package.mk.in": "4cd0a3b121cd9092aa56b866af29705a7e128e21920debf03ea6a952fca8e5ae",
+      "phases.sh.in": "8198bda2f0fa268a91a642dba086431815476c221ce755e1ce252e936c49cfbc"
+    },
+    "fixed": [
+      "xxhsum"
+    ],
+    "defaults": {
+      "docs": "yes",
+      "dispatch": "no"
+    }
   }
 }

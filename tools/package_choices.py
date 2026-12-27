@@ -13,13 +13,13 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = '652dcb505045d067a82ce76a6c3d2218eec9aa990facb97def3c594ebaa3ba4a'
+CATALOG = 'e2445a95ae403428a790394af756d7259a441b2f4de47cfd4ee404c4dba9bba0'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
 Usage: python3 -B tools/package_choices.py PACKAGE [OPTIONS]
        python3 -B tools/package_choices.py --help | --version
-Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc
+Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4, base/xxhash
 Options:
   --profile default|lean     Lean omits optional manuals. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.
@@ -123,7 +123,7 @@ def preview(package, args):
         root = PACKAGES if name.startswith('base/') else directory
         data = read(root / name, 65536, digest)
         if name == 'source.kv':
-            # Only the five byte-pinned deferred records reach this point.
+            # Only the byte-pinned deferred records reach this point.
             source = dict(line.split('=', 1) for line in data.decode('ascii').splitlines())
     base = dict(package=package, version=row['version'], inputs=row['inputs'], fixed=row['fixed'])
     base_hash = identity(base)
@@ -142,6 +142,9 @@ def preview(package, args):
         values[name], reasons[name] = ('yes' if flag[0] == '+' else 'no'), 'explicit'
 
     env = {'ORIGINS_DOCS': values['docs']} if 'docs' in values else {}
+    for feature in ('threads', 'dispatch'):
+        if feature in values:
+            env['ORIGINS_' + feature.upper()] = values[feature]
     selected = dict(base, environment=env, options=values, patches=[])
     if 'correction' in row:
         patch = row['correction']

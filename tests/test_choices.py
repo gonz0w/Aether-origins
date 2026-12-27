@@ -8,7 +8,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import PACKAGES, ROOT, fixture
+from test_package_drafts import PACKAGES, ROOT, cli_inputs, fixture
 
 TOOL = ROOT / 'tools/package_choices.py'
 
@@ -59,7 +59,9 @@ class ChoiceTests(unittest.TestCase):
                              (root / 'source.kv').read_text().splitlines()))
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
-            if name in ('make', 'dash'):
+            if name in ('lz4', 'xxhash'):
+                self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
+            elif name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -110,6 +112,99 @@ class ChoiceTests(unittest.TestCase):
                              self.plan(pkg, '--use=-' + flag)['selection_sha256'])
         self.assertEqual(self.plan('base/make', '--use=-docs,+grep-status')['selection'],
                          self.plan('base/make', '--use=+grep-status,-docs')['selection'])
+
+    def test_cli_selections_drive_build_and_stage(self):
+        for name, exe, flag, folder in [('lz4', 'lz4', 'threads', 'programs'),
+                                        ('xxhash', 'xxhsum', 'dispatch', 'cli')]:
+            pkg = 'base/' + name
+            default = self.plan(pkg)
+            self.assertEqual(default['selection']['options'], {'docs': 'yes', flag: 'no'})
+            self.assertEqual(self.plan(pkg, '--profile', 'lean', '--use=+docs')['selection_sha256'],
+                             default['selection_sha256'])
+            for args, docs, enabled in [((), True, False), (('--profile', 'lean'), False, False),
+                                        (('--use=+' + flag + ',-docs',), False, True),
+                                        (('--profile', 'lean', '--use=+docs,+' + flag), True, True)]:
+                plan = self.plan(pkg, *args)
+                self.assertEqual(plan['base_sha256'], default['base_sha256'])
+                self.assertEqual(plan['modification'], 'vanilla')
+                self.assertEqual(plan['selection_sha256'] == default['selection_sha256'],
+                                 docs and not enabled)
+                env = plan['selection']['environment']
+                self.assertEqual(env, {'ORIGINS_DOCS': 'yes' if docs else 'no',
+                                       'ORIGINS_' + flag.upper(): 'yes' if enabled else 'no'})
+                with self.subTest(name=name, args=args), fixture(name) as case:
+                    expected_args = cli_inputs(case, enabled)
+                    env = dict(env, CC=str(case.tool), FIXTURE_OUTPUT=exe)
+                    for phase in ('patch', 'configure', 'build'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    event, = case.events()
+                    self.assertEqual(event['cwd'], str(case.source))
+                    argv = event['argv']
+                    self.assertEqual(argv[-2:], ['-o', exe])
+                    self.assertCountEqual(argv[:-2], expected_args)
+                    sub = case.source / folder
+                    (sub / 'COPYING').write_bytes(b'cli notice')
+                    self.assertEqual((case.source / exe).read_bytes(), b'command')
+                    notices = 'share/licenses/' + name + '/'
+                    expected = {'bin/' + exe: b'command', notices + 'copying.txt': b'cli notice',
+                                notices + 'license.txt': b'library'}
+                    if name == 'lz4':
+                        (case.source / 'lib/LICENSE').write_bytes(b'library')
+                        expected[notices + 'overview.txt'] = (case.source / 'LICENSE').read_bytes()
+                    else:
+                        (case.source / 'LICENSE').write_bytes(b'library')
+                    if docs:
+                        (sub / (exe + '.1')).write_bytes(b'manual')
+                        expected['share/man/man1/' + exe + '.1'] = b'manual'
+                    run = case.run('stage-install', changes=env)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    root = case.stage / 'usr'
+                    actual = {}
+                    for path in root.rglob('*'):
+                        self.assertFalse(path.is_symlink())
+                        if path.is_file():
+                            actual[str(path.relative_to(root))] = path.read_bytes()
+                            self.assertEqual(path.stat().st_mode & 0o7777,
+                                             0o755 if path.name == exe else 0o644)
+                    self.assertEqual(actual, expected)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_cli_invalid_inputs_stop(self):
+        for name, exe, flag, other, folder in [('lz4', 'lz4', 'threads', 'dispatch', 'programs'),
+                                               ('xxhash', 'xxhsum', 'dispatch', 'threads', 'cli')]:
+            for flags in ('+' + other, '+' + flag + ',-' + flag, '-licenses'):
+                self.command('base/' + name, '--use=' + flags, code=64)
+            with self.subTest(name=name), fixture(name) as case:
+                cli_inputs(case, False)
+                env = {'CC': str(case.tool), 'ORIGINS_DOCS': 'no'}
+                self.assertNotEqual(case.run('build', omit=('CC',)).returncode, 0)
+                for change in [{'CC': 'cc'}, {'ORIGINS_' + flag.upper(): 'auto'}]:
+                    self.assertNotEqual(case.run('build', changes={**env, **change}).returncode, 0)
+                output = case.source / exe
+                output.symlink_to('absent')
+                self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                self.assertEqual(case.events(), [])
+                output.unlink()
+                self.assertEqual(case.run('build', changes={**env, 'FIXTURE_EXIT': '7'}).returncode, 7)
+                output.write_bytes(b'command')
+                if name == 'lz4':
+                    (case.source / 'lib/LICENSE').write_bytes(b'library')
+                sub = case.source / folder
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                notice = sub / 'COPYING'
+                notice.symlink_to('../LICENSE')
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                notice.unlink()
+                notice.write_bytes(b'notice')
+                for change in [{'STAGEDIR': str(case.root / 'other')}, {'ORIGINS_DOCS': 'auto'},
+                               {'ORIGINS_DOCS': 'yes'}]:
+                    self.assertNotEqual(case.run('stage-install', changes={**env, **change}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                case.stage.parent.mkdir(exist_ok=True)
+                case.stage.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
 
     def test_reject_choices(self):
         for args in [(), ('base/../make',), ('base/llvm',), ('base/make', '--use='),

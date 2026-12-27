@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes five package drafts.
+The **local authoring layout** now includes seven package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -33,6 +33,7 @@ local package mapping. Never infer a recipe or installation from their presence.
 | files/line-read.patch | Optional Toybox development correction selected explicitly by the Aether fit only |
 | README.md | Role, options, dependency/test/native limitations and source/license/update review links; documentation, not an install manifest |
 
+The `base/lz4` and `base/xxhash` drafts propose local names `lz4` and `xxhash`.
 Repository IDs `base/make`, `base/dash`, `base/toybox`, `base/toybox-dev` and `base/wc` propose the local names
 `make`, `dash`, `toybox`, `toybox-dev` and `wc` in their Make definitions. The [wc draft](../../packages/base/wc/0.8.14/README.md)
 shares Toybox's exact source pin and has its own standalone selection. The consumer must check collisions
@@ -122,9 +123,15 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the five drafts to the
+[local catalog](../../packages/choices.json) binds the seven drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
-keeps fixed options separate and emits the existing manual stage variable.
+keeps fixed options separate and emits only declared environment choices.
+The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
+[xxHash](../../packages/base/xxhash/0.8.4/README.md) CLI drafts use
+ORIGINS_DOCS and respectively ORIGINS_THREADS or ORIGINS_DISPATCH.
+Each uses a single absolute CC wrapper that owns compiler, SDK, flags
+and link policy. Bind its identity and options separately from the preview.
+Use a fresh source and stage per selection. Never reuse a prior binary.
 It has no dependency resolver. Consumer validation remains required.
 
 [GNU Make](../../packages/base/make/4.4.1/README.md) selects its man page with

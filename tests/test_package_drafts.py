@@ -15,7 +15,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
+PACKAGES = {'lz4': '1.11.1', 'xxhash': '0.8.4',
+            'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 DEV_INPUT = """CONFIG_TOYBOX=y
 CONFIG_TOYBOX_HELP=y
 CONFIG_TOYBOX_HELP_DASHDASH=y
@@ -47,6 +48,8 @@ row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
+if os.environ.get('FIXTURE_OUTPUT'):
+    pathlib.Path(os.environ['FIXTURE_OUTPUT']).write_bytes(b'command')
 if os.environ.get('FIXTURE_PARTIAL'):
     pathlib.Path(os.environ['FIXTURE_PARTIAL']).write_bytes(b'partial')
 if sys.argv[1:] == ['scripts/genconfig.sh', '-n'] and 'RAW_CONFIG' in os.environ:
@@ -149,6 +152,33 @@ def fixture(package):
         raise
     else:
         shutil.rmtree(case.root)
+
+
+def cli_inputs(case, enabled):
+    """Mirror the pinned CLI translation units with inert test files."""
+    if case.package == 'lz4':
+        sources = ['lib/' + f + '.c' for f in
+                   ('lz4', 'lz4file', 'lz4frame', 'lz4hc', 'xxhash')]
+        sources += ['programs/' + f + '.c' for f in
+                    ('bench', 'lorem', 'lz4cli', 'lz4io', 'threadpool', 'timefn', 'util')]
+        switches = ['-Ilib', '-DXXH_NAMESPACE=LZ4_',
+                    '-DLZ4IO_MULTITHREAD=' + str(int(enabled)),
+                    '-DLZ4F_MULTITHREAD=' + str(int(enabled))]
+        if enabled:
+            switches.append('-pthread')
+    else:
+        sources = ['xxhash.c'] + ['cli/' + f + '.c' for f in
+                  ('xsum_arch', 'xsum_bench', 'xsum_os_specific', 'xsum_output',
+                   'xsum_sanity_check', 'xxhsum')]
+        switches = []
+        if enabled:
+            sources.append('xxh_x86dispatch.c')
+            switches.append('-DXXHSUM_DISPATCH=1')
+    for name in sources:
+        path = case.source / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(b'fixture')
+    return sources + switches
 
 
 class PackageDraftTests(unittest.TestCase):
@@ -605,7 +635,15 @@ class PackageDraftTests(unittest.TestCase):
             for phase in ('configure', 'build'):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
-                        result = case.run(phase, changes={'FIXTURE_EXIT': '37'})
+                        changes = {'FIXTURE_EXIT': '37'}
+                        if package in ('lz4', 'xxhash'):
+                            if phase == 'configure':
+                                self.assertEqual(case.run(phase, changes=changes).returncode, 0)
+                                self.assertEqual(case.events(), [])
+                                continue
+                            cli_inputs(case, False)
+                            changes['CC'] = str(case.tool)
+                        result = case.run(phase, changes=changes)
                         self.assertEqual(result.returncode, 37)
                         self.assertEqual(len(case.events()), 1)
                         self.assertFalse(case.stage.exists())
