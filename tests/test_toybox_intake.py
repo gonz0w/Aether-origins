@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: BSD-2-Clause
 """Frozen Toybox research intake with inert tar fixtures."""
-from contextlib import contextmanager, redirect_stderr
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+import gzip
+import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -18,6 +21,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import package_choices as choices  # noqa: E402
 import prepare_comm as comm  # noqa: E402
 import research_intake as intake  # noqa: E402
+import prepare_toybox as toybox  # noqa: E402
+import wc_preflight as wc  # noqa: E402
 
 PROFILE = intake.TOYBOX
 COMMENT = {'comment': 'b7ec52ac35e075caffca5d330995d44e8dbfc8c3'}
@@ -161,6 +166,98 @@ class ToyboxIntakeTests(unittest.TestCase):
             child, = parent.iterdir()
             self.assertFalse((child / 'receipt.json').exists())
             self.assertEqual((child / 'source/tests/sha1sum.test').read_bytes(), b'inert')
+
+
+class WcPreflightTests(unittest.TestCase):
+    def fixture(self, *, missing=None, changed=None):
+        payloads = {name: ('inert fixture ' + name).encode() for name in wc.MEMBERS}
+        pins = {name: hashlib.sha256(data).hexdigest() for name, data in payloads.items()}
+        if missing:
+            del payloads[missing]
+        if changed:
+            payloads[changed] += b'!'
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode='w', format=tarfile.PAX_FORMAT, pax_headers=COMMENT) as tar:
+            def add(name, kind, data=b'', target=''):
+                item = tarfile.TarInfo(PROFILE.root + '/' + name)
+                item.type, item.size, item.linkname = kind, len(data), target
+                tar.addfile(item, io.BytesIO(data))
+            files = dict(payloads, **{'tests/sha1sum.test': b'inert', 'www/about.html': b'page'})
+            directories = {''}
+            for name in files:
+                parts = name.split('/')
+                directories.update('/'.join(parts[:i]) for i in range(1, len(parts)))
+            for name in sorted(directories):
+                add(name, tarfile.DIRTYPE)
+            for name, data in files.items():
+                add(name, tarfile.REGTYPE, data)
+            for name, target in LINKS.items():
+                add(name, tarfile.SYMTYPE, target=target)
+        return gzip.compress(buf.getvalue()), pins
+
+    def test_deterministic_source_facts_without_effects(self):
+        compressed, pins = self.fixture()
+        with (mock.patch.object(wc, 'MEMBERS', pins),
+              mock.patch.object(intake, 'read_archive', return_value=compressed) as read,
+              mock.patch.object(intake, 'materialize') as materialize,
+              mock.patch.object(subprocess, 'run') as run):
+            first = wc.check('/unused/archive')
+            self.assertEqual(first, wc.check('/another/archive'))
+            self.assertEqual(first['owner_extraction'], dict(archive_root='toybox-0.8.14',
+                                                            destination='WRKDIR/source'))
+            self.assertEqual(first['status'], 'source-preflight-only')
+            self.assertEqual(first['recipe'][0]['path'], 'miniconfig')
+            self.assertEqual({row['path']: row['sha256'] for row in first['members']}, pins)
+            self.assertEqual(len(first['recipe']), 4)
+            read.assert_called_with('/another/archive', PROFILE)
+            materialize.assert_not_called()
+            run.assert_not_called()
+
+    def test_member_changes_and_missing_generators_reject(self):
+        for name in wc.MEMBERS:
+            for alteration in ('missing', 'changed'):
+                compressed, pins = self.fixture(**{alteration: name})
+                with (self.subTest(name=name, alteration=alteration),
+                      mock.patch.object(wc, 'MEMBERS', pins),
+                      mock.patch.object(intake, 'read_archive', return_value=compressed),
+                      self.assertRaisesRegex(intake.IntakeError, 'Required source member')):
+                    wc.check('/unused/archive')
+
+    def test_recipe_drift_rejects_before_archive_read(self):
+        with scratch() as parent:
+            recipe = parent / 'recipe'
+            shutil.copytree(wc.RECIPE, recipe)
+            with mock.patch.object(wc, 'RECIPE', recipe), mock.patch.object(intake, 'read_archive') as read:
+                for name in wc.RECIPE_PINS:
+                    path = recipe / name
+                    original = path.read_bytes()
+                    path.write_bytes(original + b'!')
+                    with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                        wc.check('/unused/archive')
+                    path.write_bytes(original)
+                read.assert_not_called()
+
+    def test_opt_in_cli_and_bad_archive_preserve_ordinary_intake(self):
+        with mock.patch.object(intake, 'main', return_value=37) as normal:
+            self.assertEqual(toybox.main(['archive', 'parent']), 37)
+            normal.assert_called_once_with(['archive', 'parent'], PROFILE, toybox.HELP)
+        compressed, pins = self.fixture()
+        with (mock.patch.object(wc, 'MEMBERS', pins),
+              mock.patch.object(intake, 'read_archive', return_value=compressed),
+              redirect_stdout(io.StringIO()) as output):
+            self.assertEqual(toybox.main(['--wc-preflight', '/unused/archive']), 0)
+            self.assertEqual(json.loads(output.getvalue())['schema'], 'origins-wc-source-preflight-v1')
+        for args in (['--wc-preflight'], ['--wc-preflight', 'a', 'b']):
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(toybox.main(args), 64)
+        with scratch() as parent:
+            archive = parent / 'bad.gz'
+            archive.write_bytes(b'x' * PROFILE.size)
+            result = subprocess.run([sys.executable, str(ROOT / 'tools/prepare_toybox.py'),
+                                     '--wc-preflight', str(archive)], capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b'')
+            self.assertEqual(list(parent.iterdir()), [archive])
 
 
 if __name__ == '__main__':
