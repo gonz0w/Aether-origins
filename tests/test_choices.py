@@ -9,7 +9,8 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (GENERATORS, GENERATOR_SUPPORT, generator_inputs,
+from test_package_drafts import (DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+                                 GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
                                  SOURCE_COMMANDS, SOURCE_TOOLS, cli_inputs, compression_inputs,
@@ -67,7 +68,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in GENERATORS or name in ('make', 'dash'):
+            elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -436,6 +437,13 @@ class ChoiceTests(unittest.TestCase):
                     self.assertNotEqual(case.run('stage-install').returncode, 0)
                     self.assertEqual(len(case.events()), 3)
 
+    def test_data_library_previews(self):
+        self.check_tool_previews({'expat': {}, 'jsoncpp': {}, 'libyaml': {}, 'utf8proc': {}},
+                                 {'expat': ['libexpat.a', 'expat.h', 'expat_external.h', 'expat_config.h'],
+                                  'jsoncpp': ['libjsoncpp.a', 'json/json.h'],
+                                  'libyaml': ['libyaml.a', 'yaml.h'],
+                                  'utf8proc': ['libutf8proc.a', 'utf8proc.h']})
+
     def test_archive_previews(self):
         self.check_tool_previews({'tar': {}, 'libarchive': {'zlib': 'no'}, 'libzip': {}},
                                  {'libarchive': ['libarchive.a', 'archive.h', 'archive_entry.h'],
@@ -454,7 +462,19 @@ class ChoiceTests(unittest.TestCase):
                      '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
                      '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out',
                      '-DCMAKE_INSTALL_PREFIX=/usr', '-DBUILD_SHARED_LIBS=OFF']
-        if case.package == 'libarchive':
+        if case.package in DATA_LIBS:
+            target, flags = {
+                'expat': ('expat', 'EXPAT_SHARED_LIBS=OFF EXPAT_BUILD_TOOLS=OFF EXPAT_BUILD_EXAMPLES=OFF '
+                          'EXPAT_BUILD_TESTS=OFF EXPAT_BUILD_DOCS=OFF EXPAT_BUILD_FUZZERS=OFF '
+                          'EXPAT_BUILD_PKGCONFIG=OFF EXPAT_OSSFUZZ_BUILD=OFF EXPAT_ENABLE_INSTALL=OFF'),
+                'libyaml': ('yaml', 'BUILD_TESTING=OFF YAML_STATIC_LIB_NAME=yaml'),
+                'utf8proc': ('utf8proc', 'UTF8PROC_INSTALL=OFF UTF8PROC_ENABLE_TESTING=OFF'),
+                'jsoncpp': ('jsoncpp_static', 'BUILD_STATIC_LIBS=ON BUILD_OBJECT_LIBS=OFF STATIC_SUFFIX:STRING= '
+                            'JSONCPP_WITH_TESTS=OFF JSONCPP_WITH_POST_BUILD_UNITTEST=OFF JSONCPP_WITH_EXAMPLE=OFF '
+                            'JSONCPP_WITH_INSTALL=OFF JSONCPP_WITH_PKGCONFIG_SUPPORT=OFF JSONCPP_WITH_CMAKE_PACKAGE=OFF'),
+            }[case.package]
+            configure += ['-D' + flag for flag in flags.split()]
+        elif case.package == 'libarchive':
             target = 'archive_static'
             disabled = ('INSTALL TEST TAR CPIO CAT UNZIP MBEDTLS NETTLE OPENSSL MD LIBB2 '
                         'LZ4 LZO LZMA ZSTD BZip2 LIBXML2 BSDXML EXPAT PCREPOSIX PCRE2POSIX '
@@ -468,6 +488,61 @@ class ChoiceTests(unittest.TestCase):
                         'ENABLE_WINDOWS_CRYPTO ENABLE_BZIP2 ENABLE_LZMA ENABLE_ZSTD')
             configure += ['-D' + key + '=OFF' for key in disabled.split()]
         return [configure, ['--build', build, '--parallel', '1', '--target', target]]
+
+    def test_data_library_phases(self):
+        for name in DATA_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    archive_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    readme = 'ReadMe.md' if name == 'libyaml' else 'README.md'
+                    if profile == 'lean':
+                        (case.source / readme).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    notice = 'copying' if name == 'expat' else 'license'
+                    payload = {'lib/' + case.env['FIXTURE_ARCHIVE']: name.encode(),
+                               f'share/licenses/{name}/{notice}.txt': DATA_NOTICES[name].encode()}
+                    for header in DATA_HEADERS[name]:
+                        path = header if name == 'jsoncpp' else 'include/' + header.split('/')[-1]
+                        payload[path] = header.encode()
+                    if name == 'expat':
+                        payload['include/expat_config.h'] = b'target config'
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/README.md'] = readme.encode()
+                    self.assert_payload(case, payload)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual([e['argv'] for e in case.events()], self.archive_commands(case, env))
+
+    def test_data_library_rejections(self):
+        for name in DATA_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                archive_inputs(case)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                self.assertNotEqual(case.run('configure', omit=('CMAKE_TOOLCHAIN_FILE',)).returncode, 0)
+                self.assertFalse(case.events())
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                build = case.source.parent / 'build'
+                (build / 'out').symlink_to(case.source)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                (build / 'out').unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [case.source / item for item in (DATA_NOTICES[name], DATA_HEADERS[name][-1])]
+                if name == 'expat':
+                    required.append(build / 'expat_config.h')
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.write_bytes(data)
+                case.stage.mkdir(parents=True)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual(list(case.stage.iterdir()), [])
+                self.assertEqual(len(case.events()), 2)
 
     def test_archive_phases(self):
         for name in ARCHIVES:

@@ -7,6 +7,10 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/expat --profile lean
+python3 -B tools/package_choices.py base/libyaml --profile lean
+python3 -B tools/package_choices.py base/jsoncpp --profile lean
+python3 -B tools/package_choices.py base/utf8proc --profile lean
 python3 -B tools/package_choices.py base/flex --profile lean
 python3 -B tools/package_choices.py base/bison --profile lean
 python3 -B tools/package_choices.py base/gperf --profile lean
@@ -49,6 +53,10 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/expat](base/expat/2.11.0/README.md) | +docs | Keep the generated configuration header with both XML headers. |
+| [base/libyaml](base/libyaml/0.2.7/README.md) | +docs | Keep yaml.h and the static YAML library. |
+| [base/jsoncpp](base/jsoncpp/1.9.8/README.md) | +docs | Keep all ten public C++ headers. |
+| [base/utf8proc](base/utf8proc/2.12.0/README.md) | +docs | Keep utf8proc.h and the Unicode data notice. |
 | [base/flex](base/flex/2.7.22/README.md) | +docs | Keep FlexLexer.h with the scanner generator. |
 | [base/bison](base/bison/3.8.2/README.md) | +docs | Keep parser skeletons, macros and transforms. |
 | [base/gperf](base/gperf/3.3/README.md) | +docs | Stage only the command, notice and optional manual. |
@@ -87,8 +95,9 @@ flags override the profile. Use one comma-separated `--use=` argument
 (up to 256 characters after the equals sign). Prefix each flag with
 `+` or `-`. Unknown, repeated or contradictory flags fail. No ambient USE,
 ORIGINS_DOCS, compiler variables or host library probes influence the plan.
-Manual choices map to ORIGINS_DOCS=yes or no in existing stage
-drafts. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
+Documentation choices map to ORIGINS_DOCS=yes or no. For the four
+[data libraries](../docs/contracts/PACKAGE-TREE.md#data-libraries), lean
+omits only the upstream README. LZ4, XZ and Zstandard map threads to ORIGINS_THREADS.
 The other feature switches are ORIGINS_DISPATCH for xxHash,
 ORIGINS_SMALL for XZ and ORIGINS_RECOVER for bzip2.
 Only Ninja maps +pselect to ORIGINS_PSELECT=yes. Its default allows

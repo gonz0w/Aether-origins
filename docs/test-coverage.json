@@ -4,6 +4,34 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "DATA-LIBS-85",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind Expat, libyaml, JsonCpp and utf8proc to static targets, public headers, notices and optional README files.",
+      "forbidden": "Stale outputs, reused stages, missing required headers or dropped notices in lean mode.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_data_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_data_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_data_library_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "GENERATORS-81",
       "owner": "Aether-origins",
       "milestone": "OR-04",

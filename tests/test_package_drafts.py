@@ -28,7 +28,16 @@ ARCHIVES = {'tar': '1.35', 'libarchive': '3.8.11', 'libzip': '1.12.1'}
 BUILD_TOOLS = {'pkgconf': '3.0.11', 'ninja': '1.13.2', 'autoconf': '2.73',
                'automake': '1.20', 'libtool': '2.6.2'}
 GENERATORS = {'flex': '2.7.22', 'bison': '3.8.2', 'gperf': '3.3', 're2c': '4.6'}
-PACKAGES = {**GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+DATA_LIBS = {'expat': '2.11.0', 'jsoncpp': '1.9.8', 'libyaml': '0.2.7', 'utf8proc': '2.12.0'}
+DATA_HEADERS = {
+    'expat': ['lib/expat.h', 'lib/expat_external.h'],
+    'jsoncpp': ['include/json/' + stem + '.h' for stem in
+                'allocator assertions config forwards json json_features reader value version writer'.split()],
+    'libyaml': ['include/yaml.h'],
+    'utf8proc': ['utf8proc.h'],
+}
+DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
+PACKAGES = {**DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -127,13 +136,16 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         (build / 'CMakeCache.txt').write_text('fixture')
         if name == 'libzip':
             (build / 'zipconf.h').write_text('#define ZIP_STATIC')
-        else:
+        elif name == 'expat':
+            (build / 'expat_config.h').write_bytes(b'target config')
+        elif name == 'libarchive':
             enabled = '-DENABLE_ZLIB=ON' in sys.argv and not os.environ.get('FIXTURE_NO_ZLIB')
             (build / 'config.h').write_text('#define HAVE_LIBZ 1' if enabled else '/* #undef HAVE_LIBZ */')
     elif sys.argv[1] == '--build':
         out = pathlib.Path(sys.argv[2]) / 'out'
         out.mkdir(exist_ok=True)
-        (out / (name + '.a')).write_bytes(name.encode())
+        archive = os.environ.get('FIXTURE_ARCHIVE', name + '.a')
+        (out / archive).write_bytes(name.encode())
 if os.environ.get('FIXTURE_TEXT') and not os.environ.get('FIXTURE_EXIT'):
     for output in json.loads(os.environ['FIXTURE_TEXT']).get(sys.argv[-1], []):
         pathlib.Path(output).write_bytes(output.encode())
@@ -353,7 +365,12 @@ def archive_inputs(case):
         case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
                         FIXTURE_LIBRARY=name)
         files = ['CMakeLists.txt']
-        if name == 'libarchive':
+        if name in DATA_LIBS:
+            case.env['FIXTURE_ARCHIVE'] = 'lib' + name.removeprefix('lib') + '.a'
+            files += DATA_HEADERS[name] + [DATA_NOTICES[name], 'ReadMe.md' if name == 'libyaml' else 'README.md']
+            if name == 'utf8proc':
+                files.append('utf8proc_data.c')
+        elif name == 'libarchive':
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
@@ -902,7 +919,7 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ARCHIVES:
+                        if package in ARCHIVES or package in DATA_LIBS:
                             archive_inputs(case)
                             if phase == 'build' and package != 'tar':
                                 self.assertEqual(case.run('configure').returncode, 0)
