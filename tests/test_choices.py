@@ -4,12 +4,13 @@ import hashlib
 import itertools
 import json
 import os
+from pathlib import Path
 import shutil
 import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -67,7 +68,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -716,6 +717,188 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def arithmetic_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
+                  '--disable-shared', '--enable-static']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'gmp':
+            return [[str(case.source / 'configure'), *common, '--disable-cxx', '--disable-assembly', '--disable-fat'],
+                    ['-j1', shell, 'SUBDIRS=mpn mpz mpq mpf printf scanf rand', 'all']]
+        dependencies = ['--with-gmp=' + case.env['GMP_PREFIX']]
+        if case.package == 'libmpc':
+            dependencies += ['--with-mpfr=' + case.env['MPFR_PREFIX']]
+        return [[str(case.source / 'configure'), *common, *dependencies],
+                ['-j1', '-C', 'src', shell, 'all' if case.package == 'mpfr' else 'libmpc.la']]
+
+    def test_arithmetic_library_previews(self):
+        self.check_tool_previews({name: {} for name in ARITHMETIC_LIBS},
+                                 {name: [lib] for name, lib in ARITHMETIC_ARCHIVES.items()})
+
+    def test_arithmetic_library_phases(self):
+        for name in ARITHMETIC_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    arithmetic_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / 'README').unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'MAKEFLAGS': 'ambient',
+                                                     'MFLAGS': 'ambient', 'ABI': 'ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    output = case.source.parent / 'build'
+                    archive = ARITHMETIC_ARCHIVES[name]
+                    relative = '.libs/' + archive if name == 'gmp' else 'src/.libs/' + archive
+                    payload = {'lib/' + archive: relative.encode()}
+                    for header in ARITHMETIC_HEADERS[name]:
+                        payload['include/' + header.split('/')[-1]] = header.encode()
+                    for notice in ARITHMETIC_NOTICES[name]:
+                        payload[f'share/licenses/{name}/{notice}'] = notice.encode()
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/README'] = b'README'
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([event['argv'] for event in events], self.arithmetic_library_commands(case))
+                    self.assertEqual([event['cwd'] for event in events], [str(output)] * 2)
+                    for event in events:
+                        self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(event['environment']['MAKEFLAGS'], '')
+                        self.assertEqual(event['environment']['MFLAGS'], '')
+                        if name == 'gmp':
+                            self.assertEqual(event['environment']['ABI'], '64')
+                            for binding in ('CC_FOR_BUILD', 'CPP_FOR_BUILD'):
+                                self.assertEqual(event['environment'][binding], case.env[binding])
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+
+    def test_arithmetic_library_rejections(self):
+        for name in ARITHMETIC_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                arithmetic_library_inputs(case)
+                bindings = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                            'BUILD_TRIPLE', 'HOST_TRIPLE']
+                if name == 'gmp':
+                    bindings += ['CC_FOR_BUILD', 'CPP_FOR_BUILD']
+                else:
+                    bindings += ['GMP_PREFIX']
+                    if name == 'libmpc':
+                        bindings += ['MPFR_PREFIX']
+                for binding in bindings:
+                    self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'},
+                               {'BUILD_SHELL': 'relative'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                linked = case.root / 'linked-tool'
+                linked.symlink_to(case.tool)
+                self.assertEqual(case.run('configure', changes={'BUILD_SHELL': str(linked)}).returncode, 64)
+                for binding in ('GMP_PREFIX', 'MPFR_PREFIX'):
+                    if binding not in case.env:
+                        continue
+                    self.assertEqual(case.run('configure', changes={binding: 'relative'}).returncode, 64)
+                    prefix = case.root / ('linked-' + binding)
+                    prefix.symlink_to(case.env[binding], target_is_directory=True)
+                    self.assertEqual(case.run('configure', changes={binding: str(prefix)}).returncode, 64)
+                    for directory in ('include', 'lib'):
+                        path = Path(case.env[binding]) / directory
+                        for file in path.iterdir():
+                            data = file.read_bytes()
+                            file.unlink()
+                            self.assertNotEqual(case.run('configure').returncode, 0)
+                            file.symlink_to(case.source / 'absent')
+                            self.assertNotEqual(case.run('configure').returncode, 0)
+                            file.unlink()
+                            file.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                if name == 'libmpc':
+                    for header in ('src/mpc.h', 'src/mpc-impl.h'):
+                        path = case.source / header
+                        data = path.read_bytes()
+                        path.write_bytes(b'wrong configuration')
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        self.assertEqual(len(case.events()), 1)
+                        path.write_bytes(data)
+                artifact = output / ('.libs' if name == 'gmp' else 'src/.libs')
+                artifact.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                artifact.unlink()
+                if name == 'mpfr':
+                    patches = output / 'src/get_patches.c'
+                    patches.write_bytes(b'preserve')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(patches.read_bytes(), b'preserve')
+                    patches.unlink()
+                    patches.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertTrue(patches.is_symlink())
+                    patches.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / file for file in ARITHMETIC_CONFIG[name]]
+                required += [output / ('.libs/' if name == 'gmp' else 'src/.libs/') / ARITHMETIC_ARCHIVES[name]]
+                if name == 'mpfr':
+                    required += [output / 'src/get_patches.c']
+                if name == 'libmpc':
+                    required += [case.source / 'src/mpc.h', case.source / 'src/mpc-impl.h']
+                    for header in ('src/mpc.h', 'src/mpc-impl.h'):
+                        path = case.source / header
+                        data = path.read_bytes()
+                        path.write_bytes(b'wrong configuration')
+                        self.assertNotEqual(case.run('stage-install').returncode, 0)
+                        self.assertFalse(case.stage.exists())
+                        path.write_bytes(data)
+                required += [case.source / file for file in ARITHMETIC_NOTICES[name]]
+                required += [(output if name in ('gmp', 'libmpc') else case.source) / file
+                             for file in ARITHMETIC_HEADERS[name]]
+                for path in dict.fromkeys(required):
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'toybox')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                manual = case.source / 'README'
+                manual.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'),
+                                                                        'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name).exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(len(case.events()), 2)
+
+    def test_arithmetic_library_failures(self):
+        for name in ARITHMETIC_LIBS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    arithmetic_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                    output = case.source.parent / 'build'
+                    self.assertFalse((output / ('.libs/' if name == 'gmp' else 'src/.libs/') /
+                                      ARITHMETIC_ARCHIVES[name]).exists())
 
     def python_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture']

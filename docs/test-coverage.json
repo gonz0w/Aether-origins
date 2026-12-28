@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "ARITHMETIC-LIBS-100",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind GMP host generators separately from target tools and require explicit target arithmetic dependencies for MPFR and GNU MPC.",
+      "forbidden": "Missing dependency inputs, stale or unsafe outputs, dropped notices or silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_arithmetic_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_arithmetic_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_arithmetic_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_arithmetic_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "PYTHON-LIBS-98",
       "owner": "Aether-origins",
       "milestone": "OR-04",
