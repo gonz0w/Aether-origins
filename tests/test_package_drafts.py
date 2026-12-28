@@ -37,9 +37,17 @@ DATA_HEADERS = {
     'utf8proc': ['utf8proc.h'],
 }
 DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
+HTTP_LIBS = {'brotli': '1.2.1', 'nghttp2': '1.71.0', 'nghttp3': '1.19.0'}
+HTTP_ARCHIVES = {'brotli': ['libbrotlidec.a', 'libbrotlicommon.a'],
+                 'nghttp2': ['libnghttp2.a'], 'nghttp3': ['libnghttp3.a']}
+HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
+                           ('decode', 'port', 'shared_dictionary', 'types')],
+                'nghttp2': ['lib/includes/nghttp2/nghttp2.h'],
+                'nghttp3': ['lib/includes/nghttp3/nghttp3.h']}
+HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -170,6 +178,10 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
     if sys.argv[1] == '-S':
         build = pathlib.Path(sys.argv[4])
         (build / 'CMakeCache.txt').write_text('fixture')
+        if os.environ.get('FIXTURE_HTTP_VERSION'):
+            version = build / 'lib/includes' / os.environ['FIXTURE_HTTP_VERSION']
+            version.parent.mkdir(parents=True)
+            version.write_bytes(b'target version')
         if name == 'libzip':
             (build / 'zipconf.h').write_text('#define ZIP_STATIC')
         elif name == 'expat':
@@ -181,7 +193,8 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         out = pathlib.Path(sys.argv[2]) / 'out'
         out.mkdir(exist_ok=True)
         archive = os.environ.get('FIXTURE_ARCHIVE', name + '.a')
-        (out / archive).write_bytes(name.encode())
+        for archive in os.environ.get('FIXTURE_HTTP_ARCHIVES', archive).split():
+            (out / archive).write_bytes(name.encode())
 if os.environ.get('FIXTURE_TIC') and '-o' in sys.argv and not os.environ.get('FIXTURE_EXIT'):
     out = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])
     for name in ('d/dumb', 'v/vt100', 'x/xterm-256color'):
@@ -420,6 +433,29 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def http_inputs(case):
+    name = case.package
+    toolchain = case.root / 'target toolchain.cmake'
+    toolchain.write_bytes(b'fixture')
+    case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
+                    FIXTURE_LIBRARY=name, FIXTURE_HTTP_ARCHIVES=' '.join(HTTP_ARCHIVES[name]))
+    if name in HTTP_VERSION:
+        case.env['FIXTURE_HTTP_VERSION'] = HTTP_VERSION[name]
+    files = ['CMakeLists.txt', 'LICENSE' if name == 'brotli' else 'COPYING',
+             'README.md' if name == 'brotli' else 'README.rst', *HTTP_HEADERS[name]]
+    if name in HTTP_VERSION:
+        files += ['CMakeOptions.txt', 'lib/includes/' + HTTP_VERSION[name] + '.in']
+    if name == 'nghttp3':
+        files += ['lib/sfparse/COPYING']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+    if name == 'nghttp2':
+        (case.source / 'lib/sfparse.c').write_text('/*\n * Copyright (c) 2023 sfparse contributors\n */\nint fixture;\n')
 
 
 def terminal_inputs(case):
@@ -1027,6 +1063,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in HTTP_LIBS:
+                            http_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

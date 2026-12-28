@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "HTTP-LIBS-92",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage only the selected static Brotli decoder pair and HTTP libraries with their public headers, generated versions and notices.",
+      "forbidden": "Implicit encoder, application or provider selection, stale or symlinked output, missing notices and substitution of an archive version header for a generated one.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_http_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_http_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_http_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_http_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "TERMINAL-TOOLS-90",
       "owner": "Aether-origins",
       "milestone": "OR-04",

@@ -1,0 +1,126 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libnghttp3.a
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+source_headers() {
+    for path in lib lib/includes lib/includes/nghttp3; do
+        directory "$path"
+    done
+    regular_file lib/includes/nghttp3/nghttp3.h
+    regular_file lib/includes/nghttp3/version.h.in
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/CMakeCache.txt"
+    for path in lib lib/includes lib/includes/nghttp3; do
+        directory "$build/$path"
+    done
+    regular_file "$build/lib/includes/nghttp3/version.h"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        regular_file CMakeOptions.txt
+        source_headers
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_INSTALL_LIBDIR=lib \
+            -DCMAKE_BUILD_TYPE=None \
+            -DSTATIC_LIB_SUFFIX= \
+            -DENABLE_LIB_ONLY=ON \
+            -DENABLE_SHARED_LIB=OFF \
+            -DENABLE_STATIC_LIB=ON \
+            -DBUILD_TESTING=OFF \
+            -DENABLE_ASAN=OFF
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target nghttp3_static
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/nghttp3" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        source_headers
+        regular_file COPYING
+        directory lib/sfparse
+        regular_file lib/sfparse/COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file README.rst
+        fi
+        test ! -e "$STAGEDIR" || exit 64
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/nghttp3" "$usr/share/licenses/nghttp3"
+        cp "$library" "$usr/lib/libnghttp3.a"
+        cp lib/includes/nghttp3/nghttp3.h "$usr/include/nghttp3/"
+        cp "$build/lib/includes/nghttp3/version.h" "$usr/include/nghttp3/"
+        cp COPYING "$usr/share/licenses/nghttp3/copying.txt"
+        cp lib/sfparse/COPYING "$usr/share/licenses/nghttp3/sfparse-copying.txt"
+        chmod 0644 "$usr/share/licenses/nghttp3/sfparse-copying.txt"
+        chmod 0644 "$usr/lib/libnghttp3.a" "$usr/include/nghttp3/nghttp3.h" \
+            "$usr/include/nghttp3/version.h" "$usr/share/licenses/nghttp3/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/nghttp3"
+            cp README.rst "$usr/share/doc/nghttp3/README.rst"
+            chmod 0644 "$usr/share/doc/nghttp3/README.rst"
+        fi ;;
+esac
