@@ -1,0 +1,193 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+
+check_dependencies() {
+    private_path "${EVENT_PREFIX:?target libevent prefix required}"
+    private_path "${TINFO_PREFIX:?target ncurses prefix required}"
+    for prefix in "$EVENT_PREFIX" "$TINFO_PREFIX"; do
+        case $prefix in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        directory "$prefix"
+        for sub in include lib share share/licenses; do directory "$prefix/$sub"; done
+    done
+    directory "$EVENT_PREFIX/include/event2"
+    directory "$EVENT_PREFIX/share/licenses/libevent"
+    directory "$TINFO_PREFIX/share/licenses/ncurses"
+    regular_file "$EVENT_PREFIX/include/event2/event.h"
+    regular_file "$EVENT_PREFIX/include/event2/event-config.h"
+    regular_file "$EVENT_PREFIX/lib/libevent.a"
+    regular_file "$EVENT_PREFIX/share/licenses/libevent/license.txt"
+    regular_file "$TINFO_PREFIX/include/term.h"
+    regular_file "$TINFO_PREFIX/include/curses.h"
+    regular_file "$TINFO_PREFIX/lib/libtinfo.a"
+    regular_file "$TINFO_PREFIX/share/licenses/ncurses/copying.txt"
+}
+
+check_config() {
+    check_dependencies
+    directory "$build"
+    directory "$build/include"
+    regular_file "$build/Makefile"
+    regular_file "$build/include/ncurses.h"
+    cmp "$TINFO_PREFIX/include/curses.h" "$build/include/ncurses.h" || exit 64
+    bound_tool "${YACC:?pinned yacc wrapper required}"
+    bound_tool "${PKG_CONFIG:?pinned target pkg-config wrapper required}"
+    for tool in "$YACC" "$PKG_CONFIG"; do
+        case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+    done
+    grep -Fxq "LIBEVENT_CORE_CFLAGS = -I$EVENT_PREFIX/include" "$build/Makefile" || exit 64
+    grep -Fxq "LIBEVENT_CORE_LIBS = $EVENT_PREFIX/lib/libevent.a" "$build/Makefile" || exit 64
+    grep -Fxq "LIBTINFO_CFLAGS = -I$build/include -I$TINFO_PREFIX/include" "$build/Makefile" || exit 64
+    grep -Fxq "LIBTINFO_LIBS = $TINFO_PREFIX/lib/libtinfo.a" "$build/Makefile" || exit 64
+    grep -Fxq "YACC = $YACC" "$build/Makefile" || exit 64
+    grep -Fxq "PKG_CONFIG = $PKG_CONFIG --static" "$build/Makefile" || exit 64
+    grep -Fxq 'DEFAULT_TERM = screen' "$build/Makefile" || exit 64
+    grep -Fxq 'sysconfdir = /etc' "$build/Makefile" || exit 64
+    grep -Eq '^AM_LDFLAGS = -static( |$)' "$build/Makefile" || exit 64
+    awk -v event="$EVENT_PREFIX/lib/libevent.a" -v tinfo="$TINFO_PREFIX/lib/libtinfo.a" \
+        -v private_include="-I$build/include" -v tinfo_include="-I$TINFO_PREFIX/include" -v event_include="-I$EVENT_PREFIX/include" '
+        $1 == "AM_CPPFLAGS" && $2 == "=" {
+            includes++
+            if ($3 != private_include || $4 != tinfo_include || $5 != event_include) bad=1
+        }
+        $1 == "LIBS" && $2 == "=" {
+            lines++
+            for (i=3; i<=NF; i++) {
+                if ($i == event) e++
+                else if ($i == tinfo) t++
+                else if ($i !~ /^-l(m|rt|util|nsl|socket|xnet|resolv|network|bsd|util-freebsd)$/) bad=1
+            }
+        }
+        $1 == "DEFS" && $2 == "=" {
+            defs++
+            for (i=3; i<=NF; i++) {
+                if ($i == "-DHAVE_EVENT2_EVENT_H=1") eh++
+                if ($i == "-DHAVE_NCURSES_H=1") nh++
+                if ($i == "-DHAVE_FORKPTY=1") fp++
+                if ($i ~ /^-D(HAVE_(SYSTEMD|UTEMPTER|UTF8PROC|JEMALLOC)|ENABLE_(SIXEL|CGROUPS)|NEED_FUZZING)(=|$)/) bad=1
+            }
+        }
+        END { if (includes != 1 || lines != 1 || e != 1 || t != 1 || defs != 1 || eh != 1 || nh != 1 || fp != 1 || bad) exit 1 }
+    ' "$build/Makefile" || exit 64
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        if test "$1" = configure; then
+            for tool in "${CC:?target compiler wrapper required}" "${AR:?target archiver wrapper required}" "${RANLIB:?target ranlib wrapper required}" "${YACC:?pinned yacc wrapper required}" "${PKG_CONFIG:?pinned target pkg-config wrapper required}"; do bound_tool "$tool"; done
+            for tool in "$YACC" "$PKG_CONFIG"; do
+                case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+            done
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            check_dependencies
+            for file in configure cmd-parse.c cmd-parse.y; do regular_file "$file"; done
+            fresh "$build"
+            mkdir "$build"
+            mkdir "$build/include"
+            cp "$TINFO_PREFIX/include/curses.h" "$build/include/ncurses.h"
+            chmod 0644 "$build/include/ncurses.h"
+            cd "$build"
+            export LIBS='' YFLAGS=''
+            export PKG_CONFIG_PATH='' PKG_CONFIG_LIBDIR=/dev/null
+            export LIBEVENT_CORE_CFLAGS="-I$EVENT_PREFIX/include" LIBEVENT_CORE_LIBS="$EVENT_PREFIX/lib/libevent.a"
+            export LIBTINFO_CFLAGS="-I$build/include -I$TINFO_PREFIX/include" LIBTINFO_LIBS="$TINFO_PREFIX/lib/libtinfo.a"
+            unset LIBEVENT_CFLAGS LIBEVENT_LIBS LIBTINFOW_CFLAGS LIBTINFOW_LIBS
+            unset LIBNCURSES_CFLAGS LIBNCURSES_LIBS LIBNCURSESW_CFLAGS LIBNCURSESW_LIBS
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --sysconfdir=/etc \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" --enable-static \
+                --with-TERM=screen --disable-debug --disable-asan --disable-fuzzing \
+                --disable-utempter --disable-utf8proc --disable-systemd --disable-cgroups \
+                --disable-sixel --disable-jemalloc
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            for file in tmux cmd-parse.c cmd-parse.o; do fresh "$build/$file"; done
+            cd "$build"
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" tmux
+            check_config
+            regular_file "$build/tmux"
+            test -x "$build/tmux" || exit 64
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/tmux" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        regular_file "$build/tmux"
+        test -x "$build/tmux" || exit 64
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            bound_tool "${SED:?pinned sed wrapper required}"
+            regular_file tmux.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/tmux"
+        cp "$build/tmux" "$usr/bin/tmux"
+        chmod 0755 "$usr/bin/tmux"
+        cp COPYING "$usr/share/licenses/tmux/COPYING"
+        cp "$EVENT_PREFIX/share/licenses/libevent/license.txt" "$usr/share/licenses/tmux/libevent-license.txt"
+        cp "$TINFO_PREFIX/share/licenses/ncurses/copying.txt" "$usr/share/licenses/tmux/ncurses-copying.txt"
+        chmod 0644 "$usr/share/licenses/tmux/"*
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            "$SED" -e 's|@SYSCONFDIR@|/etc|g' "$source/tmux.1" >"$usr/share/man/man1/tmux.1"
+            regular_file "$usr/share/man/man1/tmux.1"
+            if grep -F '@SYSCONFDIR@' "$usr/share/man/man1/tmux.1" >/dev/null; then
+                exit 64
+            else
+                test "$?" -eq 1 || exit 64
+            fi
+            chmod 0644 "$usr/share/man/man1/tmux.1"
+        fi ;;
+esac

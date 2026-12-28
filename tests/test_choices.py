@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -726,6 +726,159 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def terminal_dependency_commands(self, case):
+        name = case.package
+        build = case.source.parent / 'build'
+        configure = [str(case.source / 'configure'), '--prefix=/usr']
+        if name == 'tmux':
+            configure += ['--sysconfdir=/etc', '--build=build-fixture', '--host=target-fixture', '--enable-static', '--with-TERM=screen', '--disable-debug', '--disable-asan', '--disable-fuzzing', '--disable-utempter', '--disable-utf8proc', '--disable-systemd', '--disable-cgroups', '--disable-sixel', '--disable-jemalloc']
+            make = ['-j1', 'SHELL=' + case.env['BUILD_SHELL'], 'tmux']
+        else:
+            configure += ['--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture', '--disable-shared', '--enable-static', '--disable-examples']
+            make = ['-j1', 'SHELL=' + case.env['BUILD_SHELL'], '-C', str(build / 'src'), 'all']
+        return [configure, make]
+
+    def test_terminal_dependency_previews(self):
+        self.check_tool_previews({name: {} for name in TERMINAL_DEPS},
+                                 {'tmux': ['tmux'], 'libedit': ['libedit.a']})
+
+    def test_terminal_dependency_phases(self):
+        for name in TERMINAL_DEPS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    terminal_dependency_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        for path in ([case.source / 'tmux.1'] if name == 'tmux' else [case.source / 'doc/editline.3.roff', case.source / 'doc/editline.7.roff']):
+                            path.unlink()
+                    before = {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes=env)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    payload = {'share/licenses/' + name + ('/COPYING' if name == 'tmux' else '/copying.txt'): b'COPYING',
+                               'share/licenses/' + name + '/ncurses-copying.txt': b'share/licenses/ncurses/copying.txt'}
+                    if name == 'tmux':
+                        payload.update({'bin/tmux': b'tmux', 'share/licenses/tmux/libevent-license.txt': b'share/licenses/libevent/license.txt'})
+                        if profile == 'default':
+                            payload['share/man/man1/tmux.1'] = b'manual /etc\n'
+                    else:
+                        payload.update({'lib/libedit.a': b'src/.libs/libedit.a', 'include/histedit.h': b'src/histedit.h'})
+                        if profile == 'default':
+                            payload.update({'share/man/man' + n + '/' + stem + '.' + n: ('doc/' + stem + '.' + n + '.roff').encode() for stem, n in [('editline', '3'), ('editline', '7'), ('editrc', '5')]})
+                    self.assert_payload(case, payload)
+                    self.assertEqual(before, {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()})
+                    self.assertEqual([e['argv'] for e in case.events()[:2]], self.terminal_dependency_commands(case))
+                    for event in case.events()[:2]:
+                        self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(event['environment']['MAKEFLAGS'], '')
+                        self.assertEqual(event['environment']['MFLAGS'], '')
+                    configure = case.events()[0]['environment']
+                    self.assertEqual(configure['LIBS'], '')
+                    if name == 'tmux':
+                        self.assertEqual(configure['LIBEVENT_CORE_CFLAGS'], '-I' + case.env['EVENT_PREFIX'] + '/include')
+                        self.assertEqual(configure['LIBEVENT_CORE_LIBS'], case.env['EVENT_PREFIX'] + '/lib/libevent.a')
+                        self.assertEqual(configure['LIBTINFO_CFLAGS'], '-I' + str(case.source.parent / 'build/include') + ' -I' + case.env['TINFO_PREFIX'] + '/include')
+                        self.assertEqual(configure['LIBTINFO_LIBS'], case.env['TINFO_PREFIX'] + '/lib/libtinfo.a')
+                        self.assertEqual(configure['PKG_CONFIG'], case.env['PKG_CONFIG'])
+                        self.assertEqual(case.events()[2]['argv'], ['-e', 's|@SYSCONFDIR@|/etc|g', str(case.source / 'tmux.1')]) if profile == 'default' else self.assertEqual(len(case.events()), 2)
+                    else:
+                        self.assertEqual(configure['CPPFLAGS'], '-I' + case.env['TINFO_PREFIX'] + '/include')
+                        self.assertEqual(configure['LDFLAGS'], '-L' + case.env['TINFO_PREFIX'] + '/lib ' + case.env['LDFLAGS'])
+                        self.assertEqual(configure['AWK'], case.env['AWK'])
+                        self.assertEqual(configure['NROFF'], case.env['NROFF'])
+                    count = len(case.events())
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), count)
+
+    def test_terminal_dependency_rejections(self):
+        for name in TERMINAL_DEPS:
+            with self.subTest(name=name), fixture(name) as case:
+                terminal_dependency_inputs(case)
+                keys = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE', 'TINFO_PREFIX'] + (['YACC', 'PKG_CONFIG', 'EVENT_PREFIX'] if name == 'tmux' else ['AWK', 'NROFF'])
+                for key in keys:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for changes in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'TINFO_PREFIX': '/unsafe path'}):
+                    self.assertEqual(case.run('configure', changes=changes).returncode, 64)
+                providers = [Path(case.env['TINFO_PREFIX']) / p for p in ('include/term.h', 'include/curses.h', 'lib/libtinfo.a', 'share/licenses/ncurses/copying.txt')]
+                if name == 'libedit':
+                    providers.append(Path(case.env['TINFO_PREFIX']) / 'include/termcap.h')
+                else:
+                    providers += [Path(case.env['EVENT_PREFIX']) / p for p in ('include/event2/event.h', 'include/event2/event-config.h', 'lib/libevent.a', 'share/licenses/libevent/license.txt')]
+                for path in providers:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                self.assertFalse(case.events())
+                self.assertEqual(case.run('configure').returncode, 0)
+                output = case.source.parent / 'build'
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                makefile = output / ('Makefile' if name == 'tmux' else 'src/Makefile')
+                original = makefile.read_bytes()
+                mutations = [(b'LIBS = ', b'LIBS = -lambient ')]
+                mutations += [(b'DEFS = ', b'DEFS = -DHAVE_SYSTEMD=1 '), (b'YACC = ', b'YACC = /ambient/'), (b'DEFAULT_TERM = screen', b'DEFAULT_TERM = xterm'), (b'AM_LDFLAGS = -static', b'AM_LDFLAGS = -shared'), (b'-DHAVE_FORKPTY=1', b'-DHAVE_FORKPTY=0'), (b'AM_CPPFLAGS = ', b'AM_CPPFLAGS = -I/ambient ')] if name == 'tmux' else [(b'CPPFLAGS = ', b'CPPFLAGS = -I/ambient '), (b'AWK = ', b'AWK = /ambient/'), (b'NROFF = ', b'NROFF = /ambient/')]
+                for old, new in mutations:
+                    makefile.write_bytes(original.replace(old, new))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                makefile.write_bytes(original)
+                extra = output / ('include/ncurses.h' if name == 'tmux' else 'config.h')
+                original = extra.read_bytes()
+                extra.write_bytes(b'wrong configuration')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                extra.write_bytes(original)
+                for rel in (['tmux', 'cmd-parse.c', 'cmd-parse.o'] if name == 'tmux' else ['src/libedit.la', 'src/vi.h', 'src/.libs']):
+                    stale = output / rel
+                    stale.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    stale.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = providers + [case.source / 'COPYING', output / ('tmux' if name == 'tmux' else 'src/.libs/libedit.a')]
+                required += [case.source / 'src/histedit.h', output / 'src/help.h'] if name == 'libedit' else []
+                for path in required:
+                    data, mode = path.read_bytes(), path.stat().st_mode & 0o777
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.write_bytes(data)
+                    path.chmod(mode)
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_terminal_dependency_failures(self):
+        for name in TERMINAL_DEPS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    terminal_dependency_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    result = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(result.returncode, 37, result.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+        for change in ({'FIXTURE_EXIT': '37'}, {'FIXTURE_SED_EMPTY': 'yes'}, {'FIXTURE_SED_RAW': 'yes'}):
+            with self.subTest(transform=change), fixture('tmux') as case:
+                terminal_dependency_inputs(case)
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertEqual(case.run('build').returncode, 0)
+                result = case.run('stage-install', changes=change)
+                self.assertEqual(result.returncode, 37 if 'FIXTURE_EXIT' in change else 64)
+                self.assertTrue(case.stage.exists())
+                self.assertEqual(len(case.events()), 3)
 
     def file_admin_commands(self, case):
         name = case.package

@@ -49,6 +49,8 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+TERMINAL_DEPS = {'tmux': '3.8a', 'libedit': '20260512-3.1'}
+
 FILE_ADMIN = {'attr': '2.6.0', 'acl': '2.4.0'}
 FILE_COMMANDS = {'attr': ['getfattr', 'setfattr'], 'acl': ['getfacl', 'setfacl']}
 FILE_HEADERS = {'attr': ['attributes.h', 'error_context.h', 'libattr.h'], 'acl': ['acl.h', 'libacl.h']}
@@ -143,7 +145,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -187,7 +189,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -203,6 +205,13 @@ if os.environ.get('FIXTURE_FAIL_TARGET') in sys.argv[1:]:
     os.environ['FIXTURE_EXIT'] = '37'
 if os.environ.get('FIXTURE_FAIL_CONFIGURE') and sys.argv[1].endswith('/configure'):
     os.environ['FIXTURE_EXIT'] = '37'
+if sys.argv[1:3] == ['-e', 's|@SYSCONFDIR@|/etc|g']:
+    if not os.environ.get('FIXTURE_EXIT'):
+        data = pathlib.Path(sys.argv[3]).read_text()
+        if os.environ.get('FIXTURE_SED_EMPTY'):
+            sys.exit(0)
+        sys.stdout.write(data if os.environ.get('FIXTURE_SED_RAW') else data.replace('@SYSCONFDIR@', '/etc'))
+    sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 if sys.argv[1:2] == ['-e'] and 'EXPORT' in sys.argv[2]:
     if not os.environ.get('FIXTURE_EXIT'):
         if os.environ.get('FIXTURE_SED_EMPTY'):
@@ -246,6 +255,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'tmux':
+                paths = ['Makefile']
+            if name == 'libedit':
+                paths = ['Makefile', 'config.h', 'src/Makefile']
             if name in ('attr', 'acl'):
                 paths = ['Makefile', 'include/config.h']
             if name == 'libestr':
@@ -283,7 +296,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name in ('attr', 'acl'):
+            if name == 'tmux':
+                paths = ['tmux', 'cmd-parse.c']
+            elif name == 'libedit':
+                root = pathlib.Path(sys.argv[sys.argv.index('-C') + 1]).parent
+                paths = ['src/.libs/libedit.a', 'src/libedit.la'] + ['src/' + f for f in 'vi.h emacs.h common.h fcns.h help.h func.h'.split()]
+            elif name in ('attr', 'acl'):
                 paths = ['.libs/lib' + name + '.a', '.libs/libmisc.a', 'libmisc.la'] + {'attr': ['getfattr', 'setfattr'], 'acl': ['getfacl', 'setfacl']}[name]
             elif name == 'libestr':
                 paths = ['src/.libs/libestr.a']
@@ -322,6 +340,16 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
             if name in ('attr', 'acl') and path in ('getfattr', 'setfattr', 'getfacl', 'setfacl'):
+                output.chmod(0o755)
+            if name == 'tmux' and path == 'Makefile':
+                values = {k: os.environ[k] for k in ('LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'YACC')}
+                values.update(PKG_CONFIG=os.environ['PKG_CONFIG'] + ' --static', DEFAULT_TERM='screen', sysconfdir='/etc', AM_LDFLAGS='-static', LIBS=os.environ['LIBEVENT_CORE_LIBS'] + ' ' + os.environ['LIBTINFO_LIBS'], DEFS='-DHAVE_EVENT2_EVENT_H=1 -DHAVE_NCURSES_H=1 -DHAVE_FORKPTY=1', AM_CPPFLAGS=os.environ['LIBTINFO_CFLAGS'] + ' ' + os.environ['LIBEVENT_CORE_CFLAGS'])
+                output.write_text(''.join(k + ' = ' + v + '\\n' for k,v in values.items()))
+            if name == 'libedit' and path in ('Makefile', 'src/Makefile'):
+                output.write_text('LIBS = -ltinfo\\n' + '\\n'.join(k + ' = ' + os.environ[k] for k in ('AWK', 'NROFF', 'CPPFLAGS', 'LDFLAGS')) + '\\n')
+            if name == 'libedit' and path == 'config.h':
+                output.write_text(''.join('#define ' + k + ' 1\\n' for k in ('HAVE_LIBTINFO', 'HAVE_CURSES_H', 'HAVE_TERM_H')))
+            if name == 'tmux' and path == 'tmux':
                 output.chmod(0o755)
             if name in ('attr', 'acl') and path == 'Makefile':
                 output.write_text('LIBS = \\nLTLIBINTL = \\nsysconfdir = /etc\\nSED = ' + os.environ['SED'] + '\\nCPPFLAGS = ' + os.environ['CPPFLAGS'] + ' -DNDEBUG' + '\\n')
@@ -452,7 +480,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -658,6 +686,35 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def terminal_dependency_inputs(case):
+    name = case.package
+    tool = case.root / 'bound-tool'
+    tool.write_bytes(case.tool.read_bytes())
+    tool.chmod(0o700)
+    case.env.update(FIXTURE_BUILDER=name, CC=str(tool), AR=str(tool), RANLIB=str(tool), AWK=str(tool), NROFF=str(tool), YACC=str(tool), SED=str(tool), PKG_CONFIG=str(tool))
+    files = ['configure', 'COPYING']
+    if name == 'tmux':
+        files += ['tmux.1', 'cmd-parse.y', 'cmd-parse.c']
+        prefix = case.root / 'event'
+        for file in ('include/event2/event.h', 'include/event2/event-config.h', 'lib/libevent.a', 'share/licenses/libevent/license.txt'):
+            path = prefix / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(file.encode())
+        case.env['EVENT_PREFIX'] = str(prefix)
+    else:
+        files += ['src/histedit.h', 'src/makelist', 'src/vi.c', 'src/emacs.c', 'src/common.c', 'doc/editline.3.roff', 'doc/editline.7.roff', 'doc/editrc.5.roff']
+    prefix = case.root / 'tinfo'
+    for file in ('include/term.h', 'include/curses.h', 'include/termcap.h', 'lib/libtinfo.a', 'share/licenses/ncurses/copying.txt'):
+        path = prefix / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+    case.env['TINFO_PREFIX'] = str(prefix)
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'manual @SYSCONFDIR@\n' if file == 'tmux.1' else file.encode())
 
 
 def file_admin_inputs(case):
@@ -1520,6 +1577,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in TERMINAL_DEPS:
+                            terminal_dependency_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 69 package drafts.
+The **local authoring layout** now includes 71 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 69 drafts to the
+[local catalog](../../packages/choices.json) binds the 71 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,27 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Terminal dependencies
+
+Bind [tmux](../../packages/base/tmux/3.8a/README.md) and
+[libedit](../../packages/base/libedit/20260512-3.1/README.md) to the
+target [libtinfo](../../packages/base/ncurses/6.6/README.md) headers and
+archive. For tmux also bind the combined static
+[libevent](../../packages/base/libevent/2.1.13/README.md) provider.
+Verify probe results, host generators, final links and provider receipts
+before native use. Keep generated files in private build directories.
+Supply the ncurses.h spelling of curses.h only for the tmux build.
+For libedit keep the editrc.5.roff probe input even in lean builds.
+Verify all six generated headers and review the host shell and AWK
+used by the upstream makelist script.
+
+The current ncurses selection supplies dumb, vt100 and xterm-256color.
+It lacks the screen entry for tmux's cross-build default. The terminal
+outside tmux and the terminal emulated inside a pane need separate checks.
+Keep sessions on hold pending matching data, PTY and socket support and
+review of the platform fallback. Neither draft selects a system shell or
+changes the existing terminal database.
 
 ### File administration tools
 

@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 69 drafts default to vanilla. The earlier inspector
+patch order. All 71 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [tmux and libedit](contracts/PACKAGE-TREE.md#terminal-dependencies),
+verify target libtinfo for both and combined libevent for tmux. Check the
+pane's terminal description separately before starting a session.
 For [attr and acl](contracts/PACKAGE-TREE.md#file-administration-tools),
 bind the target attr headers before building acl. Verify restore safeguards
 and filesystem support before use. Leave the configuration example inactive.
