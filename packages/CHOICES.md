@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/libffi --profile lean
+python3 -B tools/package_choices.py base/mpdecimal --use=-docs
 python3 -B tools/package_choices.py base/libevent --profile lean
 python3 -B tools/package_choices.py base/libuv --use=-docs
 python3 -B tools/package_choices.py base/pcre2 --profile lean
@@ -69,6 +71,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/libffi](base/libffi/3.8.3/README.md) | +docs | Static library with both target headers. |
+| [base/mpdecimal](base/mpdecimal/4.0.1/README.md) | +docs | Static C library with 64-bit portable arithmetic. |
 | [base/libevent](base/libevent/2.1.13/README.md) | +docs | Combined static library without OpenSSL, threads or kqueue. |
 | [base/libuv](base/libuv/1.53.0/README.md) | +docs | Static library and public headers. Native backend unresolved. |
 | [base/pcre2](base/pcre2/10.49/README.md) | +docs | Eight-bit Unicode library. No JIT. |

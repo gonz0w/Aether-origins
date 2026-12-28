@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [51 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [53 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/libffi 3.8.3](base/libffi/3.8.3/README.md) — Static foreign function interface for future ctypes support.
+- [base/mpdecimal 4.0.1](base/mpdecimal/4.0.1/README.md) — Static C decimal arithmetic library.
 - [base/libevent 2.1.13](base/libevent/2.1.13/README.md) — Combined static event library for future tmux builds.
 - [base/libuv 1.53.0](base/libuv/1.53.0/README.md) — Static asynchronous I/O library for CMake, pending an Aether backend.
 - [base/pcre2 10.49](base/pcre2/10.49/README.md) — Eight-bit Unicode regex library without JIT.

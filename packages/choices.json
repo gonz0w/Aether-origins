@@ -784,5 +784,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libffi": {
+    "version": "3.8.3",
+    "inputs": {
+      "source.kv": "a80b2c898dce0256d257341582b85e8ff554c07dd3ed81afc7ad65c44af54704",
+      "package.mk.in": "73861d9b8c3e06338fbf5fdf948f0e78a7fd710cfbf1628de82b5f3f235460d2",
+      "phases.sh.in": "e5c1561f682a88c04b649d75ef0c2165d7c1ed183d4f5b875993d93851d7485e"
+    },
+    "fixed": [
+      "libffi.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/mpdecimal": {
+    "version": "4.0.1",
+    "inputs": {
+      "source.kv": "106169078f9f213f0b9cab7a4cdcdc43aa119b468e2889a4834fb3e2546905f3",
+      "package.mk.in": "f5bbd372171de113e8076a18c3783a8be638e9f8496c9add5d71a4bd2b3aeb54",
+      "phases.sh.in": "abb79379d20d713b6dfbe358f3605a000139fc9a4563103e7b9f95794bd9d7aa"
+    },
+    "fixed": [
+      "libmpdec.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
