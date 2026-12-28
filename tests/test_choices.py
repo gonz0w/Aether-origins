@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -70,7 +70,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -717,6 +717,171 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def cli_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
+                  '--disable-shared', '--enable-static']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'popt':
+            return [[str(case.source / 'configure'), *common, '--disable-nls', '--disable-ld-version-script',
+                     '--with-libiconv-prefix=' + case.env['ICONV_PREFIX']],
+                    ['-j1', '-C', 'src', shell, 'libpopt_la_LDFLAGS=-no-undefined ' + case.env['ICONV_PREFIX'] + '/lib/libiconv.a -version-info 0:2:0', 'libpopt.la']]
+        return [[str(case.source / 'configure'), *common, 'SHELL=/bin/sh'],
+                ['-j1', '-C', 'gl/lib', shell, 'all'],
+                ['-j1', '-C', 'lib', shell, 'libpipeline.la']]
+
+    def test_cli_library_previews(self):
+        self.check_tool_previews({name: {} for name in CLI_LIBS},
+                                 {name: [CLI_ARCHIVES[name]] for name in CLI_LIBS})
+
+    def test_cli_library_phases(self):
+        for name in CLI_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    cli_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / CLI_READMES[name]).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'LIBS': '-lambient',
+                                                     'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient', 'PKG_CONFIG': '/ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    output = case.source.parent / 'build'
+                    subdir = 'src' if name == 'popt' else 'lib'
+                    payload = {'lib/' + CLI_ARCHIVES[name]: (subdir + '/.libs/' + CLI_ARCHIVES[name]).encode(),
+                               'include/' + Path(CLI_HEADERS[name]).name: CLI_HEADERS[name].encode(),
+                               f'share/licenses/{name}/COPYING': b'COPYING'}
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/' + CLI_READMES[name]] = CLI_READMES[name].encode()
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([e['argv'] for e in events], self.cli_library_commands(case))
+                    self.assertEqual([e['cwd'] for e in events], [str(output)] * len(events))
+                    for event in events:
+                        record = event['environment']
+                        self.assertEqual(record['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(record['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        for key in ('MAKEFLAGS', 'MFLAGS', 'LIBS'):
+                            self.assertEqual(record[key], '')
+                        if name == 'libpipeline':
+                            self.assertEqual(record['PKG_CONFIG'], 'false')
+                    if name == 'libpipeline':
+                        for path in ('gl/lib/libgnu.la', 'gl/lib/.libs/libgnu.a'):
+                            self.assertEqual((output / path).read_bytes(), path.encode())
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), len(events))
+
+    def test_cli_library_rejections(self):
+        for name in CLI_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                cli_library_inputs(case)
+                keys = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                        'BUILD_TRIPLE', 'HOST_TRIPLE'] + (['ICONV_PREFIX'] if name == 'popt' else [])
+                for key in keys:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                inputs = [case.source / 'configure', case.source / CLI_HEADERS[name]]
+                if name == 'popt':
+                    prefix = Path(case.env['ICONV_PREFIX'])
+                    self.assertEqual(case.run('configure', changes={'ICONV_PREFIX': 'relative'}).returncode, 64)
+                    linked = case.root / 'linked-iconv'
+                    linked.symlink_to(prefix, target_is_directory=True)
+                    self.assertNotEqual(case.run('configure', changes={'ICONV_PREFIX': str(linked)}).returncode, 0)
+                    inputs += [prefix / 'include/iconv.h', prefix / 'lib/libiconv.a']
+                for path in inputs:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                config = output / 'config.h'
+                data = config.read_bytes()
+                config.write_bytes(data.replace(b'HAVE_ICONV 1', b'HAVE_ICONV 0') if name == 'popt'
+                                   else data.replace(b'/bin/sh', b'/private/wrapper'))
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+                config.write_bytes(data)
+                if name == 'popt':
+                    makefile = output / 'src/Makefile'
+                    data = makefile.read_bytes()
+                    for old, new in [(b'LIBICONV = ', b'LIBICONV = /ambient/'),
+                                     (b'LTLIBINTL = ', b'LTLIBINTL = -lintl'), (b'LIBS = ', b'LIBS = -lambient')]:
+                        makefile.write_bytes(data.replace(old, new))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        self.assertEqual(len(case.events()), 1)
+                    makefile.write_bytes(data)
+                subdir = 'src' if name == 'popt' else 'lib'
+                library_dir = output / subdir / '.libs'
+                stale = [library_dir] if name == 'popt' else [library_dir, output / 'gl/lib/.libs', output / 'gl/lib/libgnu.la']
+                for path in stale:
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                    path.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / p for p in CLI_CONFIG[name]] + [library_dir / CLI_ARCHIVES[name],
+                            case.source / CLI_HEADERS[name], case.source / 'COPYING']
+                if name == 'popt':
+                    required += [prefix / 'include/iconv.h', prefix / 'lib/libiconv.a']
+                else:
+                    required += [output / 'gl/lib/libgnu.la', output / 'gl/lib/.libs/libgnu.a']
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                (case.source / CLI_READMES[name]).unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_cli_library_failures(self):
+        for name in CLI_LIBS:
+            trials = [('configure', None), ('build', 'src' if name == 'popt' else 'gl/lib')]
+            if name == 'libpipeline':
+                trials.append(('build', 'lib'))
+            for phase, directory in trials:
+                with self.subTest(name=name, phase=phase, directory=directory), fixture(name) as case:
+                    cli_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    change = {'FIXTURE_PARTIAL': str(partial)}
+                    change.update({'FIXTURE_EXIT': '37'} if phase == 'configure' else {'FIXTURE_FAIL_DIRECTORY': directory})
+                    run = case.run(phase, changes=change)
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 3 if directory == 'lib' else 2)
+                    output = case.source.parent / 'build'
+                    self.assertFalse((output / ('src' if name == 'popt' else 'lib') / '.libs' / CLI_ARCHIVES[name]).exists())
+                    if directory == 'lib':
+                        self.assertTrue((output / 'gl/lib/libgnu.la').is_file())
+                        self.assertTrue((output / 'gl/lib/.libs/libgnu.a').is_file())
 
     def web_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',

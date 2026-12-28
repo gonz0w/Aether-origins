@@ -73,15 +73,17 @@ def main():
     # Intentional first-party phase execution with synthetic inputs/tools only.
     subprocess.run([sys.executable, 'tests/test_package_drafts.py'],
                    check=True, timeout=60, cwd=ROOT)
-    # Match check_coverage.py discovery and keep both runs within the per-process limit.
+    # Match check_coverage.py discovery and keep each group within the per-process limit.
     choices = 'tests/test_choices.py'
     names = sorted(cls.name + '.' + method.name
                    for cls in ast.parse((ROOT / choices).read_text()).body
                    if isinstance(cls, ast.ClassDef)
                    for method in cls.body
                    if isinstance(method, ast.FunctionDef) and method.name.startswith('test_'))
-    require(len(names) >= 2 and len(set(names)) == len(names), 'missing or duplicate choice tests')
-    for group in (names[::2], names[1::2]):
+    groups = 3
+    require(len(names) >= groups and len(set(names)) == len(names), 'missing or duplicate choice tests')
+    for offset in range(groups):
+        group = names[offset::groups]
         subprocess.run([sys.executable, '-B', choices, *group],
                        check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, '-B', 'tests/test_puff.py'],
