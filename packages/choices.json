@@ -952,5 +952,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libmd": {
+    "version": "1.3.0",
+    "inputs": {
+      "source.kv": "e7a37f4ae8f196f3f30495add38c6bca5a0bdc6c9165f0b95a8920159a732dc2",
+      "package.mk.in": "79d9a16dd9865276c69e9ea37f61f1b041627ae2a5c56ceecd73ddede1b0fe59",
+      "phases.sh.in": "dc18930e3d9c3c33f50e08a3473265994ab700b0b6eed1268eb43d3d8ac79a45"
+    },
+    "fixed": [
+      "libmd.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libbsd": {
+    "version": "0.12.2",
+    "inputs": {
+      "source.kv": "63ee30f2767168f032a703c84c486f550aee273039ab0ac1d54bd30b2088d953",
+      "package.mk.in": "a91bafb4f0823693b149088e91cb419e79ecd35f1de2c8d8c2ab80c8b048dcb6",
+      "phases.sh.in": "d0c5dd3695ced022b21362bf59104c38179af0617faa418400933a3eaa083c5c"
+    },
+    "fixed": [
+      "libbsd.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

@@ -4,6 +4,58 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "DRAFT-DISCOVERY-110",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Discover one through 128 draft phase scripts in sorted order for offline checks.",
+      "forbidden": "Accept an empty set or silently truncate an oversized set.",
+      "status": "covered-host",
+      "gap": "Host discovery only. No target execution.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "docs/DEVELOPMENT.md",
+      "tests": [
+        {
+          "path": "tests/test_package_drafts.py",
+          "id": "PackageDraftTests.test_recipe_discovery_limit"
+        }
+      ],
+      "evidence": "tests/test_package_drafts.py"
+    },
+    {
+      "id": "BSD-LIBS-110",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage libmd and libbsd static libraries with public headers, target provider checks, configured time definitions and notices.",
+      "forbidden": "Ambient provider substitution, missing headers or notices, unsafe or stale outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bsd_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bsd_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bsd_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bsd_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "CLI-LIBS-108",
       "owner": "Aether-origins",
       "milestone": "OR-04",

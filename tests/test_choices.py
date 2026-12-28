@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -70,7 +70,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -717,6 +717,179 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def bsd_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture', '--disable-shared', '--enable-static']
+        build = ['-j1', '-C', 'src', 'SHELL=' + case.env['BUILD_SHELL']]
+        build += (['SED=' + case.env['SED'], 'all'] if case.package == 'libmd' else ['LIBS=' + case.env['LIBMD_PREFIX'] + '/lib/libmd.a', 'libbsd.la'])
+        return [[str(case.source / 'configure'), *common], build]
+
+    def test_bsd_library_previews(self):
+        self.check_tool_previews({name: {} for name in BSD_LIBS}, {name: [BSD_ARCHIVES[name]] for name in BSD_LIBS})
+
+    def test_bsd_library_phases(self):
+        for name in BSD_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    bsd_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / 'README').unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'LIBS': '-lambient', 'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient', 'PKG_CONFIG': '/ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    payload = {'lib/' + BSD_ARCHIVES[name]: ('src/.libs/' + BSD_ARCHIVES[name]).encode(), f'share/licenses/{name}/COPYING': b'COPYING'}
+                    if name == 'libmd':
+                        payload.update({p: p.encode() for p in MD_HEADERS})
+                    else:
+                        payload.update({'include/' + p: ('include/' + p).encode() for p in BSD_HEADERS})
+                        payload['include/bsd/sys/cdefs.h'] = b'#define LIBBSD_SYS_TIME_BITS 64\n#define LIBBSD_SYS_HAS_TIME64 1\n'
+                        self.assertEqual((case.source / 'include/bsd/sys/cdefs.h').read_bytes(), BSD_CDEFS)
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/README'] = b'README'
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([e['argv'] for e in events], self.bsd_library_commands(case))
+                    self.assertEqual([e['cwd'] for e in events], [str(case.source.parent / 'build')] * 2)
+                    for index, event in enumerate(events):
+                        record = event['environment']
+                        self.assertEqual(record['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(record['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(record['MAKEFLAGS'], '')
+                        self.assertEqual(record['MFLAGS'], '')
+                        if name == 'libmd':
+                            self.assertEqual(record['LIBS'], '')
+                            self.assertEqual(record['SED'], case.env['SED'])
+                        else:
+                            self.assertEqual(record['LIBS'], case.env['LIBMD_PREFIX'] + '/lib/libmd.a')
+                            self.assertEqual(record['CPPFLAGS'], case.env['CPPFLAGS'] + (' -I' + case.env['LIBMD_PREFIX'] + '/include' if index == 0 else ''))
+                            self.assertEqual(record['PKG_CONFIG'], 'false')
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+        with fixture('libbsd') as case:
+            bsd_library_inputs(case)
+            self.assertEqual(case.run('configure').returncode, 0)
+            output = case.source.parent / 'build'
+            config = output / 'config.h'
+            config.write_bytes(config.read_bytes().replace(b' 1\n', b' 0\n').replace(b'TIME_BITS 64', b'TIME_BITS 32'))
+            (output / 'include/Makefile').write_bytes(b'LIBBSD_SYS_TIME_BITS = 32\nLIBBSD_SYS_HAS_TIME64 = 0\n')
+            for paths in BSD_OPTIONAL_HEADERS.values():
+                for p in paths:
+                    (case.source / 'include' / p).unlink()
+            self.assertEqual(case.run('build').returncode, 0)
+            run = case.run('stage-install', changes={'ORIGINS_DOCS': 'no'})
+            self.assertEqual(run.returncode, 0, run.stderr)
+            expected = set(BSD_HEADERS) - {p for paths in BSD_OPTIONAL_HEADERS.values() for p in paths}
+            actual = {str(p.relative_to(case.stage / 'usr/include')) for p in (case.stage / 'usr/include').rglob('*') if p.is_file()}
+            self.assertEqual(actual, expected)
+            self.assertEqual((case.stage / 'usr/include/bsd/sys/cdefs.h').read_bytes(), b'#define LIBBSD_SYS_TIME_BITS 32\n#define LIBBSD_SYS_HAS_TIME64 0\n')
+
+    def test_bsd_library_rejections(self):
+        for name in BSD_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                bsd_library_inputs(case)
+                keys = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE']
+                keys += ['SED'] if name == 'libmd' else ['LIBMD_PREFIX']
+                for key in keys:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                inputs = [case.source / 'configure']
+                if name == 'libmd':
+                    inputs += [case.source / p for p in MD_HEADERS + MD_HELPERS]
+                else:
+                    prefix = Path(case.env['LIBMD_PREFIX'])
+                    self.assertEqual(case.run('configure', changes={'LIBMD_PREFIX': 'relative'}).returncode, 64)
+                    linked = case.root / 'linked-md'
+                    linked.symlink_to(prefix, target_is_directory=True)
+                    self.assertNotEqual(case.run('configure', changes={'LIBMD_PREFIX': str(linked)}).returncode, 0)
+                    inputs += [prefix / 'include/md5.h', prefix / 'include/sha2.h', prefix / 'lib/libmd.a']
+                for path in inputs:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                makefile = output / 'src/Makefile'
+                data = makefile.read_bytes()
+                mutations = [(b'LIBS = ', b'LIBS = -lambient ')]
+                if name == 'libmd':
+                    mutations += [(b'SED = ', b'SED = /ambient/')]
+                else:
+                    mutations += [(b'MD5_LIBS = ', b'MD5_LIBS = -lmd'), (b'LIBBSD_LIBS = ', b'LIBBSD_LIBS = -lambient'), (b'CPPFLAGS = ', b'CPPFLAGS = -I/ambient ')]
+                for old, new in mutations:
+                    makefile.write_bytes(data.replace(old, new))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                makefile.write_bytes(data)
+                if name == 'libbsd':
+                    config = output / 'config.h'
+                    data = config.read_bytes()
+                    for old, new in [(b'LIBBSD_ABI_MD5 1', b'LIBBSD_ABI_MD5 2'), (b'LIBBSD_ABI_ERR_H 1', b'LIBBSD_ABI_ERR_H 0\n#define LIBBSD_ABI_ERR_H 1'), (b'LIBBSD_SYS_TIME_BITS 64', b'LIBBSD_SYS_TIME_BITS 16'), (b'LIBBSD_SYS_HAS_TIME64 1', b'LIBBSD_SYS_HAS_TIME64 2')]:
+                        config.write_bytes(data.replace(old, new))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    config.write_bytes(data)
+                    times = output / 'include/Makefile'
+                    data = times.read_bytes()
+                    times.write_bytes(data.replace(b'= 64', b'= 32'))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    times.write_bytes(data)
+                library = output / 'src/.libs'
+                library.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                library.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / p for p in BSD_CONFIG[name]] + [library / BSD_ARCHIVES[name], case.source / 'COPYING']
+                required += [case.source / p for p in MD_HEADERS + MD_HELPERS] if name == 'libmd' else [case.source / 'include' / p for p in BSD_HEADERS]
+                if name == 'libbsd':
+                    required += [prefix / 'include/md5.h', prefix / 'include/sha2.h', prefix / 'lib/libmd.a']
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                (case.source / 'README').unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_bsd_library_failures(self):
+        for name in BSD_LIBS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    bsd_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                    self.assertFalse((case.source.parent / 'build/src/.libs' / BSD_ARCHIVES[name]).exists())
 
     def cli_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',

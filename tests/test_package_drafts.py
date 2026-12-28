@@ -49,6 +49,17 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+BSD_LIBS = {'libmd': '1.3.0', 'libbsd': '0.12.2'}
+BSD_ARCHIVES = {'libmd': 'libmd.a', 'libbsd': 'libbsd.a'}
+MD_HEADERS = ['include/' + n + '.h' for n in 'md2 md4 md5 rmd160 sha1 sha2 sha3 ripemd sha sha256 sha512'.split()]
+MD_HELPERS = ['src/' + n + 'hl.c' for n in 'md2 md4 md5 rmd160 sha1 sha224 sha256 sha384 sha512 sha512_224 sha512_256'.split()] + ['src/helper.c', 'src/libmd.map']
+BSD_BASE_HEADERS = ['bsd/sys/' + n + '.h' for n in 'bitstring cdefs endian param poll queue time tree'.split()] + ['bsd/netinet/ip_icmp.h'] + ['bsd/' + n + '.h' for n in 'bitstring bsd inttypes libutil stdio stdlib string unistd wchar'.split()]
+BSD_OPTIONAL_HEADERS = {'ERR_H': ['bsd/err.h'], 'BSD_GETOPT': ['bsd/getopt.h'], 'MD5': ['bsd/md5.h'], 'NLIST': ['bsd/nlist.h'], 'READPASSPHRASE': ['bsd/readpassphrase.h'], 'PWCACHE': ['bsd/grp.h', 'bsd/pwd.h'], 'STRINGLIST': ['bsd/stringlist.h'], 'TIMECONV': ['bsd/timeconv.h'], 'VIS': ['bsd/vis.h']}
+BSD_HEADERS = BSD_BASE_HEADERS + [p for paths in BSD_OPTIONAL_HEADERS.values() for p in paths]
+BSD_CDEFS = b'//#define LIBBSD_SYS_TIME_BITS 0\n//#define LIBBSD_SYS_HAS_TIME64 0\n'
+
+BSD_CONFIG = {'libmd': ['Makefile', 'config.h', 'src/Makefile'], 'libbsd': ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile']}
+
 CLI_LIBS = {'popt': '1.19', 'libpipeline': '1.5.8'}
 CLI_CONFIG = {'popt': ['Makefile', 'config.h', 'src/Makefile'],
               'libpipeline': ['Makefile', 'config.h', 'gl/lib/Makefile', 'lib/Makefile']}
@@ -117,7 +128,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -159,9 +170,9 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'LDFLAGS', 'CFLAGS_FOR_BUILD', 'CPPFLAGS_FOR_BUILD',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
-              'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
+              'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -201,6 +212,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name in ('libmd', 'libbsd'):
+                paths = ['Makefile', 'config.h', 'src/Makefile']
+                if name == 'libbsd':
+                    paths.append('include/Makefile')
             if name == 'popt':
                 paths = ['Makefile', 'config.h', 'src/Makefile']
             if name == 'libpipeline':
@@ -228,7 +243,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'popt':
+            if name in ('libmd', 'libbsd'):
+                paths = ['src/.libs/' + name + '.a']
+            elif name == 'popt':
                 paths = ['src/.libs/libpopt.a']
             elif name == 'libpipeline':
                 part = sys.argv[sys.argv.index('-C') + 1]
@@ -256,6 +273,14 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'libbsd' and path == 'src/Makefile':
+                output.write_text('CPPFLAGS = ' + os.environ['CPPFLAGS'] + '\\nLIBS = ' + os.environ['LIBMD_PREFIX'] + '/lib/libmd.a\\nMD5_LIBS = \\nLIBBSD_LIBS = \\n')
+            if name == 'libbsd' and path == 'include/Makefile':
+                output.write_text('LIBBSD_SYS_TIME_BITS = 64\\nLIBBSD_SYS_HAS_TIME64 = 1\\n')
+            if name == 'libbsd' and path == 'config.h':
+                output.write_text(''.join('#define LIBBSD_ABI_' + n + ' 1\\n' for n in 'ERR_H BSD_GETOPT MD5 NLIST READPASSPHRASE PWCACHE STRINGLIST TIMECONV VIS'.split()) + '#define LIBBSD_SYS_TIME_BITS 64\\n#define LIBBSD_SYS_HAS_TIME64 1\\n')
+            if name == 'libmd' and path == 'src/Makefile':
+                output.write_text('SED = ' + os.environ['SED'] + '\\nLIBS = \\n')
             if name == 'libpipeline' and path == 'config.h':
                 output.write_text('#define SHELL "/bin/sh"\\n')
             if name == 'popt' and path == 'config.h':
@@ -575,6 +600,27 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def bsd_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool), SED=str(case.tool))
+    files = ['configure', 'COPYING', 'README']
+    files += MD_HEADERS + MD_HELPERS if name == 'libmd' else ['include/' + p for p in BSD_HEADERS]
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+    if name == 'libbsd':
+        (case.source / 'src').mkdir()
+        (case.source / 'include/bsd/sys/cdefs.h').write_bytes(BSD_CDEFS)
+        prefix = case.root / 'md'
+        (prefix / 'include').mkdir(parents=True)
+        (prefix / 'lib').mkdir()
+        for header in ('md5.h', 'sha2.h'):
+            (prefix / 'include' / header).write_bytes(b'target md header')
+        (prefix / 'lib/libmd.a').write_bytes(b'target md archive')
+        case.env['LIBMD_PREFIX'] = str(prefix)
 
 
 def cli_library_inputs(case):
@@ -912,6 +958,24 @@ class PackageDraftTests(unittest.TestCase):
         for tool in ('sh', 'cp', 'chmod', 'mkdir', 'awk', 'mv', 'grep', 'cut', 'sed'):
             if shutil.which(tool) is None:
                 raise RuntimeError('Required host tool missing: ' + tool)
+
+    def test_recipe_discovery_limit(self):
+        from check import discover_recipes
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with self.assertRaisesRegex(ValueError, 'missing draft recipe set'):
+                discover_recipes(root)
+            paths = []
+            for count in range(1, 130):
+                path = root / 'packages' / 'base' / str(count) / '1' / 'phases.sh.in'
+                path.parent.mkdir(parents=True)
+                path.touch()
+                paths.append(path)
+                if count in (64, 65, 128):
+                    self.assertEqual(discover_recipes(root), sorted(paths))
+            with self.assertRaisesRegex(ValueError, 'oversized draft recipe set'):
+                discover_recipes(root)
 
     def test_extract_and_target_test_remain_blocked(self):
         for package in PACKAGES:
@@ -1363,6 +1427,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in BSD_LIBS:
+                            bsd_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

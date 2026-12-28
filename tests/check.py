@@ -53,11 +53,19 @@ def check_markdown_links(root):
                 require(destination.is_file(), 'broken local file link: ' + str(rel) + ': ' + target)
 
 
+def discover_recipes(root):
+    recipes = []
+    for path in root.glob('packages/*/*/*/phases.sh.in'):
+        require(len(recipes) < 128, 'oversized draft recipe set')
+        recipes.append(path)
+    require(recipes, 'missing draft recipe set')
+    return sorted(recipes)
+
+
 def main():
     subprocess.run([sys.executable, '-B', 'tests/test_markdown_links.py'],
                    check=True, timeout=60, cwd=ROOT)
-    draft_recipes = sorted(ROOT.glob('packages/*/*/*/phases.sh.in'))
-    require(0 < len(draft_recipes) <= 64, 'missing or oversized draft recipe set')
+    draft_recipes = discover_recipes(ROOT)
     recipe_names = []
     for path in draft_recipes:
         name = path.relative_to(ROOT).as_posix()

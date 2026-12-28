@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 63 drafts default to vanilla. The earlier inspector
+patch order. All 65 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [libmd and libbsd](contracts/PACKAGE-TREE.md#bsd-utility-dependencies),
+check header ownership, the base libmd provider and the configured time ABI.
+Keep overlay mode opt-in for individual consumers.
 For [popt and libpipeline](contracts/PACKAGE-TREE.md#command-line-libraries),
 verify target configuration paths and runtime dependencies. Check the
 process and shell requirements before selecting libpipeline.
