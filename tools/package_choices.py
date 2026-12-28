@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'ad27e58aca2c07e62cee83b6a100259f9e7fdc4c6a9b578f4ba587d54b2682c4'
+CATALOG = '351cb6ff206130d60e914ff51e939f185fdae2bf6d77eb5d99ab552552e291fa'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -37,7 +37,8 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/libidn2,
           base/libpsl, base/libxslt,
           base/popt, base/libpipeline,
-          base/libmd, base/libbsd
+          base/libmd, base/libbsd,
+          desktop/xorg-server, desktop/xtrans
 Options:
   --profile default|lean     Lean omits optional docs. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.
