@@ -1,0 +1,150 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/libxslt/.libs/libxslt.a
+cd "$source"
+directory libxslt
+
+headers='xslt.h xsltutils.h pattern.h templates.h variables.h keys.h numbersInternals.h extensions.h extra.h functions.h namespaces.h imports.h attributes.h documents.h preproc.h transform.h transformInternals.h security.h xsltInternals.h xsltexports.h xsltlocale.h'
+
+check_dependencies() {
+    private_path "${LIBXML2_PREFIX:?target libxml2 prefix required}"
+    directory "$LIBXML2_PREFIX"
+    directory "$LIBXML2_PREFIX/include"
+    directory "$LIBXML2_PREFIX/include/libxml2"
+    directory "$LIBXML2_PREFIX/include/libxml2/libxml"
+    directory "$LIBXML2_PREFIX/lib"
+    for file in parser.h tree.h xmlversion.h; do
+        regular_file "$LIBXML2_PREFIX/include/libxml2/libxml/$file"
+    done
+    regular_file "$LIBXML2_PREFIX/lib/libxml2.a"
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/libxslt"
+    regular_file "$build/Makefile"
+    regular_file "$build/config.h"
+    regular_file "$build/libxslt/Makefile"
+    regular_file "$build/libxslt/xsltconfig.h"
+    check_dependencies
+    grep -Fxq "LIBXML_CFLAGS = -I$LIBXML2_PREFIX/include/libxml2 -DLIBXML_STATIC" "$build/libxslt/Makefile" || exit 64
+    grep -Fxq "LIBXML_LIBS = $LIBXML2_PREFIX/lib/libxml2.a" "$build/libxslt/Makefile" || exit 64
+    grep -Fxq 'WITH_MODULES = 0' "$build/libxslt/Makefile" || exit 64
+}
+
+check_headers() {
+    for file in $headers; do regular_file "$source/libxslt/$file"; done
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        export XML_CONFIG=false PKG_CONFIG=false
+        check_dependencies
+        export LIBXML_CFLAGS="-I$LIBXML2_PREFIX/include/libxml2 -DLIBXML_STATIC"
+        export LIBXML_LIBS="$LIBXML2_PREFIX/lib/libxml2.a"
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            regular_file libxslt/xsltconfig.h.in
+            check_headers
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --without-python \
+                --without-crypto --without-plugins
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            fresh "$build/libxslt/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C libxslt SHELL="$BUILD_SHELL" libxslt.la
+            check_config
+            directory "$build/libxslt/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libxslt" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/libxslt/.libs"
+        regular_file "$library"
+        check_headers
+        regular_file Copyright
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/libxslt" "$usr/share/licenses/libxslt"
+        cp "$library" "$usr/lib/libxslt.a"
+        for file in $headers; do
+            cp "$source/libxslt/$file" "$usr/include/libxslt/$file"
+            chmod 0644 "$usr/include/libxslt/$file"
+        done
+        cp "$build/libxslt/xsltconfig.h" "$usr/include/libxslt/xsltconfig.h"
+        cp Copyright "$usr/share/licenses/libxslt/copyright.txt"
+        chmod 0644 "$usr/lib/libxslt.a" "$usr/include/libxslt/xsltconfig.h" \
+            "$usr/share/licenses/libxslt/copyright.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libxslt"
+            cp README.md "$usr/share/doc/libxslt/README.md"
+            chmod 0644 "$usr/share/doc/libxslt/README.md"
+        fi ;;
+esac

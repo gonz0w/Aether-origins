@@ -896,5 +896,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libpsl": {
+    "version": "0.23.3",
+    "inputs": {
+      "source.kv": "8f9e9e5282385e23a6ef6ac28ecc108954c870ef05dc3a55d1e842aa539276af",
+      "package.mk.in": "0ebe7516fed19c79e1c55774e3094a5caf8e78600b2f7a0007a6f824de64353a",
+      "phases.sh.in": "e7f3dab27adb0dc6a867b8310c93c5aa30ba22791431f90845ecd644e7bf61ce"
+    },
+    "fixed": [
+      "libpsl.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libxslt": {
+    "version": "1.1.45",
+    "inputs": {
+      "source.kv": "b863370c2f119e54294f2a409317a49765c9860a8f4413bed7a5c7422d6bbe64",
+      "package.mk.in": "74b6e7ff1fa234ec3e9e89cf242fd2a04abb1d6cc909ecd297f925e15b8acfd5",
+      "phases.sh.in": "f8f0592a246aefc9a436a830be7d164d1e653400e1aba25b9514533b3da281ff"
+    },
+    "fixed": [
+      "libxslt.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

@@ -49,6 +49,14 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+WEB_LIBS = {'libpsl': '0.23.3', 'libxslt': '1.1.45'}
+WEB_CONFIG = {'libpsl': ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile', 'tests/Makefile', 'include/libpsl.h'],
+              'libxslt': ['Makefile', 'config.h', 'libxslt/Makefile', 'libxslt/xsltconfig.h']}
+PSL_DATA = ['src/suffixes_dafsa.h', 'tests/psl.dafsa', 'tests/psl_ascii.dafsa']
+XSLT_HEADERS = ['libxslt/' + n for n in ('xslt.h xsltutils.h pattern.h templates.h variables.h keys.h numbersInternals.h extensions.h extra.h functions.h namespaces.h imports.h attributes.h documents.h preproc.h transform.h transformInternals.h security.h xsltInternals.h xsltexports.h xsltlocale.h').split()]
+WEB_NOTICES = {'libpsl': ['COPYING', 'LICENSE', 'src/LICENSE.chromium', 'list/public_suffix_list.dat'],
+               'libxslt': ['Copyright']}
+
 IDN_LIBS = {'libidn2': '2.3.8'}
 IDN_CONFIG = ['Makefile', 'config.h', 'gl/Makefile', 'unistring/Makefile', 'lib/Makefile', 'lib/idn2.h']
 IDN_TABLES = ['lib/data.c', 'lib/tr46map_data.c']
@@ -102,7 +110,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -146,7 +154,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -186,6 +194,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'libpsl':
+                paths = ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile', 'tests/Makefile', 'include/libpsl.h']
+            if name == 'libxslt':
+                paths = ['Makefile', 'config.h', 'libxslt/Makefile', 'libxslt/xsltconfig.h']
             if name == 'libidn2':
                 paths = ['Makefile', 'config.h', 'gl/Makefile', 'unistring/Makefile', 'lib/Makefile', 'lib/idn2.h']
             if name == 'libunistring':
@@ -205,7 +217,11 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'libidn2':
+            if name == 'libpsl':
+                paths = ['src/.libs/libpsl.a']
+            elif name == 'libxslt':
+                paths = ['libxslt/.libs/libxslt.a']
+            elif name == 'libidn2':
                 part = sys.argv[sys.argv.index('-C') + 1]
                 paths = {'gl': ['gl/.libs/libgnu.a', 'gl/libgnu.la'], 'unistring': ['unistring/.libs/libunistring.a', 'unistring/libunistring.la'], 'lib': ['lib/.libs/libidn2.a']}[part]
             elif name == 'libiconv' and sys.argv[-1] == 'lib/localcharset.h':
@@ -224,6 +240,14 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'libpsl' and path == 'config.h':
+                output.write_text('#define WITH_LIBIDN2 1\\n#define ENABLE_BUILTIN 1\\n')
+            if name == 'libpsl' and path == 'src/Makefile':
+                output.write_text('LIBICONV = ' + os.environ['ICONV_PREFIX'] + '/lib/libiconv.a\\n' +
+                                  'LIBUNISTRING = ' + os.environ['UNISTRING_PREFIX'] + '/lib/libunistring.a\\n' +
+                                  'LIBIDN2_LIBS = ' + os.environ['LIBIDN2_LIBS'] + '\\nruntime_CFLAGS = ' + os.environ['LIBIDN2_CFLAGS'] + '\\nLTLIBINTL = \\n')
+            if name == 'libxslt' and path == 'libxslt/Makefile':
+                output.write_text('LIBXML_LIBS = ' + os.environ['LIBXML_LIBS'] + '\\nLIBXML_CFLAGS = ' + os.environ['LIBXML_CFLAGS'] + '\\nWITH_MODULES = 0\\n')
             if name == 'libidn2' and path.endswith('Makefile'):
                 output.write_text('LIBICONV = ' + os.environ['ICONV_PREFIX'] + '/lib/libiconv.a\\n' +
                                   'LIBUNISTRING = ' + os.environ['UNISTRING_PREFIX'] + '/lib/libunistring.a\\n' +
@@ -525,6 +549,34 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def web_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool))
+    files = ['configure', *WEB_NOTICES[name]]
+    if name == 'libpsl':
+        files += ['README.md', 'include/libpsl.h.in', 'include/libpsl.h', *PSL_DATA]
+        dependencies = [('IDN2_PREFIX', 'libidn2.a', ['idn2.h']),
+                        ('UNISTRING_PREFIX', 'libunistring.a', ['unistr.h', 'uniconv.h', 'unicase.h', 'unitypes.h']),
+                        ('ICONV_PREFIX', 'libiconv.a', ['iconv.h'])]
+    else:
+        files += ['README.md', 'libxslt/xsltconfig.h.in', *XSLT_HEADERS]
+        dependencies = [('LIBXML2_PREFIX', 'libxml2.a', ['libxml2/libxml/parser.h', 'libxml2/libxml/tree.h', 'libxml2/libxml/xmlversion.h'])]
+    for variable, archive, headers in dependencies:
+        prefix = case.root / variable.lower()
+        (prefix / 'include').mkdir(parents=True)
+        (prefix / 'lib').mkdir()
+        (prefix / 'lib' / archive).write_bytes(b'target archive')
+        for header in headers:
+            path = prefix / 'include' / header
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'target header')
+        case.env[variable] = str(prefix)
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1271,6 +1323,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in WEB_LIBS:
+                            web_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

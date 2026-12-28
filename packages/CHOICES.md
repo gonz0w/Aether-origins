@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/libpsl --profile lean
+python3 -B tools/package_choices.py base/libxslt --use=-docs
 python3 -B tools/package_choices.py base/libidn2 --profile lean
 python3 -B tools/package_choices.py base/libiconv --profile lean
 python3 -B tools/package_choices.py base/libunistring --use=-docs
@@ -77,6 +79,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/libpsl](base/libpsl/0.23.3/README.md) | +docs | Built-in suffix list and explicit IDNA providers. |
+| [base/libxslt](base/libxslt/1.1.45/README.md) | +docs | Static library for serial use with trusted XML and stylesheets. |
 | [base/libidn2](base/libidn2/2.3.8/README.md) | +docs | Shipped IDNA tables only. Unicode notices stay in both profiles. |
 | [base/libiconv](base/libiconv/1.19.1/README.md) | +docs | Static conversion library and public iconv.h. |
 | [base/libunistring](base/libunistring/1.5/README.md) | +docs | Unicode library with public headers and an explicit libiconv prefix. |

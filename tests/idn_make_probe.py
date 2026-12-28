@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: BSD-2-Clause
-"""Manual GNU Make control for libidn2. Only first-party synthetic rules."""
+"""Manual GNU Make control for libidn2 and libpsl. Only first-party synthetic rules."""
 import os
 from pathlib import Path
 import subprocess
@@ -35,22 +35,29 @@ def main():
             'missing-input:\n'
             '\t@echo fetch\n'
             'tr46map_data.c: newer-input\n'
-            '\t@echo regenerate-map\n')
-        for name, stamp in [('data.c', 1), ('tr46map_data.c', 1), ('newer-input', 10)]:
+            '\t@echo regenerate-map\n'
+            'libpsl.la: suffixes_dafsa.h\n'
+            '\t@echo library\n'
+            'suffixes_dafsa.h: newer-input\n'
+            '\t@echo regenerate-suffixes\n')
+        for name, stamp in [('data.c', 1), ('tr46map_data.c', 1), ('suffixes_dafsa.h', 1),
+                            ('newer-input', 10)]:
             path = lib / name
             path.write_text('fixture\n')
             os.utime(path, (stamp, stamp))
         common = ['-j1', '-C', 'lib', '--no-print-directory']
-        for flags, expected in [
-            ([], ['fetch', 'regenerate-data', 'regenerate-map', 'library']),
-            (['-o', 'data.c'], ['regenerate-map', 'library']),
-            (['-o', 'tr46map_data.c'], ['fetch', 'regenerate-data', 'library']),
-            (['-o', 'data.c', '-o', 'tr46map_data.c'], ['library']),
+        for target, flags, expected in [
+            ('libidn2.la', [], ['fetch', 'regenerate-data', 'regenerate-map', 'library']),
+            ('libidn2.la', ['-o', 'data.c'], ['regenerate-map', 'library']),
+            ('libidn2.la', ['-o', 'tr46map_data.c'], ['fetch', 'regenerate-data', 'library']),
+            ('libidn2.la', ['-o', 'data.c', '-o', 'tr46map_data.c'], ['library']),
+            ('libpsl.la', [], ['regenerate-suffixes', 'library']),
+            ('libpsl.la', ['-o', 'suffixes_dafsa.h'], ['library']),
         ]:
-            actual = make(*common, *flags, 'libidn2.la').splitlines()
+            actual = make(*common, *flags, target).splitlines()
             if actual != expected:
                 raise RuntimeError((flags, expected, actual))
-            print(flags, actual)
+            print(target, flags, actual)
 
 
 if __name__ == '__main__':

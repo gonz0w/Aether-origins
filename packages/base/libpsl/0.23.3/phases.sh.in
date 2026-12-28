@@ -1,0 +1,176 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/src/.libs/libpsl.a
+cd "$source"
+for dir in src include tests list; do directory "$dir"; done
+
+data='src/suffixes_dafsa.h tests/psl.dafsa tests/psl_ascii.dafsa'
+
+check_release() {
+    for file in $data include/libpsl.h list/public_suffix_list.dat; do
+        regular_file "$source/$file"
+    done
+}
+
+check_dependencies() {
+    private_path "${IDN2_PREFIX:?target idn2 prefix required}"
+    private_path "${ICONV_PREFIX:?target iconv prefix required}"
+    private_path "${UNISTRING_PREFIX:?target unistring prefix required}"
+    for prefix in "$IDN2_PREFIX" "$ICONV_PREFIX" "$UNISTRING_PREFIX"; do
+        directory "$prefix"
+        directory "$prefix/include"
+        directory "$prefix/lib"
+    done
+    regular_file "$IDN2_PREFIX/include/idn2.h"
+    regular_file "$IDN2_PREFIX/lib/libidn2.a"
+    regular_file "$ICONV_PREFIX/include/iconv.h"
+    regular_file "$ICONV_PREFIX/lib/libiconv.a"
+    for file in unitypes.h unistr.h uniconv.h unicase.h; do
+        regular_file "$UNISTRING_PREFIX/include/$file"
+    done
+    regular_file "$UNISTRING_PREFIX/lib/libunistring.a"
+    runtime="$IDN2_PREFIX/lib/libidn2.a $UNISTRING_PREFIX/lib/libunistring.a $ICONV_PREFIX/lib/libiconv.a"
+}
+
+check_data() {
+    check_release
+    for file in $data; do
+        regular_file "$build/$file"
+        cmp "$source/$file" "$build/$file"
+    done
+}
+
+check_config() {
+    directory "$build"
+    for dir in src include tests; do
+        directory "$build/$dir"
+        regular_file "$build/$dir/Makefile"
+    done
+    regular_file "$build/Makefile"
+    regular_file "$build/config.h"
+    regular_file "$build/include/libpsl.h"
+    check_data
+    cmp "$source/include/libpsl.h" "$build/include/libpsl.h"
+    check_dependencies
+    grep -Fxq '#define WITH_LIBIDN2 1' "$build/config.h" || exit 64
+    grep -Fxq '#define ENABLE_BUILTIN 1' "$build/config.h" || exit 64
+    grep -Fxq "LIBICONV = $ICONV_PREFIX/lib/libiconv.a" "$build/src/Makefile" || exit 64
+    unistring="LIBUNISTRING = $UNISTRING_PREFIX/lib/libunistring.a"
+    grep -Fxq -e "$unistring" -e "$unistring $ICONV_PREFIX/lib/libiconv.a" "$build/src/Makefile" || exit 64
+    grep -Fxq "runtime_CFLAGS = -I$IDN2_PREFIX/include" "$build/src/Makefile" || exit 64
+    grep -Fxq "LIBIDN2_LIBS = $runtime" "$build/src/Makefile" || exit 64
+    grep -Fxq 'LTLIBINTL = ' "$build/src/Makefile" || exit 64
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS='' LIBS='' PKG_CONFIG=false
+        check_release
+        check_dependencies
+        export LIBIDN2_CFLAGS="-I$IDN2_PREFIX/include" LIBIDN2_LIBS="$runtime"
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            regular_file include/libpsl.h.in
+            fresh "$build"
+            mkdir "$build"
+            mkdir "$build/src" "$build/tests"
+            for file in $data; do cp "$source/$file" "$build/$file"; done
+            check_data
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-nls --disable-man \
+                --disable-gtk-doc --enable-runtime=libidn2 --enable-builtin \
+                --with-libiconv-prefix="$ICONV_PREFIX" \
+                --with-libunistring-prefix="$UNISTRING_PREFIX"
+            check_config
+        else
+            bound_tool "${MAKE:?pinned GNU Make wrapper required}"
+            check_config
+            fresh "$build/src/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" \
+                "runtime_LIBS=$runtime" -o suffixes_dafsa.h libpsl.la
+            check_config
+            directory "$build/src/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libpsl" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/src/.libs"
+        regular_file "$library"
+        for file in COPYING LICENSE src/LICENSE.chromium; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libpsl"
+        cp "$library" "$usr/lib/libpsl.a"
+        cp "$build/include/libpsl.h" "$usr/include/"
+        cp COPYING LICENSE src/LICENSE.chromium list/public_suffix_list.dat "$usr/share/licenses/libpsl/"
+        chmod 0644 "$usr/lib/libpsl.a" "$usr/include/libpsl.h" \
+            "$usr/share/licenses/libpsl/COPYING" "$usr/share/licenses/libpsl/LICENSE" \
+            "$usr/share/licenses/libpsl/LICENSE.chromium" "$usr/share/licenses/libpsl/public_suffix_list.dat"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libpsl"
+            cp README.md "$usr/share/doc/libpsl/README.md"
+            chmod 0644 "$usr/share/doc/libpsl/README.md"
+        fi ;;
+esac

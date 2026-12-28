@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 59 package drafts.
+The **local authoring layout** now includes 61 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 59 drafts to the
+[local catalog](../../packages/choices.json) binds the 61 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,23 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Public suffix and stylesheet libraries
+
+Both drafts require a fresh private build and stage. Verify the dependency
+receipts, common target SDK and actual static link inputs before use.
+Lean omits the upstream overview and keeps mandatory notices.
+
+- [libpsl](../../packages/base/libpsl/0.23.3/README.md) uses the shipped
+  suffix table and the target libidn2, libunistring and libiconv stages.
+  Preserve the list with its release and suppress regeneration on the direct
+  library target. Reassess the list's age and data provenance before relying
+  on it for cookie boundaries. Never refresh it during the build.
+- [libxslt](../../packages/base/libxslt/1.1.45/README.md) requires the
+  [libxml2](../../packages/base/libxml2/2.15.4/README.md) stage. Keep
+  xsltconfig.h paired with its build. Restrict this combination to serial
+  use with trusted local documents and stylesheets. The consumer must
+  independently restrict file and network access.
 
 ### Offline IDNA library
 
