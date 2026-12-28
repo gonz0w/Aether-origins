@@ -1,0 +1,133 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libuv.a
+
+headers='aix.h bsd.h darwin.h errno.h linux.h os390.h posix.h sunos.h threadpool.h tree.h unix.h version.h win.h'
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+source_headers() {
+    directory include
+    directory include/uv
+    regular_file include/uv.h
+    for file in $headers; do regular_file "include/uv/$file"; done
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/CMakeCache.txt"
+}
+
+inet_notice() {
+    directory src
+    regular_file src/inet.c
+    awk '
+        NR == 1 && $0 != "/*" { exit 1 }
+        { print }
+        /Copyright.*Internet Systems Consortium/ { copyright=1 }
+        /Permission to use/ { permission=1 }
+        $0 == " */" { complete=1; exit }
+        END { if (!copyright || !permission || !complete) exit 1 }
+    ' src/inet.c
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        regular_file configure.ac
+        source_headers
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib \
+            -DCMAKE_BUILD_TYPE=None -DLIBUV_BUILD_SHARED=OFF \
+            -DBUILD_TESTING=OFF -DLIBUV_BUILD_TESTS=OFF -DLIBUV_BUILD_BENCH=OFF \
+            -DENABLE_CLANG_TIDY=OFF -DQEMU=OFF \
+            -DASAN=OFF -DMSAN=OFF -DTSAN=OFF -DUBSAN=OFF
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target uv_a
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libuv" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        source_headers
+        regular_file LICENSE
+        regular_file LICENSE-extra
+        regular_file LICENSE-docs
+        notice=$(inet_notice) || exit 64
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file README.md
+        fi
+        test ! -e "$STAGEDIR" || exit 64
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/uv" "$usr/share/licenses/libuv"
+        cp "$library" "$usr/lib/libuv.a"
+        cp include/uv.h "$usr/include/"
+        for file in $headers; do cp "include/uv/$file" "$usr/include/uv/"; done
+        cp LICENSE "$usr/share/licenses/libuv/license.txt"
+        cp LICENSE-extra "$usr/share/licenses/libuv/license-extra.txt"
+        cp LICENSE-docs "$usr/share/licenses/libuv/license-docs.txt"
+        printf '%s\n' "$notice" > "$usr/share/licenses/libuv/inet-notice.txt"
+        chmod 0644 "$usr/lib/libuv.a" "$usr/include/uv.h" "$usr/include/uv/"*.h "$usr/share/licenses/libuv/"*.txt
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libuv"
+            cp README.md "$usr/share/doc/libuv/README.md"
+            chmod 0644 "$usr/share/doc/libuv/README.md"
+        fi ;;
+esac

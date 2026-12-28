@@ -1,0 +1,126 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libevent.a
+
+compat='evdns.h evrpc.h event.h evhttp.h evutil.h'
+headers='buffer.h bufferevent.h bufferevent_compat.h bufferevent_struct.h buffer_compat.h dns.h dns_compat.h dns_struct.h event.h event_compat.h event_struct.h http.h http_compat.h http_struct.h keyvalq_struct.h listener.h rpc.h rpc_compat.h rpc_struct.h tag.h tag_compat.h thread.h util.h visibility.h'
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+source_headers() {
+    directory include
+    directory include/event2
+    for file in $compat; do regular_file "include/$file"; done
+    for file in $headers; do regular_file "include/event2/$file"; done
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/CMakeCache.txt"
+    directory "$build/include"
+    directory "$build/include/event2"
+    regular_file "$build/include/event2/event-config.h"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        regular_file event-config.h.cmake
+        source_headers
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_BUILD_TYPE=None \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DGIT_EXECUTABLE= -DEVENT__LIBRARY_TYPE=STATIC \
+            -DEVENT__DISABLE_THREAD_SUPPORT=ON \
+            -DEVENT__DISABLE_OPENSSL=ON \
+            -DEVENT__DISABLE_BENCHMARK=ON \
+            -DEVENT__DISABLE_TESTS=ON \
+            -DEVENT__DISABLE_REGRESS=ON \
+            -DEVENT__DISABLE_SAMPLES=ON \
+            -DEVENT__DOXYGEN=OFF \
+            -DEVENT__HAVE_KQUEUE=OFF
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target event_static
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libevent" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        source_headers
+        regular_file LICENSE
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file README.md
+        fi
+        test ! -e "$STAGEDIR" || exit 64
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/event2" "$usr/share/licenses/libevent"
+        cp "$library" "$usr/lib/libevent.a"
+        for file in $compat; do cp "include/$file" "$usr/include/"; done
+        for file in $headers; do cp "include/event2/$file" "$usr/include/event2/"; done
+        cp "$build/include/event2/event-config.h" "$usr/include/event2/"
+        cp LICENSE "$usr/share/licenses/libevent/license.txt"
+        chmod 0644 "$usr/lib/libevent.a" "$usr/include/"*.h "$usr/include/event2/"*.h "$usr/share/licenses/libevent/license.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libevent"
+            cp README.md "$usr/share/doc/libevent/README.md"
+            chmod 0644 "$usr/share/doc/libevent/README.md"
+        fi ;;
+esac

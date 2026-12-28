@@ -9,7 +9,8 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+from test_package_drafts import (EVENT_HEADERS, INET_NOTICE,
+                                 DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
@@ -725,7 +726,20 @@ class ChoiceTests(unittest.TestCase):
         args = ['-S', '.', '-B', build, '-G', 'Ninja',
                 '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
                 '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out', '-DCMAKE_INSTALL_PREFIX=/usr']
-        if name == 'pcre2':
+        if name == 'libevent':
+            args += ['-DCMAKE_BUILD_TYPE=None', '-DCMAKE_POLICY_VERSION_MINIMUM=3.5',
+                     '-DGIT_EXECUTABLE=', '-DEVENT__LIBRARY_TYPE=STATIC']
+            args += ['-DEVENT__DISABLE_' + key + '=ON' for key in
+                     ('THREAD_SUPPORT', 'OPENSSL', 'BENCHMARK', 'TESTS', 'REGRESS', 'SAMPLES')]
+            args += ['-DEVENT__DOXYGEN=OFF', '-DEVENT__HAVE_KQUEUE=OFF']
+            target = 'event_static'
+        elif name == 'libuv':
+            args += ['-DCMAKE_INSTALL_LIBDIR=lib', '-DCMAKE_BUILD_TYPE=None']
+            args += ['-D' + key + '=OFF' for key in (
+                'LIBUV_BUILD_SHARED BUILD_TESTING LIBUV_BUILD_TESTS LIBUV_BUILD_BENCH '
+                'ENABLE_CLANG_TIDY QEMU ASAN MSAN TSAN UBSAN').split()]
+            target = 'uv_a'
+        elif name == 'pcre2':
             args += ['-DCMAKE_BUILD_TYPE=None', '-DBUILD_SHARED_LIBS=OFF', '-DBUILD_STATIC_LIBS=ON',
                      '-DPCRE2_BUILD_PCRE2_8=ON', '-DPCRE2_BUILD_PCRE2_16=OFF', '-DPCRE2_BUILD_PCRE2_32=OFF',
                      '-DPCRE2_SUPPORT_UNICODE=ON', '-DPCRE2_SUPPORT_JIT=OFF', '-DPCRE2_BUILD_PCRE2GREP=OFF',
@@ -755,7 +769,17 @@ class ChoiceTests(unittest.TestCase):
                         run = case.run(phase, changes=env)
                         self.assertEqual(run.returncode, 0, run.stderr)
                     payload = {'lib/' + DEV_ARCHIVES[name]: name.encode()}
-                    if name == 'sqlite':
+                    if name in EVENT_HEADERS:
+                        payload.update({path: path.encode() for path in EVENT_HEADERS[name]})
+                        licenses = f'share/licenses/{name}/'
+                        payload[licenses + 'license.txt'] = b'LICENSE'
+                        if name == 'libevent':
+                            payload['include/event2/event-config.h'] = b'target header'
+                        else:
+                            payload[licenses + 'license-extra.txt'] = b'LICENSE-extra'
+                            payload[licenses + 'license-docs.txt'] = b'LICENSE-docs'
+                            payload[licenses + 'inet-notice.txt'] = INET_NOTICE
+                    elif name == 'sqlite':
                         payload.update({'include/' + header: header.encode() for header in ('sqlite3.h', 'sqlite3ext.h')})
                     elif name == 'pcre2':
                         payload.update({'include/pcre2.h': b'target header', 'share/licenses/pcre2/copying.txt': b'COPYING',
@@ -805,7 +829,10 @@ class ChoiceTests(unittest.TestCase):
                     self.assertNotEqual(case.run('build').returncode, 0)
                     (build / 'out').unlink()
                 self.assertEqual(case.run('build').returncode, 0)
-                required = {'sqlite': ['sqlite3.o', 'libsqlite3.a', 'sqlite3.h', 'sqlite3ext.h'],
+                required = {'libevent': ['LICENSE', 'include/event.h', 'include/event2/event.h'],
+                            'libuv': ['LICENSE', 'LICENSE-extra', 'LICENSE-docs', 'src/inet.c',
+                                      'include/uv.h', 'include/uv/tree.h'],
+                            'sqlite': ['sqlite3.o', 'libsqlite3.a', 'sqlite3.h', 'sqlite3ext.h'],
                             'pcre2': ['COPYING', 'LICENCE.md'],
                             'libxml2': [XML_HEADERS[-1], 'Copyright', 'dict.c', 'list.c']}[name]
                 paths = [case.source / path for path in required]
@@ -820,6 +847,13 @@ class ChoiceTests(unittest.TestCase):
                     self.assertFalse(case.stage.exists())
                     path.unlink()
                     path.write_bytes(data)
+                if name == 'libuv':
+                    inet = case.source / 'src/inet.c'
+                    original = inet.read_bytes()
+                    inet.write_bytes(INET_NOTICE[:-4])
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    inet.write_bytes(original)
                 if name == 'libxml2':
                     for stem in ('dict', 'list'):
                         path = case.source / (stem + '.c')
@@ -829,7 +863,8 @@ class ChoiceTests(unittest.TestCase):
                         self.assertFalse(case.stage.exists())
                         path.write_bytes(original)
                 if name != 'sqlite':
-                    directory = build / ('interface' if name == 'pcre2' else 'libxml')
+                    directory = {'pcre2': build / 'interface', 'libxml2': build / 'libxml',
+                                 'libevent': build / 'include/event2', 'libuv': case.source / 'include/uv'}[name]
                     actual = directory.with_name(directory.name + '-actual')
                     directory.rename(actual)
                     directory.symlink_to(actual, target_is_directory=True)

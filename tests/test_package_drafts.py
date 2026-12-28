@@ -37,10 +37,26 @@ DATA_HEADERS = {
     'utf8proc': ['utf8proc.h'],
 }
 DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
-DEV_LIBS = {'pcre2': '10.49', 'sqlite': '3.55.0', 'libxml2': '2.15.4'}
-DEV_ARCHIVES = {'pcre2': 'libpcre2-8.a', 'sqlite': 'libsqlite3.a', 'libxml2': 'libxml2.a'}
-DEV_GENERATED = {'pcre2': ['interface/pcre2.h', 'src/config.h'], 'libxml2': ['libxml/xmlversion.h']}
-DEV_DOCS = {'pcre2': 'README', 'sqlite': 'README.txt', 'libxml2': 'README.md'}
+EVENT_HEADERS = {
+    'libevent': ['include/' + name + '.h' for name in 'evdns evrpc event evhttp evutil'.split()] +
+                ['include/event2/' + name + '.h' for name in (
+                    'buffer bufferevent bufferevent_compat bufferevent_struct buffer_compat '
+                    'dns dns_compat dns_struct event event_compat event_struct http http_compat '
+                    'http_struct keyvalq_struct listener rpc rpc_compat rpc_struct tag tag_compat '
+                    'thread util visibility').split()],
+    'libuv': ['include/uv.h'] + ['include/uv/' + name + '.h' for name in (
+        'aix bsd darwin errno linux os390 posix sunos threadpool tree unix version win').split()],
+}
+INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
+               b' * Permission to use fixture\n */\n')
+DEV_LIBS = {'libevent': '2.1.13', 'libuv': '1.53.0',
+            'pcre2': '10.49', 'sqlite': '3.55.0', 'libxml2': '2.15.4'}
+DEV_ARCHIVES = {'libevent': 'libevent.a', 'libuv': 'libuv.a',
+                'pcre2': 'libpcre2-8.a', 'sqlite': 'libsqlite3.a', 'libxml2': 'libxml2.a'}
+DEV_GENERATED = {'libevent': ['include/event2/event-config.h'], 'libuv': [],
+                 'pcre2': ['interface/pcre2.h', 'src/config.h'], 'libxml2': ['libxml/xmlversion.h']}
+DEV_DOCS = {'libevent': 'README.md', 'libuv': 'README.md',
+            'pcre2': 'README', 'sqlite': 'README.txt', 'libxml2': 'README.md'}
 XML_HEADERS = ['include/libxml/' + name for name in (
     'c14n.h catalog.h chvalid.h debugXML.h dict.h encoding.h '
     'entities.h globals.h hash.h HTMLparser.h HTMLtree.h list.h '
@@ -472,7 +488,15 @@ def dev_inputs(case):
         case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
                         FIXTURE_LIBRARY=name, FIXTURE_ARCHIVE=DEV_ARCHIVES[name],
                         FIXTURE_DEV_GENERATED=' '.join(DEV_GENERATED[name]))
-        if name == 'pcre2':
+        if name in EVENT_HEADERS:
+            files = ['CMakeLists.txt', 'README.md', 'LICENSE', *EVENT_HEADERS[name]]
+            if name == 'libevent':
+                files += ['event-config.h.cmake']
+            else:
+                files += ['configure.ac', 'LICENSE-extra', 'LICENSE-docs']
+                (case.source / 'src').mkdir()
+                (case.source / 'src/inet.c').write_bytes(INET_NOTICE + b'int fixture;\n')
+        elif name == 'pcre2':
             files = ['CMakeLists.txt', 'configure.ac', 'src/pcre2.h.in',
                      'src/pcre2_chartables.c.dist', 'COPYING', 'LICENCE.md', 'README']
         else:
