@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -67,7 +67,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -716,6 +716,160 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def python_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'libffi':
+            return [[str(case.source / 'configure'), *common, '--disable-shared', '--enable-static',
+                     '--disable-docs', '--disable-multi-os-directory'], ['-j1', shell, 'libffi.la']]
+        return [['./configure', *common, '--enable-static', '--disable-shared', '--disable-cxx',
+                 '--disable-pc', '--disable-doc'], ['-j1', '-C', 'libmpdec', shell, 'libmpdec.a']]
+
+    def test_python_library_previews(self):
+        self.check_tool_previews({name: {} for name in PYTHON_LIBS},
+                                 {name: [lib] for name, lib in PYTHON_ARCHIVES.items()})
+
+    def test_python_library_phases(self):
+        for name in PYTHON_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    python_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    manual = 'README.md' if name == 'libffi' else 'README.txt'
+                    if profile == 'lean':
+                        (case.source / manual).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient',
+                                                     'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient', 'MACHINE': 'ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    if name == 'libffi':
+                        payload = {'lib/libffi.a': b'.libs/libffi.a',
+                                   'include/ffi.h': b'include/ffi.h', 'include/ffitarget.h': b'include/ffitarget.h',
+                                   'share/licenses/libffi/license.txt': b'LICENSE'}
+                    else:
+                        payload = {'lib/libmpdec.a': b'libmpdec/libmpdec.a',
+                                   'include/mpdecimal.h': b'#define MPD_CONFIG_64 1\n',
+                                   'share/licenses/mpdecimal/copyright.txt': b'COPYRIGHT.txt'}
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/{manual}'] = manual.encode()
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([event['argv'] for event in events], self.python_library_commands(case))
+                    expected = case.source.parent / 'build' if name == 'libffi' else case.source
+                    self.assertEqual([event['cwd'] for event in events], [str(expected)] * 2)
+                    for event in events:
+                        self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(event['environment']['MAKEFLAGS'], '')
+                        self.assertEqual(event['environment']['MFLAGS'], '')
+                        if name == 'mpdecimal':
+                            self.assertEqual(event['environment']['MACHINE'], 'ansi64')
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+
+    def test_python_library_rejections(self):
+        for name in PYTHON_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                python_library_inputs(case)
+                bindings = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                            'BUILD_TRIPLE', 'HOST_TRIPLE']
+                if name == 'libffi':
+                    bindings += ['CXX', 'CXXFLAGS']
+                    self.assertEqual(case.run('configure', changes={'CXX': 'ambient'}).returncode, 64)
+                for binding in bindings:
+                    self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'},
+                               {'BUILD_SHELL': 'relative'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                wrapper = case.root / 'linked-tool'
+                wrapper.symlink_to(case.tool)
+                self.assertEqual(case.run('configure', changes={'BUILD_SHELL': str(wrapper)}).returncode, 64)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build' if name == 'libffi' else case.source
+                if name == 'libffi':
+                    output.mkdir()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    output.rmdir()
+                else:
+                    for file in [*PYTHON_CONFIG[name], 'config.status', 'config.log', 'libmpdec/libmpdec.a']:
+                        path = output / file
+                        path.write_bytes(b'preserve')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertEqual(path.read_bytes(), b'preserve')
+                        path.unlink()
+                        path.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertTrue(path.is_symlink())
+                        path.unlink()
+                self.assertFalse(case.events())
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                artifact = output / ('.libs' if name == 'libffi' else 'libmpdec/libmpdec.a')
+                artifact.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                artifact.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / file for file in PYTHON_CONFIG[name]]
+                required += [output / ('.libs/libffi.a' if name == 'libffi' else 'libmpdec/libmpdec.a'),
+                             case.source / ('LICENSE' if name == 'libffi' else 'COPYRIGHT.txt')]
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'toybox')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                directory = output / ('include' if name == 'libffi' else 'libmpdec')
+                actual = directory.with_name(directory.name + '-actual')
+                directory.rename(actual)
+                directory.symlink_to(actual, target_is_directory=True)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                directory.unlink()
+                actual.rename(directory)
+                if name == 'mpdecimal':
+                    header = directory / 'mpdecimal.h'
+                    data = header.read_bytes()
+                    header.write_bytes(b'#define MPD_CONFIG_32 1\n')
+                    self.assertEqual(case.run('stage-install').returncode, 64)
+                    self.assertFalse(case.stage.exists())
+                    header.write_bytes(data)
+                manual = case.source / ('README.md' if name == 'libffi' else 'README.txt')
+                manual.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'),
+                                                                        'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name).exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(len(case.events()), 2)
+
+    def test_python_library_failures(self):
+        for name in PYTHON_LIBS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    python_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                    output = case.source.parent / 'build' if name == 'libffi' else case.source
+                    self.assertFalse((output / ('.libs/libffi.a' if name == 'libffi' else 'libmpdec/libmpdec.a')).exists())
 
     def dev_commands(self, case):
         name = case.package

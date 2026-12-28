@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 51 package drafts.
+The **local authoring layout** now includes 53 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 51 drafts to the
+[local catalog](../../packages/choices.json) binds the 53 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,23 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### CPython libraries
+
+Preview libffi and mpdecimal independently. Neither draft enables a Python
+module. Both require a fresh private source tree and stage, explicit build
+and host identities, and pinned tools. Neither bundled config.sub recognizes
+Aether. Stop before a native build until the target identity is supported.
+Do not substitute a different operating system.
+
+- For [libffi](../../packages/base/libffi/3.8.3/README.md), keep libffi.a,
+  ffi.h and ffitarget.h from the same configuration. Verify the target
+  calling convention and callback memory requirements before using _ctypes.
+- For [mpdecimal](../../packages/base/mpdecimal/4.0.1/README.md), pair
+  libmpdec.a with its generated mpdecimal.h. Check the 64-bit arithmetic
+  configuration against the SDK before using _decimal.
+
+Lean drops only the overview. Both profiles retain the license notices.
 
 ### Event libraries
 

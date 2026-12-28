@@ -49,6 +49,11 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+PYTHON_LIBS = {'libffi': '3.8.3', 'mpdecimal': '4.0.1'}
+PYTHON_ARCHIVES = {'libffi': 'libffi.a', 'mpdecimal': 'libmpdec.a'}
+PYTHON_CONFIG = {'libffi': ['Makefile', 'fficonfig.h', 'include/ffi.h', 'include/ffitarget.h'],
+                 'mpdecimal': ['Makefile', 'config.h', 'libmpdec/Makefile', 'libmpdec/mpdecimal.h']}
+
 DEV_LIBS = {'libevent': '2.1.13', 'libuv': '1.53.0',
             'pcre2': '10.49', 'sqlite': '3.55.0', 'libxml2': '2.15.4'}
 DEV_ARCHIVES = {'libevent': 'libevent.a', 'libuv': 'libuv.a',
@@ -77,7 +82,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -121,7 +126,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -141,7 +146,7 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             (pathlib.Path(sys.argv[2]) / 'ninja').write_bytes(b'ninja')
     else:
         root = pathlib.Path.cwd()
-        if sys.argv[1] == './configure':
+        if sys.argv[1].endswith('/configure'):
             paths = ['Makefile']
             if name in ('time', 'which', 'zsh', 'mawk', 'ncurses'):
                 paths.append('config.h')
@@ -155,6 +160,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('src/Makefile')
             if name == 'gperf':
                 paths.append('lib/Makefile')
+            if name == 'libffi':
+                paths += ['fficonfig.h', 'include/ffi.h', 'include/ffitarget.h']
+            if name == 'mpdecimal':
+                paths += ['config.h', 'libmpdec/Makefile', 'libmpdec/mpdecimal.h']
             if name == 'autoconf':
                 paths.append('lib/autoconf_version.m4')
             if name == 'libtool':
@@ -190,6 +199,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text('MODEL = normal\\nLIBRARIES = ../lib/libtinfo.a\\n')
             if name == 'mawk' and path == 'Makefile':
                 output.write_text('BUILD_CC = ' + os.environ['CC_FOR_BUILD'] + '\\n')
+            if name == 'mpdecimal' and path == 'libmpdec/mpdecimal.h':
+                output.write_text('#define MPD_CONFIG_64 1\\n')
             if name == 'mawk' and path == 'config.h':
                 output.write_text('#define LOCAL_REGEXP 1\\n')
             if name == 'jq' and path == 'Makefile':
@@ -471,6 +482,18 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def python_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool),
+                    CXXFLAGS='', FIXTURE_BUILD_FILES='.libs/libffi.a' if name == 'libffi' else 'libmpdec/libmpdec.a')
+    files = ['configure', 'README.md', 'LICENSE'] if name == 'libffi' else [
+        'configure', 'README.txt', 'COPYRIGHT.txt', 'libmpdec/mpdecimal.h.in']
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1139,6 +1162,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in PYTHON_LIBS:
+                            python_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

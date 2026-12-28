@@ -278,9 +278,13 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 51 drafts default to vanilla. The earlier inspector
+patch order. All 53 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [CPython libraries](contracts/PACKAGE-TREE.md#cpython-libraries),
+keep native builds on hold until the upstream configuration recognizes
+the target. Check the ABI, callback permissions and decimal configuration
+before binding either library to a consumer.
 For [event libraries](contracts/PACKAGE-TREE.md#event-libraries), verify
 the target event backend and match the headers to the selected static
 archive before binding tmux or CMake.
