@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "WEB-LIBS-106",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind libpsl to shipped suffix data and target Unicode libraries and pair libxslt with the selected static libxml2 and configured headers.",
+      "forbidden": "Regeneration, provider substitution, missing notices, unsafe or stale outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_web_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_web_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_web_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_web_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "IDN-104",
       "owner": "Aether-origins",
       "milestone": "OR-04",

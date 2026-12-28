@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -68,7 +68,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -717,6 +717,194 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def web_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
+                  '--disable-shared', '--enable-static']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'libpsl':
+            runtime = ' '.join(case.env[key] + '/lib/' + archive for key, archive in (
+                ('IDN2_PREFIX', 'libidn2.a'), ('UNISTRING_PREFIX', 'libunistring.a'), ('ICONV_PREFIX', 'libiconv.a')))
+            return [[str(case.source / 'configure'), *common, '--disable-nls', '--disable-man',
+                     '--disable-gtk-doc', '--enable-runtime=libidn2', '--enable-builtin',
+                     '--with-libiconv-prefix=' + case.env['ICONV_PREFIX'],
+                     '--with-libunistring-prefix=' + case.env['UNISTRING_PREFIX']],
+                    ['-j1', '-C', 'src', shell, 'runtime_LIBS=' + runtime, '-o', 'suffixes_dafsa.h', 'libpsl.la']]
+        return [[str(case.source / 'configure'), *common, '--without-python', '--without-crypto', '--without-plugins'],
+                ['-j1', '-C', 'libxslt', shell, 'libxslt.la']]
+
+    def test_web_library_previews(self):
+        self.check_tool_previews({name: {} for name in WEB_LIBS},
+                                 {name: [name + '.a'] for name in WEB_LIBS})
+
+    def test_web_library_phases(self):
+        for name in WEB_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    web_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / 'README.md').unlink()
+                    release = {p: (case.source / p).read_bytes() for p in PSL_DATA} if name == 'libpsl' else {}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'MAKEFLAGS': 'ambient',
+                                                     'MFLAGS': 'ambient', 'PKG_CONFIG': '/ambient', 'XML_CONFIG': '/ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    output = case.source.parent / 'build'
+                    if name == 'libpsl':
+                        payload = {'lib/libpsl.a': b'src/.libs/libpsl.a', 'include/libpsl.h': b'include/libpsl.h'}
+                        for p in WEB_NOTICES[name]:
+                            payload['share/licenses/libpsl/' + Path(p).name] = p.encode()
+                        for p, data in release.items():
+                            self.assertEqual((output / p).read_bytes(), data)
+                            self.assertEqual((case.source / p).read_bytes(), data)
+                    else:
+                        payload = {'lib/libxslt.a': b'libxslt/.libs/libxslt.a',
+                                   'include/libxslt/xsltconfig.h': b'libxslt/xsltconfig.h',
+                                   'share/licenses/libxslt/copyright.txt': b'Copyright'}
+                        payload.update({'include/' + p: p.encode() for p in XSLT_HEADERS})
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/README.md'] = b'README.md'
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([e['argv'] for e in events], self.web_library_commands(case))
+                    self.assertEqual([e['cwd'] for e in events], [str(output)] * 2)
+                    for event in events:
+                        record = event['environment']
+                        self.assertEqual(record['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(record['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(record['MAKEFLAGS'], '')
+                        self.assertEqual(record['MFLAGS'], '')
+                        self.assertEqual(record['PKG_CONFIG'], 'false')
+                        if name == 'libpsl':
+                            self.assertEqual(record['LIBS'], '')
+                            self.assertEqual(record['LIBIDN2_CFLAGS'], '-I' + case.env['IDN2_PREFIX'] + '/include')
+                            self.assertEqual(record['LIBIDN2_LIBS'], events[1]['argv'][4].removeprefix('runtime_LIBS='))
+                        else:
+                            self.assertEqual(record['XML_CONFIG'], 'false')
+                            self.assertEqual(record['LIBXML_CFLAGS'], '-I' + case.env['LIBXML2_PREFIX'] + '/include/libxml2 -DLIBXML_STATIC')
+                            self.assertEqual(record['LIBXML_LIBS'], case.env['LIBXML2_PREFIX'] + '/lib/libxml2.a')
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+
+    def test_web_library_rejections(self):
+        for name in WEB_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                web_library_inputs(case)
+                prefixes = ['IDN2_PREFIX', 'UNISTRING_PREFIX', 'ICONV_PREFIX'] if name == 'libpsl' else ['LIBXML2_PREFIX']
+                for key in ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                            'BUILD_TRIPLE', 'HOST_TRIPLE', *prefixes]:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                for key in prefixes:
+                    prefix = Path(case.env[key])
+                    self.assertEqual(case.run('configure', changes={key: 'relative'}).returncode, 64)
+                    link = case.root / ('linked-' + key)
+                    link.symlink_to(prefix, target_is_directory=True)
+                    self.assertNotEqual(case.run('configure', changes={key: str(link)}).returncode, 0)
+                    for path in [p for p in prefix.rglob('*') if p.is_file()]:
+                        data = path.read_bytes()
+                        path.unlink()
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        path.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        path.unlink()
+                        path.write_bytes(data)
+                if name == 'libpsl':
+                    for p in [*PSL_DATA, 'list/public_suffix_list.dat', 'include/libpsl.h']:
+                        path = case.source / p
+                        data = path.read_bytes()
+                        path.unlink()
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        path.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        path.unlink()
+                        path.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                makefile = output / ('src/Makefile' if name == 'libpsl' else 'libxslt/Makefile')
+                data = makefile.read_bytes()
+                substitutions = [(b'LIBICONV = ', b'LIBICONV = /ambient/'),
+                                 (b'LIBUNISTRING = ', b'LIBUNISTRING = /ambient/'),
+                                 (b'LIBIDN2_LIBS = ', b'LIBIDN2_LIBS = /ambient/'),
+                                 (b'runtime_CFLAGS = ', b'runtime_CFLAGS = -I/ambient '),
+                                 (b'LTLIBINTL = ', b'LTLIBINTL = -lintl')] if name == 'libpsl' else [
+                                     (b'LIBXML_LIBS = ', b'LIBXML_LIBS = /ambient/'),
+                                     (b'LIBXML_CFLAGS = ', b'LIBXML_CFLAGS = -I/ambient '),
+                                     (b'WITH_MODULES = 0', b'WITH_MODULES = 1')]
+                for old, new in substitutions:
+                    makefile.write_bytes(data.replace(old, new))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                makefile.write_bytes(data)
+                if name == 'libpsl':
+                    for p in [*PSL_DATA, 'include/libpsl.h']:
+                        path = output / p
+                        data = path.read_bytes()
+                        path.write_bytes(b'changed release data')
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        self.assertEqual(len(case.events()), 1)
+                        path.write_bytes(data)
+                    cfg = output / 'config.h'
+                    data = cfg.read_bytes()
+                    for key in (b'WITH_LIBIDN2', b'ENABLE_BUILTIN'):
+                        cfg.write_bytes(data.replace(key + b' 1', key + b' 0'))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    cfg.write_bytes(data)
+                library = output / ('src/.libs' if name == 'libpsl' else 'libxslt/.libs')
+                library.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                library.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / p for p in WEB_CONFIG[name]]
+                required += [library / (name + '.a')]
+                required += [case.source / p for p in WEB_NOTICES[name]]
+                required += ([output / p for p in PSL_DATA] + [case.source / p for p in [*PSL_DATA, 'include/libpsl.h']]
+                             if name == 'libpsl' else [case.source / p for p in XSLT_HEADERS])
+                for path in dict.fromkeys(required):
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                (case.source / 'README.md').unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_web_library_failures(self):
+        for name in WEB_LIBS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    web_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                    self.assertFalse((case.source.parent / 'build' / ('src' if name == 'libpsl' else 'libxslt') / '.libs' / (name + '.a')).exists())
 
     def idn_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
