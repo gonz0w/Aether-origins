@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -68,7 +68,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -717,6 +717,181 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def idn_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
+                  '--disable-shared', '--enable-static', '--disable-nls', '--disable-doc',
+                  '--with-libiconv-prefix=' + case.env['ICONV_PREFIX'],
+                  '--with-libunistring-prefix=' + case.env['UNISTRING_PREFIX']]
+        providers = ['LTLIBICONV=' + case.env['ICONV_PREFIX'] + '/lib/libiconv.a',
+                     'LTLIBUNISTRING=' + case.env['UNISTRING_PREFIX'] + '/lib/libunistring.a']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        return [[str(case.source / 'configure'), *common],
+                ['-j1', '-C', 'gl', shell, *providers, 'all'],
+                ['-j1', '-C', 'unistring', shell, *providers, 'all'],
+                ['-j1', '-C', 'lib', shell, *providers, '-o', 'data.c', '-o', 'tr46map_data.c', 'libidn2.la']]
+
+    def test_idn_previews(self):
+        self.check_tool_previews({'libidn2': {}}, {'libidn2': ['libidn2.a']})
+
+    def test_idn_phases(self):
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('libidn2') as case:
+                idn_inputs(case)
+                env = self.plan('base/libidn2', '--profile', profile)['selection']['environment']
+                if profile == 'lean':
+                    (case.source / 'README').unlink()
+                tables = {n: (case.source / n).read_bytes() for n in IDN_TABLES + IDN_DATA}
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    run = case.run(phase, changes={**env, 'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient', 'CONFIG_SITE': '/ambient'})
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    if phase == 'configure' and profile == 'lean':
+                        makefile = case.source.parent / 'build/lib/Makefile'
+                        text = makefile.read_text()
+                        line = 'LIBUNISTRING = ' + case.env['UNISTRING_PREFIX'] + '/lib/libunistring.a'
+                        makefile.write_text(text.replace(line, line + ' ' + case.env['ICONV_PREFIX'] + '/lib/libiconv.a'))
+                payload = {'lib/libidn2.a': b'lib/.libs/libidn2.a', 'include/idn2.h': b'lib/idn2.h'}
+                for notice in IDN_NOTICES:
+                    payload['share/licenses/libidn2/' + notice] = notice.encode()
+                if profile == 'default':
+                    payload['share/doc/libidn2/README'] = b'README'
+                self.assert_payload(case, payload)
+                output = case.source.parent / 'build'
+                events = case.events()
+                self.assertEqual([e['argv'] for e in events], self.idn_commands(case))
+                self.assertEqual([e['cwd'] for e in events], [str(output)] * 4)
+                for event in events:
+                    self.assertEqual(event['environment']['LIBS'], '')
+                    self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                    self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                    self.assertEqual(event['environment']['MAKEFLAGS'], '')
+                    self.assertEqual(event['environment']['MFLAGS'], '')
+                for name, data in tables.items():
+                    self.assertEqual((case.source / name).read_bytes(), data)
+                for name in IDN_TABLES:
+                    self.assertEqual((output / name).read_bytes(), tables[name])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                self.assertEqual(len(case.events()), 4)
+
+    def test_idn_rejections(self):
+        with fixture('libidn2') as case:
+            idn_inputs(case)
+            for binding in ('BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                            'BUILD_TRIPLE', 'HOST_TRIPLE', 'ICONV_PREFIX', 'UNISTRING_PREFIX'):
+                self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+            for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'CC': 'relative'}):
+                self.assertEqual(case.run('configure', changes=change).returncode, 64)
+            for binding in ('ICONV_PREFIX', 'UNISTRING_PREFIX'):
+                self.assertEqual(case.run('configure', changes={binding: 'relative'}).returncode, 64)
+                link = case.root / ('linked-' + binding)
+                link.symlink_to(case.env[binding], target_is_directory=True)
+                self.assertEqual(case.run('configure', changes={binding: str(link)}).returncode, 64)
+                for file in Path(case.env[binding]).glob('*/*'):
+                    data = file.read_bytes()
+                    file.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    file.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    file.unlink()
+                    file.write_bytes(data)
+            for name in IDN_TABLES + IDN_DATA:
+                path = case.source / name
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.unlink()
+                path.write_bytes(data)
+            self.assertFalse(case.events())
+            output = case.source.parent / 'build'
+            output.mkdir()
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            output.rmdir()
+            self.assertEqual(case.run('configure').returncode, 0)
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            makefile = output / 'lib/Makefile'
+            data = makefile.read_bytes()
+            for old, new in [(b'LIBICONV = ', b'LIBICONV = /ambient/'),
+                             (b'LIBUNISTRING = ', b'LIBUNISTRING = /ambient/'),
+                             (b'HAVE_LIBUNISTRING = yes', b'HAVE_LIBUNISTRING = no'),
+                             (b'LTLIBINTL = ', b'LTLIBINTL = -lintl')]:
+                makefile.write_bytes(data.replace(old, new))
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+            makefile.write_bytes(data)
+            header = case.source / 'lib/idn2.h'
+            data = header.read_bytes()
+            header.write_bytes(b'wrong configuration')
+            self.assertNotEqual(case.run('build').returncode, 0)
+            header.write_bytes(data)
+            for name in [*IDN_TABLES, 'gl/.libs', 'unistring/.libs', 'lib/.libs']:
+                path = output / name
+                path.write_bytes(b'preserve')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(path.read_bytes(), b'preserve')
+                path.unlink()
+                path.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertTrue(path.is_symlink())
+                path.unlink()
+            self.assertEqual(case.run('build').returncode, 0)
+            for name in IDN_TABLES:
+                path = output / name
+                data = path.read_bytes()
+                path.write_bytes(b'changed table')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.write_bytes(data)
+            required = [output / p for p in IDN_CONFIG + IDN_TABLES + ['gl/libgnu.la', 'gl/.libs/libgnu.a', 'unistring/libunistring.la', 'unistring/.libs/libunistring.a', 'lib/.libs/libidn2.a']]
+            required += [case.source / p for p in IDN_NOTICES + IDN_TABLES + IDN_DATA + ['lib/idn2.h']]
+            for path in required:
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.unlink()
+                path.write_bytes(data)
+            (case.source / 'README').unlink()
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertFalse(case.stage.exists())
+            self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+            case.stage.parent.symlink_to(case.source)
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertFalse((case.source / 'libidn2').exists())
+            case.stage.parent.unlink()
+            case.stage.mkdir(parents=True)
+            (case.stage / 'partial').write_bytes(b'preserve')
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_idn_failures(self):
+        for phase in ('configure', 'build'):
+            with self.subTest(phase=phase), fixture('libidn2') as case:
+                idn_inputs(case)
+                if phase == 'build':
+                    self.assertEqual(case.run('configure').returncode, 0)
+                partial = case.source / 'partial'
+                run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                self.assertEqual(run.returncode, 37, run.stderr)
+                self.assertEqual(partial.read_bytes(), b'partial')
+                self.assertFalse(case.stage.exists())
+                self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                self.assertFalse((case.source.parent / 'build/lib/.libs/libidn2.a').exists())
+        for directory, target, before in [('unistring', 'all', 3), ('lib', 'libidn2.la', 4)]:
+            with self.subTest(directory=directory), fixture('libidn2') as case:
+                idn_inputs(case)
+                self.assertEqual(case.run('configure').returncode, 0)
+                run = case.run('build', changes={'FIXTURE_FAIL_DIRECTORY': directory})
+                self.assertEqual(run.returncode, 37, run.stderr)
+                self.assertEqual(len(case.events()), before)
+                self.assertFalse(case.stage.exists())
+                self.assertTrue((case.source.parent / 'build/gl/libgnu.la').is_file())
+                self.assertFalse((case.source.parent / 'build/lib/.libs/libidn2.a').exists())
 
     def unicode_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',

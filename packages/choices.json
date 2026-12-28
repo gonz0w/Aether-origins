@@ -882,5 +882,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libidn2": {
+    "version": "2.3.8",
+    "inputs": {
+      "source.kv": "d136a40dbfdb4c0af13311218dd6d30ead253112de73b2340d9925170a4ecd2e",
+      "package.mk.in": "eb0e96341870e3567438f5bce3e9979f54fe04007119981bdca087c2ad05204b",
+      "phases.sh.in": "bf61cc3eee424366e985c22b82db07a6b39e588f2980da1dcdc8448d0d2e2d57"
+    },
+    "fixed": [
+      "libidn2.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "IDN-104",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Use both shipped libidn2 tables offline, bind target Unicode providers and stage the configured header and notices.",
+      "forbidden": "Table regeneration, missing or substituted inputs, unsafe outputs, omitted notices or silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_idn_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_idn_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_idn_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_idn_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "UNICODE-LIBS-102",
       "owner": "Aether-origins",
       "milestone": "OR-04",

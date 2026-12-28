@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 58 drafts default to vanilla. The earlier inspector
+patch order. All 59 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For the [offline IDNA library](contracts/PACKAGE-TREE.md#offline-idna-library),
+verify the two Unicode providers, pin GNU Make and deny both network access
+and execution of target generators. Keep the shipped tables unchanged.
 For [Unicode libraries](contracts/PACKAGE-TREE.md#unicode-libraries),
 bind the target libiconv archive and install header before libunistring.
 Verify the provider against its receipt and the consumer link.
