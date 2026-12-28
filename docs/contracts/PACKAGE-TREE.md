@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 58 package drafts.
+The **local authoring layout** now includes 59 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 58 drafts to the
+[local catalog](../../packages/choices.json) binds the 59 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,25 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Offline IDNA library
+
+[libidn2](../../packages/base/libidn2/2.3.8/README.md) requires the two
+[Unicode libraries](#unicode-libraries) below. Bind ICONV_PREFIX and
+UNISTRING_PREFIX to their respective staged usr directories. Verify both
+receipts against one target SDK and confirm the static link order.
+
+Preserve the verified release tree read-only. The lib Makefile can download
+missing Unicode inputs and compile generators with the target compiler.
+Use the two shipped C tables in the private build directory and suppress
+both remake rules on the direct libidn2.la invocation. Keep network access
+and target execution disabled independently. Reject missing tables or
+mismatches. Never repair them by refreshing the data during a build.
+
+Recheck the archive contents, rule names, generated header, provider
+selection and [Make controls](../DEVELOPMENT.md#offline-idna-tables)
+when changing the source or toolchain. Source admission, target support
+and Unicode data currency require separate review.
 
 ### Unicode libraries
 

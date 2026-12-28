@@ -335,6 +335,22 @@ checks; do not add a runner per documentation change or replace vetted dependenc
 with homemade crypto/parsers to lower a dependency count. Record exceptions to SHOULD
 requirements with scoped reasons. Existing small-fix and test commands remain unchanged.
 
+## Offline IDNA tables
+
+Run `python3 -B tests/idn_make_probe.py` from the repository root when
+changing the libidn2 recipe or its Make assumptions. This separate control
+uses the host GNU Make on the system search path (tested with 3.81) and
+a temporary first-party Makefile. It reads no package files. The labels
+printed by its rules stand in for fetching and generating data.
+
+Without flags expect all three labels and the library. Each single
+`-o` leaves the other rule active. With both `-o data.c` and
+`-o tr46map_data.c`, expect only the library, even with a newer input
+and a missing prerequisite. The recipe separately requires all release
+inputs. Before a native trial, pass the absolute path of the selected GNU
+Make executable as the optional argument and repeat the control. The ordinary gate checks the recipe's actual arguments with
+recording tools. Neither check establishes sandbox isolation.
+
 ## Package draft static checks
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay

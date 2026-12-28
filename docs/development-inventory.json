@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, libxml2, HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "Offline libidn2, GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, libxml2, HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -1067,6 +1067,7 @@
         "packages/README.md",
         "packages/CHOICES.md",
         "packages/choices.json",
+        "packages/base/libidn2/2.3.8/README.md",
         "packages/base/libiconv/1.19.1/README.md",
         "packages/base/libunistring/1.5/README.md",
         "packages/base/gmp/6.3.0/README.md",
@@ -1138,6 +1139,7 @@
         "docs/contracts/TRUST-OVERLAYS.md"
       ],
       "evidence": [
+        "tests/idn_make_probe.py",
         "tests/test_choices.py",
         "tests/test_toybox_intake.py",
         "docs/evidence/comm/RESULTS.md",
