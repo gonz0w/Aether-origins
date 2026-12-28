@@ -7,7 +7,7 @@
       "id": "DEV-LIBS-94",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Bind static PCRE2 and libxml2 targets with matching generated headers and compile the SQLite amalgamation with explicit target tools.",
+      "requirement": "Bind static libevent, libuv, PCRE2 and libxml2 targets with matching public and generated headers and compile the SQLite amalgamation with explicit target tools.",
       "forbidden": "Unselected libraries or tools, omitted notices, stale or unsafe outputs and silent tool failures.",
       "status": "covered-host",
       "gap": "Synthetic tools only. No target execution, SDK or authentication.",

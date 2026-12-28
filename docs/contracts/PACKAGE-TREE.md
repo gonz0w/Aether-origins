@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 49 package drafts.
+The **local authoring layout** now includes 51 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 49 drafts to the
+[local catalog](../../packages/choices.json) binds the 51 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,23 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Event libraries
+
+Use the names libevent and libuv with the existing private CMake and
+Ninja workflow. Bind CMAKE and CMAKE_TOOLCHAIN_FILE to pinned host tooling
+and the actual Aether SDK. Keep separate fresh source, build and stage
+directories. Both profiles keep all selected headers and required notices.
+Lean omits only the upstream README.
+
+- For [libevent](../../packages/base/libevent/2.1.13/README.md), pair
+  libevent.a with the generated event2/event-config.h from the same build.
+  Disable kqueue because the cross-build assumes it works without a runtime
+  check. Verify polling, clocks, sockets and signal behavior before tmux use.
+- For [libuv](../../packages/base/libuv/1.53.0/README.md), retain the
+  upstream header layout. The release lacks an Aether backend. Keep the
+  actual target identity and defer CMake integration until the platform
+  implementation and link dependencies are reviewed.
 
 ### Development libraries
 

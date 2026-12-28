@@ -756,5 +756,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libevent": {
+    "version": "2.1.13",
+    "inputs": {
+      "source.kv": "8c529c4f8fed15c78d57759f4d31b31db607718556867813dfb6165111d704ea",
+      "package.mk.in": "0a9e86ff793764add8fbeb710310d89bcc768973e63d069b0c3e0bfe97db4c06",
+      "phases.sh.in": "6f6aa75e7888479104219e3e1a0656463c1fc34495afdef17a7cefebdae805a6"
+    },
+    "fixed": [
+      "libevent.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libuv": {
+    "version": "1.53.0",
+    "inputs": {
+      "source.kv": "9b0d0fab82e8835a7796d35846de5e708f7a3601e07b9ce73ab3df471e54c0f4",
+      "package.mk.in": "60b1bc312e262a71258bb0e20dc3714a3e412646a0665abe79e038b19c39afbc",
+      "phases.sh.in": "ff6cb97f77ffebc6926864da5404afa167aca8f83652178a0086bbc24c2c39ef"
+    },
+    "fixed": [
+      "libuv.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
