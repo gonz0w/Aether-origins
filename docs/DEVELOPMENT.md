@@ -341,7 +341,9 @@ Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in one process. The ordinary gate alternates the sorted test names
 between two sequential processes to keep the 60-second limit per process.
 Both groups must pass within the existing overall budget. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. Arithmetic library
+tests check the selected manual and notice payloads. Unicode tests
+distinguish the installed iconv.h from its build header and check the
+libunistring header tree and target dependency. Arithmetic library
 tests check the GMP generator bindings and the required target dependency
 prefixes for MPFR and GNU MPC. For libffi and mpdecimal, synthetic tools check the static archive targets, generated
 headers and notices in each profile. Development library tests

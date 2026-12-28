@@ -1,0 +1,162 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/lib/.libs/libunistring.a
+cd "$source"
+directory lib
+directory lib/unistring
+
+headers='unitypes.h unistr.h uniconv.h unistdio.h uniname.h unictype.h uniwidth.h unigbrk.h uniwbrk.h unilbrk.h unimetadata.h uninorm.h unicase.h'
+support_headers='stdint.h localcharset.h iconveh.h version.h woe32dll.h'
+
+check_dependencies() {
+    private_path "${ICONV_PREFIX:?target iconv prefix required}"
+    directory "$ICONV_PREFIX"
+    directory "$ICONV_PREFIX/include"
+    directory "$ICONV_PREFIX/lib"
+    regular_file "$ICONV_PREFIX/include/iconv.h"
+    regular_file "$ICONV_PREFIX/lib/libiconv.a"
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/lib"
+    directory "$build/lib/unistring"
+    regular_file "$build/Makefile"
+    regular_file "$build/config.h"
+    regular_file "$build/lib/Makefile"
+    regular_file "$build/lib/unistring/version.h"
+    regular_file "$build/lib/unistring/woe32dll.h"
+    check_dependencies
+    grep -Fxq "LIBICONV = $ICONV_PREFIX/lib/libiconv.a" "$build/lib/Makefile" || exit 64
+}
+
+check_headers() {
+    for file in $headers; do regular_file "$build/lib/$file"; done
+    for file in $support_headers; do regular_file "$build/lib/unistring/$file"; done
+    regular_file "$source/lib/unistring/inline.h"
+    regular_file "$source/lib/unistring/cdefs.h"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        check_dependencies
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            regular_file lib/unistring/inline.h
+            regular_file lib/unistring/cdefs.h
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --with-libiconv-prefix="$ICONV_PREFIX"
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            fresh "$build/lib/.libs"
+            for file in $headers; do fresh "$build/lib/$file"; done
+            for file in stdint.h localcharset.h iconveh.h; do
+                fresh "$build/lib/unistring/$file"
+            done
+            cd "$build"
+            "$MAKE" -j1 -C lib SHELL="$BUILD_SHELL" \
+                "LTLIBICONV=$ICONV_PREFIX/lib/libiconv.a" all
+            check_config
+            directory "$build/lib/.libs"
+            regular_file "$library"
+            check_headers
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libunistring" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/lib/.libs"
+        regular_file "$library"
+        check_headers
+        regular_file COPYING
+        regular_file COPYING.LIB
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libunistring"
+        cp "$library" "$usr/lib/libunistring.a"
+        mkdir "$usr/include/unistring"
+        for file in $headers; do
+            cp "$build/lib/$file" "$usr/include/$file"
+            chmod 0644 "$usr/include/$file"
+        done
+        for file in $support_headers; do
+            cp "$build/lib/unistring/$file" "$usr/include/unistring/$file"
+            chmod 0644 "$usr/include/unistring/$file"
+        done
+        for file in inline.h cdefs.h; do
+            cp "$source/lib/unistring/$file" "$usr/include/unistring/$file"
+            chmod 0644 "$usr/include/unistring/$file"
+        done
+        cp COPYING COPYING.LIB "$usr/share/licenses/libunistring/"
+        chmod 0644 "$usr/lib/libunistring.a" "$usr/share/licenses/libunistring/COPYING" "$usr/share/licenses/libunistring/COPYING.LIB"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libunistring"
+            cp README "$usr/share/doc/libunistring/README"
+            chmod 0644 "$usr/share/doc/libunistring/README"
+        fi ;;
+
+esac

@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/libiconv --profile lean
+python3 -B tools/package_choices.py base/libunistring --use=-docs
 python3 -B tools/package_choices.py base/gmp
 python3 -B tools/package_choices.py base/mpfr --profile lean
 python3 -B tools/package_choices.py base/libmpc --use=-docs
@@ -74,6 +76,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/libiconv](base/libiconv/1.19.1/README.md) | +docs | Static conversion library and public iconv.h. |
+| [base/libunistring](base/libunistring/1.5/README.md) | +docs | Unicode library with public headers and an explicit libiconv prefix. |
 | [base/gmp](base/gmp/6.3.0/README.md) | +docs | Static C library and matching gmp.h. |
 | [base/mpfr](base/mpfr/4.2.2/README.md) | +docs | Requires a private target GMP prefix. |
 | [base/libmpc](base/libmpc/1.4.1/README.md) | +docs | Requires matching target GMP and MPFR prefixes. |

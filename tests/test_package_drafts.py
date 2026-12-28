@@ -49,6 +49,14 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+UNICODE_LIBS = {'libiconv': '1.19.1', 'libunistring': '1.5'}
+UNICODE_ARCHIVES = {'libiconv': 'libiconv.a', 'libunistring': 'libunistring.a'}
+UNICODE_CONFIG = {'libiconv': ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst'], 'libunistring': ['Makefile', 'config.h', 'lib/Makefile', 'lib/unistring/version.h', 'lib/unistring/woe32dll.h']}
+UNICODE_TOP_HEADERS = ['lib/' + n + '.h' for n in ('unitypes unistr uniconv unistdio uniname unictype uniwidth unigbrk uniwbrk unilbrk unimetadata uninorm unicase').split()]
+UNICODE_SUB_HEADERS = ['lib/unistring/' + n + '.h' for n in ('stdint localcharset iconveh version woe32dll').split()]
+UNICODE_SOURCE_HEADERS = ['lib/unistring/inline.h', 'lib/unistring/cdefs.h']
+UNICODE_NOTICES = {'libiconv': ['COPYING', 'COPYING.LIB', 'libcharset/COPYING.LIB'], 'libunistring': ['COPYING', 'COPYING.LIB']}
+
 ARITHMETIC_LIBS = {'gmp': '6.3.0', 'mpfr': '4.2.2', 'libmpc': '1.4.1'}
 ARITHMETIC_ARCHIVES = {'gmp': 'libgmp.a', 'mpfr': 'libmpfr.a', 'libmpc': 'libmpc.a'}
 ARITHMETIC_CONFIG = {'gmp': ['Makefile', 'config.h', 'gmp.h'], 'mpfr': ['Makefile', 'src/Makefile', 'src/mparam.h'], 'libmpc': ['Makefile', 'config.h', 'src/Makefile', 'src/mpc.h', 'src/mpc-impl.h']}
@@ -88,7 +96,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -132,7 +140,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -142,6 +150,8 @@ with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
 if sys.argv[1:2] == ['-x'] and os.environ.get('FIXTURE_TIC_EXIT'):
     sys.exit(int(os.environ['FIXTURE_TIC_EXIT']))
+if os.environ.get('FIXTURE_FAIL_TARGET') in sys.argv[1:]:
+    os.environ['FIXTURE_EXIT'] = '37'
 if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
     name = os.environ['FIXTURE_BUILDER']
     if name == 'ninja':
@@ -166,6 +176,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('src/Makefile')
             if name == 'gperf':
                 paths.append('lib/Makefile')
+            if name == 'libiconv':
+                paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'libunistring':
+                paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/unistring/version.h', 'lib/unistring/woe32dll.h']
             if name in ('gmp', 'mpfr', 'libmpc'):
                 paths = {'gmp': ['Makefile', 'config.h', 'gmp.h'], 'mpfr': ['Makefile', 'src/Makefile', 'src/mparam.h'], 'libmpc': ['Makefile', 'config.h', 'src/Makefile', 'src/mpc.h', 'src/mpc-impl.h']}[name]
             if name == 'libffi':
@@ -181,7 +195,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'ncurses' and sys.argv[-1] == 'sources':
+            if name == 'libiconv' and sys.argv[-1] == 'lib/localcharset.h':
+                paths = ['lib/localcharset.h', 'lib/libcharset.h', 'lib/libcharset.a']
+            elif name == 'ncurses' and sys.argv[-1] == 'sources':
                 paths = ['include/' + f for f in ('curses.h', 'term.h', 'termcap.h', 'unctrl.h', 'ncurses_dll.h')]
             elif name == 'jq' and sys.argv[-1] == 'src/version.h':
                 paths = ['src/builtin.inc', 'src/config_opts.inc']
@@ -195,6 +211,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'libunistring' and path == 'lib/Makefile':
+                output.write_text('LIBICONV = ' + os.environ['ICONV_PREFIX'] + '/lib/libiconv.a\\n')
             if name == 'which' and path == 'config.h':
                 output.write_text('#define NEED_XMALLOC 1')
             if name == 'zsh' and path == 'config.h':
@@ -490,6 +508,28 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def unicode_library_inputs(case):
+    name = case.package
+    generated = ['lib/.libs/' + UNICODE_ARCHIVES[name]]
+    if name == 'libunistring':
+        generated += UNICODE_TOP_HEADERS + UNICODE_SUB_HEADERS[:3]
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool),
+                    FIXTURE_BUILD_FILES=' '.join(generated))
+    files = ['configure', 'README', *UNICODE_NOTICES[name]]
+    if name == 'libunistring':
+        files += UNICODE_SOURCE_HEADERS
+        prefix = case.root / 'target iconv'
+        (prefix / 'include').mkdir(parents=True)
+        (prefix / 'lib').mkdir()
+        (prefix / 'include/iconv.h').write_bytes(b'target header')
+        (prefix / 'lib/libiconv.a').write_bytes(b'target archive')
+        case.env['ICONV_PREFIX'] = str(prefix)
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1194,6 +1234,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in UNICODE_LIBS:
+                            unicode_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
