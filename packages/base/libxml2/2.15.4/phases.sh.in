@@ -1,0 +1,148 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libxml2.a
+
+headers='c14n.h catalog.h chvalid.h debugXML.h dict.h encoding.h entities.h globals.h hash.h HTMLparser.h HTMLtree.h list.h nanoftp.h nanohttp.h parser.h parserInternals.h pattern.h relaxng.h SAX.h SAX2.h schemasInternals.h schematron.h threads.h tree.h uri.h valid.h xinclude.h xlink.h xmlIO.h xmlautomata.h xmlerror.h xmlexports.h xmlmemory.h xmlmodule.h xmlreader.h xmlregexp.h xmlsave.h xmlschemas.h xmlschemastypes.h xmlstring.h xmlunicode.h xmlwriter.h xpath.h xpathInternals.h xpointer.h'
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+source_headers() {
+    directory include
+    directory include/libxml
+    for file in $headers; do regular_file "include/libxml/$file"; done
+    regular_file include/libxml/xmlversion.h.in
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/CMakeCache.txt"
+    directory "$build/libxml"
+    regular_file "$build/libxml/xmlversion.h"
+}
+
+source_notice() {
+    regular_file "$1"
+    awk '
+        NR == 1 && $0 != "/*" { exit 1 }
+        { print }
+        /Copyright/ { copyright=1 }
+        /Permission to use/ { permission=1 }
+        $0 == " */" { complete=1; exit }
+        END { if (!copyright || !permission || !complete) exit 1 }
+    ' "$1"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        regular_file VERSION
+        regular_file config.h.cmake.in
+        source_headers
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_INSTALL_LIBDIR=lib \
+            -DCMAKE_BUILD_TYPE=None \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DPKG_CONFIG_EXECUTABLE= \
+            -DLIBXML2_WITH_PROGRAMS=OFF \
+            -DLIBXML2_WITH_DOCS=OFF \
+            -DLIBXML2_WITH_TESTS=OFF \
+            -DLIBXML2_WITH_PYTHON=OFF \
+            -DLIBXML2_WITH_MODULES=OFF \
+            -DLIBXML2_WITH_ICONV=OFF \
+            -DLIBXML2_WITH_ICU=OFF \
+            -DLIBXML2_WITH_ZLIB=OFF \
+            -DLIBXML2_WITH_THREADS=OFF \
+            -DLIBXML2_WITH_TLS=OFF \
+            -DLIBXML2_WITH_READLINE=OFF \
+            -DLIBXML2_WITH_HISTORY=OFF \
+            -DLIBXML2_WITH_LEGACY=OFF \
+            -DLIBXML2_WITH_HTTP=OFF \
+            -DLIBXML2_WITH_THREAD_ALLOC=OFF
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target LibXml2
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libxml2" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        source_headers
+        regular_file Copyright
+        dict_notice=$(source_notice dict.c) || exit 64
+        list_notice=$(source_notice list.c) || exit 64
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file README.md
+        fi
+        test ! -e "$STAGEDIR" || exit 64
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/libxml2/libxml" "$usr/share/licenses/libxml2"
+        cp "$library" "$usr/lib/libxml2.a"
+        for file in $headers; do cp "include/libxml/$file" "$usr/include/libxml2/libxml/"; done
+        cp "$build/libxml/xmlversion.h" "$usr/include/libxml2/libxml/"
+        cp Copyright "$usr/share/licenses/libxml2/copyright.txt"
+        printf '%s\n' "$dict_notice" > "$usr/share/licenses/libxml2/dict-notice.txt"
+        printf '%s\n' "$list_notice" > "$usr/share/licenses/libxml2/list-notice.txt"
+        chmod 0644 "$usr/lib/libxml2.a" "$usr/include/libxml2/libxml/"*.h "$usr/share/licenses/libxml2/"*.txt
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libxml2"
+            cp README.md "$usr/share/doc/libxml2/README.md"
+            chmod 0644 "$usr/share/doc/libxml2/README.md"
+        fi ;;
+esac

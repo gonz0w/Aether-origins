@@ -714,5 +714,47 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/pcre2": {
+    "version": "10.49",
+    "inputs": {
+      "source.kv": "256c3c85796aadee56f5c67d03b3360cc8b75400038c195d9488ce5e2d9cb2a6",
+      "package.mk.in": "2004b992388d719efa83c6b6615d6a19418611c380c501b29c900c4295c371e5",
+      "phases.sh.in": "03419a2d95c7bb2fced5cd226d2ff85c3ec5a5db789c93c5631b92e5239691aa"
+    },
+    "fixed": [
+      "libpcre2-8.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/sqlite": {
+    "version": "3.55.0",
+    "inputs": {
+      "source.kv": "8476b4587d3f7e3e990e92e0f1f7cdf81eb5b3f2e8e37516f03b165752f6d292",
+      "package.mk.in": "78db423f05114cb48bb52f246c16e7ab50846c7523621c5920ef71a3069d9c74",
+      "phases.sh.in": "21b6e905274411a0c755535c7228b9349d4cda96298b20186c060b6efc779761"
+    },
+    "fixed": [
+      "libsqlite3.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libxml2": {
+    "version": "2.15.4",
+    "inputs": {
+      "source.kv": "b19f4bc271f20cd1d52454bf89b61c9b2c4ee8c4443c49934cba6e07ed950a3c",
+      "package.mk.in": "d32dd18e12315674bf8975ea7f513f7f2ef715e291d0df5ca72ac5c4d4ac69c0",
+      "phases.sh.in": "f898f64d9c7b1be329456e56d166f9d098b0395a03ff01a6dba1a21654357295"
+    },
+    "fixed": [
+      "libxml2.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

@@ -7,6 +7,9 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/pcre2 --profile lean
+python3 -B tools/package_choices.py base/sqlite --use=-docs
+python3 -B tools/package_choices.py base/libxml2
 python3 -B tools/package_choices.py base/brotli --profile lean
 python3 -B tools/package_choices.py base/nghttp2 --use=-docs
 python3 -B tools/package_choices.py base/nghttp3
@@ -64,6 +67,9 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/pcre2](base/pcre2/10.49/README.md) | +docs | Eight-bit Unicode library. No JIT. |
+| [base/sqlite](base/sqlite/3.55.0/README.md) | +docs | Serialized threading by default. No loadable extensions. |
+| [base/libxml2](base/libxml2/2.15.4/README.md) | +docs | Static XML library for trusted input only. |
 | [base/brotli](base/brotli/1.2.1/README.md) | +docs | Decoder and common static libraries only. |
 | [base/nghttp2](base/nghttp2/1.71.0/README.md) | +docs | Static HTTP/2 library and headers. |
 | [base/nghttp3](base/nghttp3/1.19.0/README.md) | +docs | Static HTTP/3 library and headers. Bind QUIC separately. |

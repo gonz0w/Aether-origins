@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [46 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [49 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,9 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/pcre2 10.49](base/pcre2/10.49/README.md) — Eight-bit Unicode regex library without JIT.
+- [base/sqlite 3.55.0](base/sqlite/3.55.0/README.md) — Static SQLite amalgamation without runtime extension loading.
+- [base/libxml2 2.15.4](base/libxml2/2.15.4/README.md) — XML library for trusted input only.
 - [base/brotli 1.2.1](base/brotli/1.2.1/README.md) — Decoder and common library for HTTP content.
 - [base/nghttp2 1.71.0](base/nghttp2/1.71.0/README.md) — Static HTTP/2 library.
 - [base/nghttp3 1.19.0](base/nghttp3/1.19.0/README.md) — Static HTTP/3 library without a QUIC provider.

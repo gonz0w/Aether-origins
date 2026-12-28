@@ -9,7 +9,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
+from test_package_drafts import (DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
                                  ARCHIVES, archive_inputs, BZIP2_UNITS, COMPRESSION, PACKAGES, ROOT, ZSTD_UNITS,
@@ -66,7 +66,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in SHELL_TOOLS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -715,6 +715,156 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def dev_commands(self, case):
+        name = case.package
+        if name == 'sqlite':
+            return [['-DSQLITE_THREADSAFE=1', '-DSQLITE_OMIT_LOAD_EXTENSION=1',
+                     '-c', 'sqlite3.c', '-o', 'sqlite3.o'], ['rcs', 'libsqlite3.a', 'sqlite3.o']]
+        build = str(case.source.parent / 'build')
+        args = ['-S', '.', '-B', build, '-G', 'Ninja',
+                '-DCMAKE_TOOLCHAIN_FILE=' + case.env['CMAKE_TOOLCHAIN_FILE'],
+                '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=' + build + '/out', '-DCMAKE_INSTALL_PREFIX=/usr']
+        if name == 'pcre2':
+            args += ['-DCMAKE_BUILD_TYPE=None', '-DBUILD_SHARED_LIBS=OFF', '-DBUILD_STATIC_LIBS=ON',
+                     '-DPCRE2_BUILD_PCRE2_8=ON', '-DPCRE2_BUILD_PCRE2_16=OFF', '-DPCRE2_BUILD_PCRE2_32=OFF',
+                     '-DPCRE2_SUPPORT_UNICODE=ON', '-DPCRE2_SUPPORT_JIT=OFF', '-DPCRE2_BUILD_PCRE2GREP=OFF',
+                     '-DPCRE2_BUILD_TESTS=OFF', '-DPCRE2_REBUILD_CHARTABLES=OFF', '-DPCRE2_EBCDIC=OFF']
+            args += ['-DCMAKE_DISABLE_FIND_PACKAGE_' + key + '=ON' for key in ('BZip2', 'ZLIB', 'Readline', 'Editline')]
+            target = 'pcre2-8-static'
+        else:
+            args += ['-DCMAKE_INSTALL_LIBDIR=lib', '-DCMAKE_BUILD_TYPE=None', '-DBUILD_SHARED_LIBS=OFF',
+                     '-DPKG_CONFIG_EXECUTABLE=']
+            args += ['-DLIBXML2_WITH_' + key + '=OFF' for key in (
+                'PROGRAMS DOCS TESTS PYTHON MODULES ICONV ICU ZLIB THREADS TLS READLINE HISTORY LEGACY HTTP THREAD_ALLOC').split()]
+            target = 'LibXml2'
+        return [args, ['--build', build, '--parallel', '1', '--target', target]]
+
+    def test_dev_library_previews(self):
+        self.check_tool_previews({name: {} for name in DEV_LIBS}, {name: [lib] for name, lib in DEV_ARCHIVES.items()})
+
+    def test_dev_library_phases(self):
+        for name in DEV_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    dev_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / DEV_DOCS[name]).unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes=env)
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    payload = {'lib/' + DEV_ARCHIVES[name]: name.encode()}
+                    if name == 'sqlite':
+                        payload.update({'include/' + header: header.encode() for header in ('sqlite3.h', 'sqlite3ext.h')})
+                    elif name == 'pcre2':
+                        payload.update({'include/pcre2.h': b'target header', 'share/licenses/pcre2/copying.txt': b'COPYING',
+                                        'share/licenses/pcre2/licence.md': b'LICENCE.md'})
+                    else:
+                        payload.update({'include/libxml2/libxml/' + header.split('/')[-1]: header.encode() for header in XML_HEADERS})
+                        payload['include/libxml2/libxml/xmlversion.h'] = b'target header'
+                        payload['share/licenses/libxml2/copyright.txt'] = b'Copyright'
+                        for stem in ('dict', 'list'):
+                            payload[f'share/licenses/libxml2/{stem}-notice.txt'] = (
+                                '/*\n * Copyright fixture ' + stem + '\n * Permission to use fixture\n */\n').encode()
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/{DEV_DOCS[name]}'] = DEV_DOCS[name].encode()
+                    self.assert_payload(case, payload)
+                    self.assertEqual([event['argv'] for event in case.events()], self.dev_commands(case))
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), 2)
+
+    def test_dev_library_rejections(self):
+        for name in DEV_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                dev_inputs(case)
+                phase = 'build' if name == 'sqlite' else 'configure'
+                tools = ('CC', 'AR') if name == 'sqlite' else ('CMAKE', 'CMAKE_TOOLCHAIN_FILE')
+                for tool in tools:
+                    self.assertNotEqual(case.run(phase, omit=(tool,)).returncode, 0)
+                self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                self.assertFalse(case.events())
+                if name == 'pcre2':
+                    for file in ('src/pcre2.h', 'src/config.h'):
+                        path = case.source / file
+                        path.write_bytes(b'preserve')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertEqual(path.read_bytes(), b'preserve')
+                        path.unlink()
+                        path.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertTrue(path.is_symlink())
+                        path.unlink()
+                    self.assertFalse(case.events())
+                self.assertEqual(case.run('configure').returncode, 0)
+                build = case.source.parent / 'build'
+                if name != 'sqlite':
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    (build / 'out').symlink_to(case.source)
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    (build / 'out').unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = {'sqlite': ['sqlite3.o', 'libsqlite3.a', 'sqlite3.h', 'sqlite3ext.h'],
+                            'pcre2': ['COPYING', 'LICENCE.md'],
+                            'libxml2': [XML_HEADERS[-1], 'Copyright', 'dict.c', 'list.c']}[name]
+                paths = [case.source / path for path in required]
+                paths += [build / path for path in DEV_GENERATED.get(name, [])]
+                for path in paths:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'toybox')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                if name == 'libxml2':
+                    for stem in ('dict', 'list'):
+                        path = case.source / (stem + '.c')
+                        original = path.read_bytes()
+                        path.write_text('/*\n * Copyright incomplete\n */\n')
+                        self.assertNotEqual(case.run('stage-install').returncode, 0)
+                        self.assertFalse(case.stage.exists())
+                        path.write_bytes(original)
+                if name != 'sqlite':
+                    directory = build / ('interface' if name == 'pcre2' else 'libxml')
+                    actual = directory.with_name(directory.name + '-actual')
+                    directory.rename(actual)
+                    directory.symlink_to(actual, target_is_directory=True)
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    directory.unlink()
+                    actual.rename(directory)
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(len(case.events()), 2)
+
+    def test_dev_library_failures(self):
+        for name in DEV_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                dev_inputs(case)
+                self.assertEqual(case.run('configure').returncode, 0)
+                output = case.source if name == 'sqlite' else case.source.parent / 'build'
+                partial = output / 'partial'
+                run = case.run('build', changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                self.assertEqual(run.returncode, 37, run.stderr)
+                self.assertEqual(partial.read_bytes(), b'partial')
+                self.assertFalse(case.stage.exists())
+                self.assertEqual(len(case.events()), 1 if name == 'sqlite' else 2)
+                if name == 'sqlite':
+                    self.assertFalse((case.source / 'sqlite3.o').exists())
+                    run = case.run('build', changes={'FIXTURE_SQLITE_AR_EXIT': '38'})
+                    self.assertEqual(run.returncode, 38, run.stderr)
+                    self.assertEqual((case.source / 'sqlite3.o').read_bytes(), b'sqlite object')
+                    self.assertFalse((case.source / 'libsqlite3.a').exists())
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(len(case.events()), 3)
+                else:
+                    self.assertFalse((output / 'out').exists())
 
     def http_commands(self, case):
         name = case.package
