@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -726,6 +726,180 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def log_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture', '--disable-shared', '--enable-static']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'libestr':
+            return [[str(case.source / 'configure'), *common, '--disable-testbench'],
+                    ['-j1', '-C', 'src', shell, 'libestr.la']]
+        prepared = case.source.parent / 'prepared'
+        return [['-v', '--install'], [str(prepared / 'configure'), *common],
+                ['-j1', shell, 'libfastjson.la']]
+
+    def test_log_library_previews(self):
+        self.check_tool_previews({name: {} for name in LOG_LIBS}, {name: [LOG_ARCHIVES[name]] for name in LOG_LIBS})
+
+    def test_log_library_phases(self):
+        for name in LOG_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    log_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / ('README' if name == 'libestr' else 'README.md')).unlink()
+                    source_before = {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        if name == 'libfastjson' and profile == 'lean' and phase == 'build':
+                            (case.source.parent / 'build/Makefile').write_bytes(b'LIBS =  -lm\n')
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'LIBS': '-lambient', 'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    subdir = 'src/' if name == 'libestr' else ''
+                    payload = {'lib/' + LOG_ARCHIVES[name]: (subdir + '.libs/' + LOG_ARCHIVES[name]).encode(), f'share/licenses/{name}/COPYING': b'COPYING'}
+                    payload.update({p if name == 'libestr' else 'include/libfastjson/' + p: p.encode() for p in LOG_HEADERS[name]})
+                    if profile == 'default':
+                        doc = 'README' if name == 'libestr' else 'README.md'
+                        payload[f'share/doc/{name}/' + doc] = doc.encode()
+                    self.assert_payload(case, payload)
+                    self.assertEqual(source_before, {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()})
+                    events = case.events()
+                    self.assertEqual([e['argv'] for e in events], self.log_library_commands(case))
+                    output = case.source.parent / 'build'
+                    self.assertEqual([e['cwd'] for e in events], ([str(case.source.parent / 'prepared')] if name == 'libfastjson' else []) + [str(output)] * 2)
+                    for event in events:
+                        record = event['environment']
+                        self.assertEqual(record['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(record['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(record['LIBS'], '')
+                        self.assertEqual(record['MAKEFLAGS'], '')
+                        self.assertEqual(record['MFLAGS'], '')
+                    if name == 'libfastjson':
+                        self.assertFalse((case.source / 'configure').exists())
+                        for p in ('configure', 'config.h.in', 'Makefile.in', 'tests/Makefile.in'):
+                            self.assertTrue((case.source.parent / 'prepared' / p).is_file())
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), len(events))
+
+    def test_log_library_rejections(self):
+        for name in LOG_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                log_library_inputs(case)
+                keys = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE']
+                if name == 'libfastjson':
+                    keys += ['AUTORECONF']
+                for key in keys:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                inputs = [case.source / p for p in LOG_HEADERS[name]]
+                inputs += [case.source / p for p in (['configure'] if name == 'libestr' else LOG_BOOTSTRAP)]
+                for path in inputs:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                if name == 'libfastjson':
+                    prepared = case.source.parent / 'prepared'
+                    prepared.mkdir()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    prepared.rmdir()
+                run = case.run('configure')
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                makefile = output / ('src/Makefile' if name == 'libestr' else 'Makefile')
+                data = makefile.read_bytes()
+                mutations = [(b'LIBS = ', b'LIBS = -lambient ')]
+                if name == 'libestr':
+                    mutations += [(b'rt_libs = ', b'rt_libs = -lrt')]
+                for old, new in mutations:
+                    makefile.write_bytes(data.replace(old, new))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                makefile.write_bytes(data)
+                library = output / ('src/.libs' if name == 'libestr' else '.libs')
+                library.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                library.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / p for p in LOG_CONFIG[name]] + [library / LOG_ARCHIVES[name], case.source / 'COPYING']
+                required += [case.source / p for p in LOG_HEADERS[name]]
+                if name == 'libfastjson':
+                    required += [prepared / p for p in LOG_BOOTSTRAP + LOG_HEADERS[name]]
+                    required += [library / 'libfastjson-internal.a', output / 'libfastjson-internal.la']
+                    required += [prepared / p for p in LOG_GENERATED]
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                doc = case.source / ('README' if name == 'libestr' else 'README.md')
+                doc.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+        for generated in LOG_GENERATED:
+            with self.subTest(stale=generated), fixture('libfastjson') as case:
+                log_library_inputs(case)
+                path = case.source / generated
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'preserve source input')
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                self.assertFalse(case.events())
+                self.assertEqual(path.read_bytes(), b'preserve source input')
+                self.assertFalse((case.source.parent / 'build').exists())
+        for generated in LOG_GENERATED:
+            with self.subTest(missing=generated), fixture('libfastjson') as case:
+                log_library_inputs(case)
+                self.assertNotEqual(case.run('configure', changes={'FIXTURE_OMIT_OUTPUT': generated}).returncode, 0)
+                self.assertEqual(len(case.events()), 1)
+                self.assertFalse((case.source.parent / 'build').exists())
+                self.assertFalse((case.source / 'configure').exists())
+
+    def test_log_library_failures(self):
+        for name in LOG_LIBS:
+            trials = [('configure', None), ('build', 'library')]
+            if name == 'libfastjson':
+                trials.append(('configure', 'configure'))
+            for phase, target in trials:
+                with self.subTest(name=name, phase=phase, target=target), fixture(name) as case:
+                    log_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    change = {'FIXTURE_PARTIAL': str(partial)}
+                    if target == 'configure':
+                        change['FIXTURE_FAIL_CONFIGURE'] = 'yes'
+                    else:
+                        change['FIXTURE_EXIT'] = '37'
+                    run = case.run(phase, changes=change)
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), (3 if name == 'libfastjson' else 2) if phase == 'build' else 2 if target == 'configure' else 1)
+                    library = case.source.parent / 'build' / ('src/.libs' if name == 'libestr' else '.libs') / LOG_ARCHIVES[name]
+                    self.assertFalse(library.exists())
 
     def bsd_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture', '--disable-shared', '--enable-static']
