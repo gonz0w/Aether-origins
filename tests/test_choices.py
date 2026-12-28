@@ -49,6 +49,15 @@ class ChoiceTests(unittest.TestCase):
         self.assertEqual(digest(encoded.encode()), result['selection_sha256'])
         return result
 
+    def test_x11_sources(self):
+        for package, setting in [('desktop/xorg-server', 'Xvfb'), ('desktop/xtrans', 'UNIXCONN')]:
+            plan = self.plan(package)
+            self.assertEqual(plan['modification'], 'vanilla')
+            self.assertEqual(plan['selection']['fixed'], [setting])
+            self.assertEqual(list(plan['selection']['inputs']), ['source.kv'])
+            self.assertEqual(plan['selection']['patches'], [])
+            self.command(package, '--use=+nvdriver', code=64)
+
     def test_vanilla_and_identity(self):
         self.assertIn(b'--use', self.command('--help'))
         self.assertIn(b'1.0', self.command('--version'))

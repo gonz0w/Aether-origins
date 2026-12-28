@@ -1008,5 +1008,25 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "desktop/xorg-server": {
+    "version": "21.1.26",
+    "inputs": {
+      "source.kv": "50a1b50fc02566730a5090c25011d5e8c88a6571ada44fc63af68b3504a82e3e"
+    },
+    "fixed": [
+      "Xvfb"
+    ],
+    "defaults": {}
+  },
+  "desktop/xtrans": {
+    "version": "1.6.0",
+    "inputs": {
+      "source.kv": "864a65aebce9cc4a544247c2766524aa1f0ea0a18e8384d69c058db5b80437ea"
+    },
+    "fixed": [
+      "UNIXCONN"
+    ],
+    "defaults": {}
   }
 }

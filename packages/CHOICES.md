@@ -81,6 +81,19 @@ a source, applies a patch, installs a program or changes a saved setting.
 `vanilla` means an empty patch list. The build can still have deliberate
 upstream settings. Source authenticity remains deferred.
 
+## X11 source previews
+
+The source-only entries for desktop/xorg-server 21.1.26 (Xvfb) and
+desktop/xtrans 1.6.0 (UNIXCONN) default to vanilla. Each binds source.kv
+and one fixed setting. To inspect Aether's installed display changes,
+supply each package's separate pinned overlay using the instructions below.
+These previews carry no hardware selection or build authorization.
+
+```sh
+python3 -B tools/package_choices.py desktop/xorg-server
+python3 -B tools/package_choices.py desktop/xtrans
+```
+
 ## Available flags
 
 | Package | Default | Effect of changing it |
