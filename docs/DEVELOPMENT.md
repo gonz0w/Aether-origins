@@ -363,9 +363,11 @@ shell syntax and ShellCheck checks. The preview catalog has its own
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in one process. The ordinary gate distributes sorted test names
-round-robin across three sequential processes. Each group must pass within
+round-robin across five sequential processes. Each group must pass within
 60 seconds and the existing overall budget still applies. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. The attr and acl
+tests check the selected manual and notice payloads. The tmux and libedit
+fixtures check target provider bindings, build outputs and optional
+manuals without opening a terminal session. The attr and acl
 fixtures check restore safeguards, target headers and staged file tools
 without operating on live attributes or access lists. The libestr and
 libfastjson fixtures check library targets, private build preparation,

@@ -1060,5 +1060,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/tmux": {
+    "version": "3.8a",
+    "inputs": {
+      "source.kv": "94616e73084397872e9870b2ad15ff6d410c52a56c20f1eddb3d516c6f863714",
+      "package.mk.in": "3a751a40fab6931c5484666abe1e51bc6b9c32903d9f6c3d091e327ed4e7fb03",
+      "phases.sh.in": "904bf7da2ab9de41bbe83279ee0ed018fb29a4e667c11530207e93659809335f"
+    },
+    "fixed": [
+      "tmux"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libedit": {
+    "version": "20260512-3.1",
+    "inputs": {
+      "source.kv": "143570c745abab2d83db29049c7286813c49ecb4be25a88f1ef5a58c392d26ff",
+      "package.mk.in": "065c0aedc0ca58adbf0f4a9f752b5ebc5b5f1606bb41833d8762b315bfc63204",
+      "phases.sh.in": "c5e71ace01c935637dd88d8e360a0357031a6145e5d6bebc44657cce16997958"
+    },
+    "fixed": [
+      "libedit.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

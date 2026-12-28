@@ -1,0 +1,172 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+case $source in *[!A-Za-z0-9_./-]*) exit 64 ;; esac
+build=$WRKDIR/build
+library=$build/src/.libs/libedit.a
+cd "$source"
+directory src
+headers='vi.h emacs.h common.h fcns.h help.h func.h'
+
+check_dependency() {
+    private_path "${TINFO_PREFIX:?target ncurses prefix required}"
+    case $TINFO_PREFIX in *[!A-Za-z0-9_./-]*) exit 64 ;; esac
+    directory "$TINFO_PREFIX"
+    for dir in include lib share share/licenses share/licenses/ncurses; do directory "$TINFO_PREFIX/$dir"; done
+    for file in include/curses.h include/term.h include/termcap.h lib/libtinfo.a share/licenses/ncurses/copying.txt; do
+        regular_file "$TINFO_PREFIX/$file"
+    done
+    target_cppflags="-I$TINFO_PREFIX/include${CPPFLAGS:+ $CPPFLAGS}"
+    target_ldflags="-L$TINFO_PREFIX/lib${LDFLAGS:+ $LDFLAGS}"
+}
+
+host_tools() {
+    bound_tool "${AWK:?pinned awk wrapper required}"
+    bound_tool "${NROFF:?pinned manual probe wrapper required}"
+    case $AWK$NROFF in *[!A-Za-z0-9_./-]*) exit 64 ;; esac
+}
+
+check_release() {
+    for file in histedit.h makelist vi.c emacs.c common.c; do regular_file "$source/src/$file"; done
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/src"
+    regular_file "$build/Makefile"
+    regular_file "$build/src/Makefile"
+    regular_file "$build/config.h"
+    : "${CPPFLAGS?required}" "${LDFLAGS?required}"
+    check_dependency
+    host_tools
+    for file in Makefile src/Makefile; do
+        grep -Fxq "AWK = $AWK" "$build/$file" || exit 64
+        grep -Fxq "NROFF = $NROFF" "$build/$file" || exit 64
+        grep -Fxq "CPPFLAGS = $target_cppflags" "$build/$file" || exit 64
+        grep -Fxq "LDFLAGS = $target_ldflags" "$build/$file" || exit 64
+        awk '$1 == "LIBS" && $2 == "=" { lines++; if (NF != 3 || $3 != "-ltinfo") bad=1 }
+             END { if (lines != 1 || bad) exit 1 }' "$build/$file" || exit 64
+    done
+    for macro in HAVE_LIBTINFO HAVE_CURSES_H HAVE_TERM_H; do
+        grep -Fxq "#define $macro 1" "$build/config.h" || exit 64
+    done
+    check_release
+}
+
+check_outputs() {
+    directory "$build/src/.libs"
+    regular_file "$library"
+    regular_file "$build/src/libedit.la"
+    for file in $headers; do regular_file "$build/src/$file"; done
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        host_tools
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" AWK NROFF
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        check_release
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            directory doc
+            regular_file doc/editrc.5.roff
+            check_dependency
+            for file in $headers; do fresh "$source/src/$file"; done
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            CPPFLAGS="$target_cppflags" LDFLAGS="$target_ldflags" \
+                "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-examples
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            for file in .libs libedit.la $headers; do
+                fresh "$build/src/$file"
+            done
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" -C "$build/src" all
+            check_config
+            check_outputs
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libedit" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        check_outputs
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            directory doc
+            for file in editline.3 editline.7 editrc.5; do regular_file "doc/$file.roff"; done
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libedit"
+        cp "$library" "$usr/lib/libedit.a"
+        cp src/histedit.h "$usr/include/histedit.h"
+        cp COPYING "$usr/share/licenses/libedit/copying.txt"
+        cp "$TINFO_PREFIX/share/licenses/ncurses/copying.txt" "$usr/share/licenses/libedit/ncurses-copying.txt"
+        chmod 0644 "$usr/lib/libedit.a" "$usr/include/histedit.h" "$usr/share/licenses/libedit/"*.txt
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            for file in editline.3 editline.7 editrc.5; do
+                section=${file##*.}
+                mkdir -p "$usr/share/man/man$section"
+                cp "doc/$file.roff" "$usr/share/man/man$section/$file"
+                chmod 0644 "$usr/share/man/man$section/$file"
+            done
+        fi ;;
+esac

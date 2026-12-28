@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "TERMINAL-DEPS-118",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind target terminal libraries and stage tmux and static libedit with notices and optional manuals.",
+      "forbidden": "Missing or mismatched providers, stale or unsafe outputs, silent tool failures or missing notices.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_dependency_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_dependency_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_dependency_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_terminal_dependency_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "FILE-ADMIN-116",
       "owner": "Aether-origins",
       "milestone": "OR-04",

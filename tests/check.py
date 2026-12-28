@@ -88,7 +88,7 @@ def main():
                    if isinstance(cls, ast.ClassDef)
                    for method in cls.body
                    if isinstance(method, ast.FunctionDef) and method.name.startswith('test_'))
-    groups = 3
+    groups = 5
     require(len(names) >= groups and len(set(names)) == len(names), 'missing or duplicate choice tests')
     for offset in range(groups):
         group = names[offset::groups]
