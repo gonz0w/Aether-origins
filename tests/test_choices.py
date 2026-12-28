@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -726,6 +726,142 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def calculator_commands(self, case):
+        build = case.source.parent / 'build'
+        make = ['-j1', 'SHELL=' + case.env['BUILD_SHELL']]
+        return [[str(case.source / 'configure'), '--prefix=/usr', '--build=build-fixture', '--host=target-fixture', '--without-pkg', '--without-libedit', '--without-readline', '--disable-dc-bang-shell'],
+                make + ['-C', str(build / 'lib'), 'libbc.a'],
+                make + ['-C', str(build / 'bc'), '-o', 'bc.c', '-o', 'bc.h', '-o', 'scan.c', '-o', 'libmath.h', 'bc'],
+                make + ['-C', str(build / 'dc'), 'dc']]
+
+    def test_calculator_previews(self):
+        self.check_tool_previews({'bc': {}}, {'bc': ['bc', 'dc']})
+
+    def test_calculator_phases(self):
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('bc') as case:
+                calculator_inputs(case)
+                env = self.plan('base/bc', '--profile', profile)['selection']['environment']
+                if profile == 'lean':
+                    (case.source / 'doc/dc.1').unlink()
+                original = {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()}
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                payload = {'bin/bc': b'bc', 'bin/dc': b'dc', 'share/licenses/bc/COPYING': b'COPYING', 'share/licenses/bc/COPYING.LIB': b'COPYING.LIB'}
+                if profile == 'default':
+                    payload.update({'share/man/man1/' + n + '.1': ('doc/' + n + '.1').encode() for n in ('bc', 'dc')})
+                self.assert_payload(case, payload)
+                self.assertEqual(original, {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()})
+                self.assertEqual([e['argv'] for e in case.events()], self.calculator_commands(case))
+                for event in case.events():
+                    self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                    self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                    for key in ('MAKEFLAGS', 'MFLAGS', 'LIBS'):
+                        self.assertEqual(event['environment'][key], '')
+                configured = case.events()[0]
+                self.assertEqual(configured['cwd'], str(case.source.parent / 'build'))
+                self.assertEqual(configured['environment']['LEX'], case.env['LEX'])
+                self.assertEqual(configured['environment']['YACC'], case.env['YACC'])
+                self.assertEqual(len(case.events()), 4)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertEqual(len(case.events()), 4)
+
+    def test_calculator_rejections(self):
+        with fixture('bc') as case:
+            calculator_inputs(case)
+            for key in ('BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'LEX', 'YACC', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'}, {'LEX': 'relative'}, {'YACC': '/missing'}):
+                self.assertEqual(case.run('configure', changes=change).returncode, 64)
+            for relative in ('configure', 'doc/bc.1', *CALC_INPUTS):
+                path = case.source / relative
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.unlink()
+                path.write_bytes(data)
+            self.assertFalse(case.events())
+            self.assertEqual(case.run('configure').returncode, 0)
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            build = case.source.parent / 'build'
+            for name in CALC_GENERATED:
+                path = build / 'bc' / name
+                data = path.read_bytes()
+                path.write_bytes(b'wrong generator output')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_bytes(data)
+            config = build / 'config.h'
+            original = config.read_bytes()
+            for macro, value in itertools.product(CALC_MACROS, ('0', '1')):
+                config.write_bytes(original + ('\n#define ' + macro + ' ' + value + '\n').encode())
+                self.assertNotEqual(case.run('build').returncode, 0)
+            config.write_bytes(original)
+            for relative, key in [('lib/Makefile', b'LIBS'), ('bc/Makefile', b'LEXLIB'),
+                                  ('dc/Makefile', b'READLINELIB'), ('Makefile', b'YACC'),
+                                  ('bc/Makefile', b'LEX')]:
+                path = build / relative
+                data = path.read_bytes()
+                field = key + b' = '
+                self.assertIn(field, data)
+                path.write_bytes(data.replace(field, field + b'ambient '))
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_bytes(data)
+            for relative in ('lib/libbc.a', 'bc/bc', 'dc/dc', 'bc/fbc-bootstrap', 'lib/testmul', 'bc/stale.o'):
+                path = build / relative
+                path.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.unlink()
+            self.assertEqual(case.run('build').returncode, 0)
+            for relative in ('COPYING', 'COPYING.LIB'):
+                path = case.source / relative
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.write_bytes(data)
+            for relative in ('lib/libbc.a', 'bc/bc', 'dc/dc'):
+                path = build / relative
+                data, mode = path.read_bytes(), path.stat().st_mode & 0o777
+                path.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.write_bytes(data)
+                path.chmod(mode)
+            (case.source / 'doc/dc.1').unlink()
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertFalse(case.stage.exists())
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no', 'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+            case.stage.parent.symlink_to(case.source)
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertFalse((case.source / 'usr').exists())
+            case.stage.parent.unlink()
+            case.stage.mkdir(parents=True)
+            (case.stage / 'partial').write_bytes(b'preserve')
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_calculator_failures(self):
+        for failure in ('configure', 'lib', 'bc', 'dc'):
+            with self.subTest(failure=failure), fixture('bc') as case:
+                calculator_inputs(case)
+                if failure != 'configure':
+                    self.assertEqual(case.run('configure').returncode, 0)
+                partial = case.source / 'partial'
+                change = {'FIXTURE_PARTIAL': str(partial)}
+                if failure == 'configure':
+                    change['FIXTURE_EXIT'] = '37'
+                else:
+                    change['FIXTURE_FAIL_DIRECTORY'] = str(case.source.parent / 'build' / failure)
+                result = case.run('configure' if failure == 'configure' else 'build', changes=change)
+                self.assertEqual(result.returncode, 37, result.stderr)
+                self.assertEqual(partial.read_bytes(), b'partial')
+                self.assertFalse(case.stage.exists())
+                self.assertEqual(len(case.events()), {'configure': 1, 'lib': 2, 'bc': 3, 'dc': 4}[failure])
 
     def terminal_dependency_commands(self, case):
         name = case.package

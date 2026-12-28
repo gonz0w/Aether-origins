@@ -1088,5 +1088,20 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/bc": {
+    "version": "1.08.2",
+    "inputs": {
+      "source.kv": "69f1f0c493b021c0ccc5a19ac30c45780ac9ba831fed62ed64073f1bb47867ab",
+      "package.mk.in": "3acc4b8fdf1dd869202a8e99279ebc92210be44e2b03ccc280596e165a32971c",
+      "phases.sh.in": "ce37a42bfcfe7ce37c01e0c09c115e349c8bc5f7d308c738a4613dafc4c99917"
+    },
+    "fixed": [
+      "bc",
+      "dc"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

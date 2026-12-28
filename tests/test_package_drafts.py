@@ -49,6 +49,11 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+CALCULATORS = {'bc': '1.08.2'}
+CALC_GENERATED = ['bc.c', 'bc.h', 'scan.c', 'libmath.h']
+CALC_INPUTS = ['bc/' + f for f in CALC_GENERATED + ['bc.y', 'scan.l', 'libmath.b']] + ['lib/' + f for f in ['number.c', 'getopt.c', 'getopt1.c', 'vfprintf.c']]
+CALC_MACROS = ['ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE']
+
 TERMINAL_DEPS = {'tmux': '3.8a', 'libedit': '20260512-3.1'}
 
 FILE_ADMIN = {'attr': '2.6.0', 'acl': '2.4.0'}
@@ -145,7 +150,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -255,6 +260,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'bc':
+                paths = ['Makefile', 'lib/Makefile', 'bc/Makefile', 'dc/Makefile', 'config.h']
             if name == 'tmux':
                 paths = ['Makefile']
             if name == 'libedit':
@@ -296,7 +303,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'tmux':
+            if name == 'bc':
+                root = pathlib.Path(sys.argv[sys.argv.index('-C') + 1])
+                paths = [sys.argv[-1]]
+            elif name == 'tmux':
                 paths = ['tmux', 'cmd-parse.c']
             elif name == 'libedit':
                 root = pathlib.Path(sys.argv[sys.argv.index('-C') + 1]).parent
@@ -340,6 +350,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
             if name in ('attr', 'acl') and path in ('getfattr', 'setfattr', 'getfacl', 'setfacl'):
+                output.chmod(0o755)
+            if name == 'bc' and path.endswith('Makefile'):
+                output.write_text('LIBS = \\nLEXLIB = \\nREADLINELIB = \\nLEX = ' + os.environ['LEX'] + '\\nYACC = ' + os.environ['YACC'] + '\\n')
+            if name == 'bc' and path == 'config.h':
+                output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
+            if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
             if name == 'tmux' and path == 'Makefile':
                 values = {k: os.environ[k] for k in ('LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'YACC')}
@@ -480,7 +496,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -683,6 +699,17 @@ def archive_inputs(case):
         else:
             files += ['lib/zip.h', 'man/libzip.man']
     for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def calculator_inputs(case):
+    tool = case.root / 'bound-tool'
+    tool.write_bytes(case.tool.read_bytes())
+    tool.chmod(0o700)
+    case.env.update(FIXTURE_BUILDER='bc', CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool), LEX=str(tool), YACC=str(tool))
+    for file in ['configure', 'COPYING', 'COPYING.LIB', 'doc/bc.1', 'doc/dc.1', 'dc/dc.c', *CALC_INPUTS]:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
@@ -1577,6 +1604,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in CALCULATORS:
+                            calculator_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
