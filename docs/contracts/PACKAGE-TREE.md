@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 61 package drafts.
+The **local authoring layout** now includes 63 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 61 drafts to the
+[local catalog](../../packages/choices.json) binds the 63 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,22 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Command-line libraries
+
+Both drafts use private static builds. Check the staged public header and
+archive together against the target SDK. Both profiles keep the license.
+
+- [popt](../../packages/base/popt/1.19/README.md) parses command options.
+  Match the target libiconv receipt to the selected SDK. Review the
+  system configuration path and locale behavior before linking a consumer.
+- [libpipeline](../../packages/base/libpipeline/1.5.8/README.md) uses the
+  release's bundled gnulib support. Keep generated wrappers private.
+  Bind /bin/sh inside the isolated build environment and check the
+  configured shell path before staging. Confirm the target provides
+  /bin/sh and working fork, exec, pipes, signals and
+  child status handling before use. A cross-configuration guess cannot
+  establish those capabilities.
 
 ### Public suffix and stylesheet libraries
 

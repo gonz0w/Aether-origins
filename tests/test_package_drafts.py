@@ -49,6 +49,13 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+CLI_LIBS = {'popt': '1.19', 'libpipeline': '1.5.8'}
+CLI_CONFIG = {'popt': ['Makefile', 'config.h', 'src/Makefile'],
+              'libpipeline': ['Makefile', 'config.h', 'gl/lib/Makefile', 'lib/Makefile']}
+CLI_HEADERS = {'popt': 'src/popt.h', 'libpipeline': 'lib/pipeline.h'}
+CLI_READMES = {'popt': 'README', 'libpipeline': 'README.md'}
+CLI_ARCHIVES = {'popt': 'libpopt.a', 'libpipeline': 'libpipeline.a'}
+
 WEB_LIBS = {'libpsl': '0.23.3', 'libxslt': '1.1.45'}
 WEB_CONFIG = {'libpsl': ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile', 'tests/Makefile', 'include/libpsl.h'],
               'libxslt': ['Makefile', 'config.h', 'libxslt/Makefile', 'libxslt/xsltconfig.h']}
@@ -110,7 +117,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -194,6 +201,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'popt':
+                paths = ['Makefile', 'config.h', 'src/Makefile']
+            if name == 'libpipeline':
+                paths = ['Makefile', 'config.h', 'gl/lib/Makefile', 'lib/Makefile']
             if name == 'libpsl':
                 paths = ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile', 'tests/Makefile', 'include/libpsl.h']
             if name == 'libxslt':
@@ -217,7 +228,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'libpsl':
+            if name == 'popt':
+                paths = ['src/.libs/libpopt.a']
+            elif name == 'libpipeline':
+                part = sys.argv[sys.argv.index('-C') + 1]
+                paths = {'gl/lib': ['gl/lib/libgnu.la', 'gl/lib/.libs/libgnu.a'], 'lib': ['lib/.libs/libpipeline.a']}[part]
+            elif name == 'libpsl':
                 paths = ['src/.libs/libpsl.a']
             elif name == 'libxslt':
                 paths = ['libxslt/.libs/libxslt.a']
@@ -240,6 +256,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'libpipeline' and path == 'config.h':
+                output.write_text('#define SHELL "/bin/sh"\\n')
+            if name == 'popt' and path == 'config.h':
+                output.write_text('#define HAVE_ICONV 1\\n')
+            if name == 'popt' and path == 'src/Makefile':
+                output.write_text('LIBICONV = ' + os.environ['ICONV_PREFIX'] + '/lib/libiconv.a\\nLTLIBINTL = \\nLIBS = \\n')
             if name == 'libpsl' and path == 'config.h':
                 output.write_text('#define WITH_LIBIDN2 1\\n#define ENABLE_BUILTIN 1\\n')
             if name == 'libpsl' and path == 'src/Makefile':
@@ -553,6 +575,24 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def cli_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool))
+    for file in ['configure', CLI_HEADERS[name], CLI_READMES[name], 'COPYING']:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+    if name == 'libpipeline':
+        (case.source / 'gl/lib').mkdir(parents=True)
+    else:
+        prefix = case.root / 'iconv'
+        (prefix / 'include').mkdir(parents=True)
+        (prefix / 'lib').mkdir()
+        (prefix / 'include/iconv.h').write_bytes(b'target iconv header')
+        (prefix / 'lib/libiconv.a').write_bytes(b'target iconv archive')
+        case.env['ICONV_PREFIX'] = str(prefix)
 
 
 def web_library_inputs(case):
@@ -1323,6 +1363,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in CLI_LIBS:
+                            cli_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

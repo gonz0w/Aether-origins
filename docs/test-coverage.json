@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "CLI-LIBS-108",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage the public popt and libpipeline static libraries with their headers and notices and keep gnulib build inputs private.",
+      "forbidden": "Missing inputs, unsafe or stale outputs, skipped gnulib preparation, missing notices and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_cli_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "WEB-LIBS-106",
       "owner": "Aether-origins",
       "milestone": "OR-04",

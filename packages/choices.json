@@ -924,5 +924,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/popt": {
+    "version": "1.19",
+    "inputs": {
+      "source.kv": "dbe4f265fef787b846f74594dc5ce8c3f23b9321bf848aa4145188e689278f4f",
+      "package.mk.in": "d0c94fb66f89c1b5da501d0e5319997eaa18f8749123830478ef15d0eae210cf",
+      "phases.sh.in": "9f1ea99222acbf03995bba073dea5334b0f6e8867ca59ebd56710760ef9395ba"
+    },
+    "fixed": [
+      "libpopt.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libpipeline": {
+    "version": "1.5.8",
+    "inputs": {
+      "source.kv": "660193cde9461636b994b3998a4ef87378dc0b4df02dd1515a813df728405714",
+      "package.mk.in": "188fe6db4c6a31ae311f3a5eeff61af8313580b433703f40650400cf3c0ab55d",
+      "phases.sh.in": "48889376b11dbc393c2df0292cd636784c882439d0289b138253da31a75e0459"
+    },
+    "fixed": [
+      "libpipeline.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

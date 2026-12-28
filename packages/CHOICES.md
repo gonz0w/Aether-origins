@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/popt --profile lean
+python3 -B tools/package_choices.py base/libpipeline --use=-docs
 python3 -B tools/package_choices.py base/libpsl --profile lean
 python3 -B tools/package_choices.py base/libxslt --use=-docs
 python3 -B tools/package_choices.py base/libidn2 --profile lean
@@ -79,6 +81,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/popt](base/popt/1.19/README.md) | +docs | Lean keeps libpopt.a, popt.h and the license. |
+| [base/libpipeline](base/libpipeline/1.5.8/README.md) | +docs | Lean keeps libpipeline.a, pipeline.h and the license. |
 | [base/libpsl](base/libpsl/0.23.3/README.md) | +docs | Built-in suffix list and explicit IDNA providers. |
 | [base/libxslt](base/libxslt/1.1.45/README.md) | +docs | Static library for serial use with trusted XML and stylesheets. |
 | [base/libidn2](base/libidn2/2.3.8/README.md) | +docs | Shipped IDNA tables only. Unicode notices stay in both profiles. |
