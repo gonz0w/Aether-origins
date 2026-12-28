@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "libmd, libbsd, popt, libpipeline, libpsl, libxslt, offline libidn2, GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, libxml2, HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "X.Org server and Xtrans source previews, libmd, libbsd, popt, libpipeline, libpsl, libxslt, offline libidn2, GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, libxml2, HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",

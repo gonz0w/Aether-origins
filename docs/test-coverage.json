@@ -1967,6 +1967,10 @@
         },
         {
           "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_x11_sources"
+        },
+        {
+          "path": "tests/test_choices.py",
           "id": "ChoiceTests.test_docs_profile_and_override_reach_stage"
         },
         {
