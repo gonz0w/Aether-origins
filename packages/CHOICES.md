@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/libestr --profile lean
+python3 -B tools/package_choices.py base/libfastjson --use=-docs
 python3 -B tools/package_choices.py base/libmd --profile lean
 python3 -B tools/package_choices.py base/libbsd --use=-docs
 python3 -B tools/package_choices.py base/popt --profile lean
@@ -83,6 +85,8 @@ upstream settings. Source authenticity remains deferred.
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/libestr](base/libestr/0.1.11/README.md) | +docs | Lean keeps libestr.a, libestr.h and notices. |
+| [base/libfastjson](base/libfastjson/0.99.8/README.md) | +docs | Lean keeps the archive, seven namespaced headers and notices. |
 | [base/libmd](base/libmd/1.3.0/README.md) | +docs | Lean keeps the archive, 11 public headers and notices. |
 | [base/libbsd](base/libbsd/0.12.2/README.md) | +docs | Lean keeps the archive, selected bsd/ headers and notices. |
 | [base/popt](base/popt/1.19/README.md) | +docs | Lean keeps libpopt.a, popt.h and the license. |

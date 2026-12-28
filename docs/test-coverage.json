@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "LOG-LIBS-113",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage static libestr and libfastjson with public headers and notices, preparing libfastjson on a fresh private copy.",
+      "forbidden": "Source mutation, stale preparation, missing headers or notices, unsafe outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_log_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_log_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_log_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_log_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "DRAFT-DISCOVERY-110",
       "owner": "Aether-origins",
       "milestone": "OR-04",

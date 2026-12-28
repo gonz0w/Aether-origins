@@ -49,6 +49,15 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+LOG_LIBS = {'libestr': '0.1.11', 'libfastjson': '0.99.8'}
+LOG_ARCHIVES = {'libestr': 'libestr.a', 'libfastjson': 'libfastjson.a'}
+LOG_CONFIG = {'libestr': ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile'],
+              'libfastjson': ['Makefile', 'config.h', 'tests/Makefile']}
+LOG_BOOTSTRAP = ['configure.ac', 'Makefile.am', 'tests/Makefile.am', 'm4/atomic_operations.m4', 'm4/atomic_operations_64bit.m4']
+LOG_GENERATED = ['configure', 'config.h.in', 'Makefile.in', 'tests/Makefile.in']
+LOG_HEADERS = {'libestr': ['include/libestr.h'],
+               'libfastjson': 'atomic.h json.h json_object.h json_object_iterator.h json_object_private.h json_tokener.h json_util.h'.split()}
+
 BSD_LIBS = {'libmd': '1.3.0', 'libbsd': '0.12.2'}
 BSD_ARCHIVES = {'libmd': 'libmd.a', 'libbsd': 'libbsd.a'}
 MD_HEADERS = ['include/' + n + '.h' for n in 'md2 md4 md5 rmd160 sha1 sha2 sha3 ripemd sha sha256 sha512'.split()]
@@ -128,7 +137,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -171,7 +180,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'CROSS_COMPILE', 'KCONFIG_CONFIG', 'KCONFIG_ALLCONFIG',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
-              'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
+              'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
               'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
@@ -186,6 +195,8 @@ if '-C' in sys.argv and os.environ.get('FIXTURE_FAIL_DIRECTORY') == sys.argv[sys
     os.environ['FIXTURE_EXIT'] = '37'
 if os.environ.get('FIXTURE_FAIL_TARGET') in sys.argv[1:]:
     os.environ['FIXTURE_EXIT'] = '37'
+if os.environ.get('FIXTURE_FAIL_CONFIGURE') and sys.argv[1].endswith('/configure'):
+    os.environ['FIXTURE_EXIT'] = '37'
 if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
     name = os.environ['FIXTURE_BUILDER']
     if name == 'ninja':
@@ -196,7 +207,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             (pathlib.Path(sys.argv[2]) / 'ninja').write_bytes(b'ninja')
     else:
         root = pathlib.Path.cwd()
-        if sys.argv[1].endswith('/configure'):
+        if name == 'libfastjson' and sys.argv[1:] == ['-v', '--install']:
+            paths = ['configure', 'config.h.in', 'Makefile.in', 'tests/Makefile.in']
+        elif sys.argv[1].endswith('/configure'):
             paths = ['Makefile']
             if name in ('time', 'which', 'zsh', 'mawk', 'ncurses'):
                 paths.append('config.h')
@@ -212,6 +225,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name == 'libestr':
+                paths = ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile']
+            if name == 'libfastjson':
+                paths = ['Makefile', 'config.h', 'tests/Makefile']
             if name in ('libmd', 'libbsd'):
                 paths = ['Makefile', 'config.h', 'src/Makefile']
                 if name == 'libbsd':
@@ -243,7 +260,11 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name in ('libmd', 'libbsd'):
+            if name == 'libestr':
+                paths = ['src/.libs/libestr.a']
+            elif name == 'libfastjson':
+                paths = ['.libs/libfastjson.a', '.libs/libfastjson-internal.a', 'libfastjson-internal.la']
+            elif name in ('libmd', 'libbsd'):
                 paths = ['src/.libs/' + name + '.a']
             elif name == 'popt':
                 paths = ['src/.libs/libpopt.a']
@@ -270,9 +291,15 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             else:
                 paths = os.environ['FIXTURE_BUILD_FILES'].split()
         for path in paths:
+            if path == os.environ.get('FIXTURE_OMIT_OUTPUT'):
+                continue
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name == 'libfastjson' and path == 'Makefile':
+                output.write_text('LIBS = \\n')
+            if name == 'libestr' and path == 'src/Makefile':
+                output.write_text('LIBS = \\nrt_libs = \\n')
             if name == 'libbsd' and path == 'src/Makefile':
                 output.write_text('CPPFLAGS = ' + os.environ['CPPFLAGS'] + '\\nLIBS = ' + os.environ['LIBMD_PREFIX'] + '/lib/libmd.a\\nMD5_LIBS = \\nLIBBSD_LIBS = \\n')
             if name == 'libbsd' and path == 'include/Makefile':
@@ -596,6 +623,23 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def log_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool))
+    files = ['COPYING', 'README', *LOG_HEADERS[name]]
+    if name == 'libestr':
+        files += ['configure']
+        (case.source / 'src').mkdir()
+    else:
+        files += [*LOG_BOOTSTRAP, 'README.md']
+        (case.source / 'm4').mkdir()
+        case.env['AUTORECONF'] = str(case.tool)
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1427,6 +1471,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in LOG_LIBS:
+                            log_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

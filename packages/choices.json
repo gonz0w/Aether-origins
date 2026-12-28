@@ -980,5 +980,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libestr": {
+    "version": "0.1.11",
+    "inputs": {
+      "source.kv": "7e23f17914b07481093a417ad4bcec4442324b575ad4d766ff010e5b2517b1c1",
+      "package.mk.in": "26d3ead10108b3051d71106c479e504604345b45b392944d29976c6b2d379a20",
+      "phases.sh.in": "a1100f3abeff919494c17c3635d6527ec7ac427245ff74a9fdadd062f9759ea4"
+    },
+    "fixed": [
+      "libestr.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libfastjson": {
+    "version": "0.99.8",
+    "inputs": {
+      "source.kv": "c79b65aa12c07284b4428ad389a1c84d43ebb9e875e65da24b90afe189a44404",
+      "package.mk.in": "5b4111df2788f0b2274e7044a9fcfd7c75fe292b816f9159e7d067bb63bc705f",
+      "phases.sh.in": "06a40c4b0b27523683528d71b64e3796b27f074f738f5dfa5be4778ac2191ddd"
+    },
+    "fixed": [
+      "libfastjson.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
