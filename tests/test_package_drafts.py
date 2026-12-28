@@ -37,6 +37,20 @@ DATA_HEADERS = {
     'utf8proc': ['utf8proc.h'],
 }
 DATA_NOTICES = {'expat': 'COPYING', 'jsoncpp': 'LICENSE', 'libyaml': 'License', 'utf8proc': 'LICENSE.md'}
+DEV_LIBS = {'pcre2': '10.49', 'sqlite': '3.55.0', 'libxml2': '2.15.4'}
+DEV_ARCHIVES = {'pcre2': 'libpcre2-8.a', 'sqlite': 'libsqlite3.a', 'libxml2': 'libxml2.a'}
+DEV_GENERATED = {'pcre2': ['interface/pcre2.h', 'src/config.h'], 'libxml2': ['libxml/xmlversion.h']}
+DEV_DOCS = {'pcre2': 'README', 'sqlite': 'README.txt', 'libxml2': 'README.md'}
+XML_HEADERS = ['include/libxml/' + name for name in (
+    'c14n.h catalog.h chvalid.h debugXML.h dict.h encoding.h '
+    'entities.h globals.h hash.h HTMLparser.h HTMLtree.h list.h '
+    'nanoftp.h nanohttp.h parser.h parserInternals.h pattern.h relaxng.h '
+    'SAX.h SAX2.h schemasInternals.h schematron.h threads.h tree.h '
+    'uri.h valid.h xinclude.h xlink.h xmlIO.h xmlautomata.h '
+    'xmlerror.h xmlexports.h xmlmemory.h xmlmodule.h xmlreader.h xmlregexp.h '
+    'xmlsave.h xmlschemas.h xmlschemastypes.h xmlstring.h xmlunicode.h xmlwriter.h '
+    'xpath.h xpathInternals.h xpointer.h'
+    ).split()]
 HTTP_LIBS = {'brotli': '1.2.1', 'nghttp2': '1.71.0', 'nghttp3': '1.19.0'}
 HTTP_ARCHIVES = {'brotli': ['libbrotlidec.a', 'libbrotlicommon.a'],
                  'nghttp2': ['libnghttp2.a'], 'nghttp3': ['libnghttp3.a']}
@@ -47,7 +61,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -182,6 +196,11 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
             version = build / 'lib/includes' / os.environ['FIXTURE_HTTP_VERSION']
             version.parent.mkdir(parents=True)
             version.write_bytes(b'target version')
+        if os.environ.get('FIXTURE_DEV_GENERATED'):
+            for header in os.environ['FIXTURE_DEV_GENERATED'].split():
+                path = build / header
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'target header')
         if name == 'libzip':
             (build / 'zipconf.h').write_text('#define ZIP_STATIC')
         elif name == 'expat':
@@ -195,6 +214,13 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         archive = os.environ.get('FIXTURE_ARCHIVE', name + '.a')
         for archive in os.environ.get('FIXTURE_HTTP_ARCHIVES', archive).split():
             (out / archive).write_bytes(name.encode())
+if os.environ.get('FIXTURE_SQLITE') and not os.environ.get('FIXTURE_EXIT'):
+    if sys.argv[1] == 'rcs':
+        if os.environ.get('FIXTURE_SQLITE_AR_EXIT'):
+            sys.exit(int(os.environ['FIXTURE_SQLITE_AR_EXIT']))
+        pathlib.Path(sys.argv[2]).write_bytes(b'sqlite')
+    elif '-o' in sys.argv:
+        pathlib.Path(sys.argv[sys.argv.index('-o') + 1]).write_bytes(b'sqlite object')
 if os.environ.get('FIXTURE_TIC') and '-o' in sys.argv and not os.environ.get('FIXTURE_EXIT'):
     out = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])
     for name in ('d/dumb', 'v/vt100', 'x/xterm-256color'):
@@ -433,6 +459,32 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def dev_inputs(case):
+    name = case.package
+    if name == 'sqlite':
+        case.env.update(CC=str(case.tool), AR=str(case.tool), FIXTURE_SQLITE='1')
+        files = ['sqlite3.c', 'sqlite3.h', 'sqlite3ext.h', 'README.txt']
+    else:
+        toolchain = case.root / 'target toolchain.cmake'
+        toolchain.write_bytes(b'fixture')
+        case.env.update(CMAKE=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
+                        FIXTURE_LIBRARY=name, FIXTURE_ARCHIVE=DEV_ARCHIVES[name],
+                        FIXTURE_DEV_GENERATED=' '.join(DEV_GENERATED[name]))
+        if name == 'pcre2':
+            files = ['CMakeLists.txt', 'configure.ac', 'src/pcre2.h.in',
+                     'src/pcre2_chartables.c.dist', 'COPYING', 'LICENCE.md', 'README']
+        else:
+            files = ['CMakeLists.txt', 'VERSION', 'config.h.cmake.in',
+                     'include/libxml/xmlversion.h.in', 'Copyright', 'README.md', *XML_HEADERS]
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+    if name == 'libxml2':
+        for stem in ('dict', 'list'):
+            (case.source / (stem + '.c')).write_text('/*\n * Copyright fixture ' + stem + '\n * Permission to use fixture\n */\nint fixture;\n')
 
 
 def http_inputs(case):
@@ -1064,6 +1116,15 @@ class PackageDraftTests(unittest.TestCase):
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
                             if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in DEV_LIBS:
+                            dev_inputs(case)
+                            if package == 'sqlite' and phase == 'configure':
+                                self.assertEqual(case.run(phase, changes=changes).returncode, 0)
+                                self.assertEqual(case.events(), [])
+                                continue
+                            if phase == 'build' and package != 'sqlite':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
                         if package in HTTP_LIBS:

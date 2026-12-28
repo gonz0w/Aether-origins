@@ -1,0 +1,127 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+out=$build/out
+library=$out/libpcre2-8.a
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/CMakeCache.txt"
+    directory "$build/interface"
+    directory "$build/src"
+    regular_file "$build/interface/pcre2.h"
+    regular_file "$build/src/config.h"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        regular_file CMakeLists.txt
+        directory src
+        for path in src/config.h src/pcre2.h; do
+            test ! -e "$path" && test ! -L "$path" || exit 64
+        done
+        regular_file configure.ac
+        regular_file src/pcre2.h.in
+        regular_file src/pcre2_chartables.c.dist
+        mkdir "$build" # Refuse a reused cache or output directory.
+        "$CMAKE" -S . -B "$build" -G Ninja \
+            "-DCMAKE_TOOLCHAIN_FILE=$CMAKE_TOOLCHAIN_FILE" \
+            "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out" \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_BUILD_TYPE=None \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DBUILD_STATIC_LIBS=ON \
+            -DPCRE2_BUILD_PCRE2_8=ON \
+            -DPCRE2_BUILD_PCRE2_16=OFF \
+            -DPCRE2_BUILD_PCRE2_32=OFF \
+            -DPCRE2_SUPPORT_UNICODE=ON \
+            -DPCRE2_SUPPORT_JIT=OFF \
+            -DPCRE2_BUILD_PCRE2GREP=OFF \
+            -DPCRE2_BUILD_TESTS=OFF \
+            -DPCRE2_REBUILD_CHARTABLES=OFF \
+            -DPCRE2_EBCDIC=OFF \
+            -DCMAKE_DISABLE_FIND_PACKAGE_BZip2=ON \
+            -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=ON \
+            -DCMAKE_DISABLE_FIND_PACKAGE_Readline=ON \
+            -DCMAKE_DISABLE_FIND_PACKAGE_Editline=ON
+        check_config ;;
+    build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        check_config
+        test ! -L "$out" && test ! -e "$library" && test ! -L "$library" || exit 64
+        "$CMAKE" --build "$build" --parallel 1 --target pcre2-8-static
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/pcre2" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" || exit 64
+        check_config
+        test -d "$out" && test ! -L "$out" || exit 64
+        regular_file "$library"
+        regular_file COPYING
+        regular_file LICENCE.md
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            regular_file README
+        fi
+        test ! -e "$STAGEDIR" || exit 64
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/pcre2"
+        cp "$library" "$usr/lib/libpcre2-8.a"
+        cp "$build/interface/pcre2.h" "$usr/include/"
+        cp COPYING "$usr/share/licenses/pcre2/copying.txt"
+        cp LICENCE.md "$usr/share/licenses/pcre2/licence.md"
+        chmod 0644 "$usr/lib/libpcre2-8.a" "$usr/include/pcre2.h" \
+            "$usr/share/licenses/pcre2/copying.txt" "$usr/share/licenses/pcre2/licence.md"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/pcre2"
+            cp README "$usr/share/doc/pcre2/README"
+            chmod 0644 "$usr/share/doc/pcre2/README"
+        fi ;;
+esac

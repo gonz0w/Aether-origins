@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "PCRE2, SQLite, libxml2, HTTP libraries, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -1067,6 +1067,9 @@
         "packages/README.md",
         "packages/CHOICES.md",
         "packages/choices.json",
+        "packages/base/pcre2/10.49/README.md",
+        "packages/base/sqlite/3.55.0/README.md",
+        "packages/base/libxml2/2.15.4/README.md",
         "packages/base/brotli/1.2.1/README.md",
         "packages/base/nghttp2/1.71.0/README.md",
         "packages/base/nghttp3/1.19.0/README.md",

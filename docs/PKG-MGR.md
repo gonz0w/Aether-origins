@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 46 drafts default to vanilla. The earlier inspector
+patch order. All 49 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [development libraries](contracts/PACKAGE-TREE.md#development-libraries),
+check generated headers, target compile definitions and the consumer's
+threading, filesystem and input requirements before use.
 For [HTTP libraries](contracts/PACKAGE-TREE.md#http-libraries), bind
 static archives and matching headers explicitly. Keep curl feature
 selection and transport provider review separate.

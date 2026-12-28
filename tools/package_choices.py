@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'd78049055bb2c2eaf53a40dd5db9e76f5a3258f6a22accb9ef4cf0eaea89d49e'
+CATALOG = '03e985600245f27c0b40e53611d2a988da13fe5af6e558f5796b271c57c0fcc7'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -29,7 +29,8 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/expat, base/jsoncpp, base/libyaml, base/utf8proc,
           base/jq, base/oniguruma, base/time, base/which,
           base/ncurses, base/zsh, base/mawk,
-          base/brotli, base/nghttp2, base/nghttp3
+          base/brotli, base/nghttp2, base/nghttp3,
+          base/pcre2, base/sqlite, base/libxml2
 Options:
   --profile default|lean     Lean omits optional docs. Default keeps them.
   --use=+FLAG,-FLAG          Override supported flags once, comma-separated.

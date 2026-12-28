@@ -341,7 +341,9 @@ Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in one process. The ordinary gate alternates the sorted test names
 between two sequential processes to keep the 60-second limit per process.
 Both groups must pass within the existing overall budget. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. HTTP library tests distinguish
+tests check the selected manual and notice payloads. Development library tests
+check the generated PCRE2 and libxml2 headers and the SQLite compiler
+and archiver calls. HTTP library tests distinguish
 the Brotli decoder pair from the encoder and check generated HTTP version
 headers against the expected fixture outputs. For terminal tools they check
 the host generator bindings, explicit terminal data selection, target

@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "DEV-LIBS-94",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Bind static PCRE2 and libxml2 targets with matching generated headers and compile the SQLite amalgamation with explicit target tools.",
+      "forbidden": "Unselected libraries or tools, omitted notices, stale or unsafe outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_dev_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_dev_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_dev_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_dev_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "HTTP-LIBS-92",
       "owner": "Aether-origins",
       "milestone": "OR-04",
