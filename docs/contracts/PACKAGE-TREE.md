@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 56 package drafts.
+The **local authoring layout** now includes 58 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 56 drafts to the
+[local catalog](../../packages/choices.json) binds the 58 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,26 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Unicode libraries
+
+Preview the libraries separately. For a future build, use a fresh private
+source tree, build directory and stage for each selection.
+
+1. [GNU libiconv](../../packages/base/libiconv/1.19.1/README.md) supplies
+   libiconv.a and usr/include/iconv.h. Take the public header from the
+   configured include/iconv.h.inst. Keep the build header private.
+2. [libunistring](../../packages/base/libunistring/1.5/README.md) takes
+   ICONV_PREFIX pointing to the libiconv stage's usr directory. Preserve
+   the unistring subdirectory under usr/include so public includes resolve.
+   The rule for unistring/stdint.h tests absolute paths under /usr/include.
+   Isolate those paths to reflect the target SDK before a real build.
+   Compiler sysroot flags alone cannot redirect shell file tests.
+
+Keep both stages tied to the same target SDK. The owner must verify the
+dependency receipt and actual link inputs, exclude ambient providers and
+check target recognition, locale behavior and conversion support before
+native use. Lean omits the overview and keeps the supplied license texts.
 
 ### Arithmetic libraries
 

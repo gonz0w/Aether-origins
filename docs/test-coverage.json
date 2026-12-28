@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "UNICODE-LIBS-102",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage the configured libiconv install header and require the target libiconv dependency and complete libunistring public header tree.",
+      "forbidden": "Missing dependency inputs, stale or unsafe outputs, dropped notices or silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_unicode_library_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_unicode_library_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_unicode_library_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_unicode_library_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "ARITHMETIC-LIBS-100",
       "owner": "Aether-origins",
       "milestone": "OR-04",

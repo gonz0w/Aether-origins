@@ -854,5 +854,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libiconv": {
+    "version": "1.19.1",
+    "inputs": {
+      "source.kv": "7ebc89fbc0640a5d5a6c8fe7e144aafe525c7be9d74622154e08ee1deca20b2e",
+      "package.mk.in": "9d2345709eab52bd7be5a4bc2f1689cf6ef8b794d9117d6ec735bc7ccffd4a74",
+      "phases.sh.in": "576aa033c5415b4814d846b86fb32ba451009277af6c023371a02e0cfb841110"
+    },
+    "fixed": [
+      "libiconv.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libunistring": {
+    "version": "1.5",
+    "inputs": {
+      "source.kv": "c380c9031743ab82da8d57b645381b98e008dfdac0477bb1742c0b21d605182c",
+      "package.mk.in": "0f1417ba817bcebe46032b3c7ffae47659601d1183c8a3bccd75410cc3d6456c",
+      "phases.sh.in": "9fd60ca82c04271f58b90bc8bbe74ec409b7d72f9059cdeb480871d40d637b4d"
+    },
+    "fixed": [
+      "libunistring.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

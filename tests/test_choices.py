@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -68,7 +68,7 @@ class ChoiceTests(unittest.TestCase):
             for f in ('source.kv', 'phases.sh.in', 'package.mk.in'):
                 self.assertEqual(selected['inputs'][f], digest((root / f).read_bytes()))
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
-                    or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
+                    or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
             elif name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
@@ -717,6 +717,174 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def unicode_library_commands(self, case):
+        common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',
+                  '--disable-shared', '--enable-static']
+        shell = 'SHELL=' + case.env['BUILD_SHELL']
+        if case.package == 'libiconv':
+            return [[str(case.source / 'configure'), *common],
+                    ['-j1', shell, 'lib/localcharset.h'], ['-j1', '-C', 'lib', shell, 'libiconv.la']]
+        prefix = case.env['ICONV_PREFIX']
+        return [[str(case.source / 'configure'), *common, '--with-libiconv-prefix=' + prefix],
+                ['-j1', '-C', 'lib', shell, 'LTLIBICONV=' + prefix + '/lib/libiconv.a', 'all']]
+
+    def test_unicode_library_previews(self):
+        self.check_tool_previews({name: {} for name in UNICODE_LIBS},
+                                 {name: [lib] for name, lib in UNICODE_ARCHIVES.items()})
+
+    def test_unicode_library_phases(self):
+        for name in UNICODE_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    unicode_library_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / 'README').unlink()
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        run = case.run(phase, changes={**env, 'CONFIG_SITE': '/ambient', 'MAKEFLAGS': 'ambient',
+                                                     'MFLAGS': 'ambient'})
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                    archive = UNICODE_ARCHIVES[name]
+                    payload = {'lib/' + archive: ('lib/.libs/' + archive).encode()}
+                    if name == 'libiconv':
+                        payload['include/iconv.h'] = b'include/iconv.h.inst'
+                    else:
+                        for header in UNICODE_TOP_HEADERS + UNICODE_SUB_HEADERS + UNICODE_SOURCE_HEADERS:
+                            payload['include/' + header.removeprefix('lib/')] = header.encode()
+                    for notice in UNICODE_NOTICES[name]:
+                        dest = 'libcharset-COPYING.LIB' if '/' in notice else notice
+                        payload[f'share/licenses/{name}/{dest}'] = notice.encode()
+                    if profile == 'default':
+                        payload[f'share/doc/{name}/README'] = b'README'
+                    self.assert_payload(case, payload)
+                    events = case.events()
+                    self.assertEqual([event['argv'] for event in events], self.unicode_library_commands(case))
+                    self.assertEqual([event['cwd'] for event in events], [str(case.source.parent / 'build')] * len(events))
+                    for event in events:
+                        self.assertEqual(event['environment']['CONFIG_SITE'], '/dev/null')
+                        self.assertEqual(event['environment']['CONFIG_SHELL'], case.env['BUILD_SHELL'])
+                        self.assertEqual(event['environment']['MAKEFLAGS'], '')
+                        self.assertEqual(event['environment']['MFLAGS'], '')
+                        if name == 'libunistring':
+                            self.assertEqual(event['environment']['ICONV_PREFIX'], case.env['ICONV_PREFIX'])
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertEqual(len(case.events()), len(events))
+
+    def test_unicode_library_rejections(self):
+        for name in UNICODE_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                unicode_library_inputs(case)
+                bindings = ['BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS',
+                            'BUILD_TRIPLE', 'HOST_TRIPLE']
+                if name == 'libunistring':
+                    bindings += ['ICONV_PREFIX']
+                for binding in bindings:
+                    self.assertNotEqual(case.run('configure', omit=(binding,)).returncode, 0)
+                for change in ({'ORIGINS_DOCS': 'auto'}, {'HOST_TRIPLE': 'build-fixture'},
+                               {'BUILD_SHELL': 'relative'}, {'CC': 'relative'}):
+                    self.assertEqual(case.run('configure', changes=change).returncode, 64)
+                linked = case.root / 'linked-tool'
+                linked.symlink_to(case.tool)
+                self.assertEqual(case.run('configure', changes={'BUILD_SHELL': str(linked)}).returncode, 64)
+                if name == 'libunistring':
+                    prefix = Path(case.env['ICONV_PREFIX'])
+                    self.assertEqual(case.run('configure', changes={'ICONV_PREFIX': 'relative'}).returncode, 64)
+                    linked = case.root / 'linked-iconv'
+                    linked.symlink_to(prefix, target_is_directory=True)
+                    self.assertEqual(case.run('configure', changes={'ICONV_PREFIX': str(linked)}).returncode, 64)
+                    for file in [prefix / 'include/iconv.h', prefix / 'lib/libiconv.a']:
+                        data = file.read_bytes()
+                        file.unlink()
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        file.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        file.unlink()
+                        file.write_bytes(data)
+                self.assertFalse(case.events())
+                output = case.source.parent / 'build'
+                output.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                output.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                if name == 'libunistring':
+                    makefile = output / 'lib/Makefile'
+                    data = makefile.read_bytes()
+                    for wrong in ('LIBICONV =\n', 'LIBICONV = /ambient/libiconv.a\n', 'LIBICONV = ' + case.env['ICONV_PREFIX'] + '/lib/libiconv.so\n'):
+                        makefile.write_text(wrong)
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        self.assertEqual(len(case.events()), 1)
+                    makefile.write_bytes(data)
+                stale = ['lib/localcharset.h', 'lib/libcharset.h', 'lib/libcharset.a',
+                         'lib/.libs', 'libcharset/lib/.libs'] if name == 'libiconv' else [
+                             *UNICODE_TOP_HEADERS, *UNICODE_SUB_HEADERS[:3], 'lib/.libs']
+                for file in stale:
+                    path = output / file
+                    path.write_bytes(b'preserve')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(path.read_bytes(), b'preserve')
+                    path.unlink()
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertTrue(path.is_symlink())
+                    path.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [output / file for file in UNICODE_CONFIG[name]]
+                required += [output / 'lib/.libs' / UNICODE_ARCHIVES[name]]
+                if name == 'libiconv':
+                    required += [output / file for file in ('lib/localcharset.h', 'lib/libcharset.h', 'lib/libcharset.a')]
+                else:
+                    required += [output / file for file in UNICODE_TOP_HEADERS + UNICODE_SUB_HEADERS]
+                    required += [case.source / file for file in UNICODE_SOURCE_HEADERS]
+                required += [case.source / file for file in UNICODE_NOTICES[name]]
+                for path in dict.fromkeys(required):
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'toybox')
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                (case.source / 'README').unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong'), 'ORIGINS_DOCS': 'no'}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / name).exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_unicode_library_failures(self):
+        for name in UNICODE_LIBS:
+            for phase in ('configure', 'build'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    unicode_library_inputs(case)
+                    if phase == 'build':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    partial = case.source / 'partial'
+                    run = case.run(phase, changes={'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(partial)})
+                    self.assertEqual(run.returncode, 37, run.stderr)
+                    self.assertEqual(partial.read_bytes(), b'partial')
+                    self.assertFalse(case.stage.exists())
+                    self.assertEqual(len(case.events()), 1 if phase == 'configure' else 2)
+                    self.assertFalse((case.source.parent / 'build/lib/.libs' / UNICODE_ARCHIVES[name]).exists())
+        with fixture('libiconv') as case:
+            unicode_library_inputs(case)
+            self.assertEqual(case.run('configure').returncode, 0)
+            run = case.run('build', changes={'FIXTURE_FAIL_TARGET': 'libiconv.la'})
+            self.assertEqual(run.returncode, 37, run.stderr)
+            self.assertEqual(len(case.events()), 3)
+            self.assertTrue((case.source.parent / 'build/lib/libcharset.a').is_file())
+            self.assertFalse((case.source.parent / 'build/lib/.libs/libiconv.a').exists())
+            self.assertFalse(case.stage.exists())
 
     def arithmetic_library_commands(self, case):
         common = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture', '--host=target-fixture',

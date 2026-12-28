@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [56 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [58 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/libiconv 1.19.1](base/libiconv/1.19.1/README.md) — Character encoding conversion library with its install header.
+- [base/libunistring 1.5](base/libunistring/1.5/README.md) — Unicode string handling with a target libiconv dependency.
 - [base/gmp 6.3.0](base/gmp/6.3.0/README.md) — Multiple-precision arithmetic with a target-specific header.
 - [base/mpfr 4.2.2](base/mpfr/4.2.2/README.md) — Correctly rounded floating-point arithmetic using GMP.
 - [base/libmpc 1.4.1](base/libmpc/1.4.1/README.md) — GNU MPC complex arithmetic using MPFR and GMP.
