@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "FILE-ADMIN-116",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage attr and acl commands, static libraries, public headers and notices with restore safeguards enabled.",
+      "forbidden": "Missing target inputs, disabled restore safeguards, active configuration, stale or unsafe outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_file_admin_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_file_admin_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_file_admin_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_file_admin_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "LOG-LIBS-113",
       "owner": "Aether-origins",
       "milestone": "OR-04",

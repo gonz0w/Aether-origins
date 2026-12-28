@@ -1,0 +1,160 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/.libs/libattr.a
+cd "$source"
+for dir in include doc man man/man1; do directory "$source/$dir"; done
+
+headers='attributes.h error_context.h libattr.h'
+commands='getfattr setfattr'
+
+check_release() {
+    for file in $headers; do regular_file "$source/include/$file"; done
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/include"
+    for file in Makefile include/config.h; do regular_file "$build/$file"; done
+    bound_tool "${SED:?pinned sed wrapper required}"
+    grep -Fxq "SED = $SED" "$build/Makefile" || exit 64
+    grep -Fxq 'LIBS = ' "$build/Makefile" || exit 64
+    grep -Fxq 'LTLIBINTL = ' "$build/Makefile" || exit 64
+    grep -Fxq 'sysconfdir = /etc' "$build/Makefile" || exit 64
+    grep -Fxq '#define USE_OPENAT2 1' "$build/include/config.h" || exit 64
+    grep -Fxq '#define UNSAFE_RESTORE_WARNINGS 1' "$build/include/config.h" || exit 64
+    check_release
+}
+
+check_outputs() {
+    directory "$build/.libs"
+    regular_file "$library"
+    regular_file "$build/libmisc.la"
+    regular_file "$build/.libs/libmisc.a"
+    for file in $commands; do
+        regular_file "$build/$file"
+        test -x "$build/$file" || exit 64
+    done
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${SED:?pinned sed wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" SED
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        check_release
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --sysconfdir=/etc --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-nls
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            : "${LDFLAGS?required}"
+            check_config
+            for file in .libs libattr.la libmisc.la $commands; do fresh "$build/$file"; done
+            cd "$build"
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" "LDFLAGS=$LDFLAGS -all-static" \
+                libattr.la getfattr setfattr
+            check_config
+            check_outputs
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/attr" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        check_outputs
+        for file in doc/COPYING doc/COPYING.LGPL xattr.conf; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            for file in $commands; do regular_file "man/man1/$file.1"; done
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/lib" "$usr/include/attr" \
+            "$usr/share/licenses/attr" "$usr/share/examples/attr"
+        cp "$library" "$usr/lib/libattr.a"
+        chmod 0644 "$usr/lib/libattr.a"
+        for file in $commands; do
+            cp "$build/$file" "$usr/bin/$file"
+            chmod 0755 "$usr/bin/$file"
+        done
+        for file in $headers; do
+            "$SED" -e 's/^EXPORT /extern /' "$source/include/$file" >"$usr/include/attr/$file"
+            if grep -E '(^|[^[:alnum:]_])EXPORT([^[:alnum:]_]|$)' "$usr/include/attr/$file" >/dev/null; then
+                exit 64
+            else
+                test "$?" -eq 1 || exit 64
+            fi
+            regular_file "$usr/include/attr/$file"
+            chmod 0644 "$usr/include/attr/$file"
+        done
+        cp doc/COPYING doc/COPYING.LGPL "$usr/share/licenses/attr/"
+        cp xattr.conf "$usr/share/examples/attr/xattr.conf"
+        chmod 0644 "$usr/share/licenses/attr/COPYING" \
+            "$usr/share/licenses/attr/COPYING.LGPL" "$usr/share/examples/attr/xattr.conf"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            for file in $commands; do
+                cp "man/man1/$file.1" "$usr/share/man/man1/$file.1"
+                chmod 0644 "$usr/share/man/man1/$file.1"
+            done
+        fi ;;
+esac

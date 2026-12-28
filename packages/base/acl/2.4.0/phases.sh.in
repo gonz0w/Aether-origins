@@ -1,0 +1,175 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/.libs/libacl.a
+cd "$source"
+directory include
+
+check_dependency() {
+    private_path "${ATTR_PREFIX:?target attr prefix required}"
+    case $ATTR_PREFIX in *[!A-Za-z0-9_./-]*) exit 64 ;; esac
+    directory "$ATTR_PREFIX"
+    directory "$ATTR_PREFIX/include"
+    directory "$ATTR_PREFIX/include/attr"
+    regular_file "$ATTR_PREFIX/include/attr/error_context.h"
+    target_cppflags="${CPPFLAGS?required} -I$ATTR_PREFIX/include"
+}
+
+check_release() {
+    regular_file "$source/include/acl.h"
+    regular_file "$source/include/libacl.h"
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/include"
+    regular_file "$build/Makefile"
+    regular_file "$build/include/config.h"
+    check_dependency
+    private_path "${SED:?pinned GNU-compatible sed wrapper required}"
+    grep -Fxq "SED = $SED" "$build/Makefile" || exit 64
+    grep -Fxq "CPPFLAGS = $target_cppflags -DNDEBUG" "$build/Makefile" || exit 64
+    grep -Fxq 'LIBS = ' "$build/Makefile" || exit 64
+    grep -Fxq 'LTLIBINTL = ' "$build/Makefile" || exit 64
+    for macro in HAVE_ATTR_ERROR_CONTEXT_H USE_OPENAT2 UNSAFE_RESTORE_WARNINGS; do
+        grep -Fxq "#define $macro 1" "$build/include/config.h" || exit 64
+    done
+    check_release
+}
+
+check_outputs() {
+    directory "$build/.libs"
+    regular_file "$library"
+    regular_file "$build/libmisc.la"
+    regular_file "$build/.libs/libmisc.a"
+    for command in getfacl setfacl; do
+        regular_file "$build/$command"
+        test -x "$build/$command" || exit 64
+    done
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${SED:?pinned GNU-compatible sed wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" SED
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        check_release
+        check_dependency
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            CPPFLAGS="$target_cppflags" "$BUILD_SHELL" "$source/configure" \
+                --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-nls
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            : "${LDFLAGS?required}"
+            check_config
+            for file in .libs libmisc.la libacl.la getfacl setfacl; do fresh "$build/$file"; done
+            cd "$build"
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" "LDFLAGS=$LDFLAGS -all-static" libacl.la getfacl setfacl
+            check_config
+            check_outputs
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/acl" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        bound_tool "${SED:?pinned GNU-compatible sed wrapper required}"
+        check_config
+        check_outputs
+        directory doc
+        for file in doc/COPYING doc/COPYING.LGPL; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            directory man
+            directory man/man1
+            for command in getfacl setfacl; do regular_file "man/man1/$command.1"; done
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/lib" "$usr/include/sys" "$usr/include/acl" "$usr/share/licenses/acl"
+        for command in getfacl setfacl; do
+            cp "$build/$command" "$usr/bin/$command"
+            chmod 0755 "$usr/bin/$command"
+        done
+        cp "$library" "$usr/lib/libacl.a"
+        # Match upstream include/Makemodule.am's public header transformation.
+        "$SED" -e 's/\<EXPORT\>/extern/' "$source/include/acl.h" >"$usr/include/sys/acl.h"
+        "$SED" -e 's/\<EXPORT\>/extern/' "$source/include/libacl.h" >"$usr/include/acl/libacl.h"
+        regular_file "$usr/include/sys/acl.h"
+        regular_file "$usr/include/acl/libacl.h"
+        for file in sys/acl.h acl/libacl.h; do
+            if grep -E '(^|[^[:alnum:]_])EXPORT([^[:alnum:]_]|$)' "$usr/include/$file" >/dev/null; then
+                exit 64
+            else
+                test "$?" -eq 1 || exit 64
+            fi
+        done
+        cp doc/COPYING doc/COPYING.LGPL "$usr/share/licenses/acl/"
+        chmod 0644 "$usr/lib/libacl.a" "$usr/include/sys/acl.h" "$usr/include/acl/libacl.h" \
+            "$usr/share/licenses/acl/COPYING" "$usr/share/licenses/acl/COPYING.LGPL"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            for command in getfacl setfacl; do
+                cp "man/man1/$command.1" "$usr/share/man/man1/$command.1"
+                chmod 0644 "$usr/share/man/man1/$command.1"
+            done
+        fi ;;
+esac

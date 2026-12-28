@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/attr --profile lean
+python3 -B tools/package_choices.py base/acl --use=-docs
 python3 -B tools/package_choices.py base/libestr --profile lean
 python3 -B tools/package_choices.py base/libfastjson --use=-docs
 python3 -B tools/package_choices.py base/libmd --profile lean
@@ -98,6 +100,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/attr](base/attr/2.6.0/README.md) | +docs | Lean drops command manuals and keeps the inactive xattr.conf example. |
+| [base/acl](base/acl/2.4.0/README.md) | +docs | Lean drops command manuals and keeps both tools, libacl.a, headers and notices. |
 | [base/libestr](base/libestr/0.1.11/README.md) | +docs | Lean keeps libestr.a, libestr.h and notices. |
 | [base/libfastjson](base/libfastjson/0.99.8/README.md) | +docs | Lean keeps the archive, seven namespaced headers and notices. |
 | [base/libmd](base/libmd/1.3.0/README.md) | +docs | Lean keeps the archive, 11 public headers and notices. |
