@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 53 package drafts.
+The **local authoring layout** now includes 56 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 53 drafts to the
+[local catalog](../../packages/choices.json) binds the 56 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,28 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Arithmetic libraries
+
+Preview each library separately. The preview selects no dependencies.
+For a future build, use a fresh private tree and stage for each library.
+
+1. [GMP](../../packages/base/gmp/6.3.0/README.md) supplies libgmp.a
+   and the generated gmp.h. Pin the compiler for host generators separately
+   from the target compiler. Keep the header with its target ABI.
+2. [MPFR](../../packages/base/mpfr/4.2.2/README.md) needs GMP_PREFIX
+   pointing to the staged GMP usr directory. Retain that dependency identity
+   with libmpfr.a, mpfr.h and mpf2mpfr.h.
+3. [GNU MPC](../../packages/base/libmpc/1.4.1/README.md) uses the same
+   GMP_PREFIX and the MPFR stage's usr directory as MPFR_PREFIX.
+   Its upstream archive name starts with mpc. The catalog key is base/libmpc.
+   Quoted includes can select the release tree's mpc-impl.h and mpc.h.
+   Require both to match their configured copies before building or staging.
+
+The owner must verify dependency receipts, isolate search paths and check the
+actual compiler and linker inputs. A file at the expected path cannot prove
+provider identity. Verify target recognition and cross-compile probe answers
+before native use. Lean omits the overview and keeps the license files.
 
 ### CPython libraries
 

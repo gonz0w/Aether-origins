@@ -1,0 +1,138 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/src/.libs/libmpc.a
+cd "$source"
+directory src
+
+check_dependencies() {
+    private_path "${GMP_PREFIX:?target GMP prefix required}"
+    directory "$GMP_PREFIX"
+    directory "$GMP_PREFIX/include"
+    directory "$GMP_PREFIX/lib"
+    regular_file "$GMP_PREFIX/include/gmp.h"
+    regular_file "$GMP_PREFIX/lib/libgmp.a"
+    private_path "${MPFR_PREFIX:?target MPFR prefix required}"
+    directory "$MPFR_PREFIX"
+    directory "$MPFR_PREFIX/include"
+    directory "$MPFR_PREFIX/lib"
+    regular_file "$MPFR_PREFIX/include/mpfr.h"
+    regular_file "$MPFR_PREFIX/lib/libmpfr.a"
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/src"
+    regular_file "$build/Makefile"
+    regular_file "$build/config.h"
+    regular_file "$build/src/Makefile"
+    regular_file "$build/src/mpc.h"
+    regular_file "$build/src/mpc-impl.h"
+    regular_file "$source/src/mpc.h"
+    regular_file "$source/src/mpc-impl.h"
+    cmp "$source/src/mpc.h" "$build/src/mpc.h"
+    cmp "$source/src/mpc-impl.h" "$build/src/mpc-impl.h"
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        check_dependencies
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            regular_file src/mpc.h.in
+            regular_file src/mpc-impl.h.in
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --with-gmp="$GMP_PREFIX" --with-mpfr="$MPFR_PREFIX"
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            fresh "$build/src/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" libmpc.la
+            check_config
+            directory "$build/src/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libmpc" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/src/.libs"
+        regular_file "$library"
+        regular_file COPYING.LESSER
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libmpc"
+        cp "$library" "$usr/lib/libmpc.a"
+        cp "$build/src/mpc.h" "$usr/include/"
+        cp COPYING.LESSER "$usr/share/licenses/libmpc/"
+        chmod 0644 "$usr/lib/libmpc.a" "$usr/include/mpc.h" "$usr/share/licenses/libmpc/COPYING.LESSER"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libmpc"
+            cp README "$usr/share/doc/libmpc/README"
+            chmod 0644 "$usr/share/doc/libmpc/README"
+        fi ;;
+
+esac

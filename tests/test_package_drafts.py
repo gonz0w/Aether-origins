@@ -49,6 +49,12 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+ARITHMETIC_LIBS = {'gmp': '6.3.0', 'mpfr': '4.2.2', 'libmpc': '1.4.1'}
+ARITHMETIC_ARCHIVES = {'gmp': 'libgmp.a', 'mpfr': 'libmpfr.a', 'libmpc': 'libmpc.a'}
+ARITHMETIC_CONFIG = {'gmp': ['Makefile', 'config.h', 'gmp.h'], 'mpfr': ['Makefile', 'src/Makefile', 'src/mparam.h'], 'libmpc': ['Makefile', 'config.h', 'src/Makefile', 'src/mpc.h', 'src/mpc-impl.h']}
+ARITHMETIC_HEADERS = {'gmp': ['gmp.h'], 'mpfr': ['src/mpfr.h', 'src/mpf2mpfr.h'], 'libmpc': ['src/mpc.h']}
+ARITHMETIC_NOTICES = {'gmp': ['COPYING', 'COPYINGv2', 'COPYINGv3', 'COPYING.LESSERv3'], 'mpfr': ['COPYING', 'COPYING.LESSER'], 'libmpc': ['COPYING.LESSER']}
+
 PYTHON_LIBS = {'libffi': '3.8.3', 'mpdecimal': '4.0.1'}
 PYTHON_ARCHIVES = {'libffi': 'libffi.a', 'mpdecimal': 'libmpdec.a'}
 PYTHON_CONFIG = {'libffi': ['Makefile', 'fficonfig.h', 'include/ffi.h', 'include/ffitarget.h'],
@@ -82,7 +88,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -126,7 +132,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -160,6 +166,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('src/Makefile')
             if name == 'gperf':
                 paths.append('lib/Makefile')
+            if name in ('gmp', 'mpfr', 'libmpc'):
+                paths = {'gmp': ['Makefile', 'config.h', 'gmp.h'], 'mpfr': ['Makefile', 'src/Makefile', 'src/mparam.h'], 'libmpc': ['Makefile', 'config.h', 'src/Makefile', 'src/mpc.h', 'src/mpc-impl.h']}[name]
             if name == 'libffi':
                 paths += ['fficonfig.h', 'include/ffi.h', 'include/ffitarget.h']
             if name == 'mpdecimal':
@@ -482,6 +490,30 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def arithmetic_library_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool),
+                    CC_FOR_BUILD=str(case.tool), CPP_FOR_BUILD=str(case.tool),
+                    FIXTURE_BUILD_FILES='.libs/libgmp.a' if name == 'gmp' else
+                    'src/get_patches.c src/.libs/libmpfr.a' if name == 'mpfr' else 'src/.libs/libmpc.a')
+    files = ['configure', 'README', *ARITHMETIC_NOTICES[name]]
+    if name != 'gmp':
+        files += ARITHMETIC_HEADERS[name] if name == 'mpfr' else ['src/mpc.h.in', 'src/mpc-impl.h.in', 'src/mpc.h', 'src/mpc-impl.h']
+        for dependency, header, archive in [('GMP_PREFIX', 'gmp.h', 'libgmp.a'), ('MPFR_PREFIX', 'mpfr.h', 'libmpfr.a')]:
+            if dependency == 'MPFR_PREFIX' and name != 'libmpc':
+                continue
+            prefix = case.root / dependency.lower()
+            (prefix / 'include').mkdir(parents=True)
+            (prefix / 'lib').mkdir()
+            (prefix / 'include' / header).write_bytes(b'target header')
+            (prefix / 'lib' / archive).write_bytes(b'target archive')
+            case.env[dependency] = str(prefix)
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1162,6 +1194,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in ARITHMETIC_LIBS:
+                            arithmetic_library_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

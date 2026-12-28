@@ -812,5 +812,47 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/gmp": {
+    "version": "6.3.0",
+    "inputs": {
+      "source.kv": "0445fd234ac481808e5cd769a9145d4909faad52d29f0e6d3bc6258604a528dc",
+      "package.mk.in": "7a84bd0865714e9f6c8e6723069aea5f238836805b270a85e06263374cb96bea",
+      "phases.sh.in": "38f96ce58bbf34521c6ea04afe478710465a0bf128bc820f16bd1eb55e8e4f37"
+    },
+    "fixed": [
+      "libgmp.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/mpfr": {
+    "version": "4.2.2",
+    "inputs": {
+      "source.kv": "2cb6d115d7e0f198916db4f6dfe2028669cd0bd0f348ef38f5a50e3fdacc237b",
+      "package.mk.in": "c11d196132931b8071520d554f6dee46436a27c3386cd80a9476af597dffa3df",
+      "phases.sh.in": "14ae62551e3e788551e17bdc17d05d7b6c343d56d0e4e63e1ce7a9738ea0d6c0"
+    },
+    "fixed": [
+      "libmpfr.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libmpc": {
+    "version": "1.4.1",
+    "inputs": {
+      "source.kv": "176f305bb07c27786f30fcf869d227ffe484916d9740c4e9ca9471f8402118cb",
+      "package.mk.in": "b81dbcc180e73afc6628422e47fc1e882321bd4c3ac914e6f0a4cc6e85df8ae3",
+      "phases.sh.in": "a394c01ec104c16cb63c7033f0b2ceaa1446412b78cf16ade8952beda098fcba"
+    },
+    "fixed": [
+      "libmpc.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
