@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 67 drafts default to vanilla. The earlier inspector
+patch order. All 69 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [attr and acl](contracts/PACKAGE-TREE.md#file-administration-tools),
+bind the target attr headers before building acl. Verify restore safeguards
+and filesystem support before use. Leave the configuration example inactive.
 For [libestr and libfastjson](contracts/PACKAGE-TREE.md#logging-libraries),
 distinguish shipped configure inputs from private autoreconf output.
 Verify the host tools, macro inputs and target runtime dependencies.

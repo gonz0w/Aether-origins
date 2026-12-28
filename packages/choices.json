@@ -1028,5 +1028,37 @@
       "UNIXCONN"
     ],
     "defaults": {}
+  },
+  "base/attr": {
+    "version": "2.6.0",
+    "inputs": {
+      "source.kv": "791e8e3a79799f655bbe78f11bb524bae05041f13f354030b3e95c4c5c98d912",
+      "package.mk.in": "31d02a27a4a84ee88ea9350a9309eb2c026ee447a8524e355ec1089a72575fd2",
+      "phases.sh.in": "551e3b6e9c97f35575c691f613a742b2ce7893681ab24a2db463d3ed9eabd913"
+    },
+    "fixed": [
+      "getfattr",
+      "setfattr",
+      "libattr.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/acl": {
+    "version": "2.4.0",
+    "inputs": {
+      "source.kv": "0a018e5aeca59cc162396feeb327bcc9d8e8b2e3a4679b339b52c780f46409fe",
+      "package.mk.in": "e148d30e6b9ff12d68bf552082ec7b3965b1af764361d4ff34e754c757dd79b7",
+      "phases.sh.in": "65b53732c3d33a779ce9cba6da1a69eec0a7edf3a7102c7f89997cab857179f4"
+    },
+    "fixed": [
+      "getfacl",
+      "setfacl",
+      "libacl.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

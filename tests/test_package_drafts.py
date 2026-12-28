@@ -49,6 +49,12 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+FILE_ADMIN = {'attr': '2.6.0', 'acl': '2.4.0'}
+FILE_COMMANDS = {'attr': ['getfattr', 'setfattr'], 'acl': ['getfacl', 'setfacl']}
+FILE_HEADERS = {'attr': ['attributes.h', 'error_context.h', 'libattr.h'], 'acl': ['acl.h', 'libacl.h']}
+FILE_CONFIG = ['Makefile', 'include/config.h']
+FILE_NOTICES = ['doc/COPYING', 'doc/COPYING.LGPL']
+
 LOG_LIBS = {'libestr': '0.1.11', 'libfastjson': '0.99.8'}
 LOG_ARCHIVES = {'libestr': 'libestr.a', 'libfastjson': 'libfastjson.a'}
 LOG_CONFIG = {'libestr': ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile'],
@@ -137,7 +143,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -181,7 +187,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -197,6 +203,21 @@ if os.environ.get('FIXTURE_FAIL_TARGET') in sys.argv[1:]:
     os.environ['FIXTURE_EXIT'] = '37'
 if os.environ.get('FIXTURE_FAIL_CONFIGURE') and sys.argv[1].endswith('/configure'):
     os.environ['FIXTURE_EXIT'] = '37'
+if sys.argv[1:2] == ['-e'] and 'EXPORT' in sys.argv[2]:
+    if not os.environ.get('FIXTURE_EXIT'):
+        if os.environ.get('FIXTURE_SED_EMPTY'):
+            sys.exit(0)
+        data = pathlib.Path(sys.argv[3]).read_text()
+        if os.environ.get('FIXTURE_SED_RAW'):
+            sys.stdout.write(data)
+            sys.exit(0)
+        if sys.argv[2] == 's/^EXPORT /extern /':
+            data = ''.join('extern ' + line[7:] if line.startswith('EXPORT ') else line for line in data.splitlines(keepends=True))
+        else:
+            import re
+            data = re.sub(r'\\bEXPORT\\b', 'extern', data)
+        sys.stdout.write(data)
+    sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
     name = os.environ['FIXTURE_BUILDER']
     if name == 'ninja':
@@ -225,6 +246,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths.append('lib/Makefile')
             if name == 'libiconv':
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
+            if name in ('attr', 'acl'):
+                paths = ['Makefile', 'include/config.h']
             if name == 'libestr':
                 paths = ['Makefile', 'config.h', 'src/Makefile', 'include/Makefile']
             if name == 'libfastjson':
@@ -260,7 +283,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             root = pathlib.Path(os.environ['STAGEDIR']) / 'usr'
             paths = os.environ['FIXTURE_STAGE_FILES'].split()
         else:
-            if name == 'libestr':
+            if name in ('attr', 'acl'):
+                paths = ['.libs/lib' + name + '.a', '.libs/libmisc.a', 'libmisc.la'] + {'attr': ['getfattr', 'setfattr'], 'acl': ['getfacl', 'setfacl']}[name]
+            elif name == 'libestr':
                 paths = ['src/.libs/libestr.a']
             elif name == 'libfastjson':
                 paths = ['.libs/libfastjson.a', '.libs/libfastjson-internal.a', 'libfastjson-internal.la']
@@ -296,6 +321,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
             output = root / path
             output.parent.mkdir(exist_ok=True, parents=True)
             output.write_bytes(path.encode())
+            if name in ('attr', 'acl') and path in ('getfattr', 'setfattr', 'getfacl', 'setfacl'):
+                output.chmod(0o755)
+            if name in ('attr', 'acl') and path == 'Makefile':
+                output.write_text('LIBS = \\nLTLIBINTL = \\nsysconfdir = /etc\\nSED = ' + os.environ['SED'] + '\\nCPPFLAGS = ' + os.environ['CPPFLAGS'] + ' -DNDEBUG' + '\\n')
+            if name in ('attr', 'acl') and path == 'include/config.h':
+                output.write_text('#define USE_OPENAT2 1\\n#define UNSAFE_RESTORE_WARNINGS 1\\n' + ('#define HAVE_ATTR_ERROR_CONTEXT_H 1\\n' if name == 'acl' else ''))
             if name == 'libfastjson' and path == 'Makefile':
                 output.write_text('LIBS = \\n')
             if name == 'libestr' and path == 'src/Makefile':
@@ -421,7 +452,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -627,6 +658,24 @@ def archive_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def file_admin_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool), RANLIB=str(case.tool), SED=str(case.tool))
+    files = ['configure', *FILE_NOTICES, *['include/' + p for p in FILE_HEADERS[name]]]
+    files += ['man/man1/' + c + '.1' for c in FILE_COMMANDS[name]]
+    if name == 'attr':
+        files.append('xattr.conf')
+    else:
+        prefix = case.root / 'target-attr'
+        (prefix / 'include/attr').mkdir(parents=True)
+        (prefix / 'include/attr/error_context.h').write_bytes(b'target attr header')
+        case.env['ATTR_PREFIX'] = str(prefix)
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(('EXPORT int synthetic;\n' if file.startswith('include/') else file).encode())
 
 
 def log_library_inputs(case):
@@ -1471,6 +1520,11 @@ class PackageDraftTests(unittest.TestCase):
                         changes = {'FIXTURE_EXIT': '37'}
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in FILE_ADMIN:
+                            file_admin_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

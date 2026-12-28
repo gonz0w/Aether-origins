@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [67 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [69 draft recipes](#recipe-drafts) include commands and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/attr 2.6.0](base/attr/2.6.0/README.md) — getfattr, setfattr and static libattr for extended attributes.
+- [base/acl 2.4.0](base/acl/2.4.0/README.md) — getfacl, setfacl and static libacl for file access lists.
 - [base/libestr 0.1.11](base/libestr/0.1.11/README.md) — Static string library for logging tools.
 - [base/libfastjson 0.99.8](base/libfastjson/0.99.8/README.md) — Static JSON library with private offline build preparation.
 - [base/libmd 1.3.0](base/libmd/1.3.0/README.md) — Static digest interfaces for base utilities.
