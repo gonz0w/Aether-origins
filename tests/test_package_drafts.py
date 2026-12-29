@@ -290,10 +290,16 @@ HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h
                 'ngtcp2': 'ngtcp2/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0'}
+GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0', 'direnv': '2.38.2', 'yq': '4.55.1'}
 FZF_EMBEDDED = ['shell/' + path for path in (
     'key-bindings.bash completion.bash key-bindings.zsh completion.zsh '
     'key-bindings.fish key-bindings.nu completion.nu completion.fish').split()] + ['man/man1/fzf.1']
+GO_SHELL_FILES = {
+    'fzf': ['main.go', *FZF_EMBEDDED],
+    'shfmt': ['cmd/shfmt/main.go'],
+    'direnv': ['main.go', 'stdlib.sh', 'version.txt', 'internal/cmd/mod.go'],
+    'yq': ['yq.go', 'cmd/version.go'],
+}
 PACKAGES = {**GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
@@ -914,14 +920,13 @@ def go_shell_inputs(case):
     work = case.source.parent
     (work / 'modules').mkdir()
     (work / 'notices.txt').write_bytes(b'owner dependency notices')
-    main = 'main.go' if case.package == 'fzf' else 'cmd/shfmt/main.go'
-    files = ['go.mod', 'go.sum', 'LICENSE', 'README.md', main]
-    if case.package == 'fzf':
-        files += FZF_EMBEDDED
+    files = ['go.mod', 'go.sum', 'LICENSE', 'README.md', *GO_SHELL_FILES[case.package]]
     for name in files:
         path = case.source / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(name.encode())
+    if case.package == 'direnv':
+        (case.source / 'version.txt').write_bytes(b'2.38.2\n')
     # The phase must not consult Make or execute the command/source fixtures.
     (case.source / 'Makefile').write_text('$(error source Makefile must remain inert)\n')
 

@@ -7,7 +7,7 @@
       "id": "GO-SHELL-144",
       "owner": "Aether-origins",
       "milestone": "#144",
-      "requirement": "Keep vanilla fzf and shfmt on fixed commands, pinned offline Go settings, fresh private build paths and exact command, license, dependency notice and optional README payloads.",
+      "requirement": "Keep vanilla fzf, shfmt, direnv and yq on fixed commands, pinned offline Go settings, fresh private build paths and exact command, license, dependency notice and optional README payloads.",
       "forbidden": "Source or target execution, network or toolchain fallback, ambient Go overrides, omitted embedded inputs or notices, stale or unsafe outputs and silent tool failures.",
       "status": "covered-host",
       "gap": "Synthetic recorders only. Actual Go target support, dependency closure, notice completeness, builds and native behavior remain open.",
