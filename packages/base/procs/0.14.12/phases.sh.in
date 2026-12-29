@@ -1,0 +1,103 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR"
+directory "$WRKDIR/source"
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+
+target=x86_64-unknown-aether
+output=$build/$target/release
+
+inputs() {
+    directory "$WRKDIR/cargo-home"
+    regular_file "$WRKDIR/notices.txt"
+    for file in Cargo.toml Cargo.lock build.rs LICENSE; do
+        regular_file "$file"
+    done
+    directory src
+    regular_file src/main.rs
+    regular_file src/opt.rs
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+}
+
+check_output() {
+    directory "$build"
+    directory "$build/$target"
+    directory "$output"
+    regular_file "$output/procs"
+}
+
+case $1 in
+    patch) : ;;
+    configure) inputs ;;
+    build)
+        inputs
+        private_path "${CARGO:?pinned target Cargo wrapper required}"
+        regular_file "$CARGO"
+        test -x "$CARGO" || exit 64
+        mkdir "$build"
+        # Owner supplies a clean environment and confines host build scripts.
+        export CARGO_HOME="$WRKDIR/cargo-home" CARGO_TARGET_DIR="$build"
+        export CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0
+        unset CARGO_BUILD_TARGET CARGO_BUILD_TARGET_DIR CARGO_BUILD_BUILD_DIR
+        unset CARGO_BUILD_RUSTC_WRAPPER RUSTC_WRAPPER RUSTC_WORKSPACE_WRAPPER
+        unset RUSTFLAGS CARGO_ENCODED_RUSTFLAGS
+        unset COMPLETION_PATH MAN_PATH
+        "$CARGO" build --frozen --offline --release --jobs 1 --target "$target" \
+            --target-dir "$build" --package procs --bin procs
+        check_output ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        directory "$ROOT"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/procs" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" && test ! -e "$STAGEDIR" || exit 64
+        inputs
+        check_output
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        licenses=$usr/share/licenses/procs
+        mkdir -p "$usr/bin" "$licenses"
+        cp "$output/procs" "$usr/bin/procs"
+        chmod 0755 "$usr/bin/procs"
+        cp LICENSE "$licenses/LICENSE"
+        chmod 0644 "$licenses/LICENSE"
+        cp "$WRKDIR/notices.txt" "$licenses/dependencies.txt"
+        chmod 0644 "$licenses/dependencies.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/procs"
+            cp README.md "$usr/share/doc/procs/README.md"
+            chmod 0644 "$usr/share/doc/procs/README.md"
+        fi ;;
+esac

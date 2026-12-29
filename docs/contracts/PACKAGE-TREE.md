@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 99 package drafts.
+The **local authoring layout** now includes 102 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 99 drafts to the
+[local catalog](../../packages/choices.json) binds the 102 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -553,6 +553,19 @@ including embedded data, build templates and notices. The recipe checks
 selected files only. The owner verifies every archive member and confines
 all host code before use. Keep Cargo's generated files private in both
 profiles. Stage no shell integrations or aliases for cat or ls.
+
+### Rust diagnostics
+
+[hyperfine](../../packages/base/hyperfine/2.0.0/README.md),
+[procs](../../packages/base/procs/0.14.12/README.md) and
+[bottom](../../packages/base/bottom/0.15.0/README.md) follow the
+[offline Cargo requirements](#rust-search-tools). Preserve the shipped
+build scripts and their CLI inputs even in lean mode. Clear overrides
+for generated files and nightly versions. Stage only the command,
+licenses, dependency notices and optional README. Keep btm under the
+bottom package identity. Retaining upstream features grants no process,
+service or device access. Leave runtime permissions and support to the
+respective owners.
 
 ### Go shell tools
 
