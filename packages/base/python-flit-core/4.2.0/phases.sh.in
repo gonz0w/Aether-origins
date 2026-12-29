@@ -1,0 +1,102 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: Python consumer and native oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+directory "$source"
+cd "$source"
+
+payloads='__init__.py
+_spdx_data.py
+buildapi.py
+common.py
+config.py
+sdist.py
+vendor/README
+vendor/tomli-1.2.3.dist-info/LICENSE
+vendor/tomli-1.2.3.dist-info/METADATA
+vendor/tomli/__init__.py
+vendor/tomli/_parser.py
+vendor/tomli/_re.py
+vendor/tomli/_types.py
+vendor/tomli/py.typed
+versionno.py
+wheel.py'
+empty_files='vendor/__init__.py'
+directories='vendor
+vendor/tomli
+vendor/tomli-1.2.3.dist-info'
+notices='LICENSE'
+
+check_release() {
+    directory flit_core
+    for dir in $directories; do directory "flit_core/$dir"; done
+    for file in $payloads; do regular_file "flit_core/$file"; done
+    # Preserve the release's intentionally empty files.
+    for file in $empty_files; do
+        test -f "flit_core/$file" && test ! -L "flit_core/$file" &&
+            test ! -s "flit_core/$file" || exit 64
+    done
+    for file in $notices; do regular_file "$file"; done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.rst; fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build) check_release ;; # Preserve shipped sources without execution.
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/python-flit-core" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_release
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        target=$usr/share/origins/python/flit_core
+        mkdir -p "$target" "$usr/share/licenses/python-flit-core"
+        for dir in $directories; do mkdir "$target/$dir"; done
+        for file in $payloads $empty_files; do
+            cp "flit_core/$file" "$target/$file"
+            chmod 0644 "$target/$file"
+        done
+        for file in $notices; do
+            cp "$file" "$usr/share/licenses/python-flit-core/$file"
+            chmod 0644 "$usr/share/licenses/python-flit-core/$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/python-flit-core"
+            cp README.rst "$usr/share/doc/python-flit-core/README.rst"
+            chmod 0644 "$usr/share/doc/python-flit-core/README.rst"
+        fi ;;
+esac

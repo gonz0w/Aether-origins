@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -1150,7 +1150,7 @@ class ChoiceTests(unittest.TestCase):
                                                 'PYTHON', 'BUILD_TRIPLE', 'HOST_TRIPLE'))
                         self.assertEqual(result.returncode, 0, result.stderr)
                     payload = {'share/origins/python/' + module + '/' + f:
-                               original['src/' + module + '/' + f] for f in PYTHON_INPUT_FILES[name]}
+                               original[PYTHON_INPUT_PREFIX[name] + '/' + f] for f in PYTHON_INPUT_FILES[name]}
                     payload.update({'share/licenses/' + name + '/' + f: original[f]
                                     for f in PYTHON_INPUT_NOTICES[name]})
                     if profile == 'default':
@@ -1172,8 +1172,13 @@ class ChoiceTests(unittest.TestCase):
                 python_input_sources(case)
                 for phase in ('configure', 'build', 'stage-install'):
                     self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
-                files = ['src/' + module + '/' + f for f in PYTHON_INPUT_FILES[name]]
-                empty = {'src/' + module + '/' + f for f in PYTHON_INPUT_EMPTY[name]}
+                files = PYTHON_INPUT_FILES[name]
+                if name == 'meson':
+                    # Exercise each data-file kind and all required empty files without
+                    # multiplying four invalid forms across every Python module.
+                    files = ['mesonmain.py'] + [f for f in files if not f.endswith('.py')] + PYTHON_INPUT_EMPTY[name]
+                files = [PYTHON_INPUT_PREFIX[name] + '/' + f for f in files]
+                empty = {PYTHON_INPUT_PREFIX[name] + '/' + f for f in PYTHON_INPUT_EMPTY[name]}
                 for relative in files + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
                     path = case.source / relative
                     data = path.read_bytes()
@@ -1193,8 +1198,7 @@ class ChoiceTests(unittest.TestCase):
                         elif invalid != 'missing':
                             path.unlink()
                         path.write_bytes(data)
-                nested = PYTHON_INPUT_NESTED[name]
-                for relative in ('src', 'src/' + module, 'src/' + module + '/' + nested):
+                for relative in PYTHON_INPUT_NESTED[name]:
                     path = case.source / relative
                     saved = case.root / 'saved-directory'
                     path.rename(saved)

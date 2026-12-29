@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [84 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [86 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/python-flit-core 4.2.0](base/python-flit-core/4.2.0/README.md) — Python build backend sources with bundled tomli.
+- [base/meson 1.12.1](base/meson/1.12.1/README.md) — Meson modules and CMake data without the Windows shell helper.
 - [base/python-build 1.6.1](base/python-build/1.6.1/README.md) — Python build frontend sources only.
 - [base/python-installer 1.1.0](base/python-installer/1.1.0/README.md) — wheel installer sources without Windows launchers.
 - [base/python-packaging 26.4](base/python-packaging/26.4/README.md) — Python packaging utilities as source files.

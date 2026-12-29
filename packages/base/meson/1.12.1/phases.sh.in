@@ -1,0 +1,347 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: Python consumer and native oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+directory "$source"
+cd "$source"
+
+payloads='_pathlib.py
+_typing.py
+arglist.py
+ast/__init__.py
+ast/interpreter.py
+ast/introspection.py
+ast/postprocess.py
+ast/printer.py
+ast/visitor.py
+backend/backends.py
+backend/ninjabackend.py
+backend/nonebackend.py
+backend/vs2010backend.py
+backend/vs2012backend.py
+backend/vs2013backend.py
+backend/vs2015backend.py
+backend/vs2017backend.py
+backend/vs2019backend.py
+backend/vs2022backend.py
+backend/vs2026backend.py
+backend/xcodebackend.py
+build.py
+cargo/__init__.py
+cargo/builder.py
+cargo/cfg.py
+cargo/interpreter.py
+cargo/manifest.py
+cargo/raw.py
+cargo/toml.py
+cargo/version.py
+cmake/__init__.py
+cmake/common.py
+cmake/data/preload.cmake
+cmake/executor.py
+cmake/fileapi.py
+cmake/generator.py
+cmake/interpreter.py
+cmake/toolchain.py
+cmake/traceparser.py
+cmake/tracetargets.py
+cmdline.py
+compilers/__init__.py
+compilers/asm.py
+compilers/c.py
+compilers/c_function_attributes.py
+compilers/compilers.py
+compilers/cpp.py
+compilers/cs.py
+compilers/cuda.py
+compilers/cython.py
+compilers/d.py
+compilers/detect.py
+compilers/fortran.py
+compilers/java.py
+compilers/mixins/apple.py
+compilers/mixins/arm.py
+compilers/mixins/ccrx.py
+compilers/mixins/clang.py
+compilers/mixins/clike.py
+compilers/mixins/compcert.py
+compilers/mixins/elbrus.py
+compilers/mixins/emscripten.py
+compilers/mixins/gnu.py
+compilers/mixins/intel.py
+compilers/mixins/islinker.py
+compilers/mixins/metrowerks.py
+compilers/mixins/microchip.py
+compilers/mixins/pgi.py
+compilers/mixins/tasking.py
+compilers/mixins/ti.py
+compilers/mixins/visualstudio.py
+compilers/objc.py
+compilers/objcpp.py
+compilers/rust.py
+compilers/swift.py
+compilers/vala.py
+coredata.py
+dependencies/__init__.py
+dependencies/base.py
+dependencies/boost.py
+dependencies/cmake.py
+dependencies/coarrays.py
+dependencies/configtool.py
+dependencies/cuda.py
+dependencies/data/CMakeLists.txt
+dependencies/data/CMakeListsLLVM.txt
+dependencies/data/CMakePathInfo.txt
+dependencies/detect.py
+dependencies/dev.py
+dependencies/dub.py
+dependencies/factory.py
+dependencies/framework.py
+dependencies/hdf5.py
+dependencies/misc.py
+dependencies/mpi.py
+dependencies/pkgconfig.py
+dependencies/platform.py
+dependencies/python.py
+dependencies/qt.py
+dependencies/scalapack.py
+dependencies/ui.py
+depfile.py
+envconfig.py
+environment.py
+interpreter/__init__.py
+interpreter/compiler.py
+interpreter/decorators.py
+interpreter/dependencyfallbacks.py
+interpreter/interpreter.py
+interpreter/interpreterobjects.py
+interpreter/kwargs.py
+interpreter/mesonmain.py
+interpreter/primitives/__init__.py
+interpreter/primitives/array.py
+interpreter/primitives/boolean.py
+interpreter/primitives/dict.py
+interpreter/primitives/integer.py
+interpreter/primitives/range.py
+interpreter/primitives/string.py
+interpreter/type_checking.py
+interpreterbase/__init__.py
+interpreterbase/_unholder.py
+interpreterbase/baseobjects.py
+interpreterbase/decorators.py
+interpreterbase/disabler.py
+interpreterbase/exceptions.py
+interpreterbase/helpers.py
+interpreterbase/interpreterbase.py
+interpreterbase/operator.py
+linkers/__init__.py
+linkers/base.py
+linkers/detect.py
+linkers/linkers.py
+machinefile.py
+mcompile.py
+mconf.py
+mdevenv.py
+mdist.py
+mesondata.py
+mesonlib.py
+mesonmain.py
+mformat.py
+minit.py
+minstall.py
+mintro.py
+mlog.py
+modules/__init__.py
+modules/_qt.py
+modules/cmake.py
+modules/codegen.py
+modules/cuda.py
+modules/dlang.py
+modules/external_project.py
+modules/fs.py
+modules/gnome.py
+modules/hotdoc.py
+modules/i18n.py
+modules/icestorm.py
+modules/java.py
+modules/keyval.py
+modules/modtest.py
+modules/pkgconfig.py
+modules/python.py
+modules/python3.py
+modules/qt4.py
+modules/qt5.py
+modules/qt6.py
+modules/rust.py
+modules/simd.py
+modules/snippets.py
+modules/sourceset.py
+modules/wayland.py
+modules/windows.py
+mparser.py
+msetup.py
+msubprojects.py
+mtest.py
+munstable_coredata.py
+optinterpreter.py
+options.py
+programs.py
+rewriter.py
+scripts/__init__.py
+scripts/clangformat.py
+scripts/clangtidy.py
+scripts/cleantrees.py
+scripts/clippy.py
+scripts/cmake_run_ctgt.py
+scripts/copy.py
+scripts/coverage.py
+scripts/delwithsuffix.py
+scripts/depaccumulate.py
+scripts/depfixer.py
+scripts/depscan.py
+scripts/dirchanger.py
+scripts/env2mfile.py
+scripts/externalproject.py
+scripts/gettext.py
+scripts/gtkdochelper.py
+scripts/hotdochelper.py
+scripts/itstool.py
+scripts/meson_exe.py
+scripts/msgfmthelper.py
+scripts/pickle_env.py
+scripts/pycompile.py
+scripts/python_info.py
+scripts/rc.py
+scripts/regen_checker.py
+scripts/reprotest.py
+scripts/run_tool.py
+scripts/rustdoc.py
+scripts/scanbuild.py
+scripts/symbolextractor.py
+scripts/tags.py
+scripts/test_loaded_modules.py
+scripts/uninstall.py
+scripts/vcstagger.py
+scripts/yasm.py
+templates/cpptemplates.py
+templates/cstemplates.py
+templates/ctemplates.py
+templates/cudatemplates.py
+templates/dlangtemplates.py
+templates/fortrantemplates.py
+templates/javatemplates.py
+templates/mesontemplates.py
+templates/objcpptemplates.py
+templates/objctemplates.py
+templates/rusttemplates.py
+templates/samplefactory.py
+templates/sampleimpl.py
+templates/valatemplates.py
+tooldetect.py
+utils/core.py
+utils/platform.py
+utils/universal.py
+utils/vsenv.py
+wrap/__init__.py
+wrap/wrap.py
+wrap/wraptool.py'
+empty_files='__init__.py
+backend/__init__.py
+cmake/data/__init__.py
+compilers/mixins/__init__.py
+dependencies/data/__init__.py
+templates/__init__.py
+utils/__init__.py'
+directories='ast
+backend
+cargo
+cmake
+compilers
+dependencies
+interpreter
+interpreterbase
+linkers
+modules
+scripts
+templates
+utils
+wrap
+cmake/data
+compilers/mixins
+dependencies/data
+interpreter/primitives'
+notices='COPYING'
+
+check_release() {
+    directory mesonbuild
+    for dir in $directories; do directory "mesonbuild/$dir"; done
+    for file in $payloads; do regular_file "mesonbuild/$file"; done
+    # Preserve the release's intentionally empty files.
+    for file in $empty_files; do
+        test -f "mesonbuild/$file" && test ! -L "mesonbuild/$file" &&
+            test ! -s "mesonbuild/$file" || exit 64
+    done
+    for file in $notices; do regular_file "$file"; done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build) check_release ;; # Preserve shipped sources without execution.
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/meson" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_release
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        target=$usr/share/origins/python/mesonbuild
+        mkdir -p "$target" "$usr/share/licenses/meson"
+        for dir in $directories; do mkdir "$target/$dir"; done
+        for file in $payloads $empty_files; do
+            cp "mesonbuild/$file" "$target/$file"
+            chmod 0644 "$target/$file"
+        done
+        for file in $notices; do
+            cp "$file" "$usr/share/licenses/meson/$file"
+            chmod 0644 "$usr/share/licenses/meson/$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/meson"
+            cp README.md "$usr/share/doc/meson/README.md"
+            chmod 0644 "$usr/share/doc/meson/README.md"
+        fi ;;
+esac

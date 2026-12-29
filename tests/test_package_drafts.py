@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import shlex
@@ -69,9 +70,11 @@ STATIC_DEV_CONFIG = {'gdbm': ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdb
                      'libb2': ['Makefile', 'src/Makefile', 'src/config.h']}
 
 PYTHON_INPUTS = {'python-packaging': '26.4', 'python-pyproject-hooks': '1.3.3',
-                 'python-build': '1.6.1', 'python-installer': '1.1.0'}
+                 'python-build': '1.6.1', 'python-installer': '1.1.0',
+                 'python-flit-core': '4.2.0', 'meson': '1.12.1'}
 PYTHON_MODULES = {'python-packaging': 'packaging', 'python-pyproject-hooks': 'pyproject_hooks',
-                  'python-build': 'build', 'python-installer': 'installer'}
+                  'python-build': 'build', 'python-installer': 'installer',
+                  'python-flit-core': 'flit_core', 'meson': 'mesonbuild'}
 PYTHON_INPUT_FILES = {
     'python-packaging': ('__init__.py _elffile.py _manylinux.py _musllinux.py _parser.py '
                          '_ranges.py _structures.py _tokenizer.py dependency_groups.py direct_url.py '
@@ -87,15 +90,50 @@ PYTHON_INPUT_FILES = {
                          'destinations.py exceptions.py py.typed records.py scripts.py '
                          'sources.py utils.py').split(),
 }
+# Read literal lists as data, then compare with an independent archive inventory pin.
+# No recipe, shell substitution or package code is evaluated by this inspection.
+def meson_input_files():
+    phase = ROOT / 'packages/base/meson/1.12.1/phases.sh.in'
+    text = phase.read_text()
+    files = []
+    for key in ('payloads', 'empty_files'):
+        matches = re.findall("^" + key + "='([^']*)'$", text, re.M)
+        if len(matches) != 1:
+            raise ValueError('missing literal Meson input list')
+        files.extend(matches[0].split())
+    digest = hashlib.sha256(('\n'.join(sorted(files)) + '\n').encode()).hexdigest()
+    if len(files) != 247 or len(set(files)) != 247 or digest != (
+            '928d015eb121929242cc504da7d8c3871134941a4672cd5fac4ae69dda100316'):
+        raise ValueError('Meson input inventory differs from the held archive selection')
+    return files
+
+
+PYTHON_INPUT_FILES['python-flit-core'] = (
+    '__init__.py _spdx_data.py buildapi.py common.py config.py sdist.py '
+    'vendor/README vendor/__init__.py vendor/tomli-1.2.3.dist-info/LICENSE '
+    'vendor/tomli-1.2.3.dist-info/METADATA vendor/tomli/__init__.py '
+    'vendor/tomli/_parser.py vendor/tomli/_re.py vendor/tomli/_types.py '
+    'vendor/tomli/py.typed versionno.py wheel.py').split()
+PYTHON_INPUT_FILES['meson'] = meson_input_files()
 PYTHON_INPUT_NOTICES = {'python-packaging': ['LICENSE', 'LICENSE.APACHE', 'LICENSE.BSD'],
                        'python-pyproject-hooks': ['LICENSE'], 'python-build': ['LICENSE'],
-                       'python-installer': ['LICENSE']}
-PYTHON_INPUT_READMES = {name: 'README.md' if name in ('python-build', 'python-installer')
+                       'python-installer': ['LICENSE'], 'python-flit-core': ['LICENSE'],
+                       'meson': ['COPYING']}
+PYTHON_INPUT_READMES = {name: 'README.md' if name in ('python-build', 'python-installer', 'meson')
                         else 'README.rst' for name in PYTHON_INPUTS}
 PYTHON_INPUT_EMPTY = {name: ['py.typed'] + (['_compat/__init__.py'] if name == 'python-build' else [])
                       for name in PYTHON_INPUTS}
-PYTHON_INPUT_NESTED = {'python-packaging': 'licenses', 'python-pyproject-hooks': '_in_process',
-                       'python-build': '_compat', 'python-installer': '_scripts'}
+PYTHON_INPUT_EMPTY.update({'python-flit-core': ['vendor/__init__.py'],
+                          'meson': ('__init__.py backend/__init__.py cmake/data/__init__.py '
+                                    'compilers/mixins/__init__.py dependencies/data/__init__.py '
+                                    'templates/__init__.py utils/__init__.py').split()})
+PYTHON_INPUT_PREFIX = {name: ('' if name in ('python-flit-core', 'meson') else 'src/') + module
+                       for name, module in PYTHON_MODULES.items()}
+PYTHON_INPUT_NESTED = {
+    name: sorted({str(parent) for file in files
+                  for parent in Path(PYTHON_INPUT_PREFIX[name], file).parents
+                  if str(parent) != '.'}, key=lambda path: (path.count('/'), path))
+    for name, files in PYTHON_INPUT_FILES.items()}
 INSTALLER_LAUNCHERS = ('t32.exe t64-arm.exe t64.exe t_arm.exe '
                        'w32.exe w64-arm.exe w64.exe w_arm.exe').split()
 
@@ -827,7 +865,7 @@ def static_dev_inputs(case):
 
 def python_input_sources(case):
     name = case.package
-    base = 'src/' + PYTHON_MODULES[name] + '/'
+    base = PYTHON_INPUT_PREFIX[name] + '/'
     empty = {base + f for f in PYTHON_INPUT_EMPTY[name]}
     for file in [base + f for f in PYTHON_INPUT_FILES[name]] + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
         path = case.source / file
@@ -837,6 +875,8 @@ def python_input_sources(case):
     if name == 'python-installer':
         for launcher in INSTALLER_LAUNCHERS:
             (case.source / base / '_scripts' / launcher).write_bytes(b'synthetic Windows launcher')
+    if name == 'meson':
+        (case.source / base / 'scripts/cmd_or_ps.ps1').write_bytes(b'synthetic Windows helper')
 
 
 def hardware_data_inputs(case):

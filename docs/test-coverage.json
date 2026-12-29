@@ -7,7 +7,7 @@
       "id": "PYTHON-INPUTS-130",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Stage selected build, installer, packaging and pyproject_hooks sources with required empty files, notices and optional READMEs. Exclude Windows launchers.",
+      "requirement": "Stage selected build, installer, packaging, pyproject_hooks, Flit Core and Meson sources with bundled tomli, CMake data, required empty files, notices and optional READMEs. Exclude Windows launchers and the PowerShell helper.",
       "forbidden": "Package execution, unexpected files, missing or unsafe inputs, stale stage and silent copy failures.",
       "status": "covered-host",
       "gap": "Synthetic tools only. No target execution, SDK or authentication.",

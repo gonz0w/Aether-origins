@@ -278,13 +278,14 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 84 drafts default to vanilla. The earlier inspector
+patch order. All 86 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
 preserve the source trees without importing them or registering a Python
 distribution. Leave backend execution and interpreter selection unbound.
-Do not invoke build or installer, create entry points or install wheels.
+Keep bundled tomli metadata inside flit_core. Do not invoke build,
+installer, Flit Core or Meson, create entry points or install wheels.
 For [hardware databases](contracts/PACKAGE-TREE.md#hardware-databases),
 preserve the selected files under usr/share. Check ownership and search
 paths before binding consumers. Leave hardware access and updates disabled.
