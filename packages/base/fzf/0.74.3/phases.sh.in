@@ -1,0 +1,92 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+
+inputs() {
+    directory "$WRKDIR/modules"
+    regular_file "$WRKDIR/notices.txt"
+    for file in go.mod go.sum LICENSE; do regular_file "$file"; done
+    directory shell
+    directory man
+    directory man/man1
+    for file in main.go shell/key-bindings.bash shell/completion.bash \
+        shell/key-bindings.zsh shell/completion.zsh shell/key-bindings.fish \
+        shell/key-bindings.nu shell/completion.nu shell/completion.fish man/man1/fzf.1; do
+        regular_file "$file"
+    done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+}
+
+case $1 in
+    patch) : ;;
+    configure) inputs ;;
+    build)
+        inputs
+        private_path "${GO:?pinned target Go wrapper required}"
+        regular_file "$GO"
+        test -x "$GO" || exit 64
+        mkdir "$build"
+        mkdir "$build/cache" "$build/tmp"
+        # The owner binds the target architecture and enforces isolation.
+        export GOOS=aether GOARCH=amd64 CGO_ENABLED=0 GOENV=off GOWORK=off GOTOOLCHAIN=local
+        export GOPROXY=off GONOPROXY=none GOPRIVATE='' GOVCS='*:off' GOFLAGS=''
+        export GOMODCACHE="$WRKDIR/modules" GOCACHE="$build/cache" GOTMPDIR="$build/tmp"
+        unset GOCACHEPROG GOSUMDB GONOSUMDB
+        "$GO" build -mod=readonly -trimpath -buildvcs=false -p=1 -ldflags '-X main.version=0.74.3 -X main.revision=' \
+            -o "$build/fzf" .
+        regular_file "$build/fzf" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/fzf" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" && test ! -e "$STAGEDIR" || exit 64
+        inputs
+        directory "$build"
+        regular_file "$build/fzf"
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/fzf"
+        cp "$build/fzf" "$usr/bin/fzf"
+        chmod 0755 "$usr/bin/fzf"
+        cp LICENSE "$usr/share/licenses/fzf/license.txt"
+        cp "$WRKDIR/notices.txt" "$usr/share/licenses/fzf/dependencies.txt"
+        chmod 0644 "$usr/share/licenses/fzf/license.txt" "$usr/share/licenses/fzf/dependencies.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/fzf"
+            cp README.md "$usr/share/doc/fzf/README.md"
+            chmod 0644 "$usr/share/doc/fzf/README.md"
+        fi ;;
+esac

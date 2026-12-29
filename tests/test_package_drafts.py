@@ -290,7 +290,11 @@ HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h
                 'ngtcp2': 'ngtcp2/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0'}
+FZF_EMBEDDED = ['shell/' + path for path in (
+    'key-bindings.bash completion.bash key-bindings.zsh completion.zsh '
+    'key-bindings.fish key-bindings.nu completion.nu completion.fish').split()] + ['man/man1/fzf.1']
+PACKAGES = {**GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -335,6 +339,9 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
               'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'CMAKE_BUILD_PARALLEL_LEVEL', 'CMAKE_TOOLCHAIN_FILE', 'NINJA', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS', 'ax_cv_check_cflags___O3', 'ax_cv_have_ssse3_ext')
+RECORD_ENV += ('GO', 'GOOS', 'GOARCH', 'GOENV', 'GOWORK', 'GOTOOLCHAIN', 'GOPROXY',
+               'GOVCS', 'GOFLAGS', 'CGO_ENABLED', 'GOMODCACHE', 'GOCACHE', 'GOTMPDIR',
+               'GONOPROXY', 'GOPRIVATE', 'GOCACHEPROG', 'GOSUMDB', 'GONOSUMDB')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -627,6 +634,10 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         for archive in os.environ.get('FIXTURE_HTTP_ARCHIVES', archive).split():
             if archive != os.environ.get('FIXTURE_OMIT_OUTPUT'):
                 (out / archive).write_bytes(name.encode())
+if os.environ.get('FIXTURE_GO') and not os.environ.get('FIXTURE_EXIT'):
+    output = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])
+    if str(output) != os.environ.get('FIXTURE_OMIT_OUTPUT'):
+        output.write_bytes(b'go command')
 if os.environ.get('FIXTURE_RHASH') and not os.environ.get('FIXTURE_EXIT'):
     output = sys.argv[2] if sys.argv[1] == 'rcs' else sys.argv[sys.argv.index('-o') + 1]
     if output != os.environ.get('FIXTURE_OMIT_OUTPUT'):
@@ -896,6 +907,23 @@ def encoding_lib_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def go_shell_inputs(case):
+    case.env.update(GO=str(case.tool), FIXTURE_GO='1')
+    work = case.source.parent
+    (work / 'modules').mkdir()
+    (work / 'notices.txt').write_bytes(b'owner dependency notices')
+    main = 'main.go' if case.package == 'fzf' else 'cmd/shfmt/main.go'
+    files = ['go.mod', 'go.sum', 'LICENSE', 'README.md', main]
+    if case.package == 'fzf':
+        files += FZF_EMBEDDED
+    for name in files:
+        path = case.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(name.encode())
+    # The phase must not consult Make or execute the command/source fixtures.
+    (case.source / 'Makefile').write_text('$(error source Makefile must remain inert)\n')
 
 
 def rhash_inputs(case):
@@ -1875,6 +1903,12 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in GO_SHELL_TOOLS:
+                            go_shell_inputs(case)
+                            if phase == 'configure':
+                                self.assertEqual(case.run(phase, changes=changes).returncode, 0)
+                                self.assertEqual(case.events(), [])
+                                continue
                         if package == 'rhash':
                             rhash_inputs(case)
                             if phase == 'configure':

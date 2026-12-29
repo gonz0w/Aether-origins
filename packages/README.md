@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [91 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [93 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -350,6 +350,8 @@ owner integration; no text-substitution engine exists.
 - [base/libevent 2.1.13](base/libevent/2.1.13/README.md) — Combined static event library for future tmux builds.
 - [base/libuv 1.53.0](base/libuv/1.53.0/README.md) — Static asynchronous I/O library for CMake, pending an Aether backend.
 - [base/pcre2 10.49](base/pcre2/10.49/README.md) — Eight-bit Unicode regex library without JIT.
+- [base/fzf 0.74.3](base/fzf/0.74.3/README.md) — Interactive fuzzy selection without shell activation.
+- [base/shfmt 3.15.0](base/shfmt/3.15.0/README.md) — Shell formatter without editor integration.
 - [base/rhash 1.4.7](base/rhash/1.4.7/README.md) — Static librhash and public headers for CMake evaluation.
 - [base/sqlite 3.55.0](base/sqlite/3.55.0/README.md) — Static SQLite amalgamation without runtime extension loading.
 - [base/libxml2 2.15.4](base/libxml2/2.15.4/README.md) — XML library for trusted input only.

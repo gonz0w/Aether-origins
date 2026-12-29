@@ -403,6 +403,9 @@ prefixes for MPFR and GNU MPC. For libffi and mpdecimal, synthetic tools check t
 headers and notices in each profile. Development library tests
 check the generated libevent, PCRE2 and libxml2 headers, the libuv
 header tree and ISC notice, and the SQLite compiler and archiver calls.
+For fzf and shfmt, use a recording wrapper to check the offline environment,
+entry points and stage contents. Retain license and dependency notices in
+both profiles. No Go toolchain or live module cache is used in these tests.
 For RHash check the complete object order, version definition on rhash.c,
 both public headers and retention of COPYING in lean mode.
 HTTP library tests distinguish

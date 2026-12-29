@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (GO_SHELL_TOOLS, FZF_EMBEDDED, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash'):
+            elif name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -951,6 +951,200 @@ class ChoiceTests(unittest.TestCase):
         return [[str(case.source / 'configure'), *flags],
                 ['-j1', '-C', 'src', 'SHELL=' + case.env['BUILD_SHELL'],
                  'SED=' + case.env['SED'], target]]
+
+    def test_go_shell_previews(self):
+        self.check_tool_previews({name: {} for name in GO_SHELL_TOOLS}, {})
+        for name in GO_SHELL_TOOLS:
+            for flag in ('+cgo', '+network', '+tests', '+completions', '+shell-integration', '+strip'):
+                self.command('base/' + name, '--use=' + flag, code=64)
+
+    def test_go_shell_phases(self):
+        expected_env = {'GOOS': 'aether', 'GOARCH': 'amd64', 'GOENV': 'off',
+                        'GOWORK': 'off', 'GOTOOLCHAIN': 'local', 'GOPROXY': 'off',
+                        'GOVCS': '*:off', 'GOFLAGS': '', 'CGO_ENABLED': '0',
+                        'GONOPROXY': 'none', 'GOPRIVATE': '', 'GOCACHEPROG': None,
+                        'GOSUMDB': None, 'GONOSUMDB': None}
+        for name in GO_SHELL_TOOLS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    go_shell_inputs(case)
+                    work = case.source.parent
+                    build = work / 'build'
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    expected = {**expected_env, 'GOMODCACHE': str(work / 'modules'),
+                                'GOCACHE': str(build / 'cache'), 'GOTMPDIR': str(build / 'tmp')}
+                    env.update({key: 'ambient-override' for key in expected})
+                    if profile == 'lean':
+                        (case.source / 'README.md').unlink()
+                    original = {path: path.read_bytes() for path in case.source.rglob('*') if path.is_file()}
+                    for phase in ('patch', 'configure'):
+                        result = case.run(phase, changes=env, omit=('GO',))
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(case.events(), [])
+                        self.assertFalse(build.exists())
+                    result = case.run('build', changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    event, = case.events()
+                    args = ['build', '-mod=readonly', '-trimpath', '-buildvcs=false', '-p=1']
+                    if name == 'fzf':
+                        args += ['-ldflags', '-X main.version=0.74.3 -X main.revision=']
+                    args += ['-o', str(build / name), '.' if name == 'fzf' else './cmd/shfmt']
+                    self.assertEqual(event['argv'], args)
+                    self.assertEqual(event['cwd'], str(case.source))
+                    self.assertEqual({key: event['environment'][key] for key in expected}, expected)
+                    self.assertTrue((build / 'cache').is_dir())
+                    self.assertTrue((build / 'tmp').is_dir())
+                    result = case.run('stage-install', changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    payload = {'bin/' + name: b'go command',
+                               'share/licenses/' + name + '/license.txt': b'LICENSE',
+                               'share/licenses/' + name + '/dependencies.txt': b'owner dependency notices'}
+                    if profile == 'default':
+                        payload['share/doc/' + name + '/README.md'] = b'README.md'
+                    self.assert_payload(case, payload)
+                    for path, data in original.items():
+                        self.assertEqual(path.read_bytes(), data)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertEqual(case.events(), [event])
+
+    def test_go_shell_rejections(self):
+        for name in GO_SHELL_TOOLS:
+            with self.subTest(name=name), fixture(name) as case:
+                go_shell_inputs(case)
+                work = case.source.parent
+                build = work / 'build'
+                main = 'main.go' if name == 'fzf' else 'cmd/shfmt/main.go'
+                required = ['go.mod', 'go.sum', 'LICENSE', 'README.md', main]
+                if name == 'fzf':
+                    required += FZF_EMBEDDED
+                for item in required:
+                    path = case.source / item
+                    data = path.read_bytes()
+                    path.unlink()
+                    with self.subTest(missing=item):
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertFalse(build.exists())
+                    path.write_bytes(data)
+                for path in (case.source / main, work / 'notices.txt'):
+                    data = path.read_bytes()
+                    path.write_bytes(b'')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    path.unlink()
+                    path.symlink_to(case.source / 'LICENSE')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                notices = work / 'notices.txt'
+                data = notices.read_bytes()
+                notices.unlink()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                notices.write_bytes(data)
+                modules = work / 'modules'
+                modules.rmdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                modules.symlink_to(case.source)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                modules.unlink()
+                modules.mkdir()
+                self.assertNotEqual(case.run('build', omit=('GO',)).returncode, 0)
+                for changes in ({'GO': 'go'}, {'GO': '/missing/go'}, {'ORIGINS_DOCS': 'auto'},
+                                {'WRKDIR': str(work) + '/../work'}):
+                    self.assertNotEqual(case.run('build', changes=changes).returncode, 0)
+                case.tool.chmod(0o600)
+                self.assertNotEqual(case.run('build').returncode, 0)
+                case.tool.chmod(0o700)
+                for kind in ('directory', 'regular', 'dangling'):
+                    if kind == 'directory':
+                        build.mkdir()
+                    elif kind == 'regular':
+                        build.write_bytes(b'preserve')
+                    else:
+                        build.symlink_to('absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    if kind == 'directory':
+                        build.rmdir()
+                    else:
+                        self.assertTrue(build.is_symlink() if kind == 'dangling' else build.read_bytes() == b'preserve')
+                        build.unlink()
+                nested = case.source / ('shell' if name == 'fzf' else 'cmd')
+                nested.rename(case.source / 'held')
+                nested.symlink_to('held')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                nested.unlink()
+                (case.source / 'held').rename(nested)
+                self.assertEqual(case.events(), [])
+                self.assertFalse(case.stage.exists())
+                build.mkdir()
+                output = build / name
+                for kind in ('missing', 'empty', 'symlink'):
+                    if kind == 'empty':
+                        output.write_bytes(b'')
+                    elif kind == 'symlink':
+                        output.symlink_to(case.source / 'LICENSE')
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    if kind != 'missing':
+                        output.unlink()
+                output.write_bytes(b'go command')
+                for path in (case.source / 'LICENSE', work / 'notices.txt', case.source / 'README.md'):
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    path.symlink_to(output)
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(case.events(), [])
+
+    def test_go_shell_failures(self):
+        for name in GO_SHELL_TOOLS:
+            for failure in ('tool', 'missing-output', 'cp', 'chmod'):
+                with self.subTest(name=name, failure=failure), fixture(name) as case:
+                    go_shell_inputs(case)
+                    output = case.source.parent / 'build' / name
+                    sentinel = case.root / 'unrelated'
+                    sentinel.write_bytes(b'keep')
+                    if failure in ('tool', 'missing-output'):
+                        env = ({'FIXTURE_EXIT': '37', 'FIXTURE_PARTIAL': str(output)} if failure == 'tool'
+                               else {'FIXTURE_OMIT_OUTPUT': str(output)})
+                        result = case.run('build', changes=env)
+                        if failure == 'tool':
+                            self.assertEqual(result.returncode, 37, result.stderr)
+                            self.assertEqual(output.read_bytes(), b'partial')
+                        else:
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertFalse(output.exists())
+                        self.assertFalse(case.stage.exists())
+                    else:
+                        result = case.run('build')
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        tools = case.root / 'tools'
+                        tools.mkdir()
+                        tool = tools / failure
+                        tool.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n' if failure == 'cp' else
+                                        '#!/bin/sh\nexit 37\n')
+                        tool.chmod(0o700)
+                        result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
+                        self.assertEqual(result.returncode, 37, result.stderr)
+                        partials = [path for path in case.stage.rglob('*') if path.is_file()]
+                        self.assertTrue(partials)
+                        if failure == 'cp':
+                            self.assertEqual([path.read_bytes() for path in partials], [b'partial'])
+                    self.assertEqual(sentinel.read_bytes(), b'keep')
+                    events = case.events()
+                    self.assertEqual(len(events), 1)
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(case.events(), events)
 
     def test_rhash_previews(self):
         self.check_tool_previews({'rhash': {}}, {'rhash': ['librhash.a']})
