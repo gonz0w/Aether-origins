@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in HARDWARE_DATA or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in PYTHON_INPUTS or name in HARDWARE_DATA or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -1126,6 +1126,123 @@ class ChoiceTests(unittest.TestCase):
                         self.assertEqual(partial.read_bytes(), b'partial')
                     else:
                         self.assertFalse(case.stage.exists())
+
+    def test_python_input_previews(self):
+        self.check_tool_previews({name: {} for name in PYTHON_INPUTS},
+                                 {name: [module] for name, module in PYTHON_MODULES.items()})
+        for name in PYTHON_INPUTS:
+            for flag in ('+wheel', '+bytecode', '+network', '+site-packages', '+tests'):
+                self.command('base/' + name, '--use=' + flag, code=64)
+
+    def test_python_input_phases(self):
+        for name, module in PYTHON_MODULES.items():
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    python_input_sources(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / 'README.rst').unlink()
+                    original = {str(p.relative_to(case.source)): p.read_bytes()
+                                for p in case.source.rglob('*') if p.is_file()}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes=env,
+                                          omit=('MAKE', 'BUILD_SHELL', 'CC', 'CXX', 'AR', 'RANLIB', 'SED',
+                                                'PYTHON', 'BUILD_TRIPLE', 'HOST_TRIPLE'))
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    payload = {'share/origins/python/' + module + '/' + f:
+                               original['src/' + module + '/' + f] for f in PYTHON_INPUT_FILES[name]}
+                    payload.update({'share/licenses/' + name + '/' + f: original[f]
+                                    for f in PYTHON_INPUT_NOTICES[name]})
+                    if profile == 'default':
+                        payload['share/doc/' + name + '/README.rst'] = original['README.rst']
+                    self.assert_payload(case, payload)
+                    self.assertEqual({p.name for p in case.stage.iterdir()}, {'usr'})
+                    self.assertEqual(original, {str(p.relative_to(case.source)): p.read_bytes()
+                                               for p in case.source.rglob('*') if p.is_file()})
+                    self.assertEqual(case.events(), [])
+                    self.assertFalse((case.source.parent / 'build').exists())
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assert_payload(case, payload)
+                    self.assertEqual(case.events(), [])
+
+    def test_python_input_rejections(self):
+        for name, module in PYTHON_MODULES.items():
+            with self.subTest(name=name), fixture(name) as case:
+                python_input_sources(case)
+                for phase in ('configure', 'build', 'stage-install'):
+                    self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                files = ['src/' + module + '/' + f for f in PYTHON_INPUT_FILES[name]]
+                for relative in files + PYTHON_INPUT_NOTICES[name] + ['README.rst']:
+                    path = case.source / relative
+                    data = path.read_bytes()
+                    for invalid in ('missing', 'size', 'symlink', 'directory'):
+                        path.unlink()
+                        if invalid == 'size':
+                            path.write_bytes(b'nonempty' if path.name == 'py.typed' else b'')
+                        elif invalid == 'symlink':
+                            path.symlink_to(case.source / 'absent')
+                        elif invalid == 'directory':
+                            path.mkdir()
+                        for phase in ('configure', 'build', 'stage-install'):
+                            self.assertNotEqual(case.run(phase).returncode, 0, (relative, invalid, phase))
+                        self.assertFalse(case.stage.exists())
+                        if invalid == 'directory':
+                            path.rmdir()
+                        elif invalid != 'missing':
+                            path.unlink()
+                        path.write_bytes(data)
+                nested = 'licenses' if name == 'python-packaging' else '_in_process'
+                for relative in ('src', 'src/' + module, 'src/' + module + '/' + nested):
+                    path = case.source / relative
+                    saved = case.root / 'saved-directory'
+                    path.rename(saved)
+                    path.symlink_to(saved, target_is_directory=True)
+                    for phase in ('configure', 'build', 'stage-install'):
+                        self.assertNotEqual(case.run(phase).returncode, 0, (relative, phase))
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    saved.rename(path)
+                notice = case.source / PYTHON_INPUT_NOTICES[name][0]
+                notice.unlink()
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                notice.write_bytes(b'restored notice')
+                self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.parent.mkdir()
+                case.stage.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
+                case.stage.unlink()
+                case.stage.mkdir()
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(case.events(), [])
+
+    def test_python_input_failures(self):
+        for name in PYTHON_INPUTS:
+            for operation in ('cp', 'chmod'):
+                with self.subTest(name=name, operation=operation), fixture(name) as case:
+                    python_input_sources(case)
+                    tools = case.root / 'tools'
+                    tools.mkdir()
+                    tool = tools / operation
+                    tool.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n' if operation == 'cp' else
+                                    '#!/bin/sh\nexit 37\n')
+                    tool.chmod(0o700)
+                    result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
+                    self.assertEqual(result.returncode, 37, result.stderr)
+                    partials = [p for p in case.stage.rglob('*') if p.is_file()]
+                    self.assertEqual(len(partials), 1)
+                    if operation == 'cp':
+                        self.assertEqual(partials[0].read_bytes(), b'partial')
+                    else:
+                        self.assertIn(partials[0].read_bytes(),
+                                      [p.read_bytes() for p in case.source.rglob('*') if p.is_file()])
+                    self.assertEqual(case.events(), [])
 
     def test_hardware_data_previews(self):
         self.check_tool_previews({name: {} for name in HARDWARE_DATA}, HARDWARE_FILES)
