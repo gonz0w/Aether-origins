@@ -68,6 +68,10 @@ STATIC_DEV_SOURCE = {
 STATIC_DEV_CONFIG = {'gdbm': ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h'],
                      'libb2': ['Makefile', 'src/Makefile', 'src/config.h']}
 
+HARDWARE_DATA = {'hwdata': '0.414', 'smartmontools': '7.5'}
+HARDWARE_FILES = {'hwdata': ['pci.ids', 'usb.ids'], 'smartmontools': ['drivedb.h']}
+HARDWARE_NOTICES = {'hwdata': ['COPYING', 'LICENSE'], 'smartmontools': ['COPYING', 'AUTHORS']}
+
 SHELL_SCRIPTS = {'parallel': '20261122', 'zsh-completions': '0.36.0'}
 ZSH_COMPLETIONS = ['_clang-check', '_clang-format', '_clang-tidy', '_cmake', '_shellcheck']
 SCRIPT_NOTICES = ['LICENSES/' + name + '.txt' for name in ('GPL-3.0-or-later', 'GFDL-1.3-or-later', 'CC-BY-SA-4.0')]
@@ -173,7 +177,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -788,6 +792,11 @@ def static_dev_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def hardware_data_inputs(case):
+    for file in HARDWARE_FILES[case.package] + HARDWARE_NOTICES[case.package] + ['README']:
+        (case.source / file).write_bytes(('synthetic ' + file + '\n').encode())
 
 
 def shell_script_inputs(case):
@@ -1698,8 +1707,8 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
-                        if package in SHELL_SCRIPTS:
-                            shell_script_inputs(case)
+                        if package in SHELL_SCRIPTS or package in HARDWARE_DATA:
+                            (hardware_data_inputs if package in HARDWARE_DATA else shell_script_inputs)(case)
                             self.assertEqual(case.run(phase, changes=changes).returncode, 0)
                             self.assertEqual(case.events(), [])
                             self.assertFalse(case.stage.exists())

@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/hwdata --profile lean
+python3 -B tools/package_choices.py base/smartmontools --use=-docs
 python3 -B tools/package_choices.py base/libtasn1 --profile lean
 python3 -B tools/package_choices.py base/libcbor --use=-docs
 python3 -B tools/package_choices.py base/gdbm --use=-docs
@@ -110,6 +112,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/hwdata](base/hwdata/0.414/README.md) | +docs | Lean omits README. Both profiles keep pci.ids, usb.ids, COPYING and LICENSE. |
+| [base/smartmontools](base/smartmontools/7.5/README.md) | +docs | Lean omits README. Both profiles keep drivedb.h, COPYING and AUTHORS. No executables. |
 | [base/libtasn1](base/libtasn1/4.21.0/README.md) | +docs | Lean omits the README. Both profiles keep libtasn1.a, generated libtasn1.h and notices. |
 | [base/libcbor](base/libcbor/0.15.2/README.md) | +docs | Lean omits README.md. Both profiles keep libcbor.a, shipped and generated headers and notices. |
 | [base/gdbm](base/gdbm/1.26/README.md) | +docs | Lean omits README. Both profiles keep libgdbm.a, generated gdbm.h and COPYING. |

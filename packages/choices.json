@@ -1189,5 +1189,34 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/hwdata": {
+    "version": "0.414",
+    "inputs": {
+      "source.kv": "f2490c5a3e39f5bf6bf34ce539d508faef2a1862d47f1c5d349fc5e656ba1997",
+      "package.mk.in": "56ba9b3d73d491421f5b5449f8dcc7d6695db3efa42fc8c36b7c5c8f4b12514c",
+      "phases.sh.in": "c0f0829873b4b189608d955a12dbd6cdef95a71e21e72621daaf3f842219d598"
+    },
+    "fixed": [
+      "pci.ids",
+      "usb.ids"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/smartmontools": {
+    "version": "7.5",
+    "inputs": {
+      "source.kv": "4fd5100d28c1c5cf30353af7e512ce481b8e7e74a3e4deb9a7bc3f1afbc52a7d",
+      "package.mk.in": "f1a121e8b0808b822cd0b4df3bfdc4337d7bcd52efebb4dc1a0715bb4930a099",
+      "phases.sh.in": "428aac6c78914feff0cf2d560c817898a412a73bb65f41c8bf79d119b142c7d6"
+    },
+    "fixed": [
+      "drivedb.h"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
