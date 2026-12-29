@@ -1161,5 +1161,33 @@
       "libb2.a"
     ],
     "defaults": {}
+  },
+  "base/libtasn1": {
+    "version": "4.21.0",
+    "inputs": {
+      "source.kv": "711f7d9ebd13f2e14c08e57e340f6d64140cd3b96f65afc68575f70e1d5f38bf",
+      "package.mk.in": "c609bdd2084ed0e5eced879294b9f0c82f796daf06a0e1832f4344da16035dd4",
+      "phases.sh.in": "3f358517daa17beb3b716da64108e3e9cea70aeefc8a0aea65bd39f9710a0839"
+    },
+    "fixed": [
+      "libtasn1.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libcbor": {
+    "version": "0.15.2",
+    "inputs": {
+      "source.kv": "1e7595beb71174950f9c0572fe690d7432806e4caf168a41cd75b1419f00d904",
+      "package.mk.in": "2f49d5a5663a87d41495d85e30c98ed5b1a2a780f31e1972c40ed93a5d6c38f7",
+      "phases.sh.in": "d3ce91b5c8df778587047db67bc15c0cd81406a5ed9a3f2d4496d76afe8f0151"
+    },
+    "fixed": [
+      "libcbor.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

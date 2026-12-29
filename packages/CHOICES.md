@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/libtasn1 --profile lean
+python3 -B tools/package_choices.py base/libcbor --use=-docs
 python3 -B tools/package_choices.py base/gdbm --use=-docs
 python3 -B tools/package_choices.py base/libb2 --profile lean
 python3 -B tools/package_choices.py base/parallel --profile lean
@@ -108,6 +110,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/libtasn1](base/libtasn1/4.21.0/README.md) | +docs | Lean omits the README. Both profiles keep libtasn1.a, generated libtasn1.h and notices. |
+| [base/libcbor](base/libcbor/0.15.2/README.md) | +docs | Lean omits README.md. Both profiles keep libcbor.a, shipped and generated headers and notices. |
 | [base/gdbm](base/gdbm/1.26/README.md) | +docs | Lean omits README. Both profiles keep libgdbm.a, generated gdbm.h and COPYING. |
 | [base/libb2](base/libb2/0.98.1/README.md) | Fixed | Both profiles keep libb2.a, blake2.h and COPYING. The release has no optional docs. |
 | [base/parallel](base/parallel/20261122/README.md) | +docs | Lean omits parallel.1. Both profiles keep the script and all three license texts. |

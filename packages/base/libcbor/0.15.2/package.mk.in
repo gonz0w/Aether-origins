@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Draft input to pkg-mgr mk/pkg.mk; not a standalone makefile or admission.
+# Owner must bind ORIGINS_PACKAGE_DIR and LOCAL_SOURCE before materialization.
+PKGNAME := libcbor
+PREFIX := /usr
+PKGVERSION := 0.15.2
+DISTNAME := libcbor-0.15.2.tar.gz
+DISTFILE = $(DISTDIR)/$(DISTNAME)
+SOURCE_METADATA = $(ORIGINS_PACKAGE_DIR)/source.kv
+PHASE_SCRIPT = $(ORIGINS_PACKAGE_DIR)/phases.sh.in
