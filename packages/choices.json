@@ -1274,5 +1274,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/python-flit-core": {
+    "version": "4.2.0",
+    "inputs": {
+      "source.kv": "f2b0377af56df5052445be96f61c3dc62c09ffc776d5dd1abd8068209896df9f",
+      "package.mk.in": "2068ec637abbe944b753a8b117e85743036115e5ab44f2b497e21549b3fa319a",
+      "phases.sh.in": "0f495936cdd60b3f0134e911bd8285b7b3f172e72686343fd10ff992a2c39976"
+    },
+    "fixed": [
+      "flit_core"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/meson": {
+    "version": "1.12.1",
+    "inputs": {
+      "source.kv": "f6a372804d1b8ac619af45bdb6e8a3b25801c750361e28246bd9e9deec38bd00",
+      "package.mk.in": "f0d606ef89067005752e7b48922c6742601c7a8b5dfea0b324b865cd19fba379",
+      "phases.sh.in": "e7977c17f4232d306674ee4fe5e4ac2b843a7b5489268e0a6bde856a9d907ef9"
+    },
+    "fixed": [
+      "mesonbuild"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

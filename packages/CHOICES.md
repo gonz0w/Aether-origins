@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/python-flit-core --profile lean
+python3 -B tools/package_choices.py base/meson --use=-docs
 python3 -B tools/package_choices.py base/python-build --profile lean
 python3 -B tools/package_choices.py base/python-installer --use=-docs
 python3 -B tools/package_choices.py base/python-packaging --profile lean
@@ -116,6 +118,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/python-flit-core](base/python-flit-core/4.2.0/README.md) | +docs | Lean omits only README.rst. Both profiles retain LICENSE and the complete module tree, including bundled tomli and its notices. |
+| [base/meson](base/meson/1.12.1/README.md) | +docs | Lean omits README.md. Both profiles retain Python modules, CMake data and COPYING. Neither stages the Windows helper. |
 | [base/python-build](base/python-build/1.6.1/README.md) | +docs | Lean omits README.md. Both profiles keep the frontend sources, empty type marker, empty compatibility initializer and LICENSE. |
 | [base/python-installer](base/python-installer/1.1.0/README.md) | +docs | Lean omits README.md. Both profiles keep Python sources, py.typed and LICENSE and exclude Windows launchers. |
 | [base/python-packaging](base/python-packaging/26.4/README.md) | +docs | Lean omits README.rst. Both profiles keep the module tree, py.typed and all three license files. |

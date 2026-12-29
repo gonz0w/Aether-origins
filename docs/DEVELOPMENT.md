@@ -370,6 +370,8 @@ module fixtures check the exact source lists, empty type markers, notices,
 optional READMEs and input rejection without importing staged code.
 They verify that the empty build compatibility initializer survives and
 the eight Windows launcher templates stay out of the installer stage.
+Check Flit Core’s bundled tomli files in both profiles and verify that
+Meson retains its CMake data while omitting the Windows shell helper.
 Synthetic hardware database fixtures check selected bytes, modes, notices, optional READMEs
 and failure handling without invoking device tools. Synthetic encoding
 library fixtures check parser reuse, static targets, header selection,
