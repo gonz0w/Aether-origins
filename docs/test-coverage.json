@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "PYTHON-INPUTS-130",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage the exact packaging and pyproject_hooks source trees with empty type markers, notices and optional READMEs.",
+      "forbidden": "Package execution, unexpected files, missing or unsafe inputs, stale stage and silent copy failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_python_input_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_python_input_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_python_input_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_python_input_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "HARDWARE-DATA-128",
       "owner": "Aether-origins",
       "milestone": "OR-04",

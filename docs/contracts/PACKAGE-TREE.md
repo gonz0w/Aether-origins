@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 80 package drafts.
+The **local authoring layout** now includes 82 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 80 drafts to the
+[local catalog](../../packages/choices.json) binds the 82 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,21 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Python build inputs
+
+The [Python build 1.6.1 frontend](../../packages/inputs/README.md#python-build-tools)
+declares dependencies on
+[packaging](../../packages/base/python-packaging/26.4/README.md) and
+[pyproject_hooks](../../packages/base/python-pyproject-hooks/1.3.3/README.md).
+Stage each module tree under its own name in `usr/share/origins/python`.
+Keep the nested license lookup modules in packaging and the subprocess
+helper in pyproject_hooks. Each tree includes an empty `py.typed` marker.
+
+These files contain executable Python code. Keep them off the import path.
+Staging supplies neither distribution metadata nor a working frontend.
+The consumer still needs to approve the interpreter, dependency metadata,
+build backend and subprocess isolation before use.
 
 ### Hardware databases
 

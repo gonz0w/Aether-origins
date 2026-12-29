@@ -1,0 +1,85 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: Python consumer and native oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+directory "$source"
+cd "$source"
+
+payloads='__init__.py
+_impl.py
+_in_process/__init__.py
+_in_process/_in_process.py'
+notices='LICENSE'
+
+check_release() {
+    directory src
+    directory src/pyproject_hooks
+    directory src/pyproject_hooks/_in_process
+    for file in $payloads; do regular_file "src/pyproject_hooks/$file"; done
+    # The upstream PEP 561 marker is intentionally empty.
+    test -f src/pyproject_hooks/py.typed && test ! -L src/pyproject_hooks/py.typed &&
+        test ! -s src/pyproject_hooks/py.typed || exit 64
+    for file in $notices; do regular_file "$file"; done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.rst; fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build) check_release ;; # Preserve shipped sources without execution.
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/python-pyproject-hooks" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_release
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        target=$usr/share/origins/python/pyproject_hooks
+        mkdir -p "$target" "$usr/share/licenses/python-pyproject-hooks"
+        mkdir "$target/_in_process"
+        for file in $payloads py.typed; do
+            cp "src/pyproject_hooks/$file" "$target/$file"
+            chmod 0644 "$target/$file"
+        done
+        for file in $notices; do
+            cp "$file" "$usr/share/licenses/python-pyproject-hooks/$file"
+            chmod 0644 "$usr/share/licenses/python-pyproject-hooks/$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/python-pyproject-hooks"
+            cp README.rst "$usr/share/doc/python-pyproject-hooks/README.rst"
+            chmod 0644 "$usr/share/doc/python-pyproject-hooks/README.rst"
+        fi ;;
+esac

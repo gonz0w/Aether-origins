@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'cf24e6ce69bc48b9912dfa7da8a5c4d696f6925d4a4ec539d84362d4257425f1'
+CATALOG = '493802423d92711b7053088b94526674f1f1b326dba9f8b809fbf3a60176ad03'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -46,6 +46,7 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/gdbm, base/libb2,
           base/libtasn1, base/libcbor,
           base/hwdata, base/smartmontools,
+          base/python-packaging, base/python-pyproject-hooks,
           desktop/xorg-server, desktop/xtrans
 Options:
   --profile default|lean     Lean omits optional docs. Default keeps them.
