@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 90 package drafts.
+The **local authoring layout** now includes 91 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 90 drafts to the
+[local catalog](../../packages/choices.json) binds the 91 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -520,7 +520,7 @@ Lean omits only the upstream README.
 
 ### Development libraries
 
-The pcre2, sqlite and libxml2 drafts use their directory names as package
+The pcre2, sqlite, rhash and libxml2 drafts use their directory names as package
 names. Use a fresh private source tree and stage per selection. Both
 profiles retain public headers and notices. Lean omits only the upstream
 overview. Keep the following bindings explicit.
@@ -530,6 +530,10 @@ overview. Keep the following bindings explicit.
   in the same build. Keep private configuration headers out of the stage.
   Use the eight-bit PCRE2 API without JIT. Restrict libxml2 to trusted
   input as advised in the upstream README.
+- For [RHash](../../packages/base/rhash/1.4.7/README.md) bind target CC and
+  AR directly. Keep the release version definition on rhash.c and the
+  upstream library source order. Leave OpenSSL and SHA-NI disabled.
+  Check CMake discovery separately before selecting a system library.
 - For SQLite use target CC and AR wrappers on the release amalgamation.
   The owner supplies the SDK and flags. Verify threading, filesystem
   semantics and consumer feature requirements before enabling a binding.

@@ -1,0 +1,97 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+test -d "$WRKDIR/source" && test ! -L "$WRKDIR/source" || exit 64
+cd "$WRKDIR/source"
+
+# Fixed upstream librhash/Makefile lists. Never evaluate the source Makefile.
+sources='algorithms.c byte_order.c plug_openssl.c rhash.c rhash_torrent.c aich.c
+blake2b.c blake2s.c blake3.c crc32.c crc64.c ed2k.c edonr.c hex.c md4.c md5.c
+sha1.c sha_ni.c sha256.c sha512.c sha3.c ripemd-160.c gost12.c gost94.c
+has160.c snefru.c tiger.c tiger_sbox.c tth.c torrent.c util.c whirlpool.c
+whirlpool_sbox.c'
+headers='algorithms.h byte_order.h plug_openssl.h rhash.h rhash_torrent.h aich.h
+blake2b.h blake2s.h blake3.h crc32.h crc64.h ed2k.h edonr.h hex.h md4.h md5.h
+sha1.h sha_ni.h sha256.h sha512.h sha3.h ripemd-160.h gost12.h gost94.h
+has160.h snefru.h tiger.h tth.h torrent.h ustd.h util.h whirlpool.h'
+test -d librhash && test ! -L librhash || exit 64
+cd ./librhash
+
+case $1 in
+    patch|configure) : ;;
+    build)
+        bound_tool "${CC:?pinned target compiler wrapper required}"
+        bound_tool "${AR:?pinned target archiver wrapper required}"
+        for file in $sources $headers; do regular_file "$file"; done
+        for file in $sources; do
+            obj=${file%.c}.o
+            test ! -e "$obj" && test ! -L "$obj" || exit 64
+        done
+        test ! -e librhash.a && test ! -L librhash.a || exit 64
+        set --
+        for file in $sources; do
+            obj=${file%.c}.o
+            if test "$file" = rhash.c; then
+                "$CC" -DRHASH_XVERSION=0x01040700 -c "$file" -o "$obj"
+            else
+                "$CC" -c "$file" -o "$obj"
+            fi
+            regular_file "$obj"
+            set -- "$@" "$obj"
+        done
+        "$AR" rcs librhash.a "$@"
+        regular_file librhash.a ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/rhash" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" && test ! -e "$STAGEDIR" || exit 64
+        for file in $sources; do regular_file "${file%.c}.o"; done
+        for file in librhash.a rhash.h rhash_torrent.h ../COPYING; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file ../README.md; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/rhash"
+        cp librhash.a "$usr/lib/"
+        cp rhash.h rhash_torrent.h "$usr/include/"
+        cp ../COPYING "$usr/share/licenses/rhash/copying.txt"
+        chmod 0644 "$usr/lib/librhash.a" "$usr/include/rhash.h" "$usr/include/rhash_torrent.h" \
+            "$usr/share/licenses/rhash/copying.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/rhash"
+            cp ../README.md "$usr/share/doc/rhash/"
+            chmod 0644 "$usr/share/doc/rhash/README.md"
+        fi ;;
+esac

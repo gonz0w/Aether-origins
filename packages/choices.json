@@ -1359,5 +1359,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/rhash": {
+    "version": "1.4.7",
+    "inputs": {
+      "source.kv": "3f8bafe63bad5d229932b6ab31886d66579133cdc41863a29dff55d956bd878a",
+      "package.mk.in": "2273d64ffd43dd6766239fc0a216eac3f828be73eb4252dbc8141e0a6b8d6900",
+      "phases.sh.in": "aec98aec2b9fa81d5d7630edfd1eab7f29d39e583df4200c5ae8f1a3dfde8595"
+    },
+    "fixed": [
+      "librhash.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

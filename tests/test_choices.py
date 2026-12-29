@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -951,6 +951,122 @@ class ChoiceTests(unittest.TestCase):
         return [[str(case.source / 'configure'), *flags],
                 ['-j1', '-C', 'src', 'SHELL=' + case.env['BUILD_SHELL'],
                  'SED=' + case.env['SED'], target]]
+
+    def test_rhash_previews(self):
+        self.check_tool_previews({'rhash': {}}, {'rhash': ['librhash.a']})
+        for flag in ('+cli', '+bindings', '+shared', '+openssl', '+sha-ni', '+native', '+tests'):
+            self.command('base/rhash', '--use=' + flag, code=64)
+
+    def test_rhash_phases(self):
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('rhash') as case:
+                rhash_inputs(case)
+                env = self.plan('base/rhash', '--profile', profile)['selection']['environment']
+                library = case.source / 'librhash'
+                if profile == 'lean':
+                    (case.source / 'README.md').unlink()
+                original = {path: path.read_bytes() for path in case.source.rglob('*') if path.is_file()}
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if phase in ('patch', 'configure'):
+                        self.assertEqual(case.events(), [])
+                commands = [(['-DRHASH_XVERSION=0x01040700'] if name == 'rhash.c' else []) +
+                            ['-c', name, '-o', obj] for name, obj in zip(RHASH_SOURCES, RHASH_OBJECTS)]
+                commands.append(['rcs', 'librhash.a', *RHASH_OBJECTS])
+                events = case.events()
+                self.assertEqual([event['argv'] for event in events], commands)
+                self.assertEqual([event['cwd'] for event in events], [str(library)] * 34)
+                payload = {'lib/librhash.a': b'rhash archive', 'include/rhash.h': b'rhash.h',
+                           'include/rhash_torrent.h': b'rhash_torrent.h',
+                           'share/licenses/rhash/copying.txt': b'root COPYING'}
+                if profile == 'default':
+                    payload['share/doc/rhash/README.md'] = b'root README.md'
+                self.assert_payload(case, payload)
+                for path, data in original.items():
+                    self.assertEqual(path.read_bytes(), data)
+                self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertEqual(case.events(), events)
+
+    def test_rhash_rejections(self):
+        with fixture('rhash') as case:
+            rhash_inputs(case)
+            library = case.source / 'librhash'
+            for name in [RHASH_SOURCES[0], RHASH_SOURCES[-1], RHASH_HEADERS[0], RHASH_HEADERS[-1]]:
+                path = library / name
+                data = path.read_bytes()
+                path.unlink()
+                for kind in ('missing', 'empty', 'symlink'):
+                    with self.subTest(input=name, kind=kind):
+                        if kind == 'empty':
+                            path.write_bytes(b'')
+                        elif kind == 'symlink':
+                            path.symlink_to(case.source / 'COPYING')
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        if kind != 'missing':
+                            path.unlink()
+                path.write_bytes(data)
+            for name in [RHASH_OBJECTS[0], RHASH_OBJECTS[-1], 'librhash.a']:
+                path = library / name
+                for kind in ('regular', 'dangling'):
+                    if kind == 'regular':
+                        path.write_bytes(b'preserve')
+                    else:
+                        path.symlink_to('absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertTrue(path.is_symlink() if kind == 'dangling' else path.read_bytes() == b'preserve')
+                    path.unlink()
+            for key in ('CC', 'AR'):
+                self.assertNotEqual(case.run('build', omit=(key,)).returncode, 0)
+                self.assertNotEqual(case.run('build', changes={key: 'relative'}).returncode, 0)
+            for changes in ({'WRKDIR': str(case.root) + '/work/../work'}, {'ORIGINS_DOCS': 'auto'}):
+                self.assertNotEqual(case.run('build', changes=changes).returncode, 0)
+            library.rename(case.source / 'actual')
+            library.symlink_to('actual')
+            self.assertNotEqual(case.run('build').returncode, 0)
+            library.unlink()
+            (case.source / 'actual').rename(library)
+            for name in RHASH_OBJECTS + ['librhash.a']:
+                (library / name).write_bytes(b'synthetic output')
+            required = [library / name for name in [RHASH_OBJECTS[0], RHASH_OBJECTS[-1], 'librhash.a', 'rhash.h', 'rhash_torrent.h']]
+            for path in required + [case.source / 'COPYING', case.source / 'README.md']:
+                data = path.read_bytes()
+                path.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.symlink_to(case.source / 'LICENSE')
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.unlink()
+                path.write_bytes(data)
+            self.assertFalse(case.stage.exists())
+            self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+            case.stage.parent.symlink_to(case.source)
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            case.stage.parent.unlink()
+            case.stage.mkdir(parents=True)
+            (case.stage / 'partial').write_bytes(b'preserve')
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+            self.assertEqual(case.events(), [])
+
+    def test_rhash_failures(self):
+        for target, count in (('rhash.c', 4), ('librhash.a', 34)):
+            with self.subTest(target=target), fixture('rhash') as case:
+                rhash_inputs(case)
+                partial = case.source / 'librhash' / ('rhash.o' if target == 'rhash.c' else 'librhash.a')
+                result = case.run('build', changes={'FIXTURE_FAIL_TARGET': target, 'FIXTURE_PARTIAL': str(partial)})
+                self.assertEqual(result.returncode, 37, result.stderr)
+                self.assertEqual(partial.read_bytes(), b'partial')
+                self.assertEqual(len(case.events()), count)
+                events = case.events()
+                self.assertNotEqual(case.run('build').returncode, 0)
+                self.assertEqual(case.events(), events)
+                self.assertFalse(case.stage.exists())
+        with fixture('rhash') as case:
+            rhash_inputs(case)
+            self.assertNotEqual(case.run('build', changes={'FIXTURE_OMIT_OUTPUT': 'algorithms.o'}).returncode, 0)
+            self.assertEqual(len(case.events()), 1)
+            self.assertFalse(case.stage.exists())
 
     def test_static_dev_previews(self):
         self.check_tool_previews({'gdbm': {}}, {'gdbm': ['libgdbm.a']})
