@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 86 package drafts.
+The **local authoring layout** now includes 87 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 86 drafts to the
+[local catalog](../../packages/choices.json) binds the 87 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -213,6 +213,13 @@ The nested metadata does not register a Python distribution.
 modules and their CMake data. Omit the Windows shell helper, command
 entry point and system policy. A future wheel build still needs a
 reviewed setuptools backend. Ninja selection remains a consumer decision.
+
+[Setuptools](../../packages/base/python-setuptools/84.2.1/README.md)
+supplies candidate sources for Meson's declared wheel backend. Preserve
+`setuptools` and `_distutils_hack` as sibling directories without creating
+a `.pth` file. The 12 bundled distributions remain inside `setuptools/_vendor`.
+Review their versions, licenses and import precedence before use. In
+particular, the bundled packaging 26.3 differs from the separate 26.4 draft.
 
 These files contain executable Python code. Keep them off the import path.
 Staging does not register these projects or provide a working frontend.
