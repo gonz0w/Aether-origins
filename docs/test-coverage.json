@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "RUST-SEARCH-148",
+      "owner": "Aether-origins",
+      "milestone": "#148",
+      "requirement": "Keep vanilla ripgrep and fd on fixed rg and fd commands, pinned frozen offline Cargo settings, fresh private target output and exact command, original licenses, dependency notices and optional README payloads.",
+      "forbidden": "Package execution, downloads, ambient Cargo overrides, missing or linked inputs and ancestors, unsafe or stale outputs, omitted notices and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic recorders only. Rust target and SDK support, dependency and license review, sandboxed build scripts, real builds and native runtime acceptance remain open.",
+      "family": "Rust search drafts",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/ripgrep/15.2.0/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rust_search_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rust_search_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rust_search_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rust_search_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "GO-SHELL-144",
       "owner": "Aether-origins",
       "milestone": "#144",

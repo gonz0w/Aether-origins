@@ -290,6 +290,12 @@ HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h
                 'ngtcp2': 'ngtcp2/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
+RUST_SEARCH_TOOLS = {'ripgrep': '15.2.0', 'fd': '10.5.0'}
+RUST_SEARCH_COMMANDS = {'ripgrep': ['rg'], 'fd': ['fd']}
+RUST_SEARCH_NOTICES = {'ripgrep': ['LICENSE-MIT', 'COPYING', 'UNLICENSE'],
+                       'fd': ['LICENSE-MIT', 'LICENSE-APACHE']}
+RUST_SEARCH_FILES = {'ripgrep': ['build.rs', 'crates/core/main.rs'], 'fd': ['src/main.rs']}
+RUST_TARGET = 'x86_64-unknown-aether'
 GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0', 'direnv': '2.38.2', 'yq': '4.55.1'}
 FZF_EMBEDDED = ['shell/' + path for path in (
     'key-bindings.bash completion.bash key-bindings.zsh completion.zsh '
@@ -300,7 +306,7 @@ GO_SHELL_FILES = {
     'direnv': ['main.go', 'stdlib.sh', 'version.txt', 'internal/cmd/mod.go'],
     'yq': ['yq.go', 'cmd/version.go'],
 }
-PACKAGES = {**GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -348,6 +354,11 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
 RECORD_ENV += ('GO', 'GOOS', 'GOARCH', 'GOENV', 'GOWORK', 'GOTOOLCHAIN', 'GOPROXY',
                'GOVCS', 'GOFLAGS', 'CGO_ENABLED', 'GOMODCACHE', 'GOCACHE', 'GOTMPDIR',
                'GONOPROXY', 'GOPRIVATE', 'GOCACHEPROG', 'GOSUMDB', 'GONOSUMDB')
+RECORD_ENV += ('CARGO', 'CARGO_HOME', 'CARGO_NET_OFFLINE', 'CARGO_INCREMENTAL',
+               'CARGO_TARGET_DIR', 'CARGO_BUILD_TARGET', 'CARGO_BUILD_TARGET_DIR',
+               'CARGO_BUILD_BUILD_DIR', 'CARGO_BUILD_RUSTC_WRAPPER', 'RUSTC_WRAPPER',
+               'RUSTC_WORKSPACE_WRAPPER', 'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS',
+               'RIPGREP_BUILD_GIT_HASH')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -640,6 +651,11 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         for archive in os.environ.get('FIXTURE_HTTP_ARCHIVES', archive).split():
             if archive != os.environ.get('FIXTURE_OMIT_OUTPUT'):
                 (out / archive).write_bytes(name.encode())
+if os.environ.get('FIXTURE_RUST') and not os.environ.get('FIXTURE_EXIT'):
+    output = pathlib.Path(sys.argv[sys.argv.index('--target-dir') + 1]) / sys.argv[sys.argv.index('--target') + 1] / 'release' / sys.argv[sys.argv.index('--bin') + 1]
+    if str(output) != os.environ.get('FIXTURE_OMIT_OUTPUT'):
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(b'rust command')
 if os.environ.get('FIXTURE_GO') and not os.environ.get('FIXTURE_EXIT'):
     output = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])
     if str(output) != os.environ.get('FIXTURE_OMIT_OUTPUT'):
@@ -913,6 +929,20 @@ def encoding_lib_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def rust_search_inputs(case):
+    case.env.update(CARGO=str(case.tool), FIXTURE_RUST='1')
+    work = case.source.parent
+    (work / 'cargo-home').mkdir()
+    (work / 'notices.txt').write_bytes(b'owner dependency notices')
+    files = ['Cargo.toml', 'Cargo.lock', '.cargo/config.toml', 'README.md',
+             *RUST_SEARCH_FILES[case.package], *RUST_SEARCH_NOTICES[case.package]]
+    for name in files:
+        path = case.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(name.encode())
+    (case.source / 'Makefile').write_text('$(error upstream Makefile must remain inert)\n')
 
 
 def go_shell_inputs(case):
@@ -1908,6 +1938,12 @@ class PackageDraftTests(unittest.TestCase):
                 with self.subTest(package=package, phase=phase):
                     with fixture(package) as case:
                         changes = {'FIXTURE_EXIT': '37'}
+                        if package in RUST_SEARCH_TOOLS:
+                            rust_search_inputs(case)
+                            if phase == 'configure':
+                                self.assertEqual(case.run(phase, changes=changes).returncode, 0)
+                                self.assertEqual(case.events(), [])
+                                continue
                         if package in GO_SHELL_TOOLS:
                             go_shell_inputs(case)
                             if phase == 'configure':

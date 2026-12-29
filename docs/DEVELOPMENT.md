@@ -403,6 +403,10 @@ prefixes for MPFR and GNU MPC. For libffi and mpdecimal, synthetic tools check t
 headers and notices in each profile. Development library tests
 check the generated libevent, PCRE2 and libxml2 headers, the libuv
 header tree and ISC notice, and the SQLite compiler and archiver calls.
+For ripgrep and fd, record the frozen offline Cargo command and private
+target directory with a fake wrapper. Check the package and binary names,
+both documentation profiles, retained notices and rejection of stale or
+linked paths. Do not invoke Cargo or run build scripts in these tests.
 For fzf, shfmt, direnv and yq, use a recording wrapper to check the offline environment,
 entry points and stage contents. Retain license and dependency notices in
 both profiles. No Go toolchain or live module cache is used in these tests.
