@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/tzcode --profile lean
+python3 -B tools/package_choices.py base/tzdata --use=-docs
 python3 -B tools/package_choices.py base/python-setuptools --use=-docs
 python3 -B tools/package_choices.py base/python-flit-core --profile lean
 python3 -B tools/package_choices.py base/meson --use=-docs
@@ -119,6 +121,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/tzcode](base/tzcode/2026f/README.md) | +docs | Lean omits only README. Both profiles keep the zic source inputs, version and LICENSE. |
+| [base/tzdata](base/tzdata/2026f/README.md) | +docs | Lean omits only README. Both profiles keep the rules, tables, transformation inputs, version and LICENSE. |
 | [base/python-setuptools](base/python-setuptools/84.2.1/README.md) | +docs | Lean omits only README.rst. Both profiles retain LICENSE, setuptools, _distutils_hack and bundled notices. Neither enables a startup hook. |
 | [base/python-flit-core](base/python-flit-core/4.2.0/README.md) | +docs | Lean omits only README.rst. Both profiles retain LICENSE and the complete module tree, including bundled tomli and its notices. |
 | [base/meson](base/meson/1.12.1/README.md) | +docs | Lean omits README.md. Both profiles retain Python modules, CMake data and COPYING. Neither stages the Windows helper. |

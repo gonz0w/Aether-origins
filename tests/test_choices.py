@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in PYTHON_INPUTS or name in HARDWARE_DATA or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -1263,16 +1263,48 @@ class ChoiceTests(unittest.TestCase):
                     self.assertEqual(case.events(), [])
 
     def test_hardware_data_previews(self):
-        self.check_tool_previews({name: {} for name in HARDWARE_DATA}, HARDWARE_FILES)
-        for name in HARDWARE_DATA:
-            for flag in ('+updates', '+tools', '+daemon', '+network', '+hardware'):
-                self.command('base/' + name, '--use=' + flag, code=64)
+        self.check_data_input_previews(HARDWARE_DATA, HARDWARE_FILES,
+                                       ('+updates', '+tools', '+daemon', '+network', '+hardware'))
 
     def test_hardware_data_phases(self):
-        for name in HARDWARE_DATA:
+        self.check_data_input_phases(HARDWARE_DATA)
+
+    def test_hardware_data_rejections(self):
+        self.check_data_input_rejections(HARDWARE_DATA)
+
+    def test_hardware_data_failures(self):
+        self.check_data_input_failures(HARDWARE_DATA)
+
+    def test_timezone_input_previews(self):
+        self.check_data_input_previews(TIMEZONE_DATA, {'tzcode': ['zic-source'], 'tzdata': ['zone-rules']},
+                                       ('+leaps', '+backzone', '+tools', '+default-zone', '+network'))
+        for name in TIMEZONE_DATA:
+            metadata = (ROOT / 'packages/base' / name / '2026f/package.mk.in').read_text().splitlines()
+            for line in ('PKGNAME := ' + name, 'PKGVERSION := 2026f',
+                         'DISTNAME := ' + name + '2026f.tar.gz',
+                         'DISTFILE = $(DISTDIR)/$(DISTNAME)'):
+                self.assertIn(line, metadata)
+
+    def test_timezone_input_phases(self):
+        self.check_data_input_phases(TIMEZONE_DATA)
+
+    def test_timezone_input_rejections(self):
+        self.check_data_input_rejections(TIMEZONE_DATA)
+
+    def test_timezone_input_failures(self):
+        self.check_data_input_failures(TIMEZONE_DATA)
+
+    def check_data_input_previews(self, packages, outputs, flags):
+        self.check_tool_previews({name: {} for name in packages}, outputs)
+        for name in packages:
+            for flag in flags:
+                self.command('base/' + name, '--use=' + flag, code=64)
+
+    def check_data_input_phases(self, packages):
+        for name in packages:
             for profile in ('default', 'lean'):
                 with self.subTest(name=name, profile=profile), fixture(name) as case:
-                    hardware_data_inputs(case)
+                    data_input_sources(case)
                     env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
                     if profile == 'lean':
                         (case.source / 'README').unlink()
@@ -1282,10 +1314,10 @@ class ChoiceTests(unittest.TestCase):
                                           omit=('MAKE', 'BUILD_SHELL', 'CC', 'CXX', 'AR', 'RANLIB', 'SED',
                                                 'BUILD_TRIPLE', 'HOST_TRIPLE'))
                         self.assertEqual(result.returncode, 0, result.stderr)
-                    payload = {'share/' + name + '/' + f: ('synthetic ' + f + '\n').encode()
-                               for f in HARDWARE_FILES[name]}
-                    payload.update({'share/licenses/' + name + '/' + f: ('synthetic ' + f + '\n').encode()
-                                    for f in HARDWARE_NOTICES[name]})
+                    payload = {'share/' + DATA_INPUT_SUBDIR[name] + '/' + f: original[f]
+                               for f in DATA_INPUT_FILES[name]}
+                    payload.update({'share/licenses/' + name + '/' + f: original[f]
+                                    for f in DATA_INPUT_NOTICES[name]})
                     if profile == 'default':
                         payload['share/doc/' + name + '/README'] = b'synthetic README\n'
                     self.assert_payload(case, payload)
@@ -1297,27 +1329,44 @@ class ChoiceTests(unittest.TestCase):
                     self.assert_payload(case, payload)
                     self.assertEqual(case.events(), [])
 
-    def test_hardware_data_rejections(self):
-        for name in HARDWARE_DATA:
+    def check_data_input_rejections(self, packages):
+        for name in packages:
             with self.subTest(name=name), fixture(name) as case:
-                hardware_data_inputs(case)
+                data_input_sources(case)
                 for phase in ('configure', 'build', 'stage-install'):
                     self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
-                for relative in HARDWARE_FILES[name] + HARDWARE_NOTICES[name] + ['README']:
+                for relative in DATA_INPUT_FILES[name] + DATA_INPUT_NOTICES[name] + ['README']:
                     path = case.source / relative
                     data = path.read_bytes()
-                    for invalid in ('missing', 'empty', 'symlink'):
-                        if path.exists():
-                            path.unlink()
+                    for invalid in ('missing', 'empty', 'symlink', 'directory'):
+                        path.unlink()
                         if invalid == 'empty':
                             path.write_bytes(b'')
                         elif invalid == 'symlink':
                             path.symlink_to(case.source / 'absent')
+                        elif invalid == 'directory':
+                            path.mkdir()
                         for phase in ('configure', 'build', 'stage-install'):
-                            self.assertNotEqual(case.run(phase).returncode, 0)
+                            self.assertNotEqual(case.run(phase).returncode, 0, (name, relative, invalid, phase))
                         self.assertFalse(case.stage.exists())
-                    path.unlink()
-                    path.write_bytes(data)
+                        if invalid == 'directory':
+                            path.rmdir()
+                        elif invalid != 'missing':
+                            path.unlink()
+                        path.write_bytes(data)
+                if name in TIMEZONE_DATA:
+                    version = case.source / 'version'
+                    for invalid in (b'2026e\n', b'2026f', b'2026f\n\n', b'2026f\nignored', b'2026f\x00\n'):
+                        version.write_bytes(invalid)
+                        for phase in ('configure', 'build', 'stage-install'):
+                            self.assertNotEqual(case.run(phase).returncode, 0, (name, invalid, phase))
+                        self.assertFalse(case.stage.exists())
+                    version.write_bytes(b'2026f\n')
+                    notice = case.source / 'LICENSE'
+                    notice.unlink()
+                    self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    notice.write_bytes(b'restored notice')
                 self.assertEqual(case.events(), [])
                 self.assertNotEqual(case.run('stage-install', changes={'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
                 case.stage.parent.symlink_to(case.source)
@@ -1335,21 +1384,27 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
                 self.assertEqual(case.events(), [])
 
-    def test_hardware_data_failures(self):
-        for name in HARDWARE_DATA:
-            with self.subTest(name=name), fixture(name) as case:
-                hardware_data_inputs(case)
-                tools = case.root / 'tools'
-                tools.mkdir()
-                copy = tools / 'cp'
-                copy.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n')
-                copy.chmod(0o700)
-                result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
-                self.assertEqual(result.returncode, 37, result.stderr)
-                partials = [p for p in case.stage.rglob('*') if p.is_file()]
-                self.assertEqual(len(partials), 1)
-                self.assertEqual(partials[0].read_bytes(), b'partial')
-                self.assertEqual(case.events(), [])
+    def check_data_input_failures(self, packages):
+        for name in packages:
+            for operation in ('cp', 'chmod'):
+                with self.subTest(name=name, operation=operation), fixture(name) as case:
+                    data_input_sources(case)
+                    tools = case.root / 'tools'
+                    tools.mkdir()
+                    tool = tools / operation
+                    tool.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n' if operation == 'cp' else
+                                    '#!/bin/sh\nexit 37\n')
+                    tool.chmod(0o700)
+                    result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
+                    self.assertEqual(result.returncode, 37, result.stderr)
+                    partials = [p for p in case.stage.rglob('*') if p.is_file()]
+                    self.assertEqual(len(partials), 1)
+                    if operation == 'cp':
+                        self.assertEqual(partials[0].read_bytes(), b'partial')
+                    else:
+                        self.assertIn(partials[0].read_bytes(),
+                                      [p.read_bytes() for p in case.source.iterdir() if p.is_file()])
+                    self.assertEqual(case.events(), [])
 
     def test_shell_script_previews(self):
         self.check_tool_previews({name: {} for name in SHELL_SCRIPTS},

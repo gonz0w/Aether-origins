@@ -1317,5 +1317,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/tzcode": {
+    "version": "2026f",
+    "inputs": {
+      "source.kv": "5907d303734d2ffe327c829708ed67f109889717687dcc86e44936b914fd64dd",
+      "package.mk.in": "6c0e08bb2f2affea8032eef529371b5005287adc7cfe73e157ed8cf995ad7f79",
+      "phases.sh.in": "e07114c17f97f282d9fe9d54642762d27f191d108e3bf602ddc2b8bb0994b3a4"
+    },
+    "fixed": [
+      "zic-source"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/tzdata": {
+    "version": "2026f",
+    "inputs": {
+      "source.kv": "abfb3a92570e9a782044ef309ea6762ec5f2b7f788666ed85b7f78782b1ebbdd",
+      "package.mk.in": "8388568a611a6e09202a0dd248f9a5b7f5d92fa82a71a45959a407a025f6bc78",
+      "phases.sh.in": "abbc1056a3277b9f01730e89e0b32fdba54d722fe3046f2070635f6c7c5e6ecb"
+    },
+    "fixed": [
+      "zone-rules"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
