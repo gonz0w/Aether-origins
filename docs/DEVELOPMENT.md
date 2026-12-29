@@ -365,7 +365,10 @@ Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in one process. The ordinary gate distributes sorted test names
 round-robin across five sequential processes. Each group must pass within
 60 seconds and the existing overall budget still applies. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. The calculator
+tests check the selected manual and notice payloads. Synthetic Parallel
+and Zsh completion fixtures check exact staged bytes, modes, notices,
+optional docs, inactive paths and failed copies without running the
+shipped scripts. The calculator
 fixtures check the shipped parser and math inputs, disabled dc shell
 escape and both command payloads using synthetic tools. The tmux and libedit
 fixtures check target provider bindings, build outputs and optional

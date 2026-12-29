@@ -1,0 +1,73 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target interpreter and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+directory "$source"
+cd "$source"
+
+licenses='GPL-3.0-or-later.txt GFDL-1.3-or-later.txt CC-BY-SA-4.0.txt'
+
+check_release() {
+    directory src
+    directory LICENSES
+    regular_file src/parallel
+    for file in $licenses; do regular_file "LICENSES/$file"; done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file src/parallel.1; fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build) check_release ;; # Shipped script needs no generation.
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/parallel" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_release
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/parallel"
+        cp src/parallel "$usr/bin/parallel"
+        chmod 0755 "$usr/bin/parallel"
+        for file in $licenses; do
+            cp "LICENSES/$file" "$usr/share/licenses/parallel/$file"
+            chmod 0644 "$usr/share/licenses/parallel/$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp src/parallel.1 "$usr/share/man/man1/parallel.1"
+            chmod 0644 "$usr/share/man/man1/parallel.1"
+        fi ;;
+esac

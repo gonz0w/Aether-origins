@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 72 package drafts.
+The **local authoring layout** now includes 74 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 72 drafts to the
+[local catalog](../../packages/choices.json) binds the 74 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,21 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Shipped scripts
+
+[GNU Parallel](../../packages/base/parallel/20261122/README.md) keeps
+its original interpreter line. Require a reviewed env, Perl, modules,
+job shell and runtime tools before use. Keep all three license texts.
+
+[Zsh developer completions](../../packages/base/zsh-completions/0.36.0/README.md)
+stay under usr/share/zsh-completions/src. Preserve LICENSE and inline
+notices. Treat these files as code. Even a completion request can cause
+`_cmake` to invoke project commands. Leave fpath and startup files alone
+pending shell and command review.
+
+For both drafts configure and build only validate shipped inputs.
+Stage unchanged files without invoking them or selecting interpreters.
 
 ### GNU calculators
 
