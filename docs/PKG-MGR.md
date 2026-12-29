@@ -278,9 +278,12 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 74 drafts default to vanilla. The earlier inspector
+patch order. All 76 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
+For [GDBM and libb2](contracts/PACKAGE-TREE.md#static-gdbm-and-libb2),
+bind the generated GDBM header to its archive and verify libb2 target
+flags independently of the build host. Leave consumer selection open.
 For [Parallel and Zsh completions](contracts/PACKAGE-TREE.md#shipped-scripts),
 keep the shipped bytes and notices. Leave interpreter selection, execution
 and shell activation on hold.

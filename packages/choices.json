@@ -1135,5 +1135,31 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/gdbm": {
+    "version": "1.26",
+    "inputs": {
+      "source.kv": "dc97772996174b1d9d855806219664db172101c5f62d78916aa0d37ce5de5131",
+      "package.mk.in": "9ab2afe97d4dc0e1e896ef5d288945a97f9e34fae8b32dacac5906f500780d63",
+      "phases.sh.in": "9cd7fd1a9cc34661d33c673dfc05866a5d9b9c2ec814c07f8a2a975ac4b46600"
+    },
+    "fixed": [
+      "libgdbm.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/libb2": {
+    "version": "0.98.1",
+    "inputs": {
+      "source.kv": "a4bed2b489c7a9443d05101ec4164d584f2fb904ae542c7e0c0cd4268a618bf9",
+      "package.mk.in": "1ef6fd9365b45f630584799b4b845607e96bf85e5342ab1ac3b9f110739d9291",
+      "phases.sh.in": "e9ca4d140a47f3e058587b38305f7340b292ca2c149d0a1d4244b69bbe0e3245"
+    },
+    "fixed": [
+      "libb2.a"
+    ],
+    "defaults": {}
   }
 }
