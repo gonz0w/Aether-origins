@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [78 draft recipes](#recipe-drafts) include commands, shell completions and static development libraries.
+The [80 draft recipes](#recipe-drafts) include hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/hwdata 0.414](base/hwdata/0.414/README.md) — PCI and USB ID lists only.
+- [base/smartmontools 7.5](base/smartmontools/7.5/README.md) — drive database only. No smartctl, smartd or updater.
 - [base/libtasn1 4.21.0](base/libtasn1/4.21.0/README.md) — static ASN.1 library using the shipped parser.
 - [base/libcbor 0.15.2](base/libcbor/0.15.2/README.md) — static CBOR library with shipped and generated headers.
 - [base/gdbm 1.26](base/gdbm/1.26/README.md) — static GDBM and its generated header for optional database consumers.

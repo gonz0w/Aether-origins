@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "HARDWARE-DATA-128",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage only the selected device ID lists and drive database with notices and optional READMEs.",
+      "forbidden": "Tool execution, device configuration, missing or unsafe inputs, stale stage and silent copy failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_hardware_data_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_hardware_data_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_hardware_data_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_hardware_data_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "ENCODING-LIBS-126",
       "owner": "Aether-origins",
       "milestone": "OR-04",
