@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [72 draft recipes](#recipe-drafts) include commands and static development libraries.
+The [74 draft recipes](#recipe-drafts) include commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -309,6 +309,8 @@ native changes in its own build trees.
 Do not execute package.mk.in or phases.sh.in by hand. The .in suffix marks pending
 owner integration; no text-substitution engine exists.
 
+- [base/parallel 20261122](base/parallel/20261122/README.md) — GNU Parallel script only.
+- [base/zsh-completions 0.36.0](base/zsh-completions/0.36.0/README.md) — five developer completions without activation.
 - [base/bc 1.08.2](base/bc/1.08.2/README.md) — GNU bc and dc calculators with shell escapes disabled in dc.
 - [base/tmux 3.8a](base/tmux/3.8a/README.md) — Terminal multiplexer using libevent and libtinfo.
 - [base/libedit 20260512-3.1](base/libedit/20260512-3.1/README.md) — Static line editing library for interactive tools.

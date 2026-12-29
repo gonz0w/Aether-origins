@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "SHELL-SCRIPTS-122",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage unchanged Parallel and five inactive Zsh completions with notices and optional documentation.",
+      "forbidden": "Script execution, automatic activation, missing or unsafe inputs, stale stage and silent copy failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_script_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_script_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_script_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_shell_script_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "CALCULATORS-120",
       "owner": "Aether-origins",
       "milestone": "OR-04",

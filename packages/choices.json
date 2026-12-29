@@ -1103,5 +1103,37 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/parallel": {
+    "version": "20261122",
+    "inputs": {
+      "source.kv": "69b5a9df7a0513b01ed3db48e6615b206a23666060f40b1dd7a8db416f09eac8",
+      "package.mk.in": "372af160405c3152330f22dc73caf80395243660fcb24d71d9ff4683aefffaad",
+      "phases.sh.in": "8e4dcf8ac9aeff90d3634020b67105e53ceffa56d62d4016bc9fabeab526c7ec"
+    },
+    "fixed": [
+      "parallel"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/zsh-completions": {
+    "version": "0.36.0",
+    "inputs": {
+      "source.kv": "97ed37768b463f8a657692a5e24d733c19767afdd6c8fb52cdac69a6428af688",
+      "package.mk.in": "d37d16c7d27c639f9500eaee185fb3fb1acaa2b06c7dd988ff6e398e5cb53478",
+      "phases.sh.in": "befccb1fec557986789b9fbd182353c3cebfae3c9318aa62681c9de4e2d60d20"
+    },
+    "fixed": [
+      "_clang-check",
+      "_clang-format",
+      "_clang-tidy",
+      "_cmake",
+      "_shellcheck"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

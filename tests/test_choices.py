@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             else:
                 self.assertIn('miniconfig', selected['inputs'])
@@ -726,6 +726,99 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def test_shell_script_previews(self):
+        self.check_tool_previews({name: {} for name in SHELL_SCRIPTS},
+                                 {'parallel': ['parallel'], 'zsh-completions': ZSH_COMPLETIONS})
+
+    def test_shell_script_phases(self):
+        for name in SHELL_SCRIPTS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    shell_script_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / ('src/parallel.1' if name == 'parallel' else 'README.md')).unlink()
+                    original = {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes=env,
+                                          omit=('MAKE', 'BUILD_SHELL', 'CC', 'AR', 'RANLIB', 'SED',
+                                                'BUILD_TRIPLE', 'HOST_TRIPLE'))
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    if name == 'parallel':
+                        payload = {'bin/parallel': b'synthetic src/parallel\n'}
+                        payload.update({'share/licenses/parallel/' + Path(file).name: ('synthetic ' + file + '\n').encode() for file in SCRIPT_NOTICES})
+                        if profile == 'default':
+                            payload['share/man/man1/parallel.1'] = b'synthetic src/parallel.1\n'
+                    else:
+                        payload = {'share/zsh-completions/src/' + f: ('synthetic src/' + f + '\n').encode() for f in ZSH_COMPLETIONS}
+                        payload['share/licenses/zsh-completions/LICENSE'] = b'synthetic LICENSE\n'
+                        if profile == 'default':
+                            payload['share/doc/zsh-completions/README.md'] = b'synthetic README.md\n'
+                    self.assert_payload(case, payload)
+                    self.assertFalse((case.stage / 'etc').exists())
+                    self.assertFalse((case.stage / 'usr/share/zsh/site-functions').exists())
+                    self.assertEqual(original, {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()})
+                    self.assertEqual(case.events(), [])
+                    self.assertFalse((case.source.parent / 'build').exists())
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assert_payload(case, payload)
+                    self.assertEqual(case.events(), [])
+
+    def test_shell_script_rejections(self):
+        for name in SHELL_SCRIPTS:
+            with self.subTest(name=name), fixture(name) as case:
+                shell_script_inputs(case)
+                for phase in ('configure', 'build', 'stage-install'):
+                    self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                mandatory = ['src/parallel', *SCRIPT_NOTICES] if name == 'parallel' else ['LICENSE'] + ['src/' + item for item in ZSH_COMPLETIONS]
+                for relative in mandatory:
+                    path = case.source / relative
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(b'')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.write_bytes(data)
+                doc = case.source / ('src/parallel.1' if name == 'parallel' else 'README.md')
+                doc.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no', 'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertFalse((case.source / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+                self.assertEqual(case.events(), [])
+
+    def test_shell_script_failures(self):
+        for name in SHELL_SCRIPTS:
+            with self.subTest(name=name), fixture(name) as case:
+                shell_script_inputs(case)
+                tools = case.root / 'tools'
+                tools.mkdir()
+                copy = tools / 'cp'
+                copy.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n')
+                copy.chmod(0o700)
+                result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
+                self.assertEqual(result.returncode, 37, result.stderr)
+                self.assertTrue(case.stage.exists())
+                partials = [p for p in case.stage.rglob('*') if p.is_file()]
+                self.assertEqual(len(partials), 1)
+                self.assertEqual(partials[0].read_bytes(), b'partial')
+                self.assertEqual(case.events(), [])
 
     def calculator_commands(self, case):
         build = case.source.parent / 'build'
