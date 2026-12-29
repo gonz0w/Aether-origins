@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 95 package drafts.
+The **local authoring layout** now includes 97 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 95 drafts to the
+[local catalog](../../packages/choices.json) binds the 97 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -517,6 +517,30 @@ Lean omits only the upstream README.
   upstream header layout. The release lacks an Aether backend. Keep the
   actual target identity and defer CMake integration until the platform
   implementation and link dependencies are reviewed.
+
+### Rust search tools
+
+The [ripgrep](../../packages/base/ripgrep/15.2.0/README.md) and
+[fd](../../packages/base/fd/10.5.0/README.md) drafts request a single
+release binary with default features. Use an absolute pinned CARGO
+wrapper and a fresh private WRKDIR. Bind the verified source tree under
+source, a dedicated cargo-home with verified locked inputs and complete
+reviewed dependency notices in notices.txt. Check every registry checksum
+against the [crate index](../../packages/inputs/crates.json) and verify
+workspace members against the archive. Include host build dependencies.
+
+The owner must isolate Cargo configuration and ancestors, clear ambient
+compiler, profile and target overrides, and deny network and VCS access.
+Confine build scripts and procedural macros. Frozen offline resolution
+alone cannot enforce those boundaries. Bind the experimental
+x86_64-unknown-aether target, standard library, linker and SDK explicitly.
+Reject host fallback. No native toolchain or working port is assumed.
+
+The build uses one Cargo job and a new build directory. Verify the
+target binary under build/x86_64-unknown-aether/release before staging.
+Keep the original licenses and dependencies.txt under usr/share/licenses
+in the package directory. Lean omits only the standalone README.md under
+usr/share/doc. Neither recipe adds aliases or installs shell hooks.
 
 ### Go shell tools
 

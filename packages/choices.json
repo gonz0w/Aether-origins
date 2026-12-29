@@ -1429,5 +1429,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/ripgrep": {
+    "version": "15.2.0",
+    "inputs": {
+      "source.kv": "ad81277b6f1dd23816d0170811b47f3c31951cad37918f009e602f2b4b043357",
+      "package.mk.in": "853f09117fc32ce9139a51c559d3991e049301426897e043e4e3f89c45366f2b",
+      "phases.sh.in": "9e8314b2635dd5d0e5e678425f52dd48afa0f91f4dc8d57ff9aabcc0ba12e210"
+    },
+    "fixed": [
+      "rg"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/fd": {
+    "version": "10.5.0",
+    "inputs": {
+      "source.kv": "b2eea42bea0b8ab8d1a3de611a3517f100aa359bbb7b3d583e66ea39c6e8b691",
+      "package.mk.in": "d99d769ff5ad7718bcf3d85dc6b22268c4021dbfc5aa667112b503ddf40e8b37",
+      "phases.sh.in": "21b4908a7fe6124699b87d98d17b5b830d7d73ec3a432df6fd2584a95ac4cdd2"
+    },
+    "fixed": [
+      "fd"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
