@@ -961,7 +961,9 @@ class ChoiceTests(unittest.TestCase):
     def test_rust_search_phases(self):
         unset = ('CARGO_BUILD_TARGET', 'CARGO_BUILD_TARGET_DIR', 'CARGO_BUILD_BUILD_DIR',
                  'CARGO_BUILD_RUSTC_WRAPPER', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
-                 'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'RIPGREP_BUILD_GIT_HASH')
+                 'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS')
+        overrides = {'bat': ('BAT_ASSETS_GEN_DIR', 'PROJECT_NAME', 'PROJECT_EXECUTABLE'),
+                     'ripgrep': ('RIPGREP_BUILD_GIT_HASH',), 'fd': ('RIPGREP_BUILD_GIT_HASH',)}
         for name in RUST_SEARCH_TOOLS:
             for profile in ('default', 'lean'):
                 with self.subTest(name=name, profile=profile), fixture(name) as case:
@@ -971,7 +973,7 @@ class ChoiceTests(unittest.TestCase):
                     command, = RUST_SEARCH_COMMANDS[name]
                     expected = {'CARGO_HOME': str(work / 'cargo-home'),
                                 'CARGO_NET_OFFLINE': 'true', 'CARGO_INCREMENTAL': '0',
-                                'CARGO_TARGET_DIR': str(build), **dict.fromkeys(unset)}
+                                'CARGO_TARGET_DIR': str(build), **dict.fromkeys(unset + overrides.get(name, ()))}
                     env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
                     env.update(dict.fromkeys(expected, 'ambient-override'))
                     if profile == 'lean':
@@ -987,7 +989,7 @@ class ChoiceTests(unittest.TestCase):
                     event, = case.events()
                     self.assertEqual(event['argv'], ['build', '--frozen', '--offline', '--release',
                                      '--jobs', '1', '--target', RUST_TARGET, '--target-dir', str(build),
-                                     '--package', 'ripgrep' if name == 'ripgrep' else 'fd-find',
+                                     '--package', 'fd-find' if name == 'fd' else name,
                                      '--bin', command])
                     self.assertEqual(event['cwd'], str(case.source))
                     self.assertEqual({key: event['environment'][key] for key in expected}, expected)
@@ -1013,7 +1015,7 @@ class ChoiceTests(unittest.TestCase):
                 work = case.source.parent
                 build = work / 'build'
                 required = [case.source / item for item in
-                            ['Cargo.toml', 'Cargo.lock', '.cargo/config.toml', 'README.md',
+                            ['Cargo.toml', 'Cargo.lock', 'README.md',
                              *RUST_SEARCH_FILES[name], *RUST_SEARCH_NOTICES[name]]]
                 required.append(work / 'notices.txt')
                 for path in required:
@@ -1044,10 +1046,9 @@ class ChoiceTests(unittest.TestCase):
                 case.tool.chmod(0o600)
                 self.assertNotEqual(case.run('build').returncode, 0)
                 case.tool.chmod(0o700)
-                parents = [case.source / '.cargo',
-                           *([case.source / 'crates/core', case.source / 'crates'] if name == 'ripgrep'
-                             else [case.source / 'src']), case.source, work]
-                for path in parents:
+                parents = {parent for path in required for parent in path.parents
+                           if parent.is_relative_to(work)}
+                for path in sorted(parents):
                     held = path.with_name(path.name + '-held')
                     path.rename(held)
                     path.symlink_to(held)

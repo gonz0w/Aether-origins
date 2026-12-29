@@ -57,6 +57,8 @@ python3 -B tools/package_choices.py base/direnv --profile lean
 python3 -B tools/package_choices.py base/yq --use=-docs
 python3 -B tools/package_choices.py base/ripgrep --profile lean
 python3 -B tools/package_choices.py base/fd --use=-docs
+python3 -B tools/package_choices.py base/bat --profile lean
+python3 -B tools/package_choices.py base/eza --use=-docs
 python3 -B tools/package_choices.py base/libxml2
 python3 -B tools/package_choices.py base/brotli --profile lean
 python3 -B tools/package_choices.py base/nghttp2 --use=-docs
@@ -170,6 +172,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libevent](base/libevent/2.1.13/README.md) | +docs | Combined static library without OpenSSL, threads or kqueue. |
 | [base/libuv](base/libuv/1.53.0/README.md) | +docs | Static library and public headers. Native backend unresolved. |
 | [base/pcre2](base/pcre2/10.49/README.md) | +docs | Eight-bit Unicode library. No JIT. |
+| [base/bat](base/bat/0.26.1/README.md) | +docs | Lean omits README.md. The application and Git features stay enabled. |
+| [base/eza](base/eza/0.23.5/README.md) | +docs | Lean omits README.md. Git support and license files remain. |
 | [base/ripgrep](base/ripgrep/15.2.0/README.md) | +docs | Lean omits README.md. Both profiles leave PCRE2 off. |
 | [base/fd](base/fd/10.5.0/README.md) | +docs | Lean omits README.md. Completion support stays compiled in. |
 | [base/direnv](base/direnv/2.38.2/README.md) | +docs | Lean omits README.md. Embedded stdlib.sh and version.txt remain. No hooks. |

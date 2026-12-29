@@ -290,11 +290,23 @@ HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h
                 'ngtcp2': 'ngtcp2/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-RUST_SEARCH_TOOLS = {'ripgrep': '15.2.0', 'fd': '10.5.0'}
-RUST_SEARCH_COMMANDS = {'ripgrep': ['rg'], 'fd': ['fd']}
+RUST_SEARCH_TOOLS = {'ripgrep': '15.2.0', 'fd': '10.5.0', 'bat': '0.26.1', 'eza': '0.23.5'}
+RUST_SEARCH_COMMANDS = {'ripgrep': ['rg'], 'fd': ['fd'], 'bat': ['bat'], 'eza': ['eza']}
 RUST_SEARCH_NOTICES = {'ripgrep': ['LICENSE-MIT', 'COPYING', 'UNLICENSE'],
-                       'fd': ['LICENSE-MIT', 'LICENSE-APACHE']}
-RUST_SEARCH_FILES = {'ripgrep': ['build.rs', 'crates/core/main.rs'], 'fd': ['src/main.rs']}
+                       'fd': ['LICENSE-MIT', 'LICENSE-APACHE'],
+                       'bat': ['LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE'],
+                       'eza': ['LICENSE.txt', 'LICENSES/EUPL-1.2.txt', 'LICENSES/MIT.txt',
+                               'LICENSES/CC-BY-4.0.txt']}
+RUST_SEARCH_FILES = {
+    'ripgrep': ['.cargo/config.toml', 'build.rs', 'crates/core/main.rs'],
+    'fd': ['.cargo/config.toml', 'src/main.rs'],
+    'bat': ['src/bin/bat/main.rs', 'build/main.rs', 'build/application.rs', 'build/util.rs',
+            'build/syntax_mapping.rs', 'src/syntax_mapping/builtins/common/50-bat.toml',
+            'assets/syntaxes.bin', 'assets/themes.bin', 'assets/acknowledgements.bin',
+            'assets/manual/bat.1.in', 'assets/completions/bat.bash.in', 'assets/completions/bat.fish.in',
+            'assets/completions/bat.zsh.in', 'assets/completions/_bat.ps1.in'],
+    'eza': ['src/main.rs', 'build.rs', 'rust-toolchain.toml'],
+}
 RUST_TARGET = 'x86_64-unknown-aether'
 GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0', 'direnv': '2.38.2', 'yq': '4.55.1'}
 FZF_EMBEDDED = ['shell/' + path for path in (
@@ -358,7 +370,7 @@ RECORD_ENV += ('CARGO', 'CARGO_HOME', 'CARGO_NET_OFFLINE', 'CARGO_INCREMENTAL',
                'CARGO_TARGET_DIR', 'CARGO_BUILD_TARGET', 'CARGO_BUILD_TARGET_DIR',
                'CARGO_BUILD_BUILD_DIR', 'CARGO_BUILD_RUSTC_WRAPPER', 'RUSTC_WRAPPER',
                'RUSTC_WORKSPACE_WRAPPER', 'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS',
-               'RIPGREP_BUILD_GIT_HASH')
+               'RIPGREP_BUILD_GIT_HASH', 'BAT_ASSETS_GEN_DIR', 'PROJECT_NAME', 'PROJECT_EXECUTABLE')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -936,7 +948,7 @@ def rust_search_inputs(case):
     work = case.source.parent
     (work / 'cargo-home').mkdir()
     (work / 'notices.txt').write_bytes(b'owner dependency notices')
-    files = ['Cargo.toml', 'Cargo.lock', '.cargo/config.toml', 'README.md',
+    files = ['Cargo.toml', 'Cargo.lock', 'README.md',
              *RUST_SEARCH_FILES[case.package], *RUST_SEARCH_NOTICES[case.package]]
     for name in files:
         path = case.source / name

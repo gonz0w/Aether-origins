@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 97 package drafts.
+The **local authoring layout** now includes 99 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 97 drafts to the
+[local catalog](../../packages/choices.json) binds the 99 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -541,6 +541,18 @@ target binary under build/x86_64-unknown-aether/release before staging.
 Keep the original licenses and dependencies.txt under usr/share/licenses
 in the package directory. Lean omits only the standalone README.md under
 usr/share/doc. Neither recipe adds aliases or installs shell hooks.
+
+### Rust file tools
+
+[bat](../../packages/base/bat/0.26.1/README.md) and
+[eza](../../packages/base/eza/0.23.5/README.md) use the same
+[offline Cargo requirements](#rust-search-tools). Both keep upstream
+Git support. Verify the locked native dependencies and prevent host
+library discovery or implicit downloads. Preserve the full pinned tree,
+including embedded data, build templates and notices. The recipe checks
+selected files only. The owner verifies every archive member and confines
+all host code before use. Keep Cargo's generated files private in both
+profiles. Stage no shell integrations or aliases for cat or ls.
 
 ### Go shell tools
 

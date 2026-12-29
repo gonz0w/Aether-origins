@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [97 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [99 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -352,6 +352,8 @@ owner integration; no text-substitution engine exists.
 - [base/pcre2 10.49](base/pcre2/10.49/README.md) — Eight-bit Unicode regex library without JIT.
 - [base/fzf 0.74.3](base/fzf/0.74.3/README.md) — Interactive fuzzy selection without shell activation.
 - [base/shfmt 3.15.0](base/shfmt/3.15.0/README.md) — Shell formatter without editor integration.
+- [base/bat 0.26.1](base/bat/0.26.1/README.md) — Display files with syntax highlighting.
+- [base/eza 0.23.5](base/eza/0.23.5/README.md) — List directory contents with Git support.
 - [base/ripgrep 15.2.0](base/ripgrep/15.2.0/README.md) — Search file contents with rg.
 - [base/fd 10.5.0](base/fd/10.5.0/README.md) — Find paths with fd.
 - [base/direnv 2.38.2](base/direnv/2.38.2/README.md) — Directory environments without shell hook activation.
