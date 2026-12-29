@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "CALCULATORS-120",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Stage bc and dc with notices and optional manuals using the shipped generated sources and private libbc.a.",
+      "forbidden": "Target bootstrap, enabled dc shell escape, ambient line editors, stale or unsafe outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_calculator_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_calculator_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_calculator_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_calculator_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "TERMINAL-DEPS-118",
       "owner": "Aether-origins",
       "milestone": "OR-04",

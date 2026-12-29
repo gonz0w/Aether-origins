@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/bc --profile lean
+python3 -B tools/package_choices.py base/bc --use=-docs
 python3 -B tools/package_choices.py base/tmux --profile lean
 python3 -B tools/package_choices.py base/libedit --use=-docs
 python3 -B tools/package_choices.py base/attr --profile lean
@@ -102,6 +104,7 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/bc](base/bc/1.08.2/README.md) | +docs | Lean omits bc.1 and dc.1. Both profiles keep both commands and notices, with dc shell escapes disabled. |
 | [base/tmux](base/tmux/3.8a/README.md) | +docs | Lean omits tmux.1. Both profiles need matching terminal data at runtime. |
 | [base/libedit](base/libedit/20260512-3.1/README.md) | +docs | Lean keeps libedit.a, histedit.h and notices. |
 | [base/attr](base/attr/2.6.0/README.md) | +docs | Lean drops command manuals and keeps the inactive xattr.conf example. |

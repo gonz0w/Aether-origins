@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 71 package drafts.
+The **local authoring layout** now includes 72 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 71 drafts to the
+[local catalog](../../packages/choices.json) binds the 72 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,20 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### GNU calculators
+
+[GNU bc 1.08.2](../../packages/base/bc/1.08.2/README.md) supplies both
+bc and dc 1.5.2. Link each command against the private libbc.a from the
+same build. Keep shell escapes in dc and optional line editors disabled.
+Use the release parser, scanner and math header. Regenerating libmath.h
+would run a target bootstrap executable during the build. Require GNU
+Make and preserve the recipe's explicit exclusions for these inputs.
+
+Verify the target link, arithmetic, input handling and shell restrictions
+before native use. Keep both license files with the commands. The dc
+manual cites the GNU Free Documentation License. Resolve the missing
+standalone license text before distributing that manual.
 
 ### Terminal dependencies
 
