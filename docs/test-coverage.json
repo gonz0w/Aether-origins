@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "RHASH-142",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Compile the fixed RHash 1.4.7 library source list with bound target CC and AR, the exact release definition and public headers; stage only librhash.a, headers, root COPYING and optional root README.md.",
+      "forbidden": "Upstream configure or Make execution, CLI or shared outputs, unsupported options, stale or linked inputs and outputs, unsafe paths, notice loss or silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic first-party wiring only. No real compilation, target execution, SDK, source authentication or package admission.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rhash_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rhash_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rhash_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_rhash_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "TIMEZONE-INPUTS-138",
       "owner": "Aether-origins",
       "milestone": "OR-04",

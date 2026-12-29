@@ -402,7 +402,10 @@ tests check the GMP generator bindings and the required target dependency
 prefixes for MPFR and GNU MPC. For libffi and mpdecimal, synthetic tools check the static archive targets, generated
 headers and notices in each profile. Development library tests
 check the generated libevent, PCRE2 and libxml2 headers, the libuv
-header tree and ISC notice, and the SQLite compiler and archiver calls. HTTP library tests distinguish
+header tree and ISC notice, and the SQLite compiler and archiver calls.
+For RHash check the complete object order, version definition on rhash.c,
+both public headers and retention of COPYING in lean mode.
+HTTP library tests distinguish
 the Brotli decoder pair from the encoder and check generated HTTP version
 headers against the expected fixture outputs. For ngtcp2, check that the
 recorded configuration disables every TLS adapter and that the shipped

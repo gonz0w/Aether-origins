@@ -278,7 +278,7 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 90 drafts default to vanilla. The earlier inspector
+patch order. All 91 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
@@ -345,6 +345,8 @@ archive before binding tmux or CMake.
 For [development libraries](contracts/PACKAGE-TREE.md#development-libraries),
 check generated headers, target compile definitions and the consumer's
 threading, filesystem and input requirements before use.
+For [RHash](../packages/base/rhash/1.4.7/README.md), bind target CC and AR
+without optional feature defines. Keep CMake provider selection separate.
 For [HTTP libraries](contracts/PACKAGE-TREE.md#http-libraries), bind
 static archives and matching headers explicitly. Keep curl feature
 selection and transport provider review separate. Consumers of libngtcp2.a
