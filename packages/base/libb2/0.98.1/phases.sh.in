@@ -1,0 +1,122 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/src/.libs/libb2.a
+cd "$source"
+directory src
+
+check_release() {
+    for file in blake2.h blake2s-ref.c blake2b-ref.c blake2sp.c blake2bp.c blake2-impl.h blake2-kat.h; do
+        regular_file "$source/src/$file"
+    done
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/src"
+    for file in Makefile src/config.h src/Makefile; do regular_file "$build/$file"; done
+    private_path "${SED:?pinned sed wrapper required}"
+    grep -Fxq "SED = $SED" "$build/src/Makefile" || exit 64
+    grep -Fxq 'LIBS = ' "$build/src/Makefile" || exit 64
+    grep -Fxq 'OPENMP_CFLAGS = ' "$build/src/Makefile" || exit 64
+    grep -Fxq "CFLAGS = ${CFLAGS?required} \$(OPENMP_CFLAGS)" "$build/src/Makefile" || exit 64
+    grep -Fxq "libb2_la_SOURCES = blake2s-ref.c \\" "$build/src/Makefile" || exit 64
+    check_release
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${SED:?pinned sed wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" SED
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        export ax_cv_check_cflags___O3=no ax_cv_have_ssse3_ext=no
+        check_release
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-native --disable-fat --disable-openmp
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            fresh "$build/src/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" SED="$SED" libb2.la
+            check_config
+            directory "$build/src/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libb2" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/src/.libs"
+        regular_file "$library"
+        regular_file COPYING
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libb2"
+        cp "$library" "$usr/lib/libb2.a"
+        cp "$source/src/blake2.h" "$usr/include/blake2.h"
+        chmod 0644 "$usr/include/blake2.h"
+        cp COPYING "$usr/share/licenses/libb2/COPYING"
+        chmod 0644 "$usr/lib/libb2.a" "$usr/share/licenses/libb2/COPYING"
+        ;;
+esac

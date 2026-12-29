@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/gdbm --use=-docs
+python3 -B tools/package_choices.py base/libb2 --profile lean
 python3 -B tools/package_choices.py base/parallel --profile lean
 python3 -B tools/package_choices.py base/zsh-completions --use=-docs
 python3 -B tools/package_choices.py base/bc --profile lean
@@ -106,6 +108,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/gdbm](base/gdbm/1.26/README.md) | +docs | Lean omits README. Both profiles keep libgdbm.a, generated gdbm.h and COPYING. |
+| [base/libb2](base/libb2/0.98.1/README.md) | Fixed | Both profiles keep libb2.a, blake2.h and COPYING. The release has no optional docs. |
 | [base/parallel](base/parallel/20261122/README.md) | +docs | Lean omits parallel.1. Both profiles keep the script and all three license texts. |
 | [base/zsh-completions](base/zsh-completions/0.36.0/README.md) | +docs | Lean omits README.md. Both profiles keep the five inactive scripts and LICENSE. |
 | [base/bc](base/bc/1.08.2/README.md) | +docs | Lean omits bc.1 and dc.1. Both profiles keep both commands and notices, with dc shell escapes disabled. |

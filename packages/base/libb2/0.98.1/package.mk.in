@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Draft input to pkg-mgr mk/pkg.mk; not a standalone makefile or admission.
+# Owner must bind ORIGINS_PACKAGE_DIR and LOCAL_SOURCE before materialization.
+PKGNAME := libb2
+PREFIX := /usr
+PKGVERSION := 0.98.1
+DISTNAME := libb2-0.98.1.tar.gz
+DISTFILE = $(DISTDIR)/$(DISTNAME)
+SOURCE_METADATA = $(ORIGINS_PACKAGE_DIR)/source.kv
+PHASE_SCRIPT = $(ORIGINS_PACKAGE_DIR)/phases.sh.in

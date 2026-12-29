@@ -1,0 +1,125 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/src/.libs/libgdbm.a
+cd "$source"
+directory src
+
+check_release() {
+    for file in gdbm.h.in gdbmdefs.h systems.h; do regular_file "$source/src/$file"; done
+}
+
+check_config() {
+    directory "$build"
+    directory "$build/src"
+    for file in Makefile autoconf.h src/Makefile src/gdbm.h; do regular_file "$build/$file"; done
+    private_path "${SED:?pinned sed wrapper required}"
+    grep -Fxq "SED = $SED" "$build/src/Makefile" || exit 64
+    for var in LIBS LTLIBINTL LTRT; do
+        grep -Fxq "$var = " "$build/src/Makefile" || exit 64
+    done
+    check_release
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${SED:?pinned sed wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" SED
+        export MAKEFLAGS='' MFLAGS='' LIBS=''
+        check_release
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-nls --without-readline \
+                --disable-libgdbm-compat --disable-crash-tolerance --disable-memory-mapped-io
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make wrapper required}"
+            check_config
+            fresh "$build/src/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" SED="$SED" libgdbm.la
+            check_config
+            directory "$build/src/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/gdbm" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/src/.libs"
+        regular_file "$library"
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/gdbm"
+        cp "$library" "$usr/lib/libgdbm.a"
+        cp "$build/src/gdbm.h" "$usr/include/gdbm.h"
+        chmod 0644 "$usr/include/gdbm.h"
+        cp COPYING "$usr/share/licenses/gdbm/COPYING"
+        chmod 0644 "$usr/lib/libgdbm.a" "$usr/share/licenses/gdbm/COPYING"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/gdbm"
+            cp README "$usr/share/doc/gdbm/README"
+            chmod 0644 "$usr/share/doc/gdbm/README"
+        fi ;;
+esac

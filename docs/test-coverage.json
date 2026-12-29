@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "STATIC-DEV-124",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Request static GDBM and reference libb2 with bound cross tools and stage selected archives, headers and notices.",
+      "forbidden": "Native tuning, unbound tools, unsafe or stale outputs, notice loss and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_static_dev_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_static_dev_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_static_dev_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_static_dev_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "SHELL-SCRIPTS-122",
       "owner": "Aether-origins",
       "milestone": "OR-04",

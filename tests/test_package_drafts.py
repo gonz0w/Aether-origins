@@ -49,6 +49,15 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+STATIC_DEV = {'gdbm': '1.26', 'libb2': '0.98.1'}
+STATIC_DEV_ARCHIVES = {'gdbm': 'libgdbm.a', 'libb2': 'libb2.a'}
+STATIC_DEV_SOURCE = {
+    'gdbm': ['src/gdbm.h.in', 'src/gdbmdefs.h', 'src/systems.h'],
+    'libb2': ['src/' + name for name in 'blake2.h blake2s-ref.c blake2b-ref.c blake2sp.c blake2bp.c blake2-impl.h blake2-kat.h'.split()],
+}
+STATIC_DEV_CONFIG = {'gdbm': ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h'],
+                     'libb2': ['Makefile', 'src/Makefile', 'src/config.h']}
+
 SHELL_SCRIPTS = {'parallel': '20261122', 'zsh-completions': '0.36.0'}
 ZSH_COMPLETIONS = ['_clang-check', '_clang-format', '_clang-tidy', '_cmake', '_shellcheck']
 SCRIPT_NOTICES = ['LICENSES/' + name + '.txt' for name in ('GPL-3.0-or-later', 'GFDL-1.3-or-later', 'CC-BY-SA-4.0')]
@@ -154,7 +163,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -198,7 +207,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS', 'ax_cv_check_cflags___O3', 'ax_cv_have_ssse3_ext')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -266,6 +275,10 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
             if name == 'bc':
                 paths = ['Makefile', 'lib/Makefile', 'bc/Makefile', 'dc/Makefile', 'config.h']
+            if name == 'gdbm':
+                paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
+            if name == 'libb2':
+                paths = ['Makefile', 'src/Makefile', 'src/config.h']
             if name == 'tmux':
                 paths = ['Makefile']
             if name == 'libedit':
@@ -321,6 +334,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['src/.libs/libestr.a']
             elif name == 'libfastjson':
                 paths = ['.libs/libfastjson.a', '.libs/libfastjson-internal.a', 'libfastjson-internal.la']
+            elif name in ('gdbm', 'libb2'):
+                paths = ['src/.libs/' + ('libgdbm.a' if name == 'gdbm' else 'libb2.a')]
             elif name in ('libmd', 'libbsd'):
                 paths = ['src/.libs/' + name + '.a']
             elif name == 'popt':
@@ -385,6 +400,13 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text('LIBBSD_SYS_TIME_BITS = 64\\nLIBBSD_SYS_HAS_TIME64 = 1\\n')
             if name == 'libbsd' and path == 'config.h':
                 output.write_text(''.join('#define LIBBSD_ABI_' + n + ' 1\\n' for n in 'ERR_H BSD_GETOPT MD5 NLIST READPASSPHRASE PWCACHE STRINGLIST TIMECONV VIS'.split()) + '#define LIBBSD_SYS_TIME_BITS 64\\n#define LIBBSD_SYS_HAS_TIME64 1\\n')
+            if name in ('gdbm', 'libb2') and path == 'src/Makefile':
+                text = 'SED = ' + os.environ['SED'] + '\\nLIBS = \\n'
+                if name == 'gdbm':
+                    text += 'LTLIBINTL = \\nLTRT = \\n'
+                else:
+                    text += 'CFLAGS = ' + os.environ['CFLAGS'] + ' $(OPENMP_CFLAGS)\\nOPENMP_CFLAGS = \\nlibb2_la_SOURCES = blake2s-ref.c ' + chr(92) + '\\n'
+                output.write_text(text)
             if name == 'libmd' and path == 'src/Makefile':
                 output.write_text('SED = ' + os.environ['SED'] + '\\nLIBS = \\n')
             if name == 'libpipeline' and path == 'config.h':
@@ -702,6 +724,19 @@ def archive_inputs(case):
             files += ['libarchive/archive.h', 'libarchive/archive_entry.h', 'libarchive/libarchive.3']
         else:
             files += ['lib/zip.h', 'man/libzip.man']
+    for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def static_dev_inputs(case):
+    name = case.package
+    case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool),
+                    RANLIB=str(case.tool), SED=str(case.tool))
+    files = ['configure', 'COPYING'] + STATIC_DEV_SOURCE[name]
+    if name == 'gdbm':
+        files.append('README')
     for file in files:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1624,6 +1659,11 @@ class PackageDraftTests(unittest.TestCase):
                             continue
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in STATIC_DEV:
+                            static_dev_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
