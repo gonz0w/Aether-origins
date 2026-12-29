@@ -375,6 +375,8 @@ Meson retains its CMake data while omitting the Windows shell helper.
 For Setuptools, compare the two module trees with the selected archive
 inventory. Preserve paths containing spaces and required empty files.
 Check that staging excludes Windows launchers and Python startup hooks.
+Synthetic time zone fixtures check exact release markers, separate staging
+paths, file modes and selected bytes without running zic or AWK.
 Synthetic hardware database fixtures check selected bytes, modes, notices, optional READMEs
 and failure handling without invoking device tools. Synthetic encoding
 library fixtures check parser reuse, static targets, header selection,

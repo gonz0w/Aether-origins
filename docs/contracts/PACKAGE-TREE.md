@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 87 package drafts.
+The **local authoring layout** now includes 89 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 87 drafts to the
+[local catalog](../../packages/choices.json) binds the 89 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -225,6 +225,22 @@ These files contain executable Python code. Keep them off the import path.
 Staging does not register these projects or provide a working frontend.
 The consumer still needs to approve the interpreter, dependency metadata,
 build backend and subprocess isolation before use.
+
+### Time zone sources
+
+The [tzcode](../../packages/base/tzcode/2026f/README.md) and
+[tzdata](../../packages/base/tzdata/2026f/README.md) archives both contain
+top-level files named Makefile, version, LICENSE and README. Extract them
+separately. Stage the compiler inputs under `usr/share/origins/tzcode`
+and the rules under `usr/share/origins/tzdata`. Each draft checks its own
+version file against the exact bytes `2026f` followed by one line feed.
+
+The rule selection includes the seven regions, etcetera, factory, backward,
+four lookup tables and the two AWK scripts for producing tzdata.zi.
+Leave backzone and leap-second variants outside this selection.
+Review the two pins together on updates. A consumer must bind the matching
+compiler and transformation tools before generating TZif files for schedules
+and log timestamps. Neither draft chooses a local zone.
 
 ### Hardware databases
 

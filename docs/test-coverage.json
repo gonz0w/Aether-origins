@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "TIMEZONE-INPUTS-138",
+      "owner": "Aether-origins",
+      "milestone": "OR-04",
+      "requirement": "Keep the matching IANA compiler and rule sources separate with exact version markers, licenses and optional READMEs.",
+      "forbidden": "Mismatched releases, unsafe inputs, stale stages, silent copy failures, running upstream tools or selecting a local zone.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. No target execution, SDK or authentication.",
+      "family": "Developer tool recipes",
+      "layer": "synthetic phase",
+      "stage": "local/before-merge",
+      "contract": "packages/CHOICES.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_timezone_input_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_timezone_input_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_timezone_input_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_timezone_input_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "PYTHON-INPUTS-130",
       "owner": "Aether-origins",
       "milestone": "OR-04",

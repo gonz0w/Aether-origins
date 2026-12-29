@@ -278,7 +278,7 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 87 drafts default to vanilla. The earlier inspector
+patch order. All 89 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
@@ -288,6 +288,10 @@ Keep bundled tomli metadata inside flit_core. Do not invoke build,
 installer, Flit Core, Meson or Setuptools, create entry points or install wheels.
 Keep Setuptools’ bundled dependencies private to its tree. Do not activate
 `_distutils_hack` or generate a Python startup hook.
+For [time zone sources](contracts/PACKAGE-TREE.md#time-zone-sources),
+keep the two release trees separate and check both versions before use.
+Leave compiler execution, zoneinfo installation and local zone selection
+to a separate integration review.
 For [hardware databases](contracts/PACKAGE-TREE.md#hardware-databases),
 preserve the selected files under usr/share. Check ownership and search
 paths before binding consumers. Leave hardware access and updates disabled.
