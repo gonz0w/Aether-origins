@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 93 package drafts.
+The **local authoring layout** now includes 95 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 93 drafts to the
+[local catalog](../../packages/choices.json) binds the 95 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -520,8 +520,10 @@ Lean omits only the upstream README.
 
 ### Go shell tools
 
-The [fzf](../../packages/base/fzf/0.74.3/README.md) and
-[shfmt](../../packages/base/shfmt/3.15.0/README.md) drafts use their directory
+The [fzf](../../packages/base/fzf/0.74.3/README.md),
+[shfmt](../../packages/base/shfmt/3.15.0/README.md),
+[direnv](../../packages/base/direnv/2.38.2/README.md) and
+[yq](../../packages/base/yq/4.55.1/README.md) drafts use their directory
 names for both package and command. Bind an absolute GO wrapper for an
 independently reviewed Aether amd64 toolchain. This target request is
 experimental. Stop if the toolchain cannot support it. Never substitute
@@ -543,6 +545,9 @@ build/tmp directories. Keep failed work for review. Start again with
 fresh private paths. Stage only usr/bin/NAME, license.txt and dependencies.txt
 in usr/share/licenses/NAME, and optionally usr/share/doc/NAME/README.md.
 No shell configuration or alternative command registration follows.
+Keep direnv's embedded standard library and exact release version.
+Leave Bash selection and directory authorization to a separate review.
+Keep yq's default build tags and shipped version declaration.
 
 ### Development libraries
 

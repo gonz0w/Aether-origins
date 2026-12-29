@@ -278,7 +278,7 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 93 drafts default to vanilla. The earlier inspector
+patch order. All 95 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
@@ -348,7 +348,8 @@ threading, filesystem and input requirements before use.
 For [Go shell tools](contracts/PACKAGE-TREE.md#go-shell-tools), bind the GO
 wrapper and private module cache to the approved target and dependency
 receipts. Require complete notices even when docs are off. Keep shell
-activation and native qualification separate.
+activation and native qualification separate. Staging direnv must never
+authorize an .envrc file. Staging yq performs no configuration edits.
 For [RHash](../packages/base/rhash/1.4.7/README.md), bind target CC and AR
 without optional feature defines. Keep CMake provider selection separate.
 For [HTTP libraries](contracts/PACKAGE-TREE.md#http-libraries), bind

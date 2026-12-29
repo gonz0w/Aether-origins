@@ -1401,5 +1401,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/direnv": {
+    "version": "2.38.2",
+    "inputs": {
+      "source.kv": "9ca3bb2c01cc6e4e69edd28a9d3cd79ecb52fa33a96e30736ae24a98298b9afe",
+      "package.mk.in": "11eea81ff9ed40d27060c5ab19ddf2b01fcf468ea578d5ee48cdb13fc9b3eacc",
+      "phases.sh.in": "913fcafd2700a4785ea431908937934eb41b5db7dfcd28b0a3f7bb7e56ab5786"
+    },
+    "fixed": [
+      "direnv"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/yq": {
+    "version": "4.55.1",
+    "inputs": {
+      "source.kv": "b6a3d7ca5fc78dccf5a815b3030401e88217868b769c96c55d3ba2f9c43baeab",
+      "package.mk.in": "2491d30bea3238e96527711ccc3109edd05f129a66659b45ccfc238ded206256",
+      "phases.sh.in": "736c05c9eea30067db2009560720211cf27864bc2d8ca0273be1aa157f358d60"
+    },
+    "fixed": [
+      "yq"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

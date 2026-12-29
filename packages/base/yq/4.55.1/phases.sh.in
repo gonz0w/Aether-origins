@@ -1,0 +1,86 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+directory "$WRKDIR/source"
+cd "$WRKDIR/source"
+build=$WRKDIR/build
+
+inputs() {
+    directory "$WRKDIR/modules"
+    regular_file "$WRKDIR/notices.txt"
+    for file in go.mod go.sum LICENSE; do regular_file "$file"; done
+    directory cmd
+    regular_file yq.go
+    regular_file cmd/version.go
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+}
+
+case $1 in
+    patch) : ;;
+    configure) inputs ;;
+    build)
+        inputs
+        private_path "${GO:?pinned target Go wrapper required}"
+        regular_file "$GO"
+        test -x "$GO" || exit 64
+        mkdir "$build"
+        mkdir "$build/cache" "$build/tmp"
+        # The owner binds the target architecture and enforces isolation.
+        export GOOS=aether GOARCH=amd64 CGO_ENABLED=0 GOENV=off GOWORK=off GOTOOLCHAIN=local
+        export GOPROXY=off GONOPROXY=none GOPRIVATE='' GOVCS='*:off' GOFLAGS=''
+        export GOMODCACHE="$WRKDIR/modules" GOCACHE="$build/cache" GOTMPDIR="$build/tmp"
+        unset GOCACHEPROG GOSUMDB GONOSUMDB
+        "$GO" build -mod=readonly -trimpath -buildvcs=false -p=1 -o "$build/yq" .
+        regular_file "$build/yq" ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/yq" || exit 64
+        test ! -L "$ROOT/stage" && test ! -L "$STAGEDIR" && test ! -e "$STAGEDIR" || exit 64
+        inputs
+        directory "$build"
+        regular_file "$build/yq"
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/bin" "$usr/share/licenses/yq"
+        cp "$build/yq" "$usr/bin/yq"
+        chmod 0755 "$usr/bin/yq"
+        cp LICENSE "$usr/share/licenses/yq/license.txt"
+        cp "$WRKDIR/notices.txt" "$usr/share/licenses/yq/dependencies.txt"
+        chmod 0644 "$usr/share/licenses/yq/license.txt" "$usr/share/licenses/yq/dependencies.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/yq"
+            cp README.md "$usr/share/doc/yq/README.md"
+            chmod 0644 "$usr/share/doc/yq/README.md"
+        fi ;;
+esac
