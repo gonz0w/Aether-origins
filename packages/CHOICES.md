@@ -54,6 +54,7 @@ python3 -B tools/package_choices.py base/libxml2
 python3 -B tools/package_choices.py base/brotli --profile lean
 python3 -B tools/package_choices.py base/nghttp2 --use=-docs
 python3 -B tools/package_choices.py base/nghttp3
+python3 -B tools/package_choices.py base/ngtcp2 --profile lean
 python3 -B tools/package_choices.py base/ncurses --profile lean
 python3 -B tools/package_choices.py base/ncurses --use=-terminfo
 python3 -B tools/package_choices.py base/zsh --profile lean
@@ -166,6 +167,7 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libxml2](base/libxml2/2.15.4/README.md) | +docs | Static XML library for trusted input only. |
 | [base/brotli](base/brotli/1.2.1/README.md) | +docs | Decoder and common static libraries only. |
 | [base/nghttp2](base/nghttp2/1.71.0/README.md) | +docs | Static HTTP/2 library and headers. |
+| [base/ngtcp2](base/ngtcp2/1.27.0/README.md) | +docs | Static QUIC core and headers. Lean omits README.rst and retains COPYING. No TLS adapter. |
 | [base/nghttp3](base/nghttp3/1.19.0/README.md) | +docs | Static HTTP/3 library and headers. Bind QUIC separately. |
 | [base/ncurses](base/ncurses/6.6/README.md) | +docs +terminfo | Lean keeps terminal data. Use -terminfo only with a separate data provider. |
 | [base/zsh](base/zsh/5.9.2/README.md) | +docs | Require target libtinfo. No sh alias. |

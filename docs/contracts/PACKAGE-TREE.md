@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 89 package drafts.
+The **local authoring layout** now includes 90 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 89 drafts to the
+[local catalog](../../packages/choices.json) binds the 90 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -539,7 +539,7 @@ unchanged. No tool or shared library is staged.
 
 ### HTTP libraries
 
-The brotli, nghttp2 and nghttp3 drafts use their directory names as
+The brotli, nghttp2, nghttp3 and ngtcp2 drafts use their directory names as
 package names. Bind a pinned CMAKE wrapper, Ninja and an absolute
 CMAKE_TOOLCHAIN_FILE for the target SDK. Use private fresh build and stage
 directories. Keep compiler flags and probe answers under owner control.
@@ -551,7 +551,12 @@ library pair its public source header with the version header generated
 in that same build. Preserve notices in both profiles. The docs flag
 selects only the upstream overview. Consumers must verify the target ABI,
 static definitions, link order, runtime dependencies and actual behavior.
-These drafts enable no curl features and select no TLS or QUIC backend.
+The [ngtcp2 draft](../../packages/base/ngtcp2/1.27.0/README.md) selects
+only the static QUIC core. Pair its public ngtcp2.h with version.h from
+the same build. The release also ships a version.h, so verify header
+search order before native acceptance. Explicitly disable the OpenSSL
+default and leave all TLS adapters off. A curl HTTP/3 build still needs
+a compatible TLS adapter, nghttp3 framing and consumer integration.
 
 ### Terminal and shell tools
 

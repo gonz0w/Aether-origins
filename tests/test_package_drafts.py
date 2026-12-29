@@ -262,14 +262,18 @@ XML_HEADERS = ['include/libxml/' + name for name in (
     'xmlsave.h xmlschemas.h xmlschemastypes.h xmlstring.h xmlunicode.h xmlwriter.h '
     'xpath.h xpathInternals.h xpointer.h'
     ).split()]
-HTTP_LIBS = {'brotli': '1.2.1', 'nghttp2': '1.71.0', 'nghttp3': '1.19.0'}
+HTTP_LIBS = {'brotli': '1.2.1', 'nghttp2': '1.71.0', 'nghttp3': '1.19.0',
+             'ngtcp2': '1.27.0'}
 HTTP_ARCHIVES = {'brotli': ['libbrotlidec.a', 'libbrotlicommon.a'],
-                 'nghttp2': ['libnghttp2.a'], 'nghttp3': ['libnghttp3.a']}
+                 'nghttp2': ['libnghttp2.a'], 'nghttp3': ['libnghttp3.a'],
+                 'ngtcp2': ['libngtcp2.a']}
 HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
                            ('decode', 'port', 'shared_dictionary', 'types')],
                 'nghttp2': ['lib/includes/nghttp2/nghttp2.h'],
-                'nghttp3': ['lib/includes/nghttp3/nghttp3.h']}
-HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
+                'nghttp3': ['lib/includes/nghttp3/nghttp3.h'],
+                'ngtcp2': ['lib/includes/ngtcp2/ngtcp2.h']}
+HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h',
+                'ngtcp2': 'ngtcp2/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
 PACKAGES = {**PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
@@ -1212,6 +1216,9 @@ def http_inputs(case):
 
     if name == 'nghttp2':
         (case.source / 'lib/sfparse.c').write_text('/*\n * Copyright (c) 2023 sfparse contributors\n */\nint fixture;\n')
+    if name == 'ngtcp2':
+        # The release also ships a version header. Use only the generated one.
+        (case.source / 'lib/includes/ngtcp2/version.h').write_bytes(b'shipped version decoy')
 
 
 def terminal_inputs(case):

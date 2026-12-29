@@ -278,7 +278,7 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 89 drafts default to vanilla. The earlier inspector
+patch order. All 90 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
@@ -347,7 +347,9 @@ check generated headers, target compile definitions and the consumer's
 threading, filesystem and input requirements before use.
 For [HTTP libraries](contracts/PACKAGE-TREE.md#http-libraries), bind
 static archives and matching headers explicitly. Keep curl feature
-selection and transport provider review separate.
+selection and transport provider review separate. Consumers of libngtcp2.a
+must carry `NGTCP2_STATICLIB` and verify the generated version header.
+The transport core alone cannot enable an HTTP/3 client.
 For [terminal and shell tools](contracts/PACKAGE-TREE.md#terminal-and-shell-tools),
 bind the target libtinfo separately from host generators and check the
 terminal data provider. Preserve the historical wc rehearsal's pinned

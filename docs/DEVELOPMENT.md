@@ -404,7 +404,10 @@ headers and notices in each profile. Development library tests
 check the generated libevent, PCRE2 and libxml2 headers, the libuv
 header tree and ISC notice, and the SQLite compiler and archiver calls. HTTP library tests distinguish
 the Brotli decoder pair from the encoder and check generated HTTP version
-headers against the expected fixture outputs. For terminal tools they check
+headers against the expected fixture outputs. For ngtcp2, check that the
+recorded configuration disables every TLS adapter and that the shipped
+version.h cannot substitute for a missing generated header.
+For terminal tools they check
 the host generator bindings, explicit terminal data selection, target
 libtinfo dependency and absence of implicit aliases. For shell utilities they also
 check the external regex dependency and GNU which allocator selection.

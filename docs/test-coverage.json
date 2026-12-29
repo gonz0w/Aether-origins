@@ -603,7 +603,7 @@
       "id": "HTTP-LIBS-92",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Stage only the selected static Brotli decoder pair and HTTP libraries with their public headers, generated versions and notices.",
+      "requirement": "Stage only the selected static Brotli decoder pair, HTTP libraries and ngtcp2 core without TLS adapters with their public headers, generated versions and notices.",
       "forbidden": "Implicit encoder, application or provider selection, stale or symlinked output, missing notices and substitution of an archive version header for a generated one.",
       "status": "covered-host",
       "gap": "Synthetic tools only. No target execution, SDK or authentication.",
