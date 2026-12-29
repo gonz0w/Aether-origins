@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 82 package drafts.
+The **local authoring layout** now includes 84 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 82 drafts to the
+[local catalog](../../packages/choices.json) binds the 84 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -188,13 +188,20 @@ multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
 
 ### Python build inputs
 
-The [Python build 1.6.1 frontend](../../packages/inputs/README.md#python-build-tools)
-declares dependencies on
+The [build frontend](../../packages/base/python-build/1.6.1/README.md)
+in the [offline wheel toolchain](../../packages/inputs/README.md#python-build-tools)
+depends on
 [packaging](../../packages/base/python-packaging/26.4/README.md) and
 [pyproject_hooks](../../packages/base/python-pyproject-hooks/1.3.3/README.md).
 Stage each module tree under its own name in `usr/share/origins/python`.
 Keep the nested license lookup modules in packaging and the subprocess
 helper in pyproject_hooks. Each tree includes an empty `py.typed` marker.
+
+Keep the empty `build/_compat/__init__.py` that marks the compatibility
+subpackage. The [wheel installer](../../packages/base/python-installer/1.1.0/README.md)
+imports `installer/_scripts` even on the POSIX path. Keep its initializer
+and exclude all eight Windows launcher binaries from staging. The original
+archive still contains those binaries and remains subject to source review.
 
 These files contain executable Python code. Keep them off the import path.
 Staging supplies neither distribution metadata nor a working frontend.
