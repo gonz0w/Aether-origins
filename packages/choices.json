@@ -1302,5 +1302,20 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/python-setuptools": {
+    "version": "84.2.1",
+    "inputs": {
+      "source.kv": "cfe0a3ba8fc1b2e1a6fc8a0db8f919d187c4f7d4b4ff00da289c29a952c247cf",
+      "package.mk.in": "ccf9ea3f5bfd45a01aff9dc599da2f78ff7650542c4107eb0ed8b84834b2fbca",
+      "phases.sh.in": "94b4a67332183ff3d51a12a8cec5d4b0fe4b2b2d5136ee0a9776009faa31e597"
+    },
+    "fixed": [
+      "setuptools",
+      "_distutils_hack"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

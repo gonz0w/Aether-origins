@@ -71,10 +71,12 @@ STATIC_DEV_CONFIG = {'gdbm': ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdb
 
 PYTHON_INPUTS = {'python-packaging': '26.4', 'python-pyproject-hooks': '1.3.3',
                  'python-build': '1.6.1', 'python-installer': '1.1.0',
-                 'python-flit-core': '4.2.0', 'meson': '1.12.1'}
+                 'python-flit-core': '4.2.0', 'meson': '1.12.1',
+                 'python-setuptools': '84.2.1'}
 PYTHON_MODULES = {'python-packaging': 'packaging', 'python-pyproject-hooks': 'pyproject_hooks',
                   'python-build': 'build', 'python-installer': 'installer',
-                  'python-flit-core': 'flit_core', 'meson': 'mesonbuild'}
+                  'python-flit-core': 'flit_core', 'meson': 'mesonbuild',
+                  'python-setuptools': ''}  # This grouped input keeps both module prefixes.
 PYTHON_INPUT_FILES = {
     'python-packaging': ('__init__.py _elffile.py _manylinux.py _musllinux.py _parser.py '
                          '_ranges.py _structures.py _tokenizer.py dependency_groups.py direct_url.py '
@@ -92,20 +94,24 @@ PYTHON_INPUT_FILES = {
 }
 # Read literal lists as data, then compare with an independent archive inventory pin.
 # No recipe, shell substitution or package code is evaluated by this inspection.
-def meson_input_files():
-    phase = ROOT / 'packages/base/meson/1.12.1/phases.sh.in'
+def literal_python_input_files(name, version, count, inventory_pin, empty_pin=None):
+    phase = ROOT / 'packages/base' / name / version / 'phases.sh.in'
     text = phase.read_text()
-    files = []
+    lists = {}
     for key in ('payloads', 'empty_files'):
         matches = re.findall("^" + key + "='([^']*)'$", text, re.M)
         if len(matches) != 1:
-            raise ValueError('missing literal Meson input list')
-        files.extend(matches[0].split())
+            raise ValueError('missing literal Python input list')
+        lists[key] = matches[0].splitlines()
+    files = lists['payloads'] + lists['empty_files']
     digest = hashlib.sha256(('\n'.join(sorted(files)) + '\n').encode()).hexdigest()
-    if len(files) != 247 or len(set(files)) != 247 or digest != (
-            '928d015eb121929242cc504da7d8c3871134941a4672cd5fac4ae69dda100316'):
-        raise ValueError('Meson input inventory differs from the held archive selection')
-    return files
+    if len(files) != count or len(set(files)) != count or digest != inventory_pin:
+        raise ValueError(name + ' input inventory differs from the held archive selection')
+    if empty_pin is not None:
+        digest = hashlib.sha256(('\n'.join(sorted(lists['empty_files'])) + '\n').encode()).hexdigest()
+        if digest != empty_pin:
+            raise ValueError(name + ' empty inventory differs from the held archive selection')
+    return files, lists['empty_files']
 
 
 PYTHON_INPUT_FILES['python-flit-core'] = (
@@ -114,11 +120,17 @@ PYTHON_INPUT_FILES['python-flit-core'] = (
     'vendor/tomli-1.2.3.dist-info/METADATA vendor/tomli/__init__.py '
     'vendor/tomli/_parser.py vendor/tomli/_re.py vendor/tomli/_types.py '
     'vendor/tomli/py.typed versionno.py wheel.py').split()
-PYTHON_INPUT_FILES['meson'] = meson_input_files()
+PYTHON_INPUT_FILES['meson'], _ = literal_python_input_files(
+    'meson', '1.12.1', 247,
+    '928d015eb121929242cc504da7d8c3871134941a4672cd5fac4ae69dda100316')
+PYTHON_INPUT_FILES['python-setuptools'], SETUPTOOLS_EMPTY = literal_python_input_files(
+    'python-setuptools', '84.2.1', 332,
+    'e31d6856ef3d8e3a6fa5b622f7507a4c3efd0af2e0eae52c736b1be53912ba25',
+    '9526b3eb1d3e2f51ae1ec0e17b9401e58c89ffea58522c6f600d43e4365c19b7')
 PYTHON_INPUT_NOTICES = {'python-packaging': ['LICENSE', 'LICENSE.APACHE', 'LICENSE.BSD'],
                        'python-pyproject-hooks': ['LICENSE'], 'python-build': ['LICENSE'],
                        'python-installer': ['LICENSE'], 'python-flit-core': ['LICENSE'],
-                       'meson': ['COPYING']}
+                       'meson': ['COPYING'], 'python-setuptools': ['LICENSE']}
 PYTHON_INPUT_READMES = {name: 'README.md' if name in ('python-build', 'python-installer', 'meson')
                         else 'README.rst' for name in PYTHON_INPUTS}
 PYTHON_INPUT_EMPTY = {name: ['py.typed'] + (['_compat/__init__.py'] if name == 'python-build' else [])
@@ -126,9 +138,11 @@ PYTHON_INPUT_EMPTY = {name: ['py.typed'] + (['_compat/__init__.py'] if name == '
 PYTHON_INPUT_EMPTY.update({'python-flit-core': ['vendor/__init__.py'],
                           'meson': ('__init__.py backend/__init__.py cmake/data/__init__.py '
                                     'compilers/mixins/__init__.py dependencies/data/__init__.py '
-                                    'templates/__init__.py utils/__init__.py').split()})
+                                    'templates/__init__.py utils/__init__.py').split(),
+                          'python-setuptools': SETUPTOOLS_EMPTY})
 PYTHON_INPUT_PREFIX = {name: ('' if name in ('python-flit-core', 'meson') else 'src/') + module
                        for name, module in PYTHON_MODULES.items()}
+PYTHON_INPUT_PREFIX['python-setuptools'] = ''
 PYTHON_INPUT_NESTED = {
     name: sorted({str(parent) for file in files
                   for parent in Path(PYTHON_INPUT_PREFIX[name], file).parents
@@ -865,7 +879,8 @@ def static_dev_inputs(case):
 
 def python_input_sources(case):
     name = case.package
-    base = PYTHON_INPUT_PREFIX[name] + '/'
+    base = PYTHON_INPUT_PREFIX[name]
+    base = base + '/' if base else ''
     empty = {base + f for f in PYTHON_INPUT_EMPTY[name]}
     for file in [base + f for f in PYTHON_INPUT_FILES[name]] + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
         path = case.source / file
@@ -877,6 +892,15 @@ def python_input_sources(case):
             (case.source / base / '_scripts' / launcher).write_bytes(b'synthetic Windows launcher')
     if name == 'meson':
         (case.source / base / 'scripts/cmd_or_ps.ps1').write_bytes(b'synthetic Windows helper')
+    if name == 'python-setuptools':
+        omitted = ['setuptools/' + prefix + suffix for prefix in ('cli', 'gui')
+                   for suffix in ('-32.exe', '-64.exe', '-arm64.exe', '.exe')]
+        omitted += ['setuptools/launcher manifest.xml', 'setuptools/_vendor/ruff.toml',
+                    'setuptools/tests/unselected.py', 'distutils-precedence.pth']
+        for file in omitted:
+            path = case.source / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'synthetic excluded input')
 
 
 def hardware_data_inputs(case):

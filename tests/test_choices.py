@@ -1129,7 +1129,8 @@ class ChoiceTests(unittest.TestCase):
 
     def test_python_input_previews(self):
         self.check_tool_previews({name: {} for name in PYTHON_INPUTS},
-                                 {name: [module] for name, module in PYTHON_MODULES.items()})
+                                 {name: ['setuptools', '_distutils_hack'] if name == 'python-setuptools' else [module]
+                                  for name, module in PYTHON_MODULES.items()})
         for name in PYTHON_INPUTS:
             for flag in ('+wheel', '+bytecode', '+network', '+site-packages', '+tests'):
                 self.command('base/' + name, '--use=' + flag, code=64)
@@ -1149,8 +1150,9 @@ class ChoiceTests(unittest.TestCase):
                                           omit=('MAKE', 'BUILD_SHELL', 'CC', 'CXX', 'AR', 'RANLIB', 'SED',
                                                 'PYTHON', 'BUILD_TRIPLE', 'HOST_TRIPLE'))
                         self.assertEqual(result.returncode, 0, result.stderr)
-                    payload = {'share/origins/python/' + module + '/' + f:
-                               original[PYTHON_INPUT_PREFIX[name] + '/' + f] for f in PYTHON_INPUT_FILES[name]}
+                    payload = {str(Path('share/origins/python', module, f)):
+                               original[str(Path(PYTHON_INPUT_PREFIX[name], f))]
+                               for f in PYTHON_INPUT_FILES[name]}
                     payload.update({'share/licenses/' + name + '/' + f: original[f]
                                     for f in PYTHON_INPUT_NOTICES[name]})
                     if profile == 'default':
@@ -1177,8 +1179,18 @@ class ChoiceTests(unittest.TestCase):
                     # Exercise each data-file kind and all required empty files without
                     # multiplying four invalid forms across every Python module.
                     files = ['mesonmain.py'] + [f for f in files if not f.endswith('.py')] + PYTHON_INPUT_EMPTY[name]
-                files = [PYTHON_INPUT_PREFIX[name] + '/' + f for f in files]
-                empty = {PYTHON_INPUT_PREFIX[name] + '/' + f for f in PYTHON_INPUT_EMPTY[name]}
+                if name == 'python-setuptools':
+                    # Sample module, schema, template, spaced and bundled notice paths.
+                    files = ['_distutils_hack/override.py', 'setuptools/build_meta.py',
+                             'setuptools/config/setuptools.schema.json',
+                             'setuptools/script (dev).tmpl',
+                             'setuptools/_vendor/jaraco/text/Lorem ipsum.txt',
+                             'setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE',
+                             'setuptools/_vendor/autocommand-2.2.2.dist-info/REQUESTED',
+                             'setuptools/compat/__init__.py',
+                             'setuptools/_vendor/packaging/py.typed']
+                files = [str(Path(PYTHON_INPUT_PREFIX[name], f)) for f in files]
+                empty = {str(Path(PYTHON_INPUT_PREFIX[name], f)) for f in PYTHON_INPUT_EMPTY[name]}
                 for relative in files + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
                     path = case.source / relative
                     data = path.read_bytes()
