@@ -7,7 +7,7 @@
       "id": "PYTHON-INPUTS-130",
       "owner": "Aether-origins",
       "milestone": "OR-04",
-      "requirement": "Stage the exact packaging and pyproject_hooks source trees with empty type markers, notices and optional READMEs.",
+      "requirement": "Stage selected build, installer, packaging and pyproject_hooks sources with required empty files, notices and optional READMEs. Exclude Windows launchers.",
       "forbidden": "Package execution, unexpected files, missing or unsafe inputs, stale stage and silent copy failures.",
       "status": "covered-host",
       "gap": "Synthetic tools only. No target execution, SDK or authentication.",

@@ -368,6 +368,8 @@ round-robin across five sequential processes. Each group must pass within
 tests check the selected manual and notice payloads. Synthetic Python
 module fixtures check the exact source lists, empty type markers, notices,
 optional READMEs and input rejection without importing staged code.
+They verify that the empty build compatibility initializer survives and
+the eight Windows launcher templates stay out of the installer stage.
 Synthetic hardware database fixtures check selected bytes, modes, notices, optional READMEs
 and failure handling without invoking device tools. Synthetic encoding
 library fixtures check parser reuse, static targets, header selection,

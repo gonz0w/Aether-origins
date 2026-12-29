@@ -1,0 +1,94 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: Python consumer and native oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+directory "$source"
+cd "$source"
+
+payloads='__init__.py
+__main__.py
+_core.py
+_scripts/__init__.py
+destinations.py
+exceptions.py
+records.py
+scripts.py
+sources.py
+utils.py'
+empty_files='py.typed'
+notices='LICENSE'
+
+check_release() {
+    directory src
+    directory src/installer
+    directory src/installer/_scripts
+    for file in $payloads; do regular_file "src/installer/$file"; done
+    # Preserve the release's intentionally empty files.
+    for file in $empty_files; do
+        test -f "src/installer/$file" && test ! -L "src/installer/$file" &&
+            test ! -s "src/installer/$file" || exit 64
+    done
+    for file in $notices; do regular_file "$file"; done
+    if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build) check_release ;; # Preserve shipped sources without execution.
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/python-installer" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_release
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        target=$usr/share/origins/python/installer
+        mkdir -p "$target" "$usr/share/licenses/python-installer"
+        mkdir "$target/_scripts"
+        for file in $payloads $empty_files; do
+            cp "src/installer/$file" "$target/$file"
+            chmod 0644 "$target/$file"
+        done
+        for file in $notices; do
+            cp "$file" "$usr/share/licenses/python-installer/$file"
+            chmod 0644 "$usr/share/licenses/python-installer/$file"
+        done
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/python-installer"
+            cp README.md "$usr/share/doc/python-installer/README.md"
+            chmod 0644 "$usr/share/doc/python-installer/README.md"
+        fi ;;
+esac

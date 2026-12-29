@@ -1246,5 +1246,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/python-build": {
+    "version": "1.6.1",
+    "inputs": {
+      "source.kv": "9434d3426f9cd4b3f9e41df08225e65be7a06144e9f005767e0b9c2f3c59a7f1",
+      "package.mk.in": "d66d5b5a571cdfd90baa82c5f9829fc91afd7745f04bb25db09cd2873e7e5d75",
+      "phases.sh.in": "9c7fb907a80b2a6fc87bbbb542bf1e2dc1b47c664f7040649e11e9e05dcf4c15"
+    },
+    "fixed": [
+      "build"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/python-installer": {
+    "version": "1.1.0",
+    "inputs": {
+      "source.kv": "3a9368fb1542a31e22c11cdbead735d591f4679f6f811f884bac660b0f54bb2c",
+      "package.mk.in": "6e1ab7b01588d82f68c8ae6b158d9d3dc36664408b08d8ef6269fcb9a512a73c",
+      "phases.sh.in": "61251a18288da98106b7411b6f3077890ea8cb20b1f8fc8acc9b1b220bc1e8bb"
+    },
+    "fixed": [
+      "installer"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

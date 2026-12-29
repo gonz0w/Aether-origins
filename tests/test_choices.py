@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, HARDWARE_NOTICES, hardware_data_inputs, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -1141,7 +1141,7 @@ class ChoiceTests(unittest.TestCase):
                     python_input_sources(case)
                     env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
                     if profile == 'lean':
-                        (case.source / 'README.rst').unlink()
+                        (case.source / PYTHON_INPUT_READMES[name]).unlink()
                     original = {str(p.relative_to(case.source)): p.read_bytes()
                                 for p in case.source.rglob('*') if p.is_file()}
                     for phase in ('patch', 'configure', 'build', 'stage-install'):
@@ -1154,7 +1154,8 @@ class ChoiceTests(unittest.TestCase):
                     payload.update({'share/licenses/' + name + '/' + f: original[f]
                                     for f in PYTHON_INPUT_NOTICES[name]})
                     if profile == 'default':
-                        payload['share/doc/' + name + '/README.rst'] = original['README.rst']
+                        readme = PYTHON_INPUT_READMES[name]
+                        payload['share/doc/' + name + '/' + readme] = original[readme]
                     self.assert_payload(case, payload)
                     self.assertEqual({p.name for p in case.stage.iterdir()}, {'usr'})
                     self.assertEqual(original, {str(p.relative_to(case.source)): p.read_bytes()
@@ -1172,13 +1173,14 @@ class ChoiceTests(unittest.TestCase):
                 for phase in ('configure', 'build', 'stage-install'):
                     self.assertEqual(case.run(phase, changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
                 files = ['src/' + module + '/' + f for f in PYTHON_INPUT_FILES[name]]
-                for relative in files + PYTHON_INPUT_NOTICES[name] + ['README.rst']:
+                empty = {'src/' + module + '/' + f for f in PYTHON_INPUT_EMPTY[name]}
+                for relative in files + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
                     path = case.source / relative
                     data = path.read_bytes()
                     for invalid in ('missing', 'size', 'symlink', 'directory'):
                         path.unlink()
                         if invalid == 'size':
-                            path.write_bytes(b'nonempty' if path.name == 'py.typed' else b'')
+                            path.write_bytes(b'nonempty' if relative in empty else b'')
                         elif invalid == 'symlink':
                             path.symlink_to(case.source / 'absent')
                         elif invalid == 'directory':
@@ -1191,7 +1193,7 @@ class ChoiceTests(unittest.TestCase):
                         elif invalid != 'missing':
                             path.unlink()
                         path.write_bytes(data)
-                nested = 'licenses' if name == 'python-packaging' else '_in_process'
+                nested = PYTHON_INPUT_NESTED[name]
                 for relative in ('src', 'src/' + module, 'src/' + module + '/' + nested):
                     path = case.source / relative
                     saved = case.root / 'saved-directory'

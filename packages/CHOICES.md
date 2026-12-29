@@ -7,6 +7,8 @@ Start with the package alone to see its upstream pin, supported choices,
 fixed settings and unpatched selection.
 
 ```sh
+python3 -B tools/package_choices.py base/python-build --profile lean
+python3 -B tools/package_choices.py base/python-installer --use=-docs
 python3 -B tools/package_choices.py base/python-packaging --profile lean
 python3 -B tools/package_choices.py base/python-pyproject-hooks --use=-docs
 python3 -B tools/package_choices.py base/hwdata --profile lean
@@ -114,6 +116,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 
 | Package | Default | Effect of changing it |
 | --- | --- | --- |
+| [base/python-build](base/python-build/1.6.1/README.md) | +docs | Lean omits README.md. Both profiles keep the frontend sources, empty type marker, empty compatibility initializer and LICENSE. |
+| [base/python-installer](base/python-installer/1.1.0/README.md) | +docs | Lean omits README.md. Both profiles keep Python sources, py.typed and LICENSE and exclude Windows launchers. |
 | [base/python-packaging](base/python-packaging/26.4/README.md) | +docs | Lean omits README.rst. Both profiles keep the module tree, py.typed and all three license files. |
 | [base/python-pyproject-hooks](base/python-pyproject-hooks/1.3.3/README.md) | +docs | Lean omits README.rst. Both profiles keep the module tree including the helper, py.typed and LICENSE. |
 | [base/hwdata](base/hwdata/0.414/README.md) | +docs | Lean omits README. Both profiles keep pci.ids, usb.ids, COPYING and LICENSE. |

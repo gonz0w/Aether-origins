@@ -68,8 +68,10 @@ STATIC_DEV_SOURCE = {
 STATIC_DEV_CONFIG = {'gdbm': ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h'],
                      'libb2': ['Makefile', 'src/Makefile', 'src/config.h']}
 
-PYTHON_INPUTS = {'python-packaging': '26.4', 'python-pyproject-hooks': '1.3.3'}
-PYTHON_MODULES = {'python-packaging': 'packaging', 'python-pyproject-hooks': 'pyproject_hooks'}
+PYTHON_INPUTS = {'python-packaging': '26.4', 'python-pyproject-hooks': '1.3.3',
+                 'python-build': '1.6.1', 'python-installer': '1.1.0'}
+PYTHON_MODULES = {'python-packaging': 'packaging', 'python-pyproject-hooks': 'pyproject_hooks',
+                  'python-build': 'build', 'python-installer': 'installer'}
 PYTHON_INPUT_FILES = {
     'python-packaging': ('__init__.py _elffile.py _manylinux.py _musllinux.py _parser.py '
                          '_ranges.py _structures.py _tokenizer.py dependency_groups.py direct_url.py '
@@ -78,9 +80,24 @@ PYTHON_INPUT_FILES = {
                          'version.py').split(),
     'python-pyproject-hooks': ('__init__.py _impl.py _in_process/__init__.py '
                               '_in_process/_in_process.py py.typed').split(),
+    'python-build': ('__init__.py __main__.py _builder.py _compat/__init__.py '
+                     '_compat/importlib.py _compat/tarfile.py _compat/tomllib.py _ctx.py '
+                     '_exceptions.py _types.py _util.py env.py py.typed util.py').split(),
+    'python-installer': ('__init__.py __main__.py _core.py _scripts/__init__.py '
+                         'destinations.py exceptions.py py.typed records.py scripts.py '
+                         'sources.py utils.py').split(),
 }
 PYTHON_INPUT_NOTICES = {'python-packaging': ['LICENSE', 'LICENSE.APACHE', 'LICENSE.BSD'],
-                       'python-pyproject-hooks': ['LICENSE']}
+                       'python-pyproject-hooks': ['LICENSE'], 'python-build': ['LICENSE'],
+                       'python-installer': ['LICENSE']}
+PYTHON_INPUT_READMES = {name: 'README.md' if name in ('python-build', 'python-installer')
+                        else 'README.rst' for name in PYTHON_INPUTS}
+PYTHON_INPUT_EMPTY = {name: ['py.typed'] + (['_compat/__init__.py'] if name == 'python-build' else [])
+                      for name in PYTHON_INPUTS}
+PYTHON_INPUT_NESTED = {'python-packaging': 'licenses', 'python-pyproject-hooks': '_in_process',
+                       'python-build': '_compat', 'python-installer': '_scripts'}
+INSTALLER_LAUNCHERS = ('t32.exe t64-arm.exe t64.exe t_arm.exe '
+                       'w32.exe w64-arm.exe w64.exe w_arm.exe').split()
 
 HARDWARE_DATA = {'hwdata': '0.414', 'smartmontools': '7.5'}
 HARDWARE_FILES = {'hwdata': ['pci.ids', 'usb.ids'], 'smartmontools': ['drivedb.h']}
@@ -811,11 +828,15 @@ def static_dev_inputs(case):
 def python_input_sources(case):
     name = case.package
     base = 'src/' + PYTHON_MODULES[name] + '/'
-    for file in [base + f for f in PYTHON_INPUT_FILES[name]] + PYTHON_INPUT_NOTICES[name] + ['README.rst']:
+    empty = {base + f for f in PYTHON_INPUT_EMPTY[name]}
+    for file in [base + f for f in PYTHON_INPUT_FILES[name]] + PYTHON_INPUT_NOTICES[name] + [PYTHON_INPUT_READMES[name]]:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b'' if file.endswith('/py.typed') else ('synthetic ' + file + '\n').encode())
+        path.write_bytes(b'' if file in empty else ('synthetic ' + file + '\n').encode())
     (case.source / base / 'unselected.py').write_bytes(b'unselected module')
+    if name == 'python-installer':
+        for launcher in INSTALLER_LAUNCHERS:
+            (case.source / base / '_scripts' / launcher).write_bytes(b'synthetic Windows launcher')
 
 
 def hardware_data_inputs(case):
