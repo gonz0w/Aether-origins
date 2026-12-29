@@ -1058,7 +1058,7 @@
     },
     {
       "id": "DOC-45",
-      "surface": "X.Org server and Xtrans source previews, tzcode and tzdata inputs, Setuptools, Meson, Flit Core, build, installer, packaging and pyproject_hooks module sources, hwdata and smartmontools databases, libtasn1, libcbor, GDBM, libb2, GNU Parallel, Zsh developer completions, GNU bc and dc, tmux, libedit, attr, acl, libestr, libfastjson, libmd, libbsd, popt, libpipeline, libpsl, libxslt, offline libidn2, GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, RHash, fzf, shfmt, direnv, yq, ripgrep, fd, bat, eza, libxml2, HTTP libraries and ngtcp2 transport core, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
+      "surface": "X.Org server and Xtrans source previews, tzcode and tzdata inputs, Setuptools, Meson, Flit Core, build, installer, packaging and pyproject_hooks module sources, hwdata and smartmontools databases, libtasn1, libcbor, GDBM, libb2, GNU Parallel, Zsh developer completions, GNU bc and dc, tmux, libedit, attr, acl, libestr, libfastjson, libmd, libbsd, popt, libpipeline, libpsl, libxslt, offline libidn2, GNU libiconv, libunistring, GMP, MPFR, GNU MPC, libffi, mpdecimal, event libraries, PCRE2, SQLite, RHash, fzf, shfmt, direnv, yq, ripgrep, fd, bat, eza, hyperfine, procs, bottom, libxml2, HTTP libraries and ngtcp2 transport core, terminal library, shell and mawk drafts, shell utilities and Oniguruma, static data libraries, source generators, build tools, archive commands and static libraries, text and file utilities, source preparation, compression and checksum CLI recipe options, package flags, bounded catalog reads, exact-base patch previews, standalone comm handoff and guest install verification, vanilla puff cold install verification, bin-writer source comparison, import timeout and cold install verification, pkg-mgr inspection, private GNU Make builds, registration and development guest import",
       "kind": "workflow",
       "owner": "Aether-origins",
       "status": "draft",
@@ -1118,6 +1118,9 @@
         "packages/base/fd/10.5.0/README.md",
         "packages/base/bat/0.26.1/README.md",
         "packages/base/eza/0.23.5/README.md",
+        "packages/base/hyperfine/2.0.0/README.md",
+        "packages/base/procs/0.14.12/README.md",
+        "packages/base/bottom/0.15.0/README.md",
         "packages/base/libxml2/2.15.4/README.md",
         "packages/base/brotli/1.2.1/README.md",
         "packages/base/nghttp2/1.71.0/README.md",

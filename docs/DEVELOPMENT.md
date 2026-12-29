@@ -403,11 +403,13 @@ prefixes for MPFR and GNU MPC. For libffi and mpdecimal, synthetic tools check t
 headers and notices in each profile. Development library tests
 check the generated libevent, PCRE2 and libxml2 headers, the libuv
 header tree and ISC notice, and the SQLite compiler and archiver calls.
-For ripgrep, fd, bat and eza, record the frozen offline Cargo command and private
+For the Rust command drafts, record the frozen offline Cargo command and private
 target directory with a fake wrapper. Check the package and binary names,
 both documentation profiles, retained notices and rejection of stale or
 linked paths. Confirm bat clears asset and naming overrides, even with
-docs off. Check eza's nested license files. Do not invoke Cargo or run build scripts in these tests.
+docs off. Check eza's nested license files. Verify that hyperfine, procs
+and bottom clear their generator overrides and that bottom requests btm
+without nightly settings. Do not invoke Cargo or run build scripts in these tests.
 For fzf, shfmt, direnv and yq, use a recording wrapper to check the offline environment,
 entry points and stage contents. Retain license and dependency notices in
 both profiles. No Go toolchain or live module cache is used in these tests.

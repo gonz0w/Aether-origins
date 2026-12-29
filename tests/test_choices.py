@@ -963,6 +963,10 @@ class ChoiceTests(unittest.TestCase):
                  'CARGO_BUILD_RUSTC_WRAPPER', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER',
                  'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS')
         overrides = {'bat': ('BAT_ASSETS_GEN_DIR', 'PROJECT_NAME', 'PROJECT_EXECUTABLE'),
+                     'hyperfine': ('SHELL_COMPLETIONS_DIR',),
+                     'procs': ('COMPLETION_PATH', 'MAN_PATH'),
+                     'bottom': ('BTM_GENERATE', 'COMPLETION_DIR', 'MANPAGE_DIR',
+                                'BTM_BUILD_RELEASE_CALLER', 'GITHUB_SHA', 'NIGHTLY_VERSION'),
                      'ripgrep': ('RIPGREP_BUILD_GIT_HASH',), 'fd': ('RIPGREP_BUILD_GIT_HASH',)}
         for name in RUST_SEARCH_TOOLS:
             for profile in ('default', 'lean'):
