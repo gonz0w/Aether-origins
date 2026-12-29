@@ -1,0 +1,135 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+build=$WRKDIR/build
+library=$build/lib/.libs/libtasn1.a
+directory "$source"
+cd "$source"
+
+check_release() {
+    for dir in lib lib/includes lib/gl doc; do directory "$source/$dir"; done
+    for file in lib/ASN1.c lib/ASN1.y lib/includes/libtasn1.h.in lib/libtasn1.map NEWS.md doc/libtasn1.texi; do
+        regular_file "$source/$file"
+    done
+    fresh "$source/.git"
+}
+
+check_config() {
+    for dir in "$build" "$build/lib" "$build/lib/includes" "$build/lib/gl"; do directory "$dir"; done
+    for file in Makefile config.h lib/Makefile lib/gl/Makefile lib/includes/libtasn1.h; do
+        regular_file "$build/$file"
+    done
+    private_path "${SED:?pinned sed wrapper required}"
+    grep -Fxq "SED = $SED" "$build/lib/Makefile" || exit 64
+    grep -Fxq 'YACC = false' "$build/lib/Makefile" || exit 64
+    grep -Fxq 'LIBS = ' "$build/lib/Makefile" || exit 64
+    check_release
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${BUILD_SHELL:?pinned shell wrapper required}"
+        bound_tool "${SED:?pinned sed wrapper required}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" SED
+        export MAKEFLAGS='' MFLAGS='' LIBS='' YACC=false
+        check_release
+        if test "$1" = configure; then
+            bound_tool "${CC:?target compiler wrapper required}"
+            bound_tool "${AR:?target archiver wrapper required}"
+            bound_tool "${RANLIB:?target ranlib wrapper required}"
+            : "${CFLAGS?required}" "${CPPFLAGS?required}" "${LDFLAGS?required}"
+            : "${BUILD_TRIPLE:?required}" "${HOST_TRIPLE:?required}"
+            test "$BUILD_TRIPLE" != "$HOST_TRIPLE" || exit 64
+            regular_file configure
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" \
+                --disable-shared --enable-static --disable-doc --disable-gcc-warnings
+            check_config
+        else
+            bound_tool "${MAKE:?pinned GNU Make wrapper required}"
+            check_config
+            fresh "$build/lib/gl/.libs"
+            fresh "$build/lib/gl/libgnu.la"
+            fresh "$build/lib/.libs"
+            cd "$build"
+            "$MAKE" -j1 -C lib/gl SHELL="$BUILD_SHELL" SED="$SED" all
+            directory "$build/lib/gl/.libs"
+            regular_file "$build/lib/gl/.libs/libgnu.a"
+            regular_file "$build/lib/gl/libgnu.la"
+            "$MAKE" -j1 -C lib -o ASN1.c SHELL="$BUILD_SHELL" SED="$SED" libtasn1.la
+            check_config
+            directory "$build/lib/.libs"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libtasn1" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$build/lib/.libs"
+        regular_file "$library"
+        for file in COPYING COPYING.LESSERv2; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include" "$usr/share/licenses/libtasn1"
+        cp "$library" "$usr/lib/libtasn1.a"
+        cp "$build/lib/includes/libtasn1.h" "$usr/include/libtasn1.h"
+        for file in COPYING COPYING.LESSERv2; do
+            cp "$file" "$usr/share/licenses/libtasn1/$file"
+            chmod 0644 "$usr/share/licenses/libtasn1/$file"
+        done
+        chmod 0644 "$usr/lib/libtasn1.a" "$usr/include/libtasn1.h"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libtasn1"
+            cp README "$usr/share/doc/libtasn1/README"
+            chmod 0644 "$usr/share/doc/libtasn1/README"
+        fi ;;
+esac

@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 76 package drafts.
+The **local authoring layout** now includes 78 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 76 drafts to the
+[local catalog](../../packages/choices.json) binds the 78 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -185,6 +185,24 @@ Package docs declare host/bootstrap, generator, target-runtime and test requirem
 with known versus unresolved identities. They are not a dependency lock. Promotion
 needs exact package records for all required roles, including the same provider in
 multiple roles; never drop an edge to fit a synthetic homogeneous owner fixture.
+
+### Encoding libraries
+
+[libtasn1](../../packages/base/libtasn1/4.21.0/README.md) uses the
+release parser ASN1.c and generates libtasn1.h for the target. Configure
+resets modification times on NEWS.md and doc/libtasn1.texi even when
+documentation is disabled. Supply an isolated writable copy with no
+links to the original archive or shared source files. Keep the bundled
+gnulib build private. Check target ABI and link closure before considering
+this library for GnuTLS.
+
+[libcbor](../../packages/base/libcbor/0.15.2/README.md) pairs its source
+headers with configuration.h and cbor_export.h from the same build.
+Keep host dpkg discovery and automatic release link-time optimization
+off. Bind the SDK and review byte order, resource limits and compiler
+feature probes before linking a consumer such as libfido2.
+
+Neither draft selects a provider. Lean omits only the overview files.
 
 ### Static GDBM and libb2
 

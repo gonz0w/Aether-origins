@@ -49,6 +49,16 @@ EVENT_HEADERS = {
 }
 INET_NOTICE = (b'/*\n * Copyright (c) 2004 by Internet Systems Consortium, Inc. ("ISC")\n'
                b' * Permission to use fixture\n */\n')
+ENCODING_LIBS = {'libtasn1': '4.21.0', 'libcbor': '0.15.2'}
+ENCODING_ARCHIVES = {'libtasn1': 'libtasn1.a', 'libcbor': 'libcbor.a'}
+ENCODING_SOURCE = {'libtasn1': ['lib/' + f for f in ['ASN1.c', 'ASN1.y', 'includes/libtasn1.h.in', 'libtasn1.map']] + ['NEWS.md', 'doc/libtasn1.texi']}
+ENCODING_CONFIG = {'libtasn1': ['config.h', 'Makefile', 'lib/Makefile', 'lib/gl/Makefile', 'lib/includes/libtasn1.h'],
+                   'libcbor': ['CMakeCache.txt', 'build.ninja', 'cbor/configuration.h', 'src/cbor/cbor_export.h']}
+CBOR_HEADERS = ['cbor.h'] + ['cbor/' + n + '.h' for n in 'arrays bytestrings callbacks common data encoding floats_ctrls ints maps serialization streaming strings tags'.split()] + ['cbor/internal/' + n + '.h' for n in 'array_utils builder_callbacks encoders loaders map_utils memory_utils stack unicode'.split()]
+CBOR_NOTICES = ['LICENSE.md'] + ['LICENSES/' + n + '.txt' for n in 'Apache-2.0 BSD-2-Clause BSD-3-Clause CC0-1.0 MIT'.split()]
+CBOR_OFF = 'BUILD_SHARED_LIBS BUILD_TESTING WITH_TESTS WITH_EXAMPLES WITH_BENCHMARKS SANITIZE COVERAGE HUGE_FUZZ PRINT_FUZZ CMAKE_INTERPROCEDURAL_OPTIMIZATION CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE'.split()
+ENCODING_SOURCE['libcbor'] = ['CMakeLists.txt', 'CMakeModules/JoinPaths.cmake', 'src/CMakeLists.txt', 'src/cbor/configuration.h.in'] + ['src/' + h for h in CBOR_HEADERS]
+
 STATIC_DEV = {'gdbm': '1.26', 'libb2': '0.98.1'}
 STATIC_DEV_ARCHIVES = {'gdbm': 'libgdbm.a', 'libb2': 'libb2.a'}
 STATIC_DEV_SOURCE = {
@@ -163,7 +173,7 @@ HTTP_HEADERS = {'brotli': ['c/include/brotli/' + name + '.h' for name in
 HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h'}
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
-PACKAGES = {**STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {**ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -207,7 +217,7 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'VERSION', 'NOSTRIP', 'OPTIMIZE', 'LDOPTIMIZE', 'CPUS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
-              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS', 'ax_cv_check_cflags___O3', 'ax_cv_have_ssse3_ext')
+              'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'CMAKE_BUILD_PARALLEL_LEVEL', 'CMAKE_TOOLCHAIN_FILE', 'NINJA', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS', 'ax_cv_check_cflags___O3', 'ax_cv_have_ssse3_ext')
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
@@ -275,6 +285,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'config.h', 'lib/Makefile', 'lib/config.h', 'include/iconv.h', 'include/iconv.h.inst', 'libcharset/Makefile', 'libcharset/config.h', 'libcharset/lib/Makefile', 'libcharset/include/localcharset.h', 'libcharset/include/libcharset.h.inst']
             if name == 'bc':
                 paths = ['Makefile', 'lib/Makefile', 'bc/Makefile', 'dc/Makefile', 'config.h']
+            if name == 'libtasn1':
+                paths = ['config.h', 'Makefile', 'lib/Makefile', 'lib/gl/Makefile', 'lib/includes/libtasn1.h']
             if name == 'gdbm':
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
@@ -334,6 +346,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['src/.libs/libestr.a']
             elif name == 'libfastjson':
                 paths = ['.libs/libfastjson.a', '.libs/libfastjson-internal.a', 'libfastjson-internal.la']
+            elif name == 'libtasn1':
+                part = sys.argv[sys.argv.index('-C') + 1]
+                paths = {'lib/gl': ['lib/gl/libgnu.la', 'lib/gl/.libs/libgnu.a'], 'lib': ['lib/.libs/libtasn1.a']}[part]
             elif name in ('gdbm', 'libb2'):
                 paths = ['src/.libs/' + ('libgdbm.a' if name == 'gdbm' else 'libb2.a')]
             elif name in ('libmd', 'libbsd'):
@@ -400,6 +415,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text('LIBBSD_SYS_TIME_BITS = 64\\nLIBBSD_SYS_HAS_TIME64 = 1\\n')
             if name == 'libbsd' and path == 'config.h':
                 output.write_text(''.join('#define LIBBSD_ABI_' + n + ' 1\\n' for n in 'ERR_H BSD_GETOPT MD5 NLIST READPASSPHRASE PWCACHE STRINGLIST TIMECONV VIS'.split()) + '#define LIBBSD_SYS_TIME_BITS 64\\n#define LIBBSD_SYS_HAS_TIME64 1\\n')
+            if name == 'libtasn1' and path == 'lib/Makefile':
+                output.write_text('SED = ' + os.environ['SED'] + '\\nLIBS = \\nYACC = false\\n')
             if name in ('gdbm', 'libb2') and path == 'src/Makefile':
                 text = 'SED = ' + os.environ['SED'] + '\\nLIBS = \\n'
                 if name == 'gdbm':
@@ -461,15 +478,24 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
     if sys.argv[1] == '-S':
         build = pathlib.Path(sys.argv[4])
         (build / 'CMakeCache.txt').write_text('fixture')
+        if name == 'libcbor':
+            lines = ['CMAKE_TOOLCHAIN_FILE:FILEPATH=' + os.environ['CMAKE_TOOLCHAIN_FILE'], 'CMAKE_MAKE_PROGRAM:FILEPATH=' + os.environ['NINJA'], 'CMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=' + str(build / 'out'), 'DPKG_CMD:STRING=OFF', 'CMAKE_BUILD_TYPE:STRING=Release', 'CMAKE_C_STANDARD:STRING=99']
+            lines += [k + ':BOOL=OFF' for k in 'BUILD_SHARED_LIBS BUILD_TESTING WITH_TESTS WITH_EXAMPLES WITH_BENCHMARKS SANITIZE COVERAGE HUGE_FUZZ PRINT_FUZZ CMAKE_INTERPROCEDURAL_OPTIMIZATION CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE'.split()]
+            lines += [k + ':BOOL=ON' for k in ('FETCHCONTENT_FULLY_DISCONNECTED', 'FETCHCONTENT_UPDATES_DISCONNECTED')]
+            (build / 'CMakeCache.txt').write_text('\\n'.join(lines) + '\\n')
         if os.environ.get('FIXTURE_HTTP_VERSION'):
             version = build / 'lib/includes' / os.environ['FIXTURE_HTTP_VERSION']
             version.parent.mkdir(parents=True)
             version.write_bytes(b'target version')
         if os.environ.get('FIXTURE_DEV_GENERATED'):
             for header in os.environ['FIXTURE_DEV_GENERATED'].split():
+                if header == os.environ.get('FIXTURE_OMIT_OUTPUT'):
+                    continue
                 path = build / header
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b'target header')
+        if name == 'libcbor':
+            (build / 'build.ninja').write_bytes(b'fixture')
         if name == 'libzip':
             (build / 'zipconf.h').write_text('#define ZIP_STATIC')
         elif name == 'expat':
@@ -482,7 +508,8 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
         out.mkdir(exist_ok=True)
         archive = os.environ.get('FIXTURE_ARCHIVE', name + '.a')
         for archive in os.environ.get('FIXTURE_HTTP_ARCHIVES', archive).split():
-            (out / archive).write_bytes(name.encode())
+            if archive != os.environ.get('FIXTURE_OMIT_OUTPUT'):
+                (out / archive).write_bytes(name.encode())
 if os.environ.get('FIXTURE_SQLITE') and not os.environ.get('FIXTURE_EXIT'):
     if sys.argv[1] == 'rcs':
         if os.environ.get('FIXTURE_SQLITE_AR_EXIT'):
@@ -725,6 +752,26 @@ def archive_inputs(case):
         else:
             files += ['lib/zip.h', 'man/libzip.man']
     for file in files:
+        path = case.source / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(file.encode())
+
+
+def encoding_lib_inputs(case):
+    name = case.package
+    if name == 'libtasn1':
+        (case.source / 'lib/gl').mkdir(parents=True)
+        case.env.update(FIXTURE_BUILDER=name, CC=str(case.tool), AR=str(case.tool),
+                        RANLIB=str(case.tool), SED=str(case.tool))
+        files = ['configure', 'COPYING', 'COPYING.LESSERv2', 'README']
+    else:
+        toolchain = case.root / 'target.cmake'
+        toolchain.write_text('synthetic owner SDK')
+        case.env.update(CMAKE=str(case.tool), NINJA=str(case.tool), CMAKE_TOOLCHAIN_FILE=str(toolchain),
+                        FIXTURE_LIBRARY=name, FIXTURE_ARCHIVE='libcbor.a',
+                        FIXTURE_DEV_GENERATED='cbor/configuration.h src/cbor/cbor_export.h')
+        files = CBOR_NOTICES + ['README.md']
+    for file in files + ENCODING_SOURCE[name]:
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
@@ -1659,6 +1706,11 @@ class PackageDraftTests(unittest.TestCase):
                             continue
                         if package in BUILD_TOOLS or package in GENERATORS:
                             (builder_inputs if package in BUILD_TOOLS else generator_inputs)(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package in ENCODING_LIBS:
+                            encoding_lib_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

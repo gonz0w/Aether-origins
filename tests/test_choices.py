@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
+            elif name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -730,6 +730,216 @@ class ChoiceTests(unittest.TestCase):
         self.check_tool_previews({'time': {}, 'which': {}, 'oniguruma': {}, 'jq': {'decnum': 'yes'}},
                                  {'oniguruma': ['libonig.a', 'oniguruma.h', 'oniggnu.h'],
                                   'jq': ['jq', 'external-oniguruma']})
+
+    def encoding_lib_commands(self, case):
+        build = str(case.source.parent / 'build')
+        if case.package == 'libtasn1':
+            common = ['SHELL=' + case.env['BUILD_SHELL'], 'SED=' + case.env['SED']]
+            return [[str(case.source / 'configure'), '--prefix=/usr', '--libdir=/usr/lib',
+                     '--build=build-fixture', '--host=target-fixture', '--disable-shared',
+                     '--enable-static', '--disable-doc', '--disable-gcc-warnings'],
+                    ['-j1', '-C', 'lib/gl', *common, 'all'],
+                    ['-j1', '-C', 'lib', '-o', 'ASN1.c', *common, 'libtasn1.la']]
+        return [['-S', '.', '-B', build, '-G', 'Ninja',
+                 '-DCMAKE_TOOLCHAIN_FILE:FILEPATH=' + case.env['CMAKE_TOOLCHAIN_FILE'],
+                 '-DCMAKE_MAKE_PROGRAM:FILEPATH=' + case.env['NINJA'],
+                 '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=' + build + '/out',
+                 '-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_BUILD_TYPE:STRING=Release', '-DCMAKE_C_STANDARD:STRING=99',
+                 *['-D' + key + ':BOOL=OFF' for key in CBOR_OFF],
+                 '-DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON', '-DFETCHCONTENT_UPDATES_DISCONNECTED:BOOL=ON',
+                 '-DDPKG_CMD:STRING=OFF'],
+                ['--build', build, '--parallel', '1', '--target', 'cbor']]
+
+    def encoding_lib_payload(self, case, docs):
+        name = case.package
+        if name == 'libtasn1':
+            payload = {'lib/libtasn1.a': b'lib/.libs/libtasn1.a',
+                       'include/libtasn1.h': b'lib/includes/libtasn1.h'}
+            payload.update({'share/licenses/libtasn1/' + f: f.encode() for f in ('COPYING', 'COPYING.LESSERv2')})
+            readme = 'README'
+        else:
+            payload = {'lib/libcbor.a': b'libcbor',
+                       'include/cbor/configuration.h': b'target header',
+                       'include/cbor/cbor_export.h': b'target header'}
+            payload.update({'include/' + h: ('src/' + h).encode() for h in CBOR_HEADERS})
+            payload.update({'share/licenses/libcbor/' + f: f.encode() for f in CBOR_NOTICES})
+            readme = 'README.md'
+        if docs:
+            payload['share/doc/' + name + '/' + readme] = readme.encode()
+        return payload
+
+    def test_encoding_lib_previews(self):
+        self.check_tool_previews({name: {} for name in ENCODING_LIBS},
+                                 {name: [ENCODING_ARCHIVES[name]] for name in ENCODING_LIBS})
+        for name in ENCODING_LIBS:
+            for flag in ('+shared', '+tests', '+native', '-licenses'):
+                self.command('base/' + name, '--use=' + flag, code=64)
+
+    def test_encoding_lib_phases(self):
+        for name in ENCODING_LIBS:
+            for profile in ('default', 'lean'):
+                with self.subTest(name=name, profile=profile), fixture(name) as case:
+                    encoding_lib_inputs(case)
+                    env = self.plan('base/' + name, '--profile', profile)['selection']['environment']
+                    if profile == 'lean':
+                        (case.source / ('README' if name == 'libtasn1' else 'README.md')).unlink()
+                    original = {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()}
+                    for phase in ('patch', 'configure', 'build', 'stage-install'):
+                        result = case.run(phase, changes={**env, 'LIBS': '-lambient', 'CONFIG_SITE': '/ambient',
+                                                         'MAKEFLAGS': 'ambient', 'MFLAGS': 'ambient'})
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assert_payload(case, self.encoding_lib_payload(case, profile == 'default'))
+                    self.assertEqual(original, {str(p.relative_to(case.source)): p.read_bytes() for p in case.source.rglob('*') if p.is_file()})
+                    events = case.events()
+                    self.assertEqual([e['argv'] for e in events], self.encoding_lib_commands(case))
+                    cwd = str(case.source.parent / 'build') if name == 'libtasn1' else str(case.source)
+                    self.assertEqual([e['cwd'] for e in events], [cwd] * len(events))
+                    if name == 'libtasn1':
+                        for event in events:
+                            for key, value in [('CONFIG_SITE', '/dev/null'), ('CONFIG_SHELL', case.env['BUILD_SHELL']),
+                                               ('SED', case.env['SED']), ('LIBS', ''), ('MAKEFLAGS', ''), ('MFLAGS', ''), ('YACC', 'false')]:
+                                self.assertEqual(event['environment'][key], value)
+                    self.assertNotEqual(case.run('build', changes=env).returncode, 0)
+                    self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                    self.assertEqual(case.events(), events)
+
+    def test_encoding_lib_rejections(self):
+        for name in ENCODING_LIBS:
+            with self.subTest(name=name), fixture(name) as case:
+                encoding_lib_inputs(case)
+                bindings = ('BUILD_SHELL', 'SED', 'CC', 'AR', 'RANLIB', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE') if name == 'libtasn1' else ('CMAKE', 'NINJA', 'CMAKE_TOOLCHAIN_FILE')
+                for key in bindings:
+                    self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+                for key in bindings:
+                    if key not in ('CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'BUILD_TRIPLE', 'HOST_TRIPLE'):
+                        self.assertEqual(case.run('configure', changes={key: 'relative'}).returncode, 64)
+                self.assertEqual(case.run('configure', changes={'ORIGINS_DOCS': 'auto'}).returncode, 64)
+                if name == 'libtasn1':
+                    self.assertEqual(case.run('configure', changes={'HOST_TRIPLE': 'build-fixture'}).returncode, 64)
+                    gitdir = case.source / '.git'
+                    gitdir.mkdir()
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    gitdir.rmdir()
+                for relative in (['configure'] if name == 'libtasn1' else []) + ENCODING_SOURCE[name]:
+                    path = case.source / relative
+                    data = path.read_bytes()
+                    for invalid in ('missing', 'empty', 'symlink'):
+                        if path.exists():
+                            path.unlink()
+                        if invalid == 'empty':
+                            path.write_bytes(b'')
+                        elif invalid == 'symlink':
+                            path.symlink_to(case.source / 'absent')
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        self.assertEqual(case.events(), [])
+                    path.unlink()
+                    path.write_bytes(data)
+                build = case.source.parent / 'build'
+                build.mkdir()
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                build.rmdir()
+                self.assertEqual(case.run('configure').returncode, 0)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                tool = 'MAKE' if name == 'libtasn1' else 'CMAKE'
+                self.assertNotEqual(case.run('build', omit=(tool,)).returncode, 0)
+                self.assertEqual(case.run('build', changes={tool: 'relative'}).returncode, 64)
+                for relative in ENCODING_CONFIG[name]:
+                    path = build / relative
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    path.unlink()
+                    path.write_bytes(data)
+                if name == 'libtasn1':
+                    config = build / 'lib/Makefile'
+                    old = config.read_bytes()
+                    for a,b in [(b'LIBS = ', b'LIBS = -lambient '), (b'SED = ', b'SED = /ambient '), (b'YACC = false', b'YACC = bison')]:
+                        config.write_bytes(old.replace(a,b))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    config.write_bytes(old)
+                else:
+                    config = build / 'CMakeCache.txt'
+                    old = config.read_bytes()
+                    for a,b in [(b'WITH_TESTS:BOOL=OFF', b'WITH_TESTS:BOOL=ON'),
+                                (b'DPKG_CMD:STRING=OFF', b'DPKG_CMD:STRING=/ambient'),
+                                (b'CMAKE_MAKE_PROGRAM:FILEPATH=', b'CMAKE_MAKE_PROGRAM:FILEPATH=/ambient')]:
+                        config.write_bytes(old.replace(a,b))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    config.write_bytes(old)
+                self.assertEqual(len(case.events()), 1)
+                output = build / ('lib/.libs' if name == 'libtasn1' else 'out')
+                output.symlink_to(case.source / 'absent')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                output.unlink()
+                self.assertEqual(case.run('build').returncode, 0)
+                required = [build / p for p in ENCODING_CONFIG[name]]
+                required += [build / ('lib/.libs/libtasn1.a' if name == 'libtasn1' else 'out/libcbor.a')]
+                required += [case.source / p for p in (['COPYING', 'COPYING.LESSERv2'] if name == 'libtasn1' else CBOR_NOTICES)]
+                required += [case.source / p for p in ENCODING_SOURCE[name]]
+                for path in required:
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    path.symlink_to(case.source / 'absent')
+                    self.assertNotEqual(case.run('stage-install').returncode, 0)
+                    self.assertFalse(case.stage.exists())
+                    path.unlink()
+                    path.write_bytes(data)
+                readme = case.source / ('README' if name == 'libtasn1' else 'README.md')
+                readme.unlink()
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                env = {'ORIGINS_DOCS': 'no'}
+                self.assertNotEqual(case.run('stage-install', changes={**env, 'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+                case.stage.parent.symlink_to(case.source)
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertFalse((case.source / name / 'usr').exists())
+                case.stage.parent.unlink()
+                case.stage.mkdir(parents=True)
+                (case.stage / 'partial').write_bytes(b'preserve')
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+                self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
+
+    def test_encoding_lib_failures(self):
+        for name in ENCODING_LIBS:
+            if name == 'libtasn1':
+                generated = ENCODING_CONFIG[name]
+            else:
+                generated = ['cbor/configuration.h', 'src/cbor/cbor_export.h']
+            for missing in generated:
+                with self.subTest(name=name, missing=missing), fixture(name) as case:
+                    encoding_lib_inputs(case)
+                    self.assertNotEqual(case.run('configure', changes={'FIXTURE_OMIT_OUTPUT': missing}).returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                    self.assertFalse(case.stage.exists())
+            with self.subTest(name=name, missing='archive'), fixture(name) as case:
+                encoding_lib_inputs(case)
+                self.assertEqual(case.run('configure').returncode, 0)
+                archive = 'lib/.libs/libtasn1.a' if name == 'libtasn1' else 'libcbor.a'
+                self.assertNotEqual(case.run('build', changes={'FIXTURE_OMIT_OUTPUT': archive}).returncode, 0)
+                self.assertFalse(case.stage.exists())
+            for phase in ('configure', 'build', 'stage-install'):
+                with self.subTest(name=name, phase=phase), fixture(name) as case:
+                    encoding_lib_inputs(case)
+                    if phase != 'configure':
+                        self.assertEqual(case.run('configure').returncode, 0)
+                    if phase == 'stage-install':
+                        self.assertEqual(case.run('build').returncode, 0)
+                        tools = case.root / 'tools'
+                        tools.mkdir()
+                        copy = tools / 'cp'
+                        copy.write_text('#!/bin/sh\nprintf partial > "$2"\nexit 37\n')
+                        copy.chmod(0o700)
+                        changes = {'PATH': str(tools) + ':' + case.env['PATH']}
+                    else:
+                        changes = {'FIXTURE_EXIT': '37'}
+                    result = case.run(phase, changes=changes)
+                    self.assertEqual(result.returncode, 37, result.stderr)
+                    if phase == 'stage-install':
+                        self.assertEqual((case.stage / 'usr/lib' / ENCODING_ARCHIVES[name]).read_bytes(), b'partial')
+                    else:
+                        self.assertFalse(case.stage.exists())
 
     def static_dev_commands(self, case):
         flags = ['--prefix=/usr', '--libdir=/usr/lib', '--build=build-fixture',

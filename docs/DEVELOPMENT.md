@@ -365,7 +365,9 @@ Run `python3 -B tests/test_choices.py` for the package flag and overlay
 checks in one process. The ordinary gate distributes sorted test names
 round-robin across five sequential processes. Each group must pass within
 60 seconds and the existing overall budget still applies. Preview is read-only. Separate synthetic
-tests check the selected manual and notice payloads. Synthetic GDBM
+tests check the selected manual and notice payloads. Synthetic encoding
+library fixtures check parser reuse, static targets, header selection,
+staging and failed tool calls for libtasn1 and libcbor. Synthetic GDBM
 and libb2 fixtures check cross configuration, library targets, headers,
 notice retention and error handling. Synthetic Parallel
 and Zsh completion fixtures check exact staged bytes, modes, notices,

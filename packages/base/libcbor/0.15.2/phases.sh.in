@@ -1,0 +1,142 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${WRKDIR:?owner work directory required}"
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+source=$WRKDIR/source
+build=$WRKDIR/build
+out=$build/out
+library=$out/libcbor.a
+directory "$source"
+cd "$source"
+headers='arrays.h bytestrings.h callbacks.h common.h data.h encoding.h floats_ctrls.h ints.h maps.h serialization.h streaming.h strings.h tags.h internal/array_utils.h internal/builder_callbacks.h internal/encoders.h internal/loaders.h internal/map_utils.h internal/memory_utils.h internal/stack.h internal/unicode.h'
+licenses='Apache-2.0.txt BSD-2-Clause.txt BSD-3-Clause.txt CC0-1.0.txt MIT.txt'
+
+check_release() {
+    for dir in src src/cbor src/cbor/internal CMakeModules LICENSES; do directory "$source/$dir"; done
+    for file in CMakeLists.txt src/CMakeLists.txt src/cbor/configuration.h.in src/cbor.h CMakeModules/JoinPaths.cmake; do regular_file "$source/$file"; done
+    for file in $headers; do regular_file "$source/src/cbor/$file"; done
+}
+
+check_config() {
+    for dir in "$build" "$build/cbor" "$build/src" "$build/src/cbor"; do directory "$dir"; done
+    for file in CMakeCache.txt build.ninja cbor/configuration.h src/cbor/cbor_export.h; do regular_file "$build/$file"; done
+    private_path "${NINJA:?pinned Ninja wrapper required}"
+    private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+    for entry in "CMAKE_MAKE_PROGRAM:FILEPATH=$NINJA" "CMAKE_TOOLCHAIN_FILE:FILEPATH=$CMAKE_TOOLCHAIN_FILE" \
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=$out" 'CMAKE_BUILD_TYPE:STRING=Release' 'CMAKE_C_STANDARD:STRING=99' \
+        'BUILD_SHARED_LIBS:BOOL=OFF' 'BUILD_TESTING:BOOL=OFF' 'WITH_TESTS:BOOL=OFF' 'WITH_EXAMPLES:BOOL=OFF' \
+        'WITH_BENCHMARKS:BOOL=OFF' 'SANITIZE:BOOL=OFF' 'COVERAGE:BOOL=OFF' 'HUGE_FUZZ:BOOL=OFF' 'PRINT_FUZZ:BOOL=OFF' \
+        'CMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF' 'CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE:BOOL=OFF' \
+        'FETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON' 'FETCHCONTENT_UPDATES_DISCONNECTED:BOOL=ON' 'DPKG_CMD:STRING=OFF'; do
+        grep -Fxq "$entry" "$build/CMakeCache.txt" || exit 64
+    done
+    check_release
+}
+
+case $1 in
+    patch) : ;; # Vanilla release.
+    configure|build)
+        bound_tool "${CMAKE:?pinned CMake wrapper required}"
+        bound_tool "${NINJA:?pinned Ninja wrapper required}"
+        private_path "${CMAKE_TOOLCHAIN_FILE:?owner SDK toolchain required}"
+        regular_file "$CMAKE_TOOLCHAIN_FILE"
+        export CMAKE_BUILD_PARALLEL_LEVEL=1 MAKEFLAGS='' MFLAGS=''
+        check_release
+        if test "$1" = configure; then
+            fresh "$build"
+            mkdir "$build"
+            "$CMAKE" -S . -B "$build" -G Ninja \
+                "-DCMAKE_TOOLCHAIN_FILE:FILEPATH=$CMAKE_TOOLCHAIN_FILE" \
+                "-DCMAKE_MAKE_PROGRAM:FILEPATH=$NINJA" \
+                "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=$out" \
+                -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE:STRING=Release -DCMAKE_C_STANDARD:STRING=99 \
+                -DBUILD_SHARED_LIBS:BOOL=OFF -DBUILD_TESTING:BOOL=OFF -DWITH_TESTS:BOOL=OFF -DWITH_EXAMPLES:BOOL=OFF \
+                -DWITH_BENCHMARKS:BOOL=OFF -DSANITIZE:BOOL=OFF -DCOVERAGE:BOOL=OFF -DHUGE_FUZZ:BOOL=OFF -DPRINT_FUZZ:BOOL=OFF \
+                -DCMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF -DCMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE:BOOL=OFF \
+                -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON -DFETCHCONTENT_UPDATES_DISCONNECTED:BOOL=ON -DDPKG_CMD:STRING=OFF
+            check_config
+        else
+            check_config
+            test ! -L "$out" || exit 64
+            if test -e "$out"; then directory "$out"; fi
+            fresh "$library"
+            "$CMAKE" --build "$build" --parallel 1 --target cbor
+            check_config
+            directory "$out"
+            regular_file "$library"
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libcbor" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        directory "$out"
+        regular_file "$library"
+        regular_file LICENSE.md
+        for file in $licenses; do regular_file "LICENSES/$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README.md; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        mkdir -p "$usr/lib" "$usr/include/cbor/internal" "$usr/share/licenses/libcbor/LICENSES"
+        cp "$library" "$usr/lib/libcbor.a"
+        cp src/cbor.h "$usr/include/cbor.h"
+        for file in $headers; do
+            cp "src/cbor/$file" "$usr/include/cbor/$file"
+            chmod 0644 "$usr/include/cbor/$file"
+        done
+        cp "$build/cbor/configuration.h" "$usr/include/cbor/configuration.h"
+        cp "$build/src/cbor/cbor_export.h" "$usr/include/cbor/cbor_export.h"
+        cp LICENSE.md "$usr/share/licenses/libcbor/LICENSE.md"
+        for file in $licenses; do
+            cp "LICENSES/$file" "$usr/share/licenses/libcbor/LICENSES/$file"
+            chmod 0644 "$usr/share/licenses/libcbor/LICENSES/$file"
+        done
+        chmod 0644 "$usr/lib/libcbor.a" "$usr/include/cbor.h" \
+            "$usr/include/cbor/configuration.h" "$usr/include/cbor/cbor_export.h" "$usr/share/licenses/libcbor/LICENSE.md"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libcbor"
+            cp README.md "$usr/share/doc/libcbor/README.md"
+            chmod 0644 "$usr/share/doc/libcbor/README.md"
+        fi ;;
+esac
