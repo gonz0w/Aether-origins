@@ -1345,5 +1345,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/ngtcp2": {
+    "version": "1.27.0",
+    "inputs": {
+      "source.kv": "3d77af18e69f602237e6eb48ea4cd2096a0ee7ff5430055a301c46a44948ea48",
+      "package.mk.in": "aed963bf1cb2debb80122564489d5653b50446af71885fc51a486c436145f8aa",
+      "phases.sh.in": "9991358d9d45283138d69772dfcf6e27744a9b270c1280ae8378ba3c494b0ebf"
+    },
+    "fixed": [
+      "libngtcp2.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

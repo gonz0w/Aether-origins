@@ -3543,11 +3543,17 @@ class ChoiceTests(unittest.TestCase):
             else:
                 configure += ['-DENABLE_SHARED_LIB=OFF', '-DENABLE_STATIC_LIB=ON',
                               '-DBUILD_TESTING=OFF', '-DENABLE_ASAN=OFF']
+                if name == 'ngtcp2':
+                    configure += ['-DENABLE_' + dependency + '=OFF' for dependency in
+                                  ('JEMALLOC', 'GNUTLS', 'OPENSSL', 'BORINGSSL', 'PICOTLS', 'WOLFSSL')]
             targets = [name + '_static']
         return [configure, ['--build', build, '--parallel', '1', '--target', *targets]]
 
     def test_http_library_previews(self):
         self.check_tool_previews({name: {} for name in HTTP_LIBS}, HTTP_ARCHIVES)
+        for flag in ('+tls', '+openssl', '+gnutls', '+boringssl', '+picotls',
+                     '+wolfssl', '+jemalloc', '+shared', '+tests', '+examples'):
+            self.command('base/ngtcp2', '--use=' + flag, code=64)
 
     def test_http_library_phases(self):
         for name in HTTP_LIBS:
@@ -3591,6 +3597,14 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(case.run('configure').returncode, 0)
                 self.assertNotEqual(case.run('configure').returncode, 0)
                 build = case.source.parent / 'build'
+                if name == 'ngtcp2':
+                    generated = build / 'lib/includes/ngtcp2/version.h'
+                    data = generated.read_bytes()
+                    generated.unlink()
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    self.assertEqual(len(case.events()), 1)
+                    self.assertFalse((build / 'out').exists())
+                    generated.write_bytes(data)
                 (build / 'out').symlink_to(case.source)
                 self.assertNotEqual(case.run('build').returncode, 0)
                 (build / 'out').unlink()
