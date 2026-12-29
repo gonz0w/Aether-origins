@@ -278,7 +278,7 @@ from a separately reviewed selection. For a user overlay, also supply
 the series manifest. Use stable absolute paths.
 
 The inspector checks local inputs, reports sorted options and preserves
-patch order. All 97 drafts default to vanilla. The earlier inspector
+patch order. All 99 drafts default to vanilla. The earlier inspector
 evidence covers the original five. Validate the [recipe previews](../packages/CHOICES.md#available-flags) separately in pkg-mgr.
 Bind every selected feature and reject unknown settings before execution.
 For [Python build inputs](contracts/PACKAGE-TREE.md#python-build-inputs),
@@ -349,6 +349,9 @@ For [Rust search tools](contracts/PACKAGE-TREE.md#rust-search-tools),
 bind CARGO, the target SDK and the private Cargo home to reviewed inputs.
 Isolate host code, verify the resulting ABI and retain dependency notices
 in both profiles. Leave grep and find unchanged.
+For [Rust file tools](contracts/PACKAGE-TREE.md#rust-file-tools),
+reuse those bounds. Check bat's asset provenance and platform mappings,
+eza's toolchain declaration and both tools' native Git dependencies.
 For [Go shell tools](contracts/PACKAGE-TREE.md#go-shell-tools), bind the GO
 wrapper and private module cache to the approved target and dependency
 receipts. Require complete notices even when docs are off. Keep shell

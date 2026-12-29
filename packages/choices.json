@@ -1457,5 +1457,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/bat": {
+    "version": "0.26.1",
+    "inputs": {
+      "source.kv": "1d7145149975f80a8cd6fd00b2af8d5d367c2812b7f1197ed29a1a272df85944",
+      "package.mk.in": "9dde01d90b52bed20d9be8b8c5a45dd8cc11be831527a7415e50ca0e9ccb8bc5",
+      "phases.sh.in": "01433a60e97fbd1de98c0d9ae0fc7d8281f3764c8327934fe8ff24c769e09907"
+    },
+    "fixed": [
+      "bat"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/eza": {
+    "version": "0.23.5",
+    "inputs": {
+      "source.kv": "55019956dbae23533c0d2469cfcc60829a5fca1d79a57d94b2a408c39e48d706",
+      "package.mk.in": "528f66313ca3a489a961087e629f18037cdd19c02fded5638ede6fa02f4b7953",
+      "phases.sh.in": "015b9756cf6e1b3ae18c6b75cca81a292a199f43dbf1f59a1e75b880c05f914d"
+    },
+    "fixed": [
+      "eza"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
