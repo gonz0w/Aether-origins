@@ -4,6 +4,38 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "GO-SHELL-144",
+      "owner": "Aether-origins",
+      "milestone": "#144",
+      "requirement": "Keep vanilla fzf and shfmt on fixed commands, pinned offline Go settings, fresh private build paths and exact command, license, dependency notice and optional README payloads.",
+      "forbidden": "Source or target execution, network or toolchain fallback, ambient Go overrides, omitted embedded inputs or notices, stale or unsafe outputs and silent tool failures.",
+      "status": "covered-host",
+      "gap": "Synthetic recorders only. Actual Go target support, dependency closure, notice completeness, builds and native behavior remain open.",
+      "family": "Go shell development drafts",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/fzf/0.74.3/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_go_shell_previews"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_go_shell_phases"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_go_shell_rejections"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_go_shell_failures"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "RHASH-142",
       "owner": "Aether-origins",
       "milestone": "OR-04",

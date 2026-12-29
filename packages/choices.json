@@ -1373,5 +1373,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/fzf": {
+    "version": "0.74.3",
+    "inputs": {
+      "source.kv": "a15eb045bada27119ed8c863abea1dc2b4b08a94fe9cde7f6fbaf4824a8c023f",
+      "package.mk.in": "9ace6a42825d10b732696123c1a15e96f257fabb842326e51cace282ee521403",
+      "phases.sh.in": "c83d65eadd979e1260c650fa7f21eb57a9357482d474212c73800b779f0cd155"
+    },
+    "fixed": [
+      "fzf"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/shfmt": {
+    "version": "3.15.0",
+    "inputs": {
+      "source.kv": "46d19cdd0625ea61ed9daef2324ef5fbdf0089810f28f0b9796f87ad4edf820a",
+      "package.mk.in": "0d379cf0b843a610868b06680552be52c62c580c27c69a094e1c5875297df10a",
+      "phases.sh.in": "400617221bf53ef9d473a833c8a587d7a201e11f5335d32736bdc11c4ac0e705"
+    },
+    "fixed": [
+      "shfmt"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

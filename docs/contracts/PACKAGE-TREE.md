@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 91 package drafts.
+The **local authoring layout** now includes 93 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 91 drafts to the
+[local catalog](../../packages/choices.json) binds the 93 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -517,6 +517,32 @@ Lean omits only the upstream README.
   upstream header layout. The release lacks an Aether backend. Keep the
   actual target identity and defer CMake integration until the platform
   implementation and link dependencies are reviewed.
+
+### Go shell tools
+
+The [fzf](../../packages/base/fzf/0.74.3/README.md) and
+[shfmt](../../packages/base/shfmt/3.15.0/README.md) drafts use their directory
+names for both package and command. Bind an absolute GO wrapper for an
+independently reviewed Aether amd64 toolchain. This target request is
+experimental. Stop if the toolchain cannot support it. Never substitute
+a host target. Disable network access and telemetry in the owner sandbox,
+pin the SDK and tools, and supply a clean environment and private home.
+
+Prepare a fresh private WRKDIR with the unmodified release under source,
+a dedicated verified Go module cache under modules and a reviewed
+notices.txt covering all linked dependencies and runtime terms. Pin these
+inputs with the owner receipt. Compare the [module index](../../packages/inputs/README.md#go)
+and root go.sum against the actual dependency graph. Root requirements
+alone cannot establish closure. Reject missing sums or any source changes.
+The recipe checks file shape only. It cannot authenticate the cache or
+establish notice completeness.
+
+Build serially with a local toolchain, readonly module mode, proxy and
+VCS access disabled, no cgo or workspace, and fresh build/cache and
+build/tmp directories. Keep failed work for review. Start again with
+fresh private paths. Stage only usr/bin/NAME, license.txt and dependencies.txt
+in usr/share/licenses/NAME, and optionally usr/share/doc/NAME/README.md.
+No shell configuration or alternative command registration follows.
 
 ### Development libraries
 

@@ -51,6 +51,8 @@ python3 -B tools/package_choices.py base/libuv --use=-docs
 python3 -B tools/package_choices.py base/pcre2 --profile lean
 python3 -B tools/package_choices.py base/sqlite --use=-docs
 python3 -B tools/package_choices.py base/rhash --profile lean
+python3 -B tools/package_choices.py base/fzf --profile lean
+python3 -B tools/package_choices.py base/shfmt --use=-docs
 python3 -B tools/package_choices.py base/libxml2
 python3 -B tools/package_choices.py base/brotli --profile lean
 python3 -B tools/package_choices.py base/nghttp2 --use=-docs
@@ -164,6 +166,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libevent](base/libevent/2.1.13/README.md) | +docs | Combined static library without OpenSSL, threads or kqueue. |
 | [base/libuv](base/libuv/1.53.0/README.md) | +docs | Static library and public headers. Native backend unresolved. |
 | [base/pcre2](base/pcre2/10.49/README.md) | +docs | Eight-bit Unicode library. No JIT. |
+| [base/fzf](base/fzf/0.74.3/README.md) | +docs | Lean omits README.md. Embedded shell and manual resources stay intact. |
+| [base/shfmt](base/shfmt/3.15.0/README.md) | +docs | Lean omits README.md. Both profiles retain the license and dependency notices. |
 | [base/rhash](base/rhash/1.4.7/README.md) | +docs | Static librhash and both public headers. Lean omits README.md and retains COPYING. |
 | [base/sqlite](base/sqlite/3.55.0/README.md) | +docs | Serialized threading by default. No loadable extensions. |
 | [base/libxml2](base/libxml2/2.15.4/README.md) | +docs | Static XML library for trusted input only. |
