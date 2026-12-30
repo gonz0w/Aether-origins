@@ -410,9 +410,11 @@ linked paths. Confirm bat clears asset and naming overrides, even with
 docs off. Check eza's nested license files. Verify that hyperfine, procs
 and bottom clear their generator overrides and that bottom requests btm
 without nightly settings. Do not invoke Cargo or run build scripts in these tests.
-For fzf, shfmt, direnv and yq, use a recording wrapper to check the offline environment,
+For fzf, shfmt, direnv, yq, duf and rclone, use a recording wrapper to check the offline environment,
 entry points and stage contents. Retain license and dependency notices in
-both profiles. No Go toolchain or live module cache is used in these tests.
+both profiles. Check the storage commands' linker version arguments,
+rclone's embedded inputs and both YAML counts. No Go toolchain or
+live module cache is used in these tests.
 For RHash check the complete object order, version definition on rhash.c,
 both public headers and retention of COPYING in lean mode.
 HTTP library tests distinguish

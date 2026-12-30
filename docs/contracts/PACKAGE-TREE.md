@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 102 package drafts.
+The **local authoring layout** now includes 104 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 102 drafts to the
+[local catalog](../../packages/choices.json) binds the 104 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -597,6 +597,19 @@ No shell configuration or alternative command registration follows.
 Keep direnv's embedded standard library and exact release version.
 Leave Bash selection and directory authorization to a separate review.
 Keep yq's default build tags and shipped version declaration.
+
+### Go storage tools
+
+[duf](../../packages/base/duf/0.9.1/README.md) and
+[rclone](../../packages/base/rclone/1.76.1/README.md) follow the same
+[offline Go requirements](#go-shell-tools). Build the module root
+without custom tags and set the upstream release version through
+the linker. Keep filesystem providers, credentials and service
+activation outside the recipe. Verify the complete source tree,
+including embedded files, against the pinned archive. The rclone
+checks for regular files and YAML counts cannot establish exact
+membership or authenticate the bundled web interface. Review the
+embedded bytes and their licenses separately before admission.
 
 ### Development libraries
 

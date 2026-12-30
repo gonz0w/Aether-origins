@@ -1527,5 +1527,33 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/duf": {
+    "version": "0.9.1",
+    "inputs": {
+      "source.kv": "901e22a8797f3ac772a9fdc8dc83060b3ef9c41c5a6214c97ec524ca32827047",
+      "package.mk.in": "c3147430c0a8841487495357ce594c11f8cf700ab4626fe956d1ceae30904f95",
+      "phases.sh.in": "4d068d26667de124f41badc7024f66e1dfdf34049d771a43bdfee3bcd2205348"
+    },
+    "fixed": [
+      "duf"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
+  },
+  "base/rclone": {
+    "version": "1.76.1",
+    "inputs": {
+      "source.kv": "2a0479f3700d0ccd8b13105625ef1a31b8a174c5cfaa9814f03d4c90ab401a46",
+      "package.mk.in": "7c895c624688f7079375b61054b3bfb6d4aee01800a8989d15fb4922892a2489",
+      "phases.sh.in": "62e44347bddc55ee8acd56e202ba6f362dae70db297e29c294a8c4c858bd5d0f"
+    },
+    "fixed": [
+      "rclone"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

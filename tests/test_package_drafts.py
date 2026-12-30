@@ -315,7 +315,8 @@ RUST_SEARCH_FILES = {
     'bottom': ['src/bin/main.rs', 'build.rs', 'src/options/args.rs', '.cargo/config.toml'],
 }
 RUST_TARGET = 'x86_64-unknown-aether'
-GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0', 'direnv': '2.38.2', 'yq': '4.55.1'}
+GO_SHELL_TOOLS = {'fzf': '0.74.3', 'shfmt': '3.15.0', 'direnv': '2.38.2', 'yq': '4.55.1',
+                  'duf': '0.9.1', 'rclone': '1.76.1'}
 FZF_EMBEDDED = ['shell/' + path for path in (
     'key-bindings.bash completion.bash key-bindings.zsh completion.zsh '
     'key-bindings.fish key-bindings.nu completion.nu completion.fish').split()] + ['man/man1/fzf.1']
@@ -324,6 +325,15 @@ GO_SHELL_FILES = {
     'shfmt': ['cmd/shfmt/main.go'],
     'direnv': ['main.go', 'stdlib.sh', 'version.txt', 'internal/cmd/mod.go'],
     'yq': ['yq.go', 'cmd/version.go'],
+    'duf': ['main.go', 'filesystems.go', 'mounts.go'],
+    'rclone': ['rclone.go', 'VERSION', 'fs/version.go', 'fs/versiontag.go', 'fs/versionsuffix.go',
+               'cmd/all/all.go', 'backend/all/all.go', 'backend/onedrive/metadata.md',
+               'cmd/bisync/rc.md', 'cmd/gitannex/gitannex.md', 'cmd/gui/dist.tag', 'cmd/gui/dist.zip',
+               'cmd/index/index.md', 'cmd/mountlib/mount.md', 'cmd/selfupdate/selfupdate.md',
+               'cmd/serve/docker/docker.md', 'cmd/serve/http/favicon.png', 'cmd/serve/s3/serve_s3.md',
+               'fs/operations/operationsflags/operationsflags.md', 'lib/http/templates/caddy.json',
+               'lib/http/templates/index.html', 'lib/http/templates/index.json',
+               'lib/transform/transform.md', 'vfs/vfs.md'],
 }
 PACKAGES = {**RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
@@ -971,11 +981,17 @@ def go_shell_inputs(case):
     work = case.source.parent
     (work / 'modules').mkdir()
     (work / 'notices.txt').write_bytes(b'owner dependency notices')
-    files = ['go.mod', 'go.sum', 'LICENSE', 'README.md', *GO_SHELL_FILES[case.package]]
+    license_file = 'COPYING' if case.package == 'rclone' else 'LICENSE'
+    files = ['go.mod', 'go.sum', license_file, 'README.md', *GO_SHELL_FILES[case.package]]
+    if case.package == 'rclone':
+        for directory, count in [('backend/s3/provider', 58), ('docs/data/backends', 70)]:
+            files.extend(f'{directory}/{i}.yaml' for i in range(count))
     for name in files:
         path = case.source / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(name.encode())
+    if case.package == 'rclone':
+        (case.source / 'VERSION').write_bytes(b'v1.76.1\n')
     if case.package == 'direnv':
         (case.source / 'version.txt').write_bytes(b'2.38.2\n')
     # The phase must not consult Make or execute the command/source fixtures.
