@@ -62,6 +62,8 @@ python3 -B tools/package_choices.py base/eza --use=-docs
 python3 -B tools/package_choices.py base/hyperfine --profile lean
 python3 -B tools/package_choices.py base/procs --use=-docs
 python3 -B tools/package_choices.py base/bottom --profile lean
+python3 -B tools/package_choices.py base/duf --profile lean
+python3 -B tools/package_choices.py base/rclone --use=-docs
 python3 -B tools/package_choices.py base/libxml2
 python3 -B tools/package_choices.py base/brotli --profile lean
 python3 -B tools/package_choices.py base/nghttp2 --use=-docs
@@ -175,6 +177,8 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libevent](base/libevent/2.1.13/README.md) | +docs | Combined static library without OpenSSL, threads or kqueue. |
 | [base/libuv](base/libuv/1.53.0/README.md) | +docs | Static library and public headers. Native backend unresolved. |
 | [base/pcre2](base/pcre2/10.49/README.md) | +docs | Eight-bit Unicode library. No JIT. |
+| [base/duf](base/duf/0.9.1/README.md) | +docs | Lean omits README.md. Both profiles use the same version and notices. |
+| [base/rclone](base/rclone/1.76.1/README.md) | +docs | Lean omits README.md. Embedded assets and notices remain. |
 | [base/hyperfine](base/hyperfine/2.0.0/README.md) | +docs | Lean omits README.md. Generated completions stay private. |
 | [base/procs](base/procs/0.14.12/README.md) | +docs | Lean omits README.md. The docker feature stays enabled. |
 | [base/bottom](base/bottom/0.15.0/README.md) | +docs | Lean omits README.md. Both profiles request btm with deploy enabled. |

@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [102 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [104 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -352,6 +352,8 @@ owner integration; no text-substitution engine exists.
 - [base/pcre2 10.49](base/pcre2/10.49/README.md) — Eight-bit Unicode regex library without JIT.
 - [base/fzf 0.74.3](base/fzf/0.74.3/README.md) — Interactive fuzzy selection without shell activation.
 - [base/shfmt 3.15.0](base/shfmt/3.15.0/README.md) — Shell formatter without editor integration.
+- [base/duf 0.9.1](base/duf/0.9.1/README.md) — Report filesystem usage.
+- [base/rclone 1.76.1](base/rclone/1.76.1/README.md) — Transfer and synchronize files.
 - [base/hyperfine 2.0.0](base/hyperfine/2.0.0/README.md) — Benchmark commands.
 - [base/procs 0.14.12](base/procs/0.14.12/README.md) — Inspect processes.
 - [base/bottom 0.15.0](base/bottom/0.15.0/README.md) — Monitor system resources with btm.

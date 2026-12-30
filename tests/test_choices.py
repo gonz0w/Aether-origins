@@ -1202,6 +1202,10 @@ class ChoiceTests(unittest.TestCase):
                     args = ['build', '-mod=readonly', '-trimpath', '-buildvcs=false', '-p=1']
                     if name == 'fzf':
                         args += ['-ldflags', '-X main.version=0.74.3 -X main.revision=']
+                    elif name == 'duf':
+                        args += ['-ldflags', '-X main.Version=0.9.1 -X main.CommitSHA=']
+                    elif name == 'rclone':
+                        args += ['-ldflags', '-X github.com/rclone/rclone/fs.Version=v1.76.1']
                     args += ['-o', str(build / name), './cmd/shfmt' if name == 'shfmt' else '.']
                     self.assertEqual(event['argv'], args)
                     self.assertEqual(event['cwd'], str(case.source))
@@ -1211,7 +1215,7 @@ class ChoiceTests(unittest.TestCase):
                     result = case.run('stage-install', changes=env)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     payload = {'bin/' + name: b'go command',
-                               'share/licenses/' + name + '/license.txt': b'LICENSE',
+                               'share/licenses/' + name + '/license.txt': b'COPYING' if name == 'rclone' else b'LICENSE',
                                'share/licenses/' + name + '/dependencies.txt': b'owner dependency notices'}
                     if profile == 'default':
                         payload['share/doc/' + name + '/README.md'] = b'README.md'
@@ -1229,7 +1233,8 @@ class ChoiceTests(unittest.TestCase):
                 work = case.source.parent
                 build = work / 'build'
                 main = GO_SHELL_FILES[name][0]
-                required = ['go.mod', 'go.sum', 'LICENSE', 'README.md', *GO_SHELL_FILES[name]]
+                license_file = 'COPYING' if name == 'rclone' else 'LICENSE'
+                required = ['go.mod', 'go.sum', license_file, 'README.md', *GO_SHELL_FILES[name]]
                 for item in required:
                     path = case.source / item
                     data = path.read_bytes()
@@ -1243,7 +1248,7 @@ class ChoiceTests(unittest.TestCase):
                     path.write_bytes(b'')
                     self.assertNotEqual(case.run('build').returncode, 0)
                     path.unlink()
-                    path.symlink_to(case.source / 'LICENSE')
+                    path.symlink_to(case.source / license_file)
                     self.assertNotEqual(case.run('build').returncode, 0)
                     path.unlink()
                     path.write_bytes(data)
@@ -1286,12 +1291,32 @@ class ChoiceTests(unittest.TestCase):
                         self.assertNotEqual(case.run('build').returncode, 0)
                         self.assertFalse(build.exists())
                     version.write_bytes(b'2.38.2\n')
-                nested = case.source / {'fzf': 'shell', 'direnv': 'internal'}.get(name, 'cmd')
-                nested.rename(case.source / 'held')
-                nested.symlink_to('held')
-                self.assertNotEqual(case.run('build').returncode, 0)
-                nested.unlink()
-                (case.source / 'held').rename(nested)
+                if name == 'rclone':
+                    version = case.source / 'VERSION'
+                    version.write_bytes(b'v1.76.1')
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    version.write_bytes(b'v1.76.1\n')
+                    for directory in ('backend/s3/provider', 'docs/data/backends'):
+                        item = case.source / directory / '0.yaml'
+                        item.unlink()
+                        self.assertNotEqual(case.run('configure').returncode, 0)
+                        item.symlink_to(version)
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                        item.unlink()
+                        item.write_bytes(b'yaml')
+                parents = {parent for item in required for parent in (case.source / item).parents
+                           if parent.is_relative_to(case.source)}
+                if name == 'rclone':
+                    parents.update(case.source / path for path in ('backend/s3', 'docs/data/backends'))
+                if name in ('duf', 'rclone'):
+                    parents.add(work)
+                for nested in sorted(parents):
+                    held = nested.with_name(nested.name + '-held')
+                    nested.rename(held)
+                    nested.symlink_to(held)
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                    nested.unlink()
+                    held.rename(nested)
                 self.assertEqual(case.events(), [])
                 self.assertFalse(case.stage.exists())
                 build.mkdir()
@@ -1300,12 +1325,12 @@ class ChoiceTests(unittest.TestCase):
                     if kind == 'empty':
                         output.write_bytes(b'')
                     elif kind == 'symlink':
-                        output.symlink_to(case.source / 'LICENSE')
+                        output.symlink_to(case.source / license_file)
                     self.assertNotEqual(case.run('stage-install').returncode, 0)
                     if kind != 'missing':
                         output.unlink()
                 output.write_bytes(b'go command')
-                for path in (case.source / 'LICENSE', work / 'notices.txt', case.source / 'README.md'):
+                for path in (case.source / license_file, work / 'notices.txt', case.source / 'README.md'):
                     data = path.read_bytes()
                     path.unlink()
                     self.assertNotEqual(case.run('stage-install').returncode, 0)
