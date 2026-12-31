@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 104 package drafts.
+The **local authoring layout** now includes 105 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 104 drafts to the
+[local catalog](../../packages/choices.json) binds the 105 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -566,6 +566,12 @@ licenses, dependency notices and optional README. Keep btm under the
 bottom package identity. Retaining upstream features grants no process,
 service or device access. Leave runtime permissions and support to the
 respective owners.
+
+[dust](../../packages/base/dust/1.2.8/README.md) requests the dust binary
+from package du-dust under the same offline Cargo requirements. Its build
+script rewrites completions and the manual in the package directory.
+Build in a fresh private copy under build/source to preserve the original.
+Stage neither the generated files nor a du alias.
 
 ### Go shell tools
 

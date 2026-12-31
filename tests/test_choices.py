@@ -993,9 +993,15 @@ class ChoiceTests(unittest.TestCase):
                     event, = case.events()
                     self.assertEqual(event['argv'], ['build', '--frozen', '--offline', '--release',
                                      '--jobs', '1', '--target', RUST_TARGET, '--target-dir', str(build),
-                                     '--package', 'fd-find' if name == 'fd' else name,
+                                     '--package', {'fd': 'fd-find', 'dust': 'du-dust'}.get(name, name),
                                      '--bin', command])
-                    self.assertEqual(event['cwd'], str(case.source))
+                    cwd = build / 'source' if name == 'dust' else case.source
+                    self.assertEqual(event['cwd'], str(cwd))
+                    if name == 'dust':
+                        for path, data in original.items():
+                            relative = path.relative_to(case.source)
+                            generated = relative.as_posix() in ('completions/dust.bash', 'man-page/dust.1')
+                            self.assertEqual((cwd / relative).read_bytes(), b'generated' if generated else data)
                     self.assertEqual({key: event['environment'][key] for key in expected}, expected)
                     result = case.run('stage-install', changes=env, omit=('CARGO',))
                     self.assertEqual(result.returncode, 0, result.stderr)

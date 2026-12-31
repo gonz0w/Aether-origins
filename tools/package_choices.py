@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = '5bf7a7e6e280f7e3ed0b55edb44ed975e820e62920692a743b8f46a35f923f72'
+CATALOG = '28846404ac259129aec5c19b0e600bc721544b6d9f8b3b2e40b53f56433b1c5e'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -57,7 +57,7 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/direnv, base/yq,
           base/ripgrep, base/fd,
           base/bat, base/eza,
-          base/hyperfine, base/procs, base/bottom,
+          base/hyperfine, base/procs, base/bottom, base/dust,
           base/duf, base/rclone,
           desktop/xorg-server, desktop/xtrans
 Options:

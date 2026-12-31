@@ -291,16 +291,17 @@ HTTP_VERSION = {'nghttp2': 'nghttp2/nghttp2ver.h', 'nghttp3': 'nghttp3/version.h
 TERMINAL_TOOLS = {'ncurses': '6.6', 'zsh': '5.9.2', 'mawk': '1.3.4-20260302'}
 SHELL_TOOLS = {'jq': '1.8.2', 'oniguruma': '6.9.10', 'time': '1.10', 'which': '2.23'}
 RUST_SEARCH_TOOLS = {'ripgrep': '15.2.0', 'fd': '10.5.0', 'bat': '0.26.1', 'eza': '0.23.5',
-                     'hyperfine': '2.0.0', 'procs': '0.14.12', 'bottom': '0.15.0'}
+                     'hyperfine': '2.0.0', 'procs': '0.14.12', 'bottom': '0.15.0', 'dust': '1.2.8'}
 RUST_SEARCH_COMMANDS = {'ripgrep': ['rg'], 'fd': ['fd'], 'bat': ['bat'], 'eza': ['eza'],
-                        'hyperfine': ['hyperfine'], 'procs': ['procs'], 'bottom': ['btm']}
+                        'hyperfine': ['hyperfine'], 'procs': ['procs'], 'bottom': ['btm'],
+                        'dust': ['dust']}
 RUST_SEARCH_NOTICES = {'ripgrep': ['LICENSE-MIT', 'COPYING', 'UNLICENSE'],
                        'fd': ['LICENSE-MIT', 'LICENSE-APACHE'],
                        'bat': ['LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE'],
                        'eza': ['LICENSE.txt', 'LICENSES/EUPL-1.2.txt', 'LICENSES/MIT.txt',
                                'LICENSES/CC-BY-4.0.txt'],
                        'hyperfine': ['LICENSE-MIT', 'LICENSE-APACHE'],
-                       'procs': ['LICENSE'], 'bottom': ['LICENSE']}
+                       'procs': ['LICENSE'], 'bottom': ['LICENSE'], 'dust': ['LICENSE']}
 RUST_SEARCH_FILES = {
     'ripgrep': ['.cargo/config.toml', 'build.rs', 'crates/core/main.rs'],
     'fd': ['.cargo/config.toml', 'src/main.rs'],
@@ -312,6 +313,9 @@ RUST_SEARCH_FILES = {
     'eza': ['src/main.rs', 'build.rs', 'rust-toolchain.toml'],
     'hyperfine': ['src/main.rs', 'build.rs', 'src/cli.rs'],
     'procs': ['src/main.rs', 'build.rs', 'src/opt.rs'],
+    'dust': ['src/main.rs', 'src/cli.rs', 'build.rs', 'completions/_dust', 'completions/_dust.ps1',
+             'completions/dust.bash', 'completions/dust.elv', 'completions/dust.fish',
+             'man-page/dust.1'],
     'bottom': ['src/bin/main.rs', 'build.rs', 'src/options/args.rs', '.cargo/config.toml'],
 }
 RUST_TARGET = 'x86_64-unknown-aether'
@@ -684,6 +688,9 @@ if os.environ.get('FIXTURE_LIBRARY') and not os.environ.get('FIXTURE_EXIT'):
                 (out / archive).write_bytes(name.encode())
 if os.environ.get('FIXTURE_RUST') and not os.environ.get('FIXTURE_EXIT'):
     output = pathlib.Path(sys.argv[sys.argv.index('--target-dir') + 1]) / sys.argv[sys.argv.index('--target') + 1] / 'release' / sys.argv[sys.argv.index('--bin') + 1]
+    if output.name == 'dust':
+        for path in ('completions/dust.bash', 'man-page/dust.1'):
+            pathlib.Path(path).write_bytes(b'generated')
     if str(output) != os.environ.get('FIXTURE_OMIT_OUTPUT'):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(b'rust command')
