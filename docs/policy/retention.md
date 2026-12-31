@@ -25,7 +25,7 @@ On overflow keep forwarding both streams, mark the private capture truncated
 and block a successful result. An existing failed status survives. Signal
 the complete process group when supervising an interrupted command.
 
-Each suite groups host OS and architecture separately. Count the last three
+Each suite groups host OS and architecture separately. Count the last two
 completed passes or failures. Keep compact reports, failed logs and interrupted
 logs. Interruptions do not advance the count. Before removing older unheld
 logs, verify a fresh matching plan and the exact file identities and digests.
@@ -39,3 +39,15 @@ partial writes or unexpected files. Preserve remaining evidence for recovery.
 Use `python3 -B tools/test_run_retained.py` for disposable runner tests.
 The retention and storage helpers derive from the pinned Temper source under
 its [BSD-3-Clause license](../../.agent-temper/LICENSE). No package install is needed.
+
+Before the first two-cycle run on a bound three-cycle store, coordinate
+all checkouts and stop new admissions for that suite. With owner approval
+and an idle group, run `python3 -B tools/run_retained.py --migrate SUITE`
+with the exact suite name under its normal account. Keep the printed receipt.
+This verifies limits, log contents, group and ledger under lock, rebinds
+the window, then retires only expired unheld logs against a matching plan.
+Keep compact reports and diagnostic holds. A repeat checks the current
+state again. Stop on refusal, partial removal or an unexpected writer.
+Do not edit the ledger, switch stores to avoid a refusal or run an older
+three-cycle wrapper against a migrated group. Roll back unrelated changes
+separately. Retired log detail cannot be restored from a digest.
