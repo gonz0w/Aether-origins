@@ -6,8 +6,8 @@
     {
       "id": "RUST-SEARCH-148",
       "owner": "Aether-origins",
-      "milestone": "#148, #150, #152",
-      "requirement": "Keep vanilla Rust tools on fixed rg, fd, bat, eza, hyperfine, procs and btm commands, pinned frozen offline Cargo settings, fresh private target output and exact command, original licenses, dependency notices and optional README payloads.",
+      "milestone": "#148, #150, #152, #156",
+      "requirement": "Keep vanilla Rust tools on fixed rg, fd, bat, eza, hyperfine, procs, btm and dust commands, private dust generator writes, pinned frozen offline Cargo settings, fresh private target output and exact command, original licenses, dependency notices and optional README payloads.",
       "forbidden": "Package execution, downloads, ambient Cargo, generated output or nightly version overrides, missing or linked inputs and ancestors, unsafe or stale outputs, omitted notices and silent tool failures.",
       "status": "covered-host",
       "gap": "Synthetic recorders only. Rust target and SDK support, dependency and license review, sandboxed build scripts, real builds and native runtime acceptance remain open.",

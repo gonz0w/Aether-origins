@@ -62,6 +62,7 @@ python3 -B tools/package_choices.py base/eza --use=-docs
 python3 -B tools/package_choices.py base/hyperfine --profile lean
 python3 -B tools/package_choices.py base/procs --use=-docs
 python3 -B tools/package_choices.py base/bottom --profile lean
+python3 -B tools/package_choices.py base/dust --profile lean
 python3 -B tools/package_choices.py base/duf --profile lean
 python3 -B tools/package_choices.py base/rclone --use=-docs
 python3 -B tools/package_choices.py base/libxml2
@@ -182,6 +183,7 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/hyperfine](base/hyperfine/2.0.0/README.md) | +docs | Lean omits README.md. Generated completions stay private. |
 | [base/procs](base/procs/0.14.12/README.md) | +docs | Lean omits README.md. The docker feature stays enabled. |
 | [base/bottom](base/bottom/0.15.0/README.md) | +docs | Lean omits README.md. Both profiles request btm with deploy enabled. |
+| [base/dust](base/dust/1.2.8/README.md) | +docs | Lean omits README.md. Both profiles build dust from du-dust. |
 | [base/bat](base/bat/0.26.1/README.md) | +docs | Lean omits README.md. The application and Git features stay enabled. |
 | [base/eza](base/eza/0.23.5/README.md) | +docs | Lean omits README.md. Git support and license files remain. |
 | [base/ripgrep](base/ripgrep/15.2.0/README.md) | +docs | Lean omits README.md. Both profiles leave PCRE2 off. |

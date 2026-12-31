@@ -409,7 +409,9 @@ both documentation profiles, retained notices and rejection of stale or
 linked paths. Confirm bat clears asset and naming overrides, even with
 docs off. Check eza's nested license files. Verify that hyperfine, procs
 and bottom clear their generator overrides and that bottom requests btm
-without nightly settings. Do not invoke Cargo or run build scripts in these tests.
+without nightly settings. For dust, simulate completion and manual writes
+in the private copy. Check the original bytes and exclude generated files
+from both staged profiles. Do not invoke Cargo or run build scripts in these tests.
 For fzf, shfmt, direnv, yq, duf and rclone, use a recording wrapper to check the offline environment,
 entry points and stage contents. Retain license and dependency notices in
 both profiles. Check the storage commands' linker version arguments,

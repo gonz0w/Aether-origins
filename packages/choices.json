@@ -1555,5 +1555,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/dust": {
+    "version": "1.2.8",
+    "inputs": {
+      "source.kv": "019297fa0a92e30bed8b6dc84544a6dc201ae0dc6808bd34f855bfd3e148af85",
+      "package.mk.in": "f260241370731afbeed6e92e994935480a5bc908aa0a13002c2d5eee94205d28",
+      "phases.sh.in": "589c5fd6e3a83b1222e3d49028cf1920779b1cf6bb010fd55440816f845f84fb"
+    },
+    "fixed": [
+      "dust"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
