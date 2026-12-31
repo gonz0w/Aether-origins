@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = '28846404ac259129aec5c19b0e600bc721544b6d9f8b3b2e40b53f56433b1c5e'
+CATALOG = 'dbb26c7dd03d0c0aff47b9e45a733227f04ddb70e3f26b2d6c2b3fcbc7107f92'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -36,7 +36,7 @@ Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4,
           base/libiconv, base/libunistring,
           base/libidn2,
           base/libpsl, base/libxslt,
-          base/popt, base/libpipeline,
+          base/popt, base/logrotate, base/libpipeline,
           base/libmd, base/libbsd,
           base/libestr, base/libfastjson,
           base/attr, base/acl,

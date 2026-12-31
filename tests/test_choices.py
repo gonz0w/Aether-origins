@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash'):
+            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -237,7 +237,7 @@ class ChoiceTests(unittest.TestCase):
                 key = str(path.relative_to(root))
                 actual[key] = path.read_bytes()
                 self.assertEqual(path.stat().st_mode & 0o7777,
-                                 0o755 if key.startswith('bin/') else 0o644)
+                                 0o755 if key.startswith(('bin/', 'sbin/')) else 0o644)
         self.assertEqual(actual, payload)
 
     def test_generator_previews(self):
@@ -2194,6 +2194,93 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(partial.read_bytes(), b'partial')
                 self.assertFalse(case.stage.exists())
                 self.assertEqual(len(case.events()), {'configure': 1, 'lib': 2, 'bc': 3, 'dc': 4}[failure])
+
+    def test_logrotate_profiles(self):
+        self.check_tool_previews({'logrotate': {}}, {})
+        for flag in ('+acl', '+selinux', '+service'):
+            self.command('base/logrotate', '--use=' + flag, code=64)
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('logrotate') as case:
+                logrotate_inputs(case)
+                env = self.plan('base/logrotate', '--profile', profile)['selection']['environment']
+                build = case.source.parent / 'build'
+                if profile == 'lean':
+                    (case.source / 'logrotate.conf.5').unlink()
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                cfg, make = case.events()
+                self.assertEqual(cfg['argv'], [str(case.source / 'configure'), '--prefix=/usr',
+                                 '--build=build-fixture', '--host=target-fixture',
+                                 '--without-acl', '--without-selinux'])
+                popt, iconv = case.root / 'popt', case.root / 'iconv'
+                self.assertEqual(cfg['environment']['LIBS'], str(iconv / 'lib/libiconv.a'))
+                self.assertEqual(cfg['environment']['CPPFLAGS'], f'-I{popt}/include -I{iconv}/include')
+                self.assertEqual(cfg['environment']['LDFLAGS'], f'-L{popt}/lib')
+                self.assertEqual(cfg['environment']['CONFIG_SITE'], '/dev/null')
+                self.assertEqual(make['argv'], ['-j1', 'SHELL=' + case.env['BUILD_SHELL'],
+                                 f'LIBS={popt}/lib/libpopt.a {iconv}/lib/libiconv.a', 'logrotate'])
+                self.assertEqual([cfg['cwd'], make['cwd']], [str(build)] * 2)
+                payload = {'sbin/logrotate': b'logrotate', 'share/licenses/logrotate/COPYING': b'COPYING'}
+                for dep, notices in [('popt', ['COPYING']), ('libiconv', ['COPYING', 'COPYING.LIB', 'libcharset-COPYING.LIB'])]:
+                    for notice in notices:
+                        path = 'share/licenses/' + dep + '/' + notice
+                        payload['share/licenses/logrotate/' + dep + '/' + notice] = path.encode()
+                if profile == 'default':
+                    payload.update({'share/man/man8/logrotate.8': b'logrotate.8',
+                                    'share/man/man5/logrotate.conf.5': b'logrotate.conf.5'})
+                self.assert_payload(case, payload)
+                self.assertEqual(list(case.stage.iterdir()), [case.stage / 'usr'])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_logrotate_rejections(self):
+        with fixture('logrotate') as case:
+            providers = logrotate_inputs(case)
+            build = case.source.parent / 'build'
+            for key in ('CC', 'BUILD_SHELL', 'POPT_PREFIX', 'ICONV_PREFIX', 'HOST_TRIPLE', 'CFLAGS'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            for path in providers + [case.source / 'configure']:
+                held = path.rename(path.with_name(path.name + '-held'))
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.symlink_to(held)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.unlink()
+                held.rename(path)
+            self.assertFalse(build.exists())
+            self.assertEqual(case.events(), [])
+            self.assertEqual(case.run('configure').returncode, 0)
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            for file, change in [('Makefile', 'CC = /ambient'), ('Makefile', 'LIBS = -lother'), ('Makefile', 'CPPFLAGS = -I/host'),
+                                 ('config.h', '#define HAVE_LIBACL 1'), ('config.h', '#define HAVE_LIBSELINUX 1')]:
+                path = build / file
+                before = path.read_text()
+                path.write_text(before + change + '\n')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_text(before)
+            for file in ('logrotate', 'config.o', 'log.o', 'logrotate.o'):
+                (build / file).symlink_to('missing')
+                self.assertNotEqual(case.run('build').returncode, 0)
+                (build / file).unlink()
+            self.assertEqual(len(case.events()), 1)
+            self.assertNotEqual(case.run('build', changes={'FIXTURE_OMIT_OUTPUT': 'logrotate'}).returncode, 0)
+            self.assertEqual(case.run('build').returncode, 0)
+            for path in [build / 'logrotate', build / 'logrotate.8', case.source / 'logrotate.conf.5',
+                         case.source / 'COPYING', *providers]:
+                held = path.rename(path.with_name(path.name + '-held'))
+                path.symlink_to(held)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                self.assertFalse(case.stage.exists())
+                path.unlink()
+                held.rename(path)
+
+            tools = case.root / 'tools'
+            tools.mkdir()
+            copy = tools / 'cp'
+            copy.write_text('#!/bin/sh\nexit 37\n')
+            copy.chmod(0o700)
+            result = case.run('stage-install', changes={'PATH': str(tools) + ':' + case.env['PATH']})
+            self.assertEqual(result.returncode, 37)
+            self.assertFalse((case.stage / 'usr/sbin/logrotate').exists())
 
     def terminal_dependency_commands(self, case):
         name = case.package

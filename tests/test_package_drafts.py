@@ -339,7 +339,7 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {**RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -467,6 +467,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'logrotate':
+                paths += ['config.h', 'logrotate.8']
             if name == 'tmux':
                 paths = ['Makefile']
             if name == 'libedit':
@@ -567,6 +569,14 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'logrotate':
+                if path == 'Makefile':
+                    output.write_text(''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'CPPFLAGS', 'LDFLAGS')) +
+                                      'LIBS = -lpopt ' + os.environ['LIBS'] + '\\n')
+                elif path == 'config.h':
+                    output.write_text('#define HAVE_LIBPOPT 1\\n/* #undef HAVE_LIBACL */\\n/* #undef HAVE_LIBSELINUX */\\n')
+                elif path == 'logrotate':
+                    output.chmod(0o755)
             if name == 'tmux' and path == 'Makefile':
                 values = {k: os.environ[k] for k in ('LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'YACC')}
                 values.update(PKG_CONFIG=os.environ['PKG_CONFIG'] + ' --static', DEFAULT_TERM='screen', sysconfdir='/etc', AM_LDFLAGS='-static', LIBS=os.environ['LIBEVENT_CORE_LIBS'] + ' ' + os.environ['LIBTINFO_LIBS'], DEFS='-DHAVE_EVENT2_EVENT_H=1 -DHAVE_NCURSES_H=1 -DHAVE_FORKPTY=1', AM_CPPFLAGS=os.environ['LIBTINFO_CFLAGS'] + ' ' + os.environ['LIBEVENT_CORE_CFLAGS'])
@@ -741,7 +751,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package == 'jq' or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'logrotate') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1090,6 +1100,29 @@ def calculator_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def logrotate_inputs(case):
+    cc = case.root / 'cc'
+    cc.write_bytes(case.tool.read_bytes())
+    cc.chmod(0o700)
+    case.env.update(FIXTURE_BUILDER='logrotate', FIXTURE_BUILD_FILES='logrotate',
+                    CC=str(cc), CFLAGS='-O2', LDFLAGS='', LIBS='-lambient')
+    for file in ('configure', 'Makefile.in', 'config.h.in', 'logrotate.8.in',
+                 'config.c', 'log.c', 'logrotate.c', 'COPYING', 'logrotate.conf.5'):
+        (case.source / file).write_bytes(file.encode())
+    files = []
+    for name, notices in [('popt', ['COPYING']), ('iconv', ['COPYING', 'COPYING.LIB', 'libcharset-COPYING.LIB'])]:
+        prefix = case.root / name
+        case.env[name.upper() + '_PREFIX'] = str(prefix)
+        license_dir = 'share/licenses/' + ('libiconv' if name == 'iconv' else 'popt')
+        for rel in ['include/' + name + '.h', 'lib/lib' + name + '.a',
+                    *(license_dir + '/' + notice for notice in notices)]:
+            path = prefix / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(rel.encode())
+            files.append(path)
+    return files
 
 
 def terminal_dependency_inputs(case):
@@ -2025,6 +2058,11 @@ class PackageDraftTests(unittest.TestCase):
                                 case.log.unlink()
                         if package in CALCULATORS:
                             calculator_inputs(case)
+                            if phase == 'build':
+                                self.assertEqual(case.run('configure').returncode, 0)
+                                case.log.unlink()
+                        if package == 'logrotate':
+                            logrotate_inputs(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

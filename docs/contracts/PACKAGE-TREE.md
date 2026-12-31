@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 105 package drafts.
+The **local authoring layout** now includes 106 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 105 drafts to the
+[local catalog](../../packages/choices.json) binds the 106 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -405,6 +405,16 @@ archive together against the target SDK. Both profiles keep the license.
   /bin/sh and working fork, exec, pipes, signals and
   child status handling before use. A cross-configuration guess cannot
   establish those capabilities.
+
+### Log rotation command
+
+[logrotate](../../packages/base/logrotate/3.22.0/README.md) uses the private
+target popt and libiconv archives. Build only the logrotate target. Stage
+the command under usr/sbin with the original and dependency licenses.
+Keep the section 5 reference and generated section 8 manual together.
+Leave configuration, state, scheduling and helper selection to the owners.
+The draft excludes optional ACL and SELinux support. No use on live logs
+is authorized.
 
 ### Public suffix and stylesheet libraries
 
