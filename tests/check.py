@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """Offline scaffold checks; not a source-repository trust verifier."""
 import ast
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -62,6 +63,33 @@ def discover_recipes(root):
     return sorted(recipes)
 
 
+def package_groups(source):
+    # Match check_coverage.py discovery. Spread related, often costly cases out.
+    names = sorted(cls.name + '.' + method.name
+                   for cls in ast.parse(source).body if isinstance(cls, ast.ClassDef)
+                   for method in cls.body
+                   if isinstance(method, ast.FunctionDef) and method.name.startswith('test_'))
+    require(names and len(set(names)) == len(names), 'missing or duplicate package tests')
+    count = (len(names) + 5) // 6
+    return [names[offset::count] for offset in range(count)]
+
+
+def run_package_tests():
+    # Only these first-party suites use independent private recipe fixtures.
+    jobs = [(path, group) for path in ('tests/test_package_drafts.py', 'tests/test_choices.py')
+            for group in package_groups((ROOT / path).read_text())]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pending = {pool.submit(subprocess.run, [sys.executable, '-B', path, *group],
+                               check=True, timeout=60, cwd=ROOT): group for path, group in jobs}
+        try:
+            for job in as_completed(pending):
+                job.result()
+                print('Passed package tests:', *pending[job], flush=True)
+        finally:
+            for job in pending:
+                job.cancel()
+
+
 def main():
     subprocess.run([sys.executable, '-B', 'tests/test_markdown_links.py'],
                    check=True, timeout=60, cwd=ROOT)
@@ -78,22 +106,9 @@ def main():
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, 'tests/test_source_store.py'],
                    check=True, timeout=60, cwd=ROOT)
-    # Intentional first-party phase execution with synthetic inputs/tools only.
-    subprocess.run([sys.executable, 'tests/test_package_drafts.py'],
+    subprocess.run([sys.executable, '-B', 'tests/test_package_groups.py'],
                    check=True, timeout=60, cwd=ROOT)
-    # Match check_coverage.py discovery and keep each group within the per-process limit.
-    choices = 'tests/test_choices.py'
-    names = sorted(cls.name + '.' + method.name
-                   for cls in ast.parse((ROOT / choices).read_text()).body
-                   if isinstance(cls, ast.ClassDef)
-                   for method in cls.body
-                   if isinstance(method, ast.FunctionDef) and method.name.startswith('test_'))
-    groups = 5
-    require(len(names) >= groups and len(set(names)) == len(names), 'missing or duplicate choice tests')
-    for offset in range(groups):
-        group = names[offset::groups]
-        subprocess.run([sys.executable, '-B', choices, *group],
-                       check=True, timeout=60, cwd=ROOT)
+    run_package_tests()
     subprocess.run([sys.executable, '-B', 'tests/test_puff.py'],
                    check=True, timeout=60, cwd=ROOT)
     subprocess.run([sys.executable, '-B', 'tests/test_source_review.py'],

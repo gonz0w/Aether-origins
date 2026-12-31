@@ -35,6 +35,8 @@
         ".github/workflows/offline.yml"
       ],
       "evidence": [
+        "tests/check.py",
+        "tests/test_package_groups.py",
         "tests/test_markdown_links.py"
       ],
       "reviewer": null,

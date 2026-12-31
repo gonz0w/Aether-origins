@@ -362,9 +362,13 @@ shell syntax and ShellCheck checks. The preview catalog has its own
 128 KiB byte limit.
 
 Run `python3 -B tests/test_choices.py` for the package flag and overlay
-checks in one process. The ordinary gate distributes sorted test names
-round-robin across five sequential processes. Each group must pass within
-60 seconds and the existing overall budget still applies. Preview is read-only. Separate synthetic
+checks in one process. The ordinary gate divides both this suite
+and `tests/test_package_drafts.py` into groups of at most six tests.
+It distributes sorted names round-robin within each suite and runs up to
+four groups concurrently. Keep fixtures private to each test. Output can
+interleave, so use the `Passed package tests` lines to check completed groups.
+A failed or timed-out group fails the gate. Each process still has 60 seconds
+and the full gate has five minutes. Preview is read-only. Separate synthetic
 tests check the selected manual and notice payloads. Synthetic Python
 module fixtures check the exact source lists, empty type markers, notices,
 optional READMEs and input rejection without importing staged code.
