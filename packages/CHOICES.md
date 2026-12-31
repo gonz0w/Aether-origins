@@ -165,6 +165,7 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libmd](base/libmd/1.3.0/README.md) | +docs | Lean keeps the archive, 11 public headers and notices. |
 | [base/libbsd](base/libbsd/0.12.2/README.md) | +docs | Lean keeps the archive, selected bsd/ headers and notices. |
 | [base/popt](base/popt/1.19/README.md) | +docs | Lean keeps libpopt.a, popt.h and the license. |
+| [base/coreutils](base/coreutils/9.12/README.md) | +docs | Lean omits both manuals. Both profiles keep tail, sort and COPYING. |
 | [base/logrotate](base/logrotate/3.22.0/README.md) | +docs | Lean omits both manual pages. Both profiles keep the command and license notices. |
 | [base/libpipeline](base/libpipeline/1.5.8/README.md) | +docs | Lean keeps libpipeline.a, pipeline.h and the license. |
 | [base/libpsl](base/libpsl/0.23.3/README.md) | +docs | Built-in suffix list and explicit IDNA providers. |

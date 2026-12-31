@@ -1,0 +1,146 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+private_path "${WRKDIR:?owner work directory required}"
+directory "$WRKDIR"
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+test "$1" != patch || exit 0
+
+check_config() {
+    directory "$build"
+    directory "$build/lib"
+    regular_file "$build/lib/config.h"
+    regular_file "$build/Makefile"
+    awk '
+        $1 ~ /^(CC|AR|RANLIB)$/ {
+            seen[$1]++; count++
+            if ($0 != $1 " = " ENVIRON[$1]) bad=1
+        }
+        $1 ~ /^(EXEEXT|LIB_CRYPTO|LIBGMP|single_binary_progs)$/ {
+            seen[$1]++; count++
+            if ($2 != "=" || NF != 2) bad=1
+        }
+        END {
+            for (key in seen) if (seen[key] != 1) bad=1
+            if (bad || count != 7) exit 1
+        }
+    ' "$build/Makefile" || exit 64
+}
+commands() {
+    directory "$build/src"
+    for name in tail sort; do
+        regular_file "$build/src/$name"
+        test -x "$build/src/$name" || exit 64
+    done
+}
+
+case $1 in
+    configure|build)
+        for tool in "${BUILD_SHELL:?}" "${CC:?}" "${AR:?}" "${RANLIB:?}"; do
+            bound_tool "$tool"
+            case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        done
+        case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" MAKEFLAGS='' MFLAGS='' LIBS=''
+        unset MAKEFILES GNUMAKEFLAGS
+        if test "$1" = configure; then
+            : "${CFLAGS?}" "${CPPFLAGS?}" "${LDFLAGS?}"
+            test "${BUILD_TRIPLE:?}" != "${HOST_TRIPLE:?}" || exit 64
+            directory src
+            directory lib
+            for file in configure Makefile.in lib/config.hin src/tail.c src/sort.c; do
+                regular_file "$file"
+            done
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" --disable-nls \
+                --disable-acl --disable-xattr --disable-libcap --disable-libsmack \
+                --without-selinux --without-libgmp --without-openssl
+            check_config
+        else
+            bound_tool "${MAKE:?pinned GNU Make required}"
+            check_config
+            cd "$build"
+            test ! -L src || exit 64
+            for file in src/tail src/sort src/tail.o src/sort.o lib/libcoreutils.a; do fresh "$file"; done
+            # Read configured gnulib prerequisites without invoking the full all target.
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" -f Makefile -f - origins-coreutils-headers <<'RULE'
+origins-coreutils-headers: $(filter lib/% src/version.c src/version.h src/coreutils.h,$(BUILT_SOURCES))
+RULE
+            directory src
+            regular_file src/version.h
+            regular_file src/version.c
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" src/tail src/sort
+            check_config
+            commands
+        fi ;;
+    stage-install)
+        private_path "${ROOT:?owner root required}"
+        directory "$ROOT"
+        test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/coreutils" || exit 64
+        test ! -L "$ROOT/stage" || exit 64
+        fresh "$STAGEDIR"
+        check_config
+        commands
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            directory man
+            regular_file man/tail.1
+            regular_file man/sort.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        licenses=$usr/share/licenses/coreutils
+        mkdir -p "$usr/bin" "$licenses"
+        cp "$build/src/tail" "$build/src/sort" "$usr/bin/"
+        chmod 0755 "$usr/bin/tail" "$usr/bin/sort"
+        cp COPYING "$licenses/"
+        chmod 0644 "$licenses/COPYING"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            manuals=$usr/share/man/man1
+            mkdir -p "$manuals"
+            cp man/tail.1 man/sort.1 "$manuals/"
+            chmod 0644 "$manuals/tail.1" "$manuals/sort.1"
+        fi ;;
+esac

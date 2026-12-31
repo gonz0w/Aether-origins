@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "COREUTILS-162",
+      "owner": "Aether-origins",
+      "milestone": "#162",
+      "requirement": "Prepare generated prerequisites and build only tail and sort. Keep COPYING and optional paired manuals.",
+      "forbidden": "Full install, extra commands, stale outputs, linked payloads, ignored tool failure or wrong stage.",
+      "status": "covered-host",
+      "gap": "Recording tools only. Actual target builds, pipe errors and temporary space behavior remain open.",
+      "family": "Coreutils rescue commands",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/coreutils/9.12/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_coreutils_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_coreutils_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "LOGROTATE-158",
       "owner": "Aether-origins",
       "milestone": "#158",
