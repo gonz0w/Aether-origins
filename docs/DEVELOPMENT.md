@@ -399,7 +399,10 @@ without operating on live attributes or access lists. The libestr and
 libfastjson fixtures check library targets, private build preparation,
 headers and notices without running upstream code. The libmd and libbsd tests cover public headers, target library selection and installed
 time definitions. The popt and libpipeline tests check the direct library targets, private build inputs
-and staged headers. The libpsl and libxslt tests check dependency bindings, the shipped suffix data and the
+and staged headers. For logrotate, check the popt probe, explicit archive
+order, disabled optional integrations, license payload and paired manuals
+with recording tools. Reject changed configuration and stale objects before
+Make. Never run the command on host logs. The libpsl and libxslt tests check dependency bindings, the shipped suffix data and the
 configured public headers. Unicode tests distinguish the installed iconv.h from its build header and check the
 libunistring header tree and target dependency. Arithmetic library
 tests check the GMP generator bindings and the required target dependency

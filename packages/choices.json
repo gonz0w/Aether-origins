@@ -1569,5 +1569,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/logrotate": {
+    "version": "3.22.0",
+    "inputs": {
+      "source.kv": "a32b0d2f27e68e5140b82af81f80de44eb4bb0db17bed3c6c63b80d05dcb19c1",
+      "package.mk.in": "568a802915202af1dabe66bea922d662d22a356cbb6ff92be97a181c6d82937b",
+      "phases.sh.in": "2a41c7c1e483f923a35f74984b624bbfca51cc49e22a5e171aab01e7beea57d3"
+    },
+    "fixed": [
+      "logrotate"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

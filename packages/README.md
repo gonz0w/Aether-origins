@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [105 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [106 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -336,6 +336,7 @@ owner integration; no text-substitution engine exists.
 - [base/libmd 1.3.0](base/libmd/1.3.0/README.md) — Static digest interfaces for base utilities.
 - [base/libbsd 0.12.2](base/libbsd/0.12.2/README.md) — Static BSD utility interfaces with namespaced headers.
 - [base/popt 1.19](base/popt/1.19/README.md) — Static option parsing library.
+- [base/logrotate 3.22.0](base/logrotate/3.22.0/README.md) — Log rotation command without scheduling or configuration.
 - [base/libpipeline 1.5.8](base/libpipeline/1.5.8/README.md) — Static process pipeline library with bundled gnulib support.
 - [base/libpsl 0.23.3](base/libpsl/0.23.3/README.md) — Static public suffix library using shipped data.
 - [base/libxslt 1.1.45](base/libxslt/1.1.45/README.md) — Static stylesheet processing for trusted local inputs.

@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "LOGROTATE-158",
+      "owner": "Aether-origins",
+      "milestone": "#158",
+      "requirement": "Build only logrotate with target popt and iconv. Stage the command, original and dependency licenses and optional paired manuals.",
+      "forbidden": "Host fallback, optional ACL or SELinux detection, linked providers, stale outputs, ignored tool failures, live configuration or log rotation.",
+      "status": "covered-host",
+      "gap": "Synthetic tools only. Target identity, actual linking, permissions, helpers and runtime behavior remain open.",
+      "family": "Log rotation command",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/logrotate/3.22.0/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_logrotate_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_logrotate_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "RUST-SEARCH-148",
       "owner": "Aether-origins",
       "milestone": "#148, #150, #152, #156",
