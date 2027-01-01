@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wrap one synchronous POSIX suite. Usage: run_retained.py SUITE -- COMMAND [ARGS...] or run_retained.py --migrate SUITE"""
+"""Wrap one synchronous POSIX suite. Usage: run_retained.py SUITE -- COMMAND [ARGS...] or run_retained.py --migrate SUITE
+or run_retained.py --rebind-device SUITE OLD NEW LEDGER_SHA256"""
 import hashlib
 import json
 import os
@@ -170,15 +171,20 @@ def migrate_window(store, group, policy):
 
 def main(args):
     migrate = len(args) == 2 and args[0] == "--migrate"
-    if not migrate and (len(args) < 3 or args[1] != "--"):
+    recover = len(args) == 5 and args[0] == "--rebind-device"
+    if not (migrate or recover) and (len(args) < 3 or args[1] != "--"):
         raise ValueError(__doc__)
-    suite = args[1] if migrate else args[0]
+    suite = args[1] if migrate or recover else args[0]
     if not re.fullmatch(r"[A-Za-z0-9_.-]{1,96}", suite):
         raise ValueError(__doc__)
     root, policy = settings()
     host = os.uname()
     group = dict(suite=suite, platform=host.sysname, arch=host.machine, command=PROJECT + "/" + suite)
-    store = prepare(group, policy, migrate=migrate)
+    store = prepare(group, policy, migrate=migrate or recover)
+    if recover:
+        receipt = rt.rebind_device(store, group, policy, int(args[2]), int(args[3]), args[4])
+        print("retention", json.dumps(receipt), file=sys.stderr)
+        return 0
     if migrate:
         return migrate_window(store, group, policy)
     status = None

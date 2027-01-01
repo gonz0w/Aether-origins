@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "DOC-01",
-      "surface": "Project entry and contributor workflow",
+      "surface": "Project entry, contributor workflow and managed log recovery",
       "kind": "repository",
       "owner": "Aether-origins",
       "status": "draft",
