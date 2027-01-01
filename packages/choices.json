@@ -1598,5 +1598,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/bash": {
+    "version": "5.3",
+    "inputs": {
+      "source.kv": "1d0e12d8df2d71d2cb1d2b6a27b589e8cc7c3bfab6bdedd634c63beef1e492bc",
+      "package.mk.in": "db507445ffc7b06a7c777d96d2450ab50e9eb08035c9c51adf26860d25da7bb2",
+      "phases.sh.in": "09d5ebd49ecf275187b3d43df31b4fde59c3b929f5a2cc1ab556e73cdd17c8f6"
+    },
+    "fixed": [
+      "bash"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
