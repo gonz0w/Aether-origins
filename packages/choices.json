@@ -1626,5 +1626,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/librelp": {
+    "version": "1.15.0",
+    "inputs": {
+      "source.kv": "40cd46b206effe8e31c27d6a924ef1b0b7999dafc4b3f7eb66251108c7e92261",
+      "package.mk.in": "27ad99a273ea21a2b48ef953f600195562ac929ba148cd3808f92065707110e1",
+      "phases.sh.in": "7abd73379f238e98722994ee54bb1c741e4e60b22438ae6d4949f29f71295ea6"
+    },
+    "fixed": [
+      "librelp.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

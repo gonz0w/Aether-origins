@@ -1,0 +1,189 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+private_path "${WRKDIR:?owner work directory required}"
+directory "$WRKDIR"
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+test "$1" != patch || exit 0
+
+private_path "${ROOT:?owner root required}"
+directory "$ROOT"
+if test "$1" = stage-install; then
+    test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/librelp" || exit 64
+    test ! -L "$ROOT/stage" || exit 64
+    fresh "$STAGEDIR"
+fi
+
+# Accept only owner-bound target providers under the private root.
+for prefix in "${GNUTLS_PREFIX:?}" "${OPENSSL_PREFIX:?}"; do
+    private_path "$prefix"
+    case $prefix in "$ROOT"/*) ;; *) exit 64 ;; esac
+    case $prefix in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+    directory "$prefix"
+    directory "$prefix/include"
+    directory "$prefix/lib"
+done
+directory "$GNUTLS_PREFIX/include/gnutls"
+directory "$OPENSSL_PREFIX/include/openssl"
+for file in gnutls.h x509.h; do regular_file "$GNUTLS_PREFIX/include/gnutls/$file"; done
+for file in ssl.h x509v3.h err.h opensslv.h; do regular_file "$OPENSSL_PREFIX/include/openssl/$file"; done
+# Explicit flags bypass pkg-config version checks.
+grep -Eq '^#[[:space:]]*define[[:space:]]+GNUTLS_VERSION[[:space:]]+"3\.8\.14"[[:space:]]*$' "$GNUTLS_PREFIX/include/gnutls/gnutls.h" || exit 64
+grep -Eq '^#[[:space:]]*define[[:space:]]+OPENSSL_VERSION_STR[[:space:]]+"3\.5\.10"[[:space:]]*$' "$OPENSSL_PREFIX/include/openssl/opensslv.h" || exit 64
+regular_file "$GNUTLS_PREFIX/lib/libgnutls.a"
+regular_file "$OPENSSL_PREFIX/lib/libssl.a"
+regular_file "$OPENSSL_PREFIX/lib/libcrypto.a"
+export GNUTLS_CFLAGS="-I$GNUTLS_PREFIX/include" GNUTLS_LIBS="$GNUTLS_PREFIX/lib/libgnutls.a"
+export OPENSSL_CFLAGS="-I$OPENSSL_PREFIX/include"
+export OPENSSL_LIBS="$OPENSSL_PREFIX/lib/libssl.a $OPENSSL_PREFIX/lib/libcrypto.a"
+directory src
+regular_file src/librelp.h
+out=$build/src
+
+check_config() {
+    directory "$build"
+    directory "$out"
+    for file in Makefile config.h config.log libtool src/Makefile; do regular_file "$build/$file"; done
+    # Upstream configure can finish even if authentication support was lost.
+    awk '
+        $1 == "#define" && $2 ~ /^(WITH_TLS|ENABLE_TLS|ENABLE_TLS_OPENSSL|HAVE_GNUTLS_CERTIFICATE_SET_VERIFY_FUNCTION)$/ {
+            if (++seen[$2] != 1 || NF != 3 || $3 !~ /^1$/) bad=1
+            count++
+        }
+        END { if (bad || count != 4) exit 1 }
+    ' "$build/config.h" || exit 64
+    # Empty Make substitutions alone cannot distinguish libc from a failed search.
+    awk -F= '
+        BEGIN {
+            allowed["ac_cv_search_pthread_create"]="^-lpthreads?$"
+            allowed["ac_cv_search_clock_gettime"]="^-lrt$"
+            allowed["ac_cv_search_socket"]="^-lsocket$"
+        }
+        $1 in allowed {
+            value=$2
+            if (value ~ /^\047.*\047$/) value=substr(value, 2, length(value)-2)
+            if (++seen[$1] != 1 || NF != 2 || (value != "none required" && value !~ allowed[$1])) bad=1
+        }
+        END {
+            for (key in allowed) if (seen[key] != 1) bad=1
+            if (bad) exit 1
+        }
+    ' "$build/config.log" || exit 64
+    awk '
+        BEGIN {
+            n=split("CC AR RANLIB GNUTLS_CFLAGS GNUTLS_LIBS OPENSSL_CFLAGS OPENSSL_LIBS", keys)
+            for (i=1; i<=n; i++) expected[keys[i]]=ENVIRON[keys[i]]
+            expected["host_triplet"]=ENVIRON["HOST_TRIPLE"]
+            expected["PACKAGE_VERSION"]="1.15.0"
+        }
+        $1 in expected {
+            if (++seen[$1] != 1 || $0 != $1 " = " expected[$1]) bad=1
+        }
+        END {
+            for (key in expected) if (seen[key] != 1) bad=1
+            if (bad) exit 1
+        }
+    ' "$out/Makefile" || exit 64
+}
+
+case $1 in
+    configure|build)
+        for tool in "${BUILD_SHELL:?}" "${CC:?}" "${AR:?}" "${RANLIB:?}"; do
+            bound_tool "$tool"
+            case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        done
+        case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        test "${BUILD_TRIPLE:?}" != "${HOST_TRIPLE:?}" || exit 64
+        test -z "${CPPFLAGS?}" && test -z "${LDFLAGS?}" || exit 64
+        export CFLAGS="${CFLAGS?} -pthread" LIBS='' CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export PKG_CONFIG=false PKG_CONFIG_PATH='' PKG_CONFIG_LIBDIR=/dev/null
+        export MAKEFLAGS='' MFLAGS=''
+        unset MAKEFILES GNUMAKEFLAGS ac_cv_search_clock_gettime ac_cv_search_socket ac_cv_search_pthread_create
+        if test "$1" = configure; then
+            for file in configure Makefile.in config.h.in src/Makefile.in src/relp.c src/tcp.c \
+                src/gnutls_fingerprint.c src/gnutls_fingerprint.h; do regular_file "$file"; done
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" --disable-shared --enable-static \
+                --enable-tls --enable-tls-openssl --disable-debug --disable-valgrind
+            check_config
+        else
+            bound_tool "${MAKE:?}"
+            check_config
+            fresh "$out/.libs"
+            fresh "$out/librelp.la"
+            test ! -L "$out/compat" || exit 64
+            for file in "$out"/librelp_la-*.lo "$out"/librelp_la-*.o "$out"/compat/librelp_la-*.[lo]*; do
+                fresh "$file"
+            done
+            cd "$build"
+            # Override the release's -mt fallback. Do not fold provider archives into librelp.a.
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" PTHREADS_CFLAGS=-pthread librelp_la_LIBADD= LIBS= librelp.la
+            check_config
+            directory "$out/.libs"
+            regular_file "$out/.libs/librelp.a"
+        fi ;;
+    stage-install)
+        check_config
+        directory "$out/.libs"
+        regular_file "$out/.libs/librelp.a"
+        directory LICENSES
+        for file in COPYING COPYING.ASL20 LICENSES/Apache-2.0.txt; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        licenses=$usr/share/licenses/librelp
+        mkdir -p "$usr/lib" "$usr/include" "$licenses/LICENSES"
+        cp "$out/.libs/librelp.a" "$usr/lib/"
+        cp src/librelp.h "$usr/include/"
+        cp COPYING COPYING.ASL20 "$licenses/"
+        cp LICENSES/Apache-2.0.txt "$licenses/LICENSES/"
+        chmod 0644 "$usr/lib/librelp.a" "$usr/include/librelp.h" "$licenses/COPYING" \
+            "$licenses/COPYING.ASL20" "$licenses/LICENSES/Apache-2.0.txt"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/librelp"
+            cp README "$usr/share/doc/librelp/"
+            chmod 0644 "$usr/share/doc/librelp/README"
+        fi ;;
+esac

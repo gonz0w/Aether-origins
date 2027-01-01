@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (gpg_error_inputs, bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (relp_inputs, gpg_error_inputs, bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash', 'libgpg-error'):
+            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash', 'libgpg-error', 'librelp'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -2194,6 +2194,103 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(partial.read_bytes(), b'partial')
                 self.assertFalse(case.stage.exists())
                 self.assertEqual(len(case.events()), {'configure': 1, 'lib': 2, 'bc': 3, 'dc': 4}[failure])
+
+    def test_relp_profiles(self):
+        self.check_tool_previews({'librelp': {}}, {'librelp': ['librelp.a']})
+        for flag in ('+shared', '-tls', '-tls-openssl', '-threads'):
+            self.command('base/librelp', '--use=' + flag, code=64)
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('librelp') as case:
+                relp_inputs(case)
+                env = self.plan('base/librelp', '--profile', profile)['selection']['environment']
+                payload = {'lib/librelp.a': b'src/.libs/librelp.a', 'include/librelp.h': b'src/librelp.h'}
+                for name in ('COPYING', 'COPYING.ASL20', 'LICENSES/Apache-2.0.txt'):
+                    payload['share/licenses/librelp/' + name] = name.encode()
+                if profile == 'lean':
+                    (case.source / 'README').unlink()
+                else:
+                    payload['share/doc/librelp/README'] = b'README'
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                cfg, make = case.events()
+                self.assertEqual(cfg['argv'], [str(case.source / 'configure'), '--prefix=/usr', '--libdir=/usr/lib',
+                                 '--build=build-fixture', '--host=fixture-unknown-aether',
+                                 '--disable-shared', '--enable-static', '--enable-tls', '--enable-tls-openssl',
+                                 '--disable-debug', '--disable-valgrind'])
+                self.assertEqual(make['argv'], ['-j1', '-C', 'src', 'SHELL=' + case.env['BUILD_SHELL'],
+                                 'PTHREADS_CFLAGS=-pthread', 'librelp_la_LIBADD=', 'LIBS=', 'librelp.la'])
+                gnu, ssl = case.root / 'gnutls', case.root / 'openssl'
+                for event in (cfg, make):
+                    self.assertEqual(event['cwd'], str(case.source.parent / 'build'))
+                    values = event['environment']
+                    self.assertEqual(values['GNUTLS_CFLAGS'], f'-I{gnu}/include')
+                    self.assertEqual(values['GNUTLS_LIBS'], f'{gnu}/lib/libgnutls.a')
+                    self.assertEqual(values['OPENSSL_CFLAGS'], f'-I{ssl}/include')
+                    self.assertEqual(values['OPENSSL_LIBS'], f'{ssl}/lib/libssl.a {ssl}/lib/libcrypto.a')
+                    self.assertEqual(values['PKG_CONFIG'], 'false')
+                    self.assertEqual(values['PKG_CONFIG_PATH'], '')
+                    self.assertEqual(values['PKG_CONFIG_LIBDIR'], '/dev/null')
+                    self.assertEqual(values['CFLAGS'], '-O2 -pthread')
+                self.assert_payload(case, payload)
+                self.assertEqual(list(case.stage.iterdir()), [case.stage / 'usr'])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_relp_rejections(self):
+        with fixture('librelp') as case:
+            inputs = relp_inputs(case)
+            for key in ('CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'GNUTLS_PREFIX', 'OPENSSL_PREFIX'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            for changes in ({'HOST_TRIPLE': 'build-fixture'}, {'CPPFLAGS': '-I/usr/include'},
+                            {'LDFLAGS': '-L/usr/lib'}, {'GNUTLS_PREFIX': '/usr'}):
+                self.assertNotEqual(case.run('configure', changes=changes).returncode, 0)
+            for path in inputs:
+                saved = path.rename(path.with_suffix('.saved'))
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.symlink_to(saved)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.unlink()
+                saved.rename(path)
+            for path in inputs:
+                if path.name in ('gnutls.h', 'opensslv.h'):
+                    original = path.read_text()
+                    path.write_text(original.replace('"3.', '"2.'))
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                    path.write_text(original)
+            self.assertEqual(case.events(), [])
+            self.assertEqual(case.run('configure').returncode, 0)
+            build = case.source.parent / 'build'
+            for file, marker in [('config.h', 'ENABLE_TLS'), ('config.h', 'ENABLE_TLS_OPENSSL'),
+                                 ('config.h', 'WITH_TLS'), ('config.h', 'HAVE_GNUTLS_CERTIFICATE_SET_VERIFY_FUNCTION'),
+                                 ('config.log', 'ac_cv_search_pthread_create'), ('config.log', 'ac_cv_search_socket'),
+                                 ('config.log', 'ac_cv_search_clock_gettime'), ('src/Makefile', 'GNUTLS_LIBS'),
+                                 ('src/Makefile', 'OPENSSL_CFLAGS')]:
+                path = build / file
+                original = path.read_text()
+                lines = original.splitlines(keepends=True)
+                prefix = ('#define ' if file == 'config.h' else '') + marker
+                line, = [s for s in lines if s.split('=')[0].strip() == marker or s == prefix + ' 1\n']
+                failure = {'config.h': ' 0', 'config.log': '=no', 'src/Makefile': ' = -lhost'}[file]
+                for replacement in ('', prefix + failure + '\n', line + line):
+                    path.write_text(original.replace(line, replacement))
+                    self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_text(original)
+            for name in ('librelp.la', 'librelp_la-tcp.lo', 'librelp_la-gnutls_fingerprint.o'):
+                stale = build / 'src' / name
+                stale.touch()
+                self.assertNotEqual(case.run('build').returncode, 0)
+                stale.unlink()
+            self.assertEqual(len(case.events()), 1)
+            self.assertNotEqual(case.run('build', changes={'FIXTURE_OMIT_OUTPUT': 'src/.libs/librelp.a'}).returncode, 0)
+            self.assertEqual(case.run('build').returncode, 0)
+            for path in (build / 'src/.libs/librelp.a', case.source / 'src/librelp.h', inputs[-1],
+                         case.source / 'COPYING', case.source / 'COPYING.ASL20', case.source / 'LICENSES/Apache-2.0.txt'):
+                saved = path.rename(path.with_suffix('.saved'))
+                path.symlink_to(saved)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.unlink()
+                saved.rename(path)
+                self.assertFalse(case.stage.exists())
 
     def test_gpg_error_profiles(self):
         self.check_tool_previews({'libgpg-error': {}}, {'libgpg-error': ['libgpg-error.a']})

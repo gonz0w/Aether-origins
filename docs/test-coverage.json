@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "LIBRELP-171",
+      "owner": "Aether-origins",
+      "milestone": "#171",
+      "requirement": "Require both target TLS providers, GnuTLS verification callback and thread, clock and socket searches before staging librelp.a, public header, notices and optional README.",
+      "forbidden": "Missing or linked inputs, version drift, lost probes, bundled provider link arguments, stale outputs or ignored tool failures.",
+      "status": "covered-host",
+      "gap": "Recording tools only. Aether target support, static link closure and real authentication remain unverified.",
+      "family": "Logging library prerequisites",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/librelp/1.15.0/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_relp_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_relp_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "GPG-ERROR-167",
       "owner": "Aether-origins",
       "milestone": "#167",
