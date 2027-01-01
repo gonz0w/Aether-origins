@@ -36,7 +36,8 @@ usr/share/licenses/librelp, all mode 0644. The default also stages
 usr/share/doc/librelp/README. Lean omits only that file.
 
 The upstream relp.pc template omits private link inputs. Leave it and the
-libtool file out of the stage. Consumer discovery and the full static link
+libtool file out of the stage. [rsyslog discovery](../../rsyslog/8.2412.0/DISCOVERY.md)
+and the full static link
 including TLS dependencies, threads and any required socket and clock
 libraries remain open. Recording tools exercise the phase contract only.
 No runtime backend, trust roots, authentication policy, service or forwarding
