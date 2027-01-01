@@ -141,7 +141,7 @@ Review the actual notices before redistribution.
 | [tzcode 2026f](base/tzcode/2026f/source.kv) | IANA time zone tools including zic. Keep the compiler separate from installed rules. |
 | [tzdata 2026f](base/tzdata/2026f/source.kv) | Matching civil time rules for schedules and log timestamps. No default zone. |
 | [Libgcrypt 1.12.5](base/libgcrypt/1.12.5/source.kv) | rsyslog 8.2412.0 offers log file encryption in configure.ac. This does not select disk encryption. |
-| [libgpg-error 1.62](base/libgpg-error/1.62/source.kv) | Required by Libgcrypt's configure.ac. |
+| [libgpg-error 1.62](base/libgpg-error/1.62/source.kv) | [Libgcrypt discovery](base/libgcrypt/1.12.5/DISCOVERY.md) also requires a build-host helper. The current stage lacks it. |
 | [librelp 1.15.0](base/librelp/1.15.0/source.kv) | Optional reliable log transport. rsyslog checks for relp 1.2.14 or later. No forwarding configured. |
 | [libfido2 1.17.0](base/libfido2/1.17.0/source.kv) | OpenSSH INSTALL lists optional USB security keys. Aether device access and a working backend remain open. |
 | [libcbor 0.15.2](base/libcbor/0.15.2/source.kv) | CBOR encoding for libfido2. Its CMake configuration also checks compression and crypto libraries. |
