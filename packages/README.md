@@ -9,7 +9,7 @@ directories. The separate [desktop development ledger](desktop/README.md)
 adds fifteen source records with explicit offline input checks. Its
 [parallel live selection](inputs/aether-desktop-live.json) preserves those inputs
 and records the manager, Go helper, window check and private owner payloads.
-The [110 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
+The [111 draft recipes](#recipe-drafts) include Python module sources, hardware databases, commands, shell completions and static development libraries.
 All candidates still need Origins package admission.
 [Check the private originals offline](../docs/evidence/base-originals/RESULTS.md)
 to distinguish recorded pins from locally available archives.
@@ -336,6 +336,7 @@ owner integration; no text-substitution engine exists.
 - [base/libmd 1.3.0](base/libmd/1.3.0/README.md) — Static digest interfaces for base utilities.
 - [base/libbsd 0.12.2](base/libbsd/0.12.2/README.md) — Static BSD utility interfaces with namespaced headers.
 - [base/popt 1.19](base/popt/1.19/README.md) — Static option parsing library.
+- [base/nettle 4.0](base/nettle/4.0/README.md) — Static Nettle and Hogweed with target GMP and a separate host compiler.
 - [base/librelp 1.15.0](base/librelp/1.15.0/README.md) — Static RELP library with both TLS backends. Consumer linking remains open.
 - [base/libgpg-error 1.62](base/libgpg-error/1.62/README.md) — Static library and paired headers. Blocked on the Aether lock layout.
 - [base/bash 5.3](base/bash/5.3/README.md) — Private Toybox build host only, patch level 0.

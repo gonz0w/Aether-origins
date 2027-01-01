@@ -339,7 +339,35 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {'librelp': '1.15.0', 'libgpg-error': '1.62', 'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+NETTLE_HEADERS = (
+    'aes.h arcfour.h arctwo.h asn1.h blowfish.h balloon.h base16.h base64.h bignum.h '
+    'buffer.h camellia.h cast128.h cbc.h ccm.h cfb.h chacha.h chacha-poly1305.h ctr.h '
+    'curve25519.h curve448.h des.h dsa.h eax.h ecc-curve.h ecc.h ecdsa.h eddsa.h '
+    'gcm.h gostdsa.h gosthash94.h hmac.h knuth-lfib.h hkdf.h macros.h cmac.h siv-cmac.h '
+    'siv-gcm.h md2.h md4.h md5.h memops.h memxor.h nettle-meta.h nettle-types.h ocb.h '
+    'pbkdf2.h pkcs1.h pss.h pss-mgf1.h realloc.h ripemd160.h rsa.h salsa20.h sexp.h '
+    'serpent.h sha1.h sha2.h sha3.h slh-dsa.h sm3.h sm4.h streebog.h twofish.h '
+    'umac.h yarrow.h xts.h poly1305.h nist-keywrap.h drbg-ctr.h '
+).split()
+NETTLE_PC_TEMPLATES = {
+    'nettle': ('prefix=@prefix@\nexec_prefix=@exec_prefix@\nlibdir=@libdir@\n'
+               'includedir=@includedir@\nName: fixture-nettle\nDescription: fixture library\n'
+               'Version: @PACKAGE_VERSION@\nLibs: -L${libdir} -lnettle\nCflags: -I${includedir}\n'),
+    'hogweed': ('prefix=@prefix@\nexec_prefix=@exec_prefix@\nlibdir=@libdir@\n'
+                'includedir=@includedir@\nName: fixture-hogweed\nDescription: fixture companion\n'
+                'Version: @PACKAGE_VERSION@\nRequires: @IF_NOT_SHARED@ nettle\n'
+                'Requires.private: @IF_SHARED@ nettle\n'
+                'Libs: -L${libdir} -lhogweed @IF_NOT_SHARED@ @LIBS@\n'
+                'Libs.private: @IF_SHARED@ @LIBS@\nCflags: -I${includedir}\n')
+}
+NETTLE_METADATA = {
+    name: template.replace('@prefix@', '/usr').replace('@exec_prefix@', '${prefix}')
+                  .replace('@libdir@', '/usr/lib').replace('@includedir@', '${prefix}/include')
+                  .replace('@PACKAGE_VERSION@', '4.0').replace('@IF_NOT_SHARED@', '')
+                  .replace('@IF_SHARED@', '#').replace('@LIBS@', '-lgmp').encode()
+    for name, template in NETTLE_PC_TEMPLATES.items()
+}
+PACKAGES = {'nettle': '4.0', 'librelp': '1.15.0', 'libgpg-error': '1.62', 'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -469,6 +497,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'nettle':
+                paths += ['config.make', 'config.h', 'version.h', 'nettle.pc', 'hogweed.pc']
             if name == 'librelp':
                 paths += ['config.h', 'config.log', 'src/Makefile', 'libtool']
             if name == 'libgpg-error':
@@ -587,6 +617,18 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'nettle':
+                if path == 'config.make':
+                    output.write_text(''.join(k + ' = ' + os.environ[k] + '\\n' for k in
+                                      ('CC', 'CC_FOR_BUILD', 'AR', 'RANLIB', 'CPPFLAGS', 'LDFLAGS')) +
+                                      'PACKAGE_VERSION = 4.0\\nNUMB_BITS = 64\\nLIBS = -lgmp\\n')
+                elif path == 'config.h':
+                    output.write_text('#define HAVE_LIBGMP 1\\n#define WITH_HOGWEED 1\\n')
+                elif path == 'version.h':
+                    output.write_text('#define NETTLE_VERSION_MAJOR 4\\n#define NETTLE_VERSION_MINOR 0\\n'
+                                      '#define NETTLE_USE_MINI_GMP 0\\n')
+                elif path in ('nettle.pc', 'hogweed.pc'):
+                    output.write_text(os.environ['FIXTURE_' + path.removesuffix('.pc').upper() + '_PC'])
             if name == 'librelp':
                 if path == 'src/Makefile':
                     lines = ''.join(k + ' = ' + os.environ[k] + '\\n'
@@ -807,7 +849,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'librelp', 'libgpg-error', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'nettle', 'librelp', 'libgpg-error', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1164,6 +1206,34 @@ def recording_tools(case, *keys):
         tool.write_bytes(case.tool.read_bytes())
         tool.chmod(0o700)
         case.env[key] = str(tool)
+
+
+def nettle_inputs(case):
+    recording_tools(case, 'CC', 'CC_FOR_BUILD', 'AR', 'RANLIB', 'BUILD_SHELL', 'MAKE')
+    case.env.update(FIXTURE_BUILDER='nettle', FIXTURE_BUILD_FILES='libnettle.a libhogweed.a',
+                    HOST_TRIPLE='fixture-unknown-aether', CFLAGS='-O2', CPPFLAGS='', LDFLAGS='',
+                    FIXTURE_NETTLE_PC=NETTLE_METADATA['nettle'].decode(),
+                    FIXTURE_HOGWEED_PC=NETTLE_METADATA['hogweed'].decode())
+    inputs = []
+    for name in ('configure', 'config.make.in', 'config.h.in', 'Makefile.in', 'version.h.in',
+                 'nettle.pc.in', 'hogweed.pc.in', 'eccdata.c', 'desdata.c', 'mini-gmp.c', 'mini-gmp.h', 'desdata.stamp',
+                 'COPYINGv2', 'COPYINGv3', 'COPYING.LESSERv3', 'README', *NETTLE_HEADERS):
+        path = case.source / name
+        path.write_bytes(name.encode())
+        inputs.append(path)
+    for name, template in NETTLE_PC_TEMPLATES.items():
+        (case.source / (name + '.pc.in')).write_text(template)
+    prefix = case.root / 'gmp'
+    case.env['GMP_PREFIX'] = str(prefix)
+    for name in ('include/gmp.h', 'lib/libgmp.a'):
+        path = prefix / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(name.encode())
+        inputs.append(path)
+    (prefix / 'include/gmp.h').write_text('#define GMP_LIMB_BITS 64\n#define GMP_NAIL_BITS 0\n'
+                                       '#define __GNU_MP_VERSION 6\n#define __GNU_MP_VERSION_MINOR 3\n'
+                                       '#define __GNU_MP_VERSION_PATCHLEVEL 0\n')
+    return inputs
 
 
 def relp_inputs(case):
@@ -2196,8 +2266,8 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ('bash', 'librelp', 'libgpg-error', 'logrotate', 'coreutils'):
-                            prepare = {'bash': bash_inputs, 'librelp': relp_inputs, 'libgpg-error': gpg_error_inputs,
+                        if package in ('bash', 'nettle', 'librelp', 'libgpg-error', 'logrotate', 'coreutils'):
+                            prepare = {'bash': bash_inputs, 'nettle': nettle_inputs, 'librelp': relp_inputs, 'libgpg-error': gpg_error_inputs,
                                        'coreutils': coreutils_inputs,
                                        'logrotate': logrotate_inputs}
                             prepare[package](case)

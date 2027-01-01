@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (relp_inputs, gpg_error_inputs, bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (NETTLE_HEADERS, NETTLE_METADATA, nettle_inputs, relp_inputs, gpg_error_inputs, bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash', 'libgpg-error', 'librelp'):
+            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash', 'libgpg-error', 'nettle', 'librelp'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -2194,6 +2194,139 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(partial.read_bytes(), b'partial')
                 self.assertFalse(case.stage.exists())
                 self.assertEqual(len(case.events()), {'configure': 1, 'lib': 2, 'bc': 3, 'dc': 4}[failure])
+
+    def test_nettle_profiles(self):
+        self.check_tool_previews({'nettle': {}}, {'nettle': ['libnettle.a', 'libhogweed.a']})
+        for flag in ('+shared', '-public-key', '+mini-gmp', '+assembler'):
+            self.command('base/nettle', '--use=' + flag, code=64)
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('nettle') as case:
+                nettle_inputs(case)
+                env = self.plan('base/nettle', '--profile', profile)['selection']['environment']
+                payload = {'lib/' + name: name.encode() for name in ('libnettle.a', 'libhogweed.a')}
+                payload.update({'include/nettle/' + name: name.encode() for name in NETTLE_HEADERS})
+                payload['include/nettle/version.h'] = (b'#define NETTLE_VERSION_MAJOR 4\n'
+                                                     b'#define NETTLE_VERSION_MINOR 0\n'
+                                                     b'#define NETTLE_USE_MINI_GMP 0\n')
+                payload.update({'lib/pkgconfig/' + name + '.pc': data for name, data in NETTLE_METADATA.items()})
+                for name in ('COPYINGv2', 'COPYINGv3', 'COPYING.LESSERv3'):
+                    payload['share/licenses/nettle/' + name] = name.encode()
+                if profile == 'lean':
+                    (case.source / 'README').unlink()
+                else:
+                    payload['share/doc/nettle/README'] = b'README'
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                cfg, make = case.events()
+                self.assertEqual(cfg['argv'], [str(case.source / 'configure'), '--prefix=/usr', '--libdir=/usr/lib',
+                                 '--build=build-fixture', '--host=fixture-unknown-aether', '--disable-shared',
+                                 '--enable-static', '--enable-public-key', '--disable-mini-gmp',
+                                 '--disable-assembler', '--disable-fat', '--disable-openssl', '--disable-documentation'])
+                self.assertEqual(make['argv'], ['-j1', 'SHELL=' + case.env['BUILD_SHELL'], 'libnettle.a', 'libhogweed.a'])
+                for event in (cfg, make):
+                    self.assertEqual(event['cwd'], str(case.source.parent / 'build'))
+                    values = event['environment']
+                    self.assertEqual(values['CPPFLAGS'], '-I' + case.env['GMP_PREFIX'] + '/include')
+                    self.assertEqual(values['LDFLAGS'], '-L' + case.env['GMP_PREFIX'] + '/lib')
+                    self.assertEqual(values['CFLAGS'], '-O2')
+                    self.assertEqual(values['CC_FOR_BUILD'], case.env['CC_FOR_BUILD'])
+                    self.assertNotEqual(values['CC_FOR_BUILD'], values['CC'])
+                    self.assertEqual(values['CONFIG_SITE'], '/dev/null')
+                    self.assertEqual(values['MAKEFLAGS'], '')
+                self.assert_payload(case, payload)
+                self.assertEqual(list(case.stage.iterdir()), [case.stage / 'usr'])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_nettle_rejections(self):
+        with fixture('nettle') as case:
+            inputs = nettle_inputs(case)
+            for key in ('CC', 'CC_FOR_BUILD', 'AR', 'RANLIB', 'BUILD_SHELL', 'GMP_PREFIX'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            for changes in ({'HOST_TRIPLE': 'build-fixture'}, {'CC_FOR_BUILD': case.env['CC']},
+                            {'CPPFLAGS': '-I/usr/include'}, {'LDFLAGS': '-L/usr/lib'}, {'GMP_PREFIX': '/usr'}):
+                self.assertNotEqual(case.run('configure', changes=changes).returncode, 0)
+            for path in inputs[-2:]:
+                saved = path.rename(path.with_suffix('.saved'))
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.symlink_to(saved)
+                self.assertNotEqual(case.run('configure').returncode, 0)
+                path.unlink()
+                saved.rename(path)
+            gmp_header = inputs[-2]
+            original = gmp_header.read_text()
+            for marker, value in (('GMP_LIMB_BITS', '32'), ('GMP_NAIL_BITS', '1'),
+                                  ('__GNU_MP_VERSION', '5'), ('__GNU_MP_VERSION_MINOR', '2')):
+                line, = [line for line in original.splitlines(keepends=True) if line.startswith('#define ' + marker + ' ')]
+                for replacement in ('', '#define ' + marker + ' ' + value + '\n', line + line):
+                    gmp_header.write_text(original.replace(line, replacement))
+                    self.assertNotEqual(case.run('configure').returncode, 0)
+                gmp_header.write_text(original)
+            self.assertEqual(case.events(), [])
+            self.assertEqual(case.run('configure').returncode, 0)
+            build = case.source.parent / 'build'
+            for file, markers in [('config.h', ('HAVE_LIBGMP', 'WITH_HOGWEED')),
+                                  ('version.h', ('NETTLE_VERSION_MAJOR', 'NETTLE_VERSION_MINOR', 'NETTLE_USE_MINI_GMP')),
+                                  ('config.make', ('CC', 'CC_FOR_BUILD', 'AR', 'RANLIB', 'CPPFLAGS', 'LDFLAGS',
+                                                   'PACKAGE_VERSION', 'NUMB_BITS', 'LIBS'))]:
+                path = build / file
+                original = path.read_text()
+                for marker in markers:
+                    prefix = ('#define ' if file.endswith('.h') else '') + marker
+                    line, = [line for line in original.splitlines(keepends=True)
+                             if line.startswith(prefix + (' ' if file.endswith('.h') else ' = '))]
+                    failure = ' 9' if file.endswith('.h') else ' = wrong'
+                    for replacement in ('', prefix + failure + '\n', line + line):
+                        path.write_text(original.replace(line, replacement))
+                        self.assertNotEqual(case.run('build').returncode, 0)
+                    path.write_text(original)
+            for name in ('nettle.pc', 'hogweed.pc'):
+                path = build / name
+                original = path.read_bytes()
+                path.write_bytes(original.replace(b'4.0', b'3.10'))
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_bytes(original)
+            for name in ('eccdata', 'ecc-secp256r1.h', 'aes.o', 'libnettle.a', 'version.h'):
+                stale = case.source / name
+                stale.touch()
+                self.assertNotEqual(case.run('build').returncode, 0)
+                stale.unlink()
+            for name in ('eccdata', 'desdata', 'eccdata.stamp', 'aes.o', 'libnettle.a', 'libhogweed.a'):
+                stale = build / name
+                stale.touch()
+                self.assertNotEqual(case.run('build').returncode, 0)
+                stale.unlink()
+            self.assertEqual(len(case.events()), 1)
+            self.assertNotEqual(case.run('build', changes={'FIXTURE_OMIT_OUTPUT': 'libhogweed.a'}).returncode, 0)
+            self.assertFalse(case.stage.exists())
+            (build / 'libnettle.a').unlink()
+            self.assertEqual(case.run('build').returncode, 0)
+            payload_inputs = [build / name for name in ('libnettle.a', 'libhogweed.a', 'nettle.pc', 'hogweed.pc', 'version.h')]
+            payload_inputs += [case.source / name for name in (*NETTLE_HEADERS, 'COPYINGv2', 'COPYINGv3', 'COPYING.LESSERv3')]
+            for path in payload_inputs:
+                saved = path.rename(path.with_suffix('.saved'))
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.symlink_to(saved)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.unlink()
+                saved.rename(path)
+                self.assertFalse(case.stage.exists())
+            metadata = build / 'hogweed.pc'
+            original = metadata.read_bytes()
+            metadata.write_bytes(original.replace(b'-lgmp', b'-lhost'))
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            metadata.write_bytes(original)
+            (case.source / 'README').unlink()
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertFalse(case.stage.exists())
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no', 'STAGEDIR': str(case.root / 'wrong')}).returncode, 0)
+            case.stage.parent.symlink_to(case.source)
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            case.stage.parent.unlink()
+            case.stage.mkdir(parents=True)
+            (case.stage / 'partial').write_bytes(b'preserve')
+            self.assertNotEqual(case.run('stage-install', changes={'ORIGINS_DOCS': 'no'}).returncode, 0)
+            self.assertEqual((case.stage / 'partial').read_bytes(), b'preserve')
 
     def test_relp_profiles(self):
         self.check_tool_previews({'librelp': {}}, {'librelp': ['librelp.a']})

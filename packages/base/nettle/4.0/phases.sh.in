@@ -1,0 +1,209 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+private_path "${WRKDIR:?owner work directory required}"
+directory "$WRKDIR"
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+test "$1" != patch || exit 0
+
+private_path "${ROOT:?owner root required}"
+directory "$ROOT"
+if test "$1" = stage-install; then
+    test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/nettle" || exit 64
+    test ! -L "$ROOT/stage" || exit 64
+    fresh "$STAGEDIR"
+fi
+
+# The target GMP header and library must come from the same owner-bound stage.
+private_path "${GMP_PREFIX:?}"
+case $GMP_PREFIX in "$ROOT"/*) ;; *) exit 64 ;; esac
+case $GMP_PREFIX in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+directory "$GMP_PREFIX"
+directory "$GMP_PREFIX/include"
+directory "$GMP_PREFIX/lib"
+regular_file "$GMP_PREFIX/lib/libgmp.a"
+
+check_defines() {
+    regular_file "$1"
+    awk -v required="$2" '
+        BEGIN {
+            n=split(required, fields)
+            for (i=1; i<=n; i+=2) expected[fields[i]]=fields[i+1]
+        }
+        $1 == "#define" && $2 in expected {
+            if (++seen[$2] != 1 || NF != 3 || "v" $3 != "v" expected[$2]) bad=1
+        }
+        END {
+            for (key in expected) if (seen[key] != 1) bad=1
+            if (bad) exit 1
+        }
+    ' "$1" || exit 64
+}
+check_defines "$GMP_PREFIX/include/gmp.h" \
+    'GMP_LIMB_BITS 64 GMP_NAIL_BITS 0 __GNU_MP_VERSION 6 __GNU_MP_VERSION_MINOR 3 __GNU_MP_VERSION_PATCHLEVEL 0'
+
+test -z "${CPPFLAGS?}" && test -z "${LDFLAGS?}" || exit 64
+export CPPFLAGS="-I$GMP_PREFIX/include" LDFLAGS="-L$GMP_PREFIX/lib"
+
+# Compare inert metadata to the pinned static templates. Never evaluate their contents.
+check_pc() {
+    regular_file "$source/$1.pc.in"
+    regular_file "$build/$1.pc"
+    awk -v output="$build/$1.pc" '
+        {
+            gsub(/@prefix@/, "/usr")
+            gsub(/@exec_prefix@/, "${prefix}")
+            gsub(/@libdir@/, "/usr/lib")
+            gsub(/@includedir@/, "${prefix}/include")
+            gsub(/@PACKAGE_VERSION@/, "4.0")
+            gsub(/@IF_NOT_SHARED@/, "")
+            gsub(/@IF_SHARED@/, "#")
+            gsub(/@LIBS@/, "-lgmp")
+            if ((getline line < output) != 1) exit 1
+            sub(/[ \t]+$/, "", line)
+            sub(/[ \t]+$/, "")
+            if (line != $0) exit 1
+        }
+        END { if ((getline line < output) != 0) exit 1 }
+    ' "$source/$1.pc.in" || exit 64
+}
+
+check_config() {
+    directory "$build"
+    regular_file "$build/Makefile"
+    regular_file "$build/config.make"
+    check_defines "$build/config.h" 'HAVE_LIBGMP 1 WITH_HOGWEED 1'
+    check_defines "$build/version.h" 'NETTLE_VERSION_MAJOR 4 NETTLE_VERSION_MINOR 0 NETTLE_USE_MINI_GMP 0'
+    awk '
+        BEGIN {
+            n=split("CC CC_FOR_BUILD AR RANLIB CPPFLAGS LDFLAGS", keys)
+            for (i=1; i<=n; i++) expected[keys[i]]=ENVIRON[keys[i]]
+            expected["PACKAGE_VERSION"]="4.0"
+            expected["NUMB_BITS"]="64"
+            expected["LIBS"]="-lgmp"
+        }
+        $1 in expected {
+            if (++seen[$1] != 1 || NF != 3 || $2 != "=" || "v" $3 != "v" expected[$1]) bad=1
+        }
+        END {
+            for (key in expected) if (seen[key] != 1) bad=1
+            if (bad) exit 1
+        }
+    ' "$build/config.make" || exit 64
+    check_pc nettle
+    check_pc hogweed
+}
+
+check_archives() {
+    regular_file "$build/libnettle.a"
+    regular_file "$build/libhogweed.a"
+}
+
+case $1 in
+    configure|build)
+        for tool in "${BUILD_SHELL:?}" "${CC:?}" "${CC_FOR_BUILD:?}" "${AR:?}" "${RANLIB:?}"; do
+            bound_tool "$tool"
+            case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        done
+        case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        test "$CC" != "$CC_FOR_BUILD" || exit 64
+        test "${BUILD_TRIPLE:?}" != "${HOST_TRIPLE:?}" || exit 64
+        export CFLAGS="${CFLAGS?}" LIBS='' CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL"
+        export MAKEFLAGS='' MFLAGS=''
+        unset MAKEFILES GNUMAKEFLAGS HOST_CC ac_cv_lib_gmp___gmpn_zero_p nettle_cv_gmp_numb_bits
+        for file in configure config.make.in config.h.in Makefile.in version.h.in nettle.pc.in \
+            hogweed.pc.in eccdata.c desdata.c mini-gmp.c mini-gmp.h; do regular_file "$file"; done
+        # Make also searches the source tree via VPATH. The release ships desdata.stamp.
+        for file in *.o *.a eccdata desdata eccdata.stamp ecc-secp*.h ecc-curve[0-9]*.h \
+            ecc-gost-*.h config.h config.make version.h; do fresh "$file"; done
+        if test "$1" = configure; then
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" --disable-shared --enable-static \
+                --enable-public-key --disable-mini-gmp --disable-assembler --disable-fat \
+                --disable-openssl --disable-documentation
+            check_config
+        else
+            bound_tool "${MAKE:?}"
+            check_config
+            cd "$build"
+            for file in *.o *.a *.stamp eccdata desdata ecc-*.h rotors.h keymap.h; do fresh "$file"; done
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" libnettle.a libhogweed.a
+            check_config
+            check_archives
+        fi ;;
+    stage-install)
+        check_config
+        check_archives
+        # Makefile.in HEADERS, plus the generated version.h for the external GMP build.
+        headers='aes.h arcfour.h arctwo.h asn1.h blowfish.h balloon.h
+            base16.h base64.h bignum.h buffer.h camellia.h cast128.h
+            cbc.h ccm.h cfb.h chacha.h chacha-poly1305.h ctr.h
+            curve25519.h curve448.h des.h dsa.h eax.h ecc-curve.h ecc.h ecdsa.h eddsa.h
+            gcm.h gostdsa.h gosthash94.h hmac.h knuth-lfib.h hkdf.h macros.h
+            cmac.h siv-cmac.h siv-gcm.h md2.h md4.h md5.h memops.h memxor.h
+            nettle-meta.h nettle-types.h ocb.h pbkdf2.h pkcs1.h pss.h pss-mgf1.h
+            realloc.h ripemd160.h rsa.h salsa20.h sexp.h serpent.h sha1.h sha2.h sha3.h
+            slh-dsa.h sm3.h sm4.h streebog.h twofish.h umac.h yarrow.h xts.h poly1305.h
+            nist-keywrap.h drbg-ctr.h'
+        notices='COPYINGv2 COPYINGv3 COPYING.LESSERv3'
+        for file in $headers $notices; do regular_file "$file"; done
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        inc=$usr/include/nettle
+        licenses=$usr/share/licenses/nettle
+        mkdir -p "$usr/lib/pkgconfig" "$inc" "$licenses"
+        cp "$build/libnettle.a" "$build/libhogweed.a" "$usr/lib/"
+        cp "$build/nettle.pc" "$build/hogweed.pc" "$usr/lib/pkgconfig/"
+        for file in $headers; do cp "$file" "$inc/"; done
+        cp "$build/version.h" "$inc/"
+        for file in $notices; do cp "$file" "$licenses/"; done
+        chmod 0644 "$inc"/*.h "$licenses"/* "$usr/lib"/*.a "$usr/lib/pkgconfig"/*.pc
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/nettle"
+            cp README "$usr/share/doc/nettle/"
+            chmod 0644 "$usr/share/doc/nettle/README"
+        fi ;;
+esac

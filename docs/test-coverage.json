@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "NETTLE-177",
+      "owner": "Aether-origins",
+      "milestone": "#177",
+      "requirement": "Keep Nettle and Hogweed together with external GMP, 64-bit limbs, separate host compiler, public headers, static metadata and notices.",
+      "forbidden": "Reduced public-key build, wrong limb size, stale helpers, linked or missing files, wrong metadata or ignored failures.",
+      "status": "covered-host",
+      "gap": "Recording tools only. Generator execution, target support, ABI and consumer links remain open.",
+      "family": "TLS library prerequisites",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/nettle/4.0/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_nettle_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_nettle_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "LIBRELP-171",
       "owner": "Aether-origins",
       "milestone": "#171",
