@@ -136,8 +136,8 @@ Review the actual notices before redistribution.
 | Source | Use and selection boundary |
 | --- | --- |
 | [GnuTLS 3.8.14](base/gnutls/3.8.14/source.kv) | chrony 4.9 lists GnuTLS and Nettle for Network Time Security in INSTALL. Trust roots, PKCS #11 support and clock policy remain open. |
-| [Nettle 4.0](base/nettle/4.0/source.kv) | Cryptographic library for chrony and GnuTLS. Check API compatibility with both before selecting this version. |
-| [libtasn1 4.21.0](base/libtasn1/4.21.0/source.kv) | Optional external ASN.1 library in the GnuTLS README. |
+| [Nettle 4.0](base/nettle/4.0/source.kv) | [GnuTLS and chrony](base/gnutls/3.8.14/COMPATIBILITY.md) account for the 4.0 digest API. Target linking remains open. |
+| [libtasn1 4.21.0](base/libtasn1/4.21.0/source.kv) | GnuTLS 3.8.14 requires external libtasn1 4.9 or newer. The bundled copy was removed. |
 | [tzcode 2026f](base/tzcode/2026f/source.kv) | IANA time zone tools including zic. Keep the compiler separate from installed rules. |
 | [tzdata 2026f](base/tzdata/2026f/source.kv) | Matching civil time rules for schedules and log timestamps. No default zone. |
 | [Libgcrypt 1.12.5](base/libgcrypt/1.12.5/source.kv) | rsyslog 8.2412.0 offers log file encryption in configure.ac. This does not select disk encryption. |

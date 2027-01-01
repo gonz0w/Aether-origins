@@ -691,6 +691,7 @@
         "packages/base/zstd/1.6.0/source.kv",
         "packages/base/gdbm/1.26/source.kv",
         "packages/base/gnutls/3.8.14/source.kv",
+        "packages/base/gnutls/3.8.14/COMPATIBILITY.md",
         "packages/base/hwdata/0.414/source.kv",
         "packages/base/libcbor/0.15.2/source.kv",
         "packages/base/libfido2/1.17.0/source.kv",
