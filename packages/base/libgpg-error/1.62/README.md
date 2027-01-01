@@ -5,7 +5,8 @@ lock definition in src/syscfg and build-aux/config.sub lacks an Aether
 target. The release's threaded cross-build lock generator covers only
 selected platforms. Libgcrypt 1.12.5 requires at least 1.56 for the
 [optional logging dependency](../../../HEADLESS-CATALOG.md). Meeting
-that version floor does not establish compatibility or select encryption.
+that version floor leaves [Libgcrypt discovery](../../libgcrypt/1.12.5/DISCOVERY.md)
+open. No encryption provider is selected.
 
 Preview the held vanilla draft from the repository root.
 

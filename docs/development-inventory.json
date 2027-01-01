@@ -695,6 +695,7 @@
         "packages/base/libcbor/0.15.2/source.kv",
         "packages/base/libfido2/1.17.0/source.kv",
         "packages/base/libgcrypt/1.12.5/source.kv",
+        "packages/base/libgcrypt/1.12.5/DISCOVERY.md",
         "packages/base/libgpg-error/1.62/source.kv",
         "packages/base/librelp/1.15.0/source.kv",
         "packages/base/libtasn1/4.21.0/source.kv",
