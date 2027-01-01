@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 106 package drafts.
+The **local authoring layout** now includes 107 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 106 drafts to the
+[local catalog](../../packages/choices.json) binds the 107 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -405,6 +405,13 @@ archive together against the target SDK. Both profiles keep the license.
   /bin/sh and working fork, exec, pipes, signals and
   child status handling before use. A cross-configuration guess cannot
   establish those capabilities.
+
+### Rescue commands
+
+[Coreutils](../../packages/base/coreutils/9.12/README.md) prepares the
+configured gnulib and version files before building only src/tail and
+src/sort. Stage both commands and COPYING. Lean omits both shipped manuals.
+Keep cut and all other provider decisions separate.
 
 ### Log rotation command
 

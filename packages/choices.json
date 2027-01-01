@@ -1583,5 +1583,20 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/coreutils": {
+    "version": "9.12",
+    "inputs": {
+      "source.kv": "5619aaa12cadd1fb8fd1983d4cd2d9701847ca7ed0020aaa7a45e31572a4858f",
+      "package.mk.in": "19d5a58a205b07647e79476daba449aa3f633552aedb21f64bc7d43ee3906a59",
+      "phases.sh.in": "b6200f9c990b045729ba47f610d323097f9becd329565e01f372ba36e0240fe3"
+    },
+    "fixed": [
+      "tail",
+      "sort"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

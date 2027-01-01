@@ -13,7 +13,7 @@ import sys
 import source_store as store
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'packages'
-CATALOG = 'dbb26c7dd03d0c0aff47b9e45a733227f04ddb70e3f26b2d6c2b3fcbc7107f92'
+CATALOG = 'c28716498e1b46d685f30b90c93e706bc75df99f601fb28e92cc7ec288b59b0d'
 TOKEN = re.compile('[a-z0-9][a-z0-9._-]{0,63}')
 SHA = re.compile('[0-9a-f]{64}')
 HELP = """Preview one Origins package and an optional ordered patch series.
@@ -22,7 +22,7 @@ Usage: python3 -B tools/package_choices.py PACKAGE [OPTIONS]
 Packages: base/dash, base/make, base/toybox, base/toybox-dev, base/wc, base/lz4, base/xxhash,
           base/bzip2, base/gzip, base/xz, base/zstd,
           base/patch, base/diffutils, base/sed, base/m4,
-          base/grep, base/findutils, base/gawk, base/less, base/tree,
+          base/grep, base/findutils, base/gawk, base/less, base/tree, base/coreutils,
           base/tar, base/libarchive, base/libzip,
           base/pkgconf, base/ninja, base/autoconf, base/automake, base/libtool,
           base/flex, base/bison, base/gperf, base/re2c,

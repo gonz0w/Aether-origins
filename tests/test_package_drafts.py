@@ -339,7 +339,7 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -397,7 +397,7 @@ RECORD_ENV += ('CARGO', 'CARGO_HOME', 'CARGO_NET_OFFLINE', 'CARGO_INCREMENTAL',
 RECORDER = '''import json, os, pathlib, sys
 row = {'argv': sys.argv[1:], 'cwd': os.getcwd(),
        'environment': {k: os.environ.get(k) for k in %r}}
-if sys.argv[-1:] == ['origins-bison-headers']:
+if sys.argv[-1:] in (['origins-bison-headers'], ['origins-coreutils-headers']):
     row['stdin'] = sys.stdin.read()
 with open(os.environ['FIXTURE_LOG'], 'a', encoding='ascii') as stream:
     stream.write(json.dumps(row, sort_keys=True) + '\\n')
@@ -467,6 +467,9 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'coreutils':
+                paths += ['lib/config.h']
+                (root / 'src').mkdir()
             if name == 'logrotate':
                 paths += ['config.h', 'logrotate.8']
             if name == 'tmux':
@@ -551,6 +554,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['src/builtin.inc', 'src/config_opts.inc']
             elif name == 'gperf' and sys.argv[-1] == 'all':
                 paths = ['lib/libgp.a']
+            elif sys.argv[-1] == 'origins-coreutils-headers':
+                paths = ['src/version.h', 'src/version.c', 'src/coreutils.h']
             elif sys.argv[-1] == 'origins-bison-headers':
                 paths = []
             else:
@@ -569,6 +574,12 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'coreutils':
+                if path == 'Makefile':
+                    output.write_text(''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'AR', 'RANLIB')) +
+                                      'EXEEXT = \\nLIB_CRYPTO = \\nLIBGMP = \\nsingle_binary_progs = \\n')
+                elif path in ('src/tail', 'src/sort'):
+                    output.chmod(0o755)
             if name == 'logrotate':
                 if path == 'Makefile':
                     output.write_text(''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'CPPFLAGS', 'LDFLAGS')) +
@@ -751,7 +762,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'logrotate') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1100,6 +1111,21 @@ def calculator_inputs(case):
         path = case.source / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(file.encode())
+
+
+def coreutils_inputs(case):
+    for key in ('CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'MAKE'):
+        tool = case.root / key.lower()
+        tool.write_bytes(case.tool.read_bytes())
+        tool.chmod(0o700)
+        case.env[key] = str(tool)
+    case.env.update(FIXTURE_BUILDER='coreutils', FIXTURE_BUILD_FILES='src/tail src/sort',
+                    CFLAGS='-O2', LDFLAGS='')
+    for name in ('configure', 'Makefile.in', 'lib/config.hin', 'src/tail.c', 'src/sort.c',
+                 'man/tail.1', 'man/sort.1', 'COPYING'):
+        path = case.source / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(name.encode())
 
 
 def logrotate_inputs(case):
@@ -2061,8 +2087,8 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package == 'logrotate':
-                            logrotate_inputs(case)
+                        if package in ('logrotate', 'coreutils'):
+                            (coreutils_inputs if package == 'coreutils' else logrotate_inputs)(case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
