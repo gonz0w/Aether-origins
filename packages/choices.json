@@ -1612,5 +1612,19 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/libgpg-error": {
+    "version": "1.62",
+    "inputs": {
+      "source.kv": "99c4559e9d183eb3108a511907ce83546da41cf66ba80d801266c6e87c4d4011",
+      "package.mk.in": "b3e55314d4ab2f4fb9c8608c3e1727b14fe4c024d3f1def74137932b658e83f5",
+      "phases.sh.in": "404f84270c30a9233db686372b6c45cdb1f3f0eb497c52f6014621239d15ccac"
+    },
+    "fixed": [
+      "libgpg-error.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }

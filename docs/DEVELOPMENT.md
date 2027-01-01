@@ -399,7 +399,10 @@ without operating on live attributes or access lists. The libestr and
 libfastjson fixtures check library targets, private build preparation,
 headers and notices without running upstream code. The libmd and libbsd tests cover public headers, target library selection and installed
 time definitions. The popt and libpipeline tests check the direct library targets, private build inputs
-and staged headers. For Bash, check patch level zero, build-host tools in both
+and staged headers. For libgpg-error, use only the synthetic target
+lock fixture. Check the build compiler, target preprocessor, cross-mode
+header generation and paired header bytes before staging the archive.
+For Bash, check patch level zero, build-host tools in both
 Makefiles, and the private stage without a sh alias. Keep the generators
 synthetic. For Coreutils, check the generated prerequisites,
 separate tail and sort targets, stale output rejection and paired manuals.

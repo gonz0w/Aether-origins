@@ -339,7 +339,7 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {'libgpg-error': '1.62', 'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -467,6 +467,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'libgpg-error':
+                paths += ['config.h', 'src/Makefile', 'src/versioninfo.rc', 'libtool']
             if name == 'bash':
                 paths += ['config.h', 'builtins/Makefile']
             if name == 'coreutils':
@@ -525,6 +527,11 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['src/.libs/libedit.a', 'src/libedit.la'] + ['src/' + f for f in 'vi.h emacs.h common.h fcns.h help.h func.h'.split()]
             elif name in ('attr', 'acl'):
                 paths = ['.libs/lib' + name + '.a', '.libs/libmisc.a', 'libmisc.la'] + {'attr': ['getfattr', 'setfattr'], 'acl': ['getfacl', 'setfacl']}[name]
+            elif name == 'libgpg-error':
+                if sys.argv[-1] == 'libgpg-error.la':
+                    paths = ['src/.libs/libgpg-error.a']
+                else:
+                    paths = ['src/' + f for f in os.environ['FIXTURE_BUILD_FILES'].split()]
             elif name == 'libestr':
                 paths = ['src/.libs/libestr.a']
             elif name == 'libfastjson':
@@ -576,6 +583,16 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'libgpg-error':
+                if path == 'src/Makefile':
+                    lines = ''.join(k + ' = ' + os.environ[k] + '\\n'
+                                    for k in ('CC', 'CC_FOR_BUILD', 'CPP', 'AR', 'RANLIB', 'AWK'))
+                    output.write_text(lines + 'host_triplet = ' + os.environ['HOST_TRIPLE'] +
+                                      '\\nPACKAGE_VERSION = 1.62\\nEXEEXT_FOR_BUILD = \\nmkheader_opts = --cross\\n')
+                elif path == 'config.h':
+                    output.write_text('#define USE_POSIX_THREADS 1\\n#define SIZEOF_PTHREAD_MUTEX_T 24\\n')
+                elif path in ('src/gpg-error.h', 'src/gpgrt.h'):
+                    output.write_text(os.environ['FIXTURE_GPG_HEADER'])
             if name == 'bash':
                 if path in ('Makefile', 'builtins/Makefile'):
                     lines = ''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'CC_FOR_BUILD', 'AR', 'RANLIB'))
@@ -772,7 +789,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'libgpg-error', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1129,6 +1146,26 @@ def recording_tools(case, *keys):
         tool.write_bytes(case.tool.read_bytes())
         tool.chmod(0o700)
         case.env[key] = str(tool)
+
+
+def gpg_error_inputs(case):
+    recording_tools(case, 'CC', 'CC_FOR_BUILD', 'CPP', 'AR', 'RANLIB', 'AWK', 'BUILD_SHELL', 'MAKE')
+    case.env.update(FIXTURE_BUILDER='libgpg-error', HOST_TRIPLE='fixture-unknown-aether',
+                    FIXTURE_BUILD_FILES='code-to-errno.h code-from-errno.h err-sources-sym.h '
+                                        'err-codes-sym.h errnos-sym.h gpg-error.h gpgrt.h',
+                    CFLAGS='-O2', CPPFLAGS='', LDFLAGS='', LDFLAGS_FOR_BUILD='')
+    for name in ('configure', 'Makefile.in', 'config.h.in', 'src/Makefile.in', 'src/mkheader.c',
+                 'src/mkerrcodes.c', 'src/err-sources.h', 'src/err-codes.h', 'src/errnos.in',
+                 'src/gpg-error.h.in', 'COPYING', 'COPYING.LIB', 'README'):
+        path = case.source / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(name.encode())
+    layout = case.source / 'src/syscfg/lock-obj-pub.fixture-unknown-aether.h'
+    layout.parent.mkdir()
+    lock = 'typedef struct { long _vers; char _priv[24]; } gpgrt_lock_t;\n#define GPGRT_LOCK_INITIALIZER {1,{{0}}}\n'
+    layout.write_text('## Synthetic fixture only\n' + lock)
+    case.env['FIXTURE_GPG_HEADER'] = '#define GPG_ERROR_VERSION "1.62"\n' + lock
+    return layout
 
 
 def bash_inputs(case):
@@ -2113,8 +2150,9 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ('bash', 'logrotate', 'coreutils'):
-                            prepare = {'bash': bash_inputs, 'coreutils': coreutils_inputs,
+                        if package in ('bash', 'libgpg-error', 'logrotate', 'coreutils'):
+                            prepare = {'bash': bash_inputs, 'libgpg-error': gpg_error_inputs,
+                                       'coreutils': coreutils_inputs,
                                        'logrotate': logrotate_inputs}
                             prepare[package](case)
                             if phase == 'build':

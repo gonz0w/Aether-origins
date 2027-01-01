@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "GPG-ERROR-167",
+      "owner": "Aether-origins",
+      "milestone": "#167",
+      "requirement": "Require the exact target lock layout and cross-mode generation before staging libgpg-error.a, identical headers, notices and optional README.",
+      "forbidden": "Native lock fallback, mismatched mutex size, stale helpers, changed header bytes, linked inputs or tool failures ignored.",
+      "status": "covered-host",
+      "gap": "Synthetic tools and layout only. The archive lacks Aether target support. Real ABI, generators, linking and consumer use remain blocked.",
+      "family": "Logging library prerequisites",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/libgpg-error/1.62/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_gpg_error_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_gpg_error_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "BASH-164",
       "owner": "Aether-origins",
       "milestone": "#164",
