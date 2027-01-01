@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from test_package_drafts import (bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
+from test_package_drafts import (gpg_error_inputs, bash_inputs, coreutils_inputs, logrotate_inputs, RUST_SEARCH_TOOLS, RUST_SEARCH_COMMANDS, RUST_SEARCH_FILES, RUST_SEARCH_NOTICES, RUST_TARGET, rust_search_inputs, GO_SHELL_TOOLS, GO_SHELL_FILES, go_shell_inputs, RHASH_SOURCES, RHASH_HEADERS, RHASH_OBJECTS, rhash_inputs, PYTHON_INPUTS, PYTHON_MODULES, PYTHON_INPUT_FILES, PYTHON_INPUT_NOTICES, PYTHON_INPUT_READMES, PYTHON_INPUT_EMPTY, PYTHON_INPUT_PREFIX, PYTHON_INPUT_NESTED, python_input_sources, HARDWARE_DATA, HARDWARE_FILES, TIMEZONE_DATA, DATA_INPUT_FILES, DATA_INPUT_NOTICES, DATA_INPUT_SUBDIR, data_input_sources, ENCODING_LIBS, ENCODING_ARCHIVES, ENCODING_SOURCE, ENCODING_CONFIG, CBOR_HEADERS, CBOR_NOTICES, CBOR_OFF, encoding_lib_inputs, STATIC_DEV, STATIC_DEV_ARCHIVES, STATIC_DEV_SOURCE, STATIC_DEV_CONFIG, static_dev_inputs, SHELL_SCRIPTS, ZSH_COMPLETIONS, SCRIPT_NOTICES, shell_script_inputs, CALCULATORS, CALC_GENERATED, CALC_INPUTS, CALC_MACROS, calculator_inputs, TERMINAL_DEPS, terminal_dependency_inputs, FILE_ADMIN, FILE_COMMANDS, FILE_HEADERS, FILE_CONFIG, FILE_NOTICES, file_admin_inputs, LOG_LIBS, LOG_ARCHIVES, LOG_CONFIG, LOG_HEADERS, LOG_BOOTSTRAP, LOG_GENERATED, log_library_inputs, BSD_LIBS, BSD_ARCHIVES, MD_HEADERS, MD_HELPERS, BSD_CONFIG, BSD_HEADERS, BSD_OPTIONAL_HEADERS, BSD_CDEFS, bsd_library_inputs, CLI_LIBS, CLI_CONFIG, CLI_HEADERS, CLI_READMES, CLI_ARCHIVES, cli_library_inputs, WEB_LIBS, WEB_CONFIG, WEB_NOTICES, PSL_DATA, XSLT_HEADERS, web_library_inputs, IDN_LIBS, IDN_CONFIG, IDN_TABLES, IDN_DATA, IDN_NOTICES, idn_inputs, UNICODE_LIBS, UNICODE_ARCHIVES, UNICODE_CONFIG, UNICODE_TOP_HEADERS, UNICODE_SUB_HEADERS, UNICODE_SOURCE_HEADERS, UNICODE_NOTICES, unicode_library_inputs, ARITHMETIC_LIBS, ARITHMETIC_ARCHIVES, ARITHMETIC_CONFIG, ARITHMETIC_HEADERS, ARITHMETIC_NOTICES, arithmetic_library_inputs, PYTHON_LIBS, PYTHON_ARCHIVES, PYTHON_CONFIG, python_library_inputs, EVENT_HEADERS, INET_NOTICE,
                                  DEV_LIBS, DEV_ARCHIVES, DEV_GENERATED, DEV_DOCS, XML_HEADERS, dev_inputs, HTTP_LIBS, HTTP_ARCHIVES, HTTP_HEADERS, HTTP_VERSION, http_inputs, TERMINAL_TOOLS, terminal_inputs, SHELL_TOOLS, shell_inputs, DATA_LIBS, DATA_HEADERS, DATA_NOTICES,
                                  GENERATORS, GENERATOR_SUPPORT, generator_inputs,
                                  BUILD_TOOLS, BUILD_FILES, STAGE_FILES, builder_inputs,
@@ -79,7 +79,7 @@ class ChoiceTests(unittest.TestCase):
             if (name in BUILD_TOOLS or name in ARCHIVES or name in TEXT_TOOLS or name in SOURCE_TOOLS
                     or name in WEB_LIBS or name in IDN_LIBS or name in UNICODE_LIBS or name in ARITHMETIC_LIBS or name in PYTHON_LIBS or name in SHELL_TOOLS or name in DEV_LIBS or name in HTTP_LIBS or name in TERMINAL_TOOLS or name in COMPRESSION or name in ('lz4', 'xxhash')):
                 self.assertEqual(selected['environment']['ORIGINS_DOCS'], 'yes')
-            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash'):
+            elif name in RUST_SEARCH_TOOLS or name in GO_SHELL_TOOLS or name in PYTHON_INPUTS or name in DATA_INPUT_FILES or name in ENCODING_LIBS or name == 'gdbm' or name in SHELL_SCRIPTS or name in CALCULATORS or name in TERMINAL_DEPS or name in FILE_ADMIN or name in LOG_LIBS or name in BSD_LIBS or name in CLI_LIBS or name in DATA_LIBS or name in GENERATORS or name in ('make', 'dash', 'rhash', 'logrotate', 'coreutils', 'bash', 'libgpg-error'):
                 self.assertEqual(selected['environment'], {'ORIGINS_DOCS': 'yes'})
             elif name == 'libb2':
                 self.assertEqual(selected['options'], {})
@@ -2194,6 +2194,103 @@ class ChoiceTests(unittest.TestCase):
                 self.assertEqual(partial.read_bytes(), b'partial')
                 self.assertFalse(case.stage.exists())
                 self.assertEqual(len(case.events()), {'configure': 1, 'lib': 2, 'bc': 3, 'dc': 4}[failure])
+
+    def test_gpg_error_profiles(self):
+        self.check_tool_previews({'libgpg-error': {}}, {'libgpg-error': ['libgpg-error.a']})
+        for flag in ('+shared', '-threads', '+tools'):
+            self.command('base/libgpg-error', '--use=' + flag, code=64)
+        for profile in ('default', 'lean'):
+            with self.subTest(profile=profile), fixture('libgpg-error') as case:
+                gpg_error_inputs(case)
+                env = self.plan('base/libgpg-error', '--profile', profile)['selection']['environment']
+                header = case.env['FIXTURE_GPG_HEADER'].encode()
+                payload = {'lib/libgpg-error.a': b'src/.libs/libgpg-error.a',
+                           'include/gpg-error.h': header, 'include/gpgrt.h': header,
+                           'share/licenses/libgpg-error/COPYING': b'COPYING',
+                           'share/licenses/libgpg-error/COPYING.LIB': b'COPYING.LIB'}
+                if profile == 'lean':
+                    (case.source / 'README').unlink()
+                else:
+                    payload['share/doc/libgpg-error/README'] = b'README'
+                for phase in ('patch', 'configure', 'build', 'stage-install'):
+                    result = case.run(phase, changes=env)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                cfg, headers, make = case.events()
+                self.assertEqual(cfg['argv'], [str(case.source / 'configure'), '--prefix=/usr',
+                                 '--libdir=/usr/lib', '--build=build-fixture', '--host=fixture-unknown-aether',
+                                 '--disable-shared', '--enable-static', '--enable-threads=posix',
+                                 '--disable-nls', '--disable-languages', '--disable-doc', '--disable-tests'])
+                base = ['-j1', '-C', 'src', 'SHELL=' + case.env['BUILD_SHELL']]
+                self.assertEqual(headers['argv'], base + case.env['FIXTURE_BUILD_FILES'].split())
+                self.assertEqual(make['argv'], base + ['libgpg-error.la'])
+                for event in case.events():
+                    self.assertEqual(event['cwd'], str(case.source.parent / 'build'))
+                    for key in ('CC', 'CC_FOR_BUILD', 'AWK', 'AR', 'RANLIB'):
+                        self.assertEqual(event['environment'][key], case.env[key])
+                self.assert_payload(case, payload)
+                self.assertEqual(list(case.stage.iterdir()), [case.stage / 'usr'])
+                self.assertNotEqual(case.run('stage-install', changes=env).returncode, 0)
+
+    def test_gpg_error_rejections(self):
+        with fixture('libgpg-error') as case:
+            layout = gpg_error_inputs(case)
+            for key in ('CC_FOR_BUILD', 'CPP', 'AWK', 'HOST_TRIPLE'):
+                self.assertNotEqual(case.run('configure', omit=(key,)).returncode, 0)
+            for changes in ({'CC_FOR_BUILD': case.env['CC']}, {'BUILD_TRIPLE': case.env['HOST_TRIPLE']},
+                            {'HOST_TRIPLE': 'fixture-unknown-linux-gnu'}):
+                self.assertNotEqual(case.run('configure', changes=changes).returncode, 0)
+            fallback = layout.rename(layout.with_name('lock-obj-pub.aether.h'))
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            layout.symlink_to(fallback)
+            self.assertNotEqual(case.run('configure').returncode, 0)
+            layout.unlink()
+            fallback.rename(layout)
+            self.assertEqual(case.events(), [])
+            self.assertEqual(case.run('configure').returncode, 0)
+            src = case.source.parent / 'build/src'
+            for path, line in [(src / 'Makefile', 'mkheader_opts ='), (src / 'Makefile', 'CPP = cpp'),
+                               (src.parent / 'config.h', '#define USE_POSIX_THREADS 0')]:
+                saved = path.read_bytes()
+                path.write_bytes(saved + (line + '\n').encode())
+                self.assertNotEqual(case.run('build').returncode, 0)
+                path.write_bytes(saved)
+            original = layout.read_text()
+            layout.write_text(original.replace('_priv[24]', '_priv[16]'))
+            self.assertNotEqual(case.run('build').returncode, 0)
+            layout.write_text(original)
+            for name in ('mkheader', 'mkerrcodes', 'lock-obj-pub.native.h', 'gpgrt.h', 'libgpg-error.la'):
+                stale = src / name
+                stale.touch()
+                self.assertNotEqual(case.run('build').returncode, 0)
+                stale.unlink()
+            self.assertEqual(len(case.events()), 1)
+            self.assertEqual(case.run('build').returncode, 0)
+            for path in (src / 'gpgrt.h', src / '.libs/libgpg-error.a', case.source / 'COPYING.LIB', layout):
+                saved = path.rename(path.with_suffix('.saved'))
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.symlink_to(saved)
+                self.assertNotEqual(case.run('stage-install').returncode, 0)
+                path.unlink()
+                saved.rename(path)
+            layout.write_text(original.replace('{{0}}', '{{1}}'))
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            layout.write_text(original)
+            (src / 'gpgrt.h').write_text('different')
+            self.assertNotEqual(case.run('stage-install').returncode, 0)
+            self.assertFalse(case.stage.exists())
+        for changes, events in [({'FIXTURE_OMIT_OUTPUT': 'src/code-from-errno.h'}, 2),
+                                ({'FIXTURE_GPG_HEADER': 'wrong layout'}, 2),
+                                ({'FIXTURE_FAIL_TARGET': 'libgpg-error.la'}, 3),
+                                ({'FIXTURE_OMIT_OUTPUT': 'src/.libs/libgpg-error.a'}, 3)]:
+            with self.subTest(changes=changes), fixture('libgpg-error') as case:
+                gpg_error_inputs(case)
+                self.assertEqual(case.run('configure').returncode, 0)
+                result = case.run('build', changes=changes)
+                self.assertNotEqual(result.returncode, 0)
+                if 'FIXTURE_FAIL_TARGET' in changes:
+                    self.assertEqual(result.returncode, 37)
+                self.assertEqual(len(case.events()), events)
+                self.assertFalse(case.stage.exists())
 
     def test_bash_profiles(self):
         self.check_tool_previews({'bash': {}}, {})

@@ -1,0 +1,202 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+private_path "${WRKDIR:?owner work directory required}"
+directory "$WRKDIR"
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+test "$1" != patch || exit 0
+
+if test "$1" = stage-install; then
+    private_path "${ROOT:?owner root required}"
+    directory "$ROOT"
+    test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/libgpg-error" || exit 64
+    test ! -L "$ROOT/stage" || exit 64
+    fresh "$STAGEDIR"
+fi
+
+# Require an exact release layout. mkheader can otherwise fall back to
+# an OS-only definition, or select a different vendor for four-part hosts.
+case ${HOST_TRIPLE:?target triple required} in
+    *[!a-zA-Z0-9_.-]*|*-*-*-*|-*|*--*) exit 64 ;;
+    *-*-aether) ;;
+    *) exit 64 ;;
+esac
+directory src
+directory src/syscfg
+layout=$source/src/syscfg/lock-obj-pub.$HOST_TRIPLE.h
+regular_file "$layout"
+for file in err-codes.h err-sources.h errnos.in gpg-error.h.in mkheader.c mkerrcodes.c; do
+    regular_file "src/$file"
+done
+
+out=$build/src
+headers='code-to-errno.h code-from-errno.h err-sources-sym.h err-codes-sym.h errnos-sym.h gpg-error.h gpgrt.h'
+check_config() {
+    directory "$build"
+    directory "$out"
+    for file in Makefile config.h libtool src/Makefile src/versioninfo.rc; do regular_file "$build/$file"; done
+    fresh "$out/lock-obj-pub.native.h"
+    awk '
+        BEGIN {
+            n = split("CC CC_FOR_BUILD CPP AR RANLIB AWK", keys)
+            for (i = 1; i <= n; i++)
+                expected[keys[i]] = ENVIRON[keys[i]]
+            expected["host_triplet"] = ENVIRON["HOST_TRIPLE"]
+            expected["PACKAGE_VERSION"] = "1.62"
+            expected["EXEEXT_FOR_BUILD"] = ""
+            expected["mkheader_opts"] = "--cross"
+        }
+        $1 in expected {
+            seen[$1]++
+            if ($2 != "=" || $3 != expected[$1] || NF > 3) bad=1
+        }
+        END {
+            for (k in expected) if (seen[k] != 1) bad=1
+            if (bad) exit 1
+        }
+    ' "$out/Makefile" || exit 64
+    awk '
+        NR == FNR {
+            if ($2 == "USE_POSIX_THREADS" && $1 == "#define") {
+                threads++
+                if ($3 != 1) bad=1
+            }
+            if ($2 == "SIZEOF_PTHREAD_MUTEX_T" && $1 == "#define") {
+                size++
+                bytes=$3
+            }
+            next
+        }
+        /^##EOF##/ { done=1 }
+        !done && !/^##/ && /_priv\[/ {
+            storage++
+            if (!index($0, "_priv[" bytes "];")) bad=1
+        }
+        END {
+            if (bad || threads != 1 || size != 1 || bytes !~ /^[1-9][0-9]*$/ || storage != 1) exit 1
+        }
+    ' "$build/config.h" "$layout" || exit 64
+}
+
+check_headers() {
+    for file in $headers; do regular_file "$out/$file"; done
+    cmp -s "$out/gpg-error.h" "$out/gpgrt.h" || exit 64
+    # Match the exact public lock block, excluding mkheader's ## comments.
+    awk '
+        NR == FNR {
+            if (/^##EOF##/) done=1
+            if (done || /^##/) next
+            sub(/[[:space:]]+$/, "")
+            if (NF) lines[++n]=$0
+            if (/^#define GPGRT_LOCK_INITIALIZER +[{]1,/) init++
+            next
+        }
+        /^#define GPG_ERROR_VERSION +"1[.]62"$/ { version++ }
+        NF && pos < n {
+            if ($0 == lines[pos+1]) pos++
+            else pos=($0 == lines[1])
+        }
+        END { if (init != 1 || version != 1 || pos != n) exit 1 }
+    ' "$layout" "$out/gpg-error.h" || exit 64
+}
+
+case $1 in
+    configure|build)
+        for tool in "${BUILD_SHELL:?}" "${CC:?}" "${CPP:?}" "${CC_FOR_BUILD:?}" "${AWK:?}" "${AR:?}" "${RANLIB:?}"; do
+            bound_tool "$tool"
+            case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        done
+        case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        test "$CC" != "$CC_FOR_BUILD" || exit 64
+        test "${BUILD_TRIPLE:?}" != "$HOST_TRIPLE" || exit 64
+        : "${CFLAGS?}" "${CPPFLAGS?}" "${LDFLAGS?}"
+        : "${CFLAGS_FOR_BUILD?}" "${CPPFLAGS_FOR_BUILD?}" "${LDFLAGS_FOR_BUILD?}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" MAKEFLAGS='' MFLAGS='' LIBS=''
+        unset MAKEFILES GNUMAKEFLAGS
+        if test "$1" = configure; then
+            for file in configure Makefile.in config.h.in src/Makefile.in; do regular_file "$file"; done
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr --libdir=/usr/lib \
+                --build="$BUILD_TRIPLE" --host="$HOST_TRIPLE" --disable-shared --enable-static \
+                --enable-threads=posix --disable-nls --disable-languages --disable-doc --disable-tests
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make required}"
+            check_config
+            for file in .libs libgpg-error.la mkheader mkerrcodes mkerrcodes.h $headers; do fresh "$out/$file"; done
+            cd "$build"
+            # The direct library rule does not prepare Automake BUILT_SOURCES.
+            # shellcheck disable=SC2086
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" $headers
+            check_config
+            check_headers
+            "$MAKE" -j1 -C src SHELL="$BUILD_SHELL" libgpg-error.la
+            check_config
+            check_headers
+            directory "$out/.libs"
+            regular_file "$out/.libs/libgpg-error.a"
+        fi ;;
+    stage-install)
+        check_config
+        check_headers
+        directory "$out/.libs"
+        regular_file "$out/.libs/libgpg-error.a"
+        regular_file COPYING
+        regular_file COPYING.LIB
+        if test "${ORIGINS_DOCS-yes}" = yes; then regular_file README; fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        licenses=$usr/share/licenses/libgpg-error
+        mkdir -p "$usr/lib" "$usr/include" "$licenses"
+        cp "$out/.libs/libgpg-error.a" "$usr/lib/"
+        cp "$out/gpg-error.h" "$out/gpgrt.h" "$usr/include/"
+        cp COPYING COPYING.LIB "$licenses/"
+        chmod 0644 "$usr/lib/libgpg-error.a" "$usr/include/gpg-error.h" "$usr/include/gpgrt.h" \
+            "$licenses/COPYING" "$licenses/COPYING.LIB"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/doc/libgpg-error"
+            cp README "$usr/share/doc/libgpg-error/"
+            chmod 0644 "$usr/share/doc/libgpg-error/README"
+        fi ;;
+esac
