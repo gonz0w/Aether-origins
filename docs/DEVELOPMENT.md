@@ -399,7 +399,12 @@ without operating on live attributes or access lists. The libestr and
 libfastjson fixtures check library targets, private build preparation,
 headers and notices without running upstream code. The libmd and libbsd tests cover public headers, target library selection and installed
 time definitions. The popt and libpipeline tests check the direct library targets, private build inputs
-and staged headers. For librelp, run ChoiceTests.test_relp_profiles and
+and staged headers. For Nettle, run ChoiceTests.test_nettle_profiles and
+ChoiceTests.test_nettle_rejections in tests/test_choices.py. Check the
+external GMP limb width, both libraries and static metadata. Use recording
+tools only, including for the build-host generator boundary.
+
+For librelp, run ChoiceTests.test_relp_profiles and
 ChoiceTests.test_relp_rejections in tests/test_choices.py with the recording
 tools. Check both provider versions, TLS macros, the GnuTLS callback and
 thread, clock and socket searches. Keep the target link and live transport

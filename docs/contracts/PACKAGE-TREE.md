@@ -2,7 +2,7 @@
 
 2026-10-19. SPDX-License-Identifier: BSD-2-Clause.
 
-The **local authoring layout** now includes 110 package drafts.
+The **local authoring layout** now includes 111 package drafts.
 It is not a published source profile, executable repository adapter, package admission
 or affected-owner approval. Source execution/publication still requires the existing
 [handoff gates](FIRST-HANDOFF.md) and [trust policy](TRUST-OVERLAYS.md). No new engine,
@@ -131,7 +131,7 @@ effective linked-library audit. No native ABI/component/grant or SDK digest is g
 
 Use actual upstream switches/config files as the first explicit selections. Package
 README tables identify fixed, selectable and unsupported choices. The
-[local catalog](../../packages/choices.json) binds the 110 drafts to the
+[local catalog](../../packages/choices.json) binds the 111 drafts to the
 [read-only preview](../../packages/CHOICES.md). It rejects unknown flags,
 keeps fixed options separate and emits only declared environment choices.
 The [LZ4](../../packages/base/lz4/1.11.1/README.md) and
@@ -405,6 +405,15 @@ archive together against the target SDK. Both profiles keep the license.
   /bin/sh and working fork, exec, pipes, signals and
   child status handling before use. A cross-configuration guess cannot
   establish those capabilities.
+
+### TLS library inputs
+
+[Nettle 4.0](../../packages/base/nettle/4.0/README.md) pairs the static
+Nettle and Hogweed archives with their headers and target metadata. Require
+the 64-bit external GMP configuration even when configure would accept a
+reduced build. Keep the host table generator separate from target tools.
+The [consumer checks](../../packages/base/gnutls/3.8.14/COMPATIBILITY.md)
+remain open.
 
 ### Logging dependencies
 

@@ -1640,5 +1640,20 @@
     "defaults": {
       "docs": "yes"
     }
+  },
+  "base/nettle": {
+    "version": "4.0",
+    "inputs": {
+      "source.kv": "73fd642261464573595da7c43616780a022a03d79d33a1045d320200d213c1be",
+      "package.mk.in": "d4dd4ff8b83241a4ba873fa3ce1eafe9e22c3dbb565ce91ab172f092d639cbbc",
+      "phases.sh.in": "22818ea74ae2fb8943e31b96ed39416005e8134524f5264085115a28c0c0bbe2"
+    },
+    "fixed": [
+      "libnettle.a",
+      "libhogweed.a"
+    ],
+    "defaults": {
+      "docs": "yes"
+    }
   }
 }
