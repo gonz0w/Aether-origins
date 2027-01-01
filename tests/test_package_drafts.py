@@ -339,7 +339,7 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {'libgpg-error': '1.62', 'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {'librelp': '1.15.0', 'libgpg-error': '1.62', 'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -384,6 +384,8 @@ RECORD_ENV = ('CC', 'CXX', 'CC_FOR_BUILD', 'HOSTCC', 'CFLAGS', 'CPPFLAGS',
               'NOBUILD', 'GENDIR', 'AR', 'RANLIB', 'SED', 'OUTDIR', 'CONFIG_SITE',
               'JAVA_HOME', 'PYTHON', 'AUTORECONF', 'AUTOCONF', 'AUTOHEADER', 'AUTOMAKE', 'ACLOCAL', 'LIBTOOLIZE', 'M4', 'ac_cv_path_M4', 'LEX', 'YACC', 'CXXFLAGS', 'LIBS',
               'MACHINE', 'ABI', 'CPP_FOR_BUILD', 'GMP_PREFIX', 'MPFR_PREFIX', 'ICONV_PREFIX', 'UNISTRING_PREFIX', 'IDN2_PREFIX', 'ATTR_PREFIX', 'EVENT_PREFIX', 'NROFF', 'AWK', 'LIBEVENT_CORE_CFLAGS', 'LIBEVENT_CORE_LIBS', 'LIBEVENT_CFLAGS', 'LIBEVENT_LIBS', 'LIBTINFO_CFLAGS', 'LIBTINFO_LIBS', 'LIBMD_PREFIX', 'LIBXML2_PREFIX', 'LIBIDN2_CFLAGS', 'LIBIDN2_LIBS', 'LIBXML_CFLAGS', 'LIBXML_LIBS', 'XML_CONFIG', 'PKG_CONFIG', 'CONFIG_SHELL', 'CMAKE_BUILD_PARALLEL_LEVEL', 'CMAKE_TOOLCHAIN_FILE', 'NINJA', 'MAKEFLAGS', 'MFLAGS', 'TINFO_PREFIX', 'BUILD_CPP', 'BUILD_CFLAGS', 'BUILD_CPPFLAGS', 'BUILD_LDFLAGS', 'BUILD_LIBS', 'ax_cv_check_cflags___O3', 'ax_cv_have_ssse3_ext')
+RECORD_ENV += ('GNUTLS_CFLAGS', 'GNUTLS_LIBS', 'OPENSSL_CFLAGS', 'OPENSSL_LIBS',
+               'PKG_CONFIG_PATH', 'PKG_CONFIG_LIBDIR')
 RECORD_ENV += ('GO', 'GOOS', 'GOARCH', 'GOENV', 'GOWORK', 'GOTOOLCHAIN', 'GOPROXY',
                'GOVCS', 'GOFLAGS', 'CGO_ENABLED', 'GOMODCACHE', 'GOCACHE', 'GOTMPDIR',
                'GONOPROXY', 'GOPRIVATE', 'GOCACHEPROG', 'GOSUMDB', 'GONOSUMDB')
@@ -467,6 +469,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'librelp':
+                paths += ['config.h', 'config.log', 'src/Makefile', 'libtool']
             if name == 'libgpg-error':
                 paths += ['config.h', 'src/Makefile', 'src/versioninfo.rc', 'libtool']
             if name == 'bash':
@@ -583,6 +587,20 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'librelp':
+                if path == 'src/Makefile':
+                    lines = ''.join(k + ' = ' + os.environ[k] + '\\n'
+                                    for k in ('CC', 'AR', 'RANLIB', 'GNUTLS_CFLAGS', 'GNUTLS_LIBS',
+                                              'OPENSSL_CFLAGS', 'OPENSSL_LIBS'))
+                    output.write_text(lines + 'host_triplet = ' + os.environ['HOST_TRIPLE'] +
+                                      '\\nPACKAGE_VERSION = 1.15.0\\n')
+                elif path == 'config.h':
+                    output.write_text(''.join('#define ' + k + ' 1\\n' for k in
+                                      ('ENABLE_TLS', 'ENABLE_TLS_OPENSSL', 'WITH_TLS',
+                                       'HAVE_GNUTLS_CERTIFICATE_SET_VERIFY_FUNCTION')))
+                elif path == 'config.log':
+                    output.write_text("ac_cv_search_pthread_create='none required'\\n"
+                                      "ac_cv_search_clock_gettime=-lrt\\nac_cv_search_socket='none required'\\n")
             if name == 'libgpg-error':
                 if path == 'src/Makefile':
                     lines = ''.join(k + ' = ' + os.environ[k] + '\\n'
@@ -789,7 +807,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'libgpg-error', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'librelp', 'libgpg-error', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1146,6 +1164,34 @@ def recording_tools(case, *keys):
         tool.write_bytes(case.tool.read_bytes())
         tool.chmod(0o700)
         case.env[key] = str(tool)
+
+
+def relp_inputs(case):
+    recording_tools(case, 'CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'MAKE')
+    case.env.update(FIXTURE_BUILDER='librelp', FIXTURE_BUILD_FILES='src/.libs/librelp.a',
+                    HOST_TRIPLE='fixture-unknown-aether', CFLAGS='-O2', CPPFLAGS='', LDFLAGS='',
+                    PKG_CONFIG_PATH='/ambient', GNUTLS_LIBS='-lhost', OPENSSL_LIBS='-lhost')
+    for name in ('configure', 'Makefile.in', 'config.h.in', 'src/Makefile.in', 'src/relp.c',
+                 'src/tcp.c', 'src/gnutls_fingerprint.c', 'src/gnutls_fingerprint.h',
+                 'src/librelp.h', 'COPYING', 'COPYING.ASL20', 'LICENSES/Apache-2.0.txt', 'README'):
+        path = case.source / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(name.encode())
+    inputs = []
+    for provider, names in [('gnutls', ['include/gnutls/gnutls.h', 'include/gnutls/x509.h', 'lib/libgnutls.a']),
+                            ('openssl', ['include/openssl/ssl.h', 'include/openssl/x509v3.h',
+                                         'include/openssl/err.h', 'include/openssl/opensslv.h',
+                                         'lib/libssl.a', 'lib/libcrypto.a'])]:
+        prefix = case.root / provider
+        case.env[provider.upper() + '_PREFIX'] = str(prefix)
+        for name in names:
+            path = prefix / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(name.encode())
+            inputs.append(path)
+    (case.root / 'gnutls/include/gnutls/gnutls.h').write_text('#define GNUTLS_VERSION "3.8.14"\n')
+    (case.root / 'openssl/include/openssl/opensslv.h').write_text('# define OPENSSL_VERSION_STR "3.5.10"\n')
+    return inputs
 
 
 def gpg_error_inputs(case):
@@ -2150,8 +2196,8 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ('bash', 'libgpg-error', 'logrotate', 'coreutils'):
-                            prepare = {'bash': bash_inputs, 'libgpg-error': gpg_error_inputs,
+                        if package in ('bash', 'librelp', 'libgpg-error', 'logrotate', 'coreutils'):
+                            prepare = {'bash': bash_inputs, 'librelp': relp_inputs, 'libgpg-error': gpg_error_inputs,
                                        'coreutils': coreutils_inputs,
                                        'logrotate': logrotate_inputs}
                             prepare[package](case)

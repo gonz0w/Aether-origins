@@ -399,7 +399,11 @@ without operating on live attributes or access lists. The libestr and
 libfastjson fixtures check library targets, private build preparation,
 headers and notices without running upstream code. The libmd and libbsd tests cover public headers, target library selection and installed
 time definitions. The popt and libpipeline tests check the direct library targets, private build inputs
-and staged headers. For libgpg-error, use only the synthetic target
+and staged headers. For librelp, run ChoiceTests.test_relp_profiles and
+ChoiceTests.test_relp_rejections in tests/test_choices.py with the recording
+tools. Check both provider versions, TLS macros, the GnuTLS callback and
+thread, clock and socket searches. Keep the target link and live transport
+outside this fixture. For libgpg-error, use only the synthetic target
 lock fixture. Check the build compiler, target preprocessor, cross-mode
 header generation and paired header bytes before staging the archive.
 For Bash, check patch level zero, build-host tools in both

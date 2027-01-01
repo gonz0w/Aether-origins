@@ -165,6 +165,7 @@ python3 -B tools/package_choices.py desktop/xtrans
 | [base/libmd](base/libmd/1.3.0/README.md) | +docs | Lean keeps the archive, 11 public headers and notices. |
 | [base/libbsd](base/libbsd/0.12.2/README.md) | +docs | Lean keeps the archive, selected bsd/ headers and notices. |
 | [base/popt](base/popt/1.19/README.md) | +docs | Lean keeps libpopt.a, popt.h and the license. |
+| [base/librelp](base/librelp/1.15.0/README.md) | +docs | Lean omits README. Both profiles require both TLS providers, callback, library, header and notices. |
 | [base/libgpg-error](base/libgpg-error/1.62/README.md) | +docs | Lean omits README. Both profiles require the target lock layout, library, headers and both licenses. |
 | [base/bash](base/bash/5.3/README.md) | +docs | Lean omits the manual. Both profiles keep the build-host command and COPYING. |
 | [base/coreutils](base/coreutils/9.12/README.md) | +docs | Lean omits both manuals. Both profiles keep tail, sort and COPYING. |
