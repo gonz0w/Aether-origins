@@ -1,0 +1,147 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-2-Clause
+# Unintegrated draft for isolated tests only. See packages/README.md.
+set -eu
+
+test "$#" -eq 1 || exit 64
+case $1 in
+    extract) echo 'BLOCKED: owner archive materialization required' >&2; exit 2 ;;
+    test) echo 'BLOCKED: target build and execution oracle required' >&2; exit 2 ;;
+    patch|configure|build|stage-install) ;;
+    *) exit 64 ;;
+esac
+
+# Owner validates confinement and stable ancestors before invoking any phase.
+private_path() {
+    case "$1/" in
+        *//*|*/./*|*/../*) exit 64 ;;
+        /*) ;;
+        *) exit 64 ;;
+    esac
+}
+regular_file() {
+    test -f "$1" && test -s "$1" && test ! -L "$1" || exit 64
+}
+bound_tool() {
+    private_path "$1"
+    regular_file "$1"
+    test -x "$1" || exit 64
+}
+directory() {
+    test -d "$1" && test ! -L "$1" || exit 64
+}
+fresh() {
+    test ! -e "$1" && test ! -L "$1" || exit 64
+}
+
+case ${ORIGINS_DOCS-yes} in yes|no) ;; *) exit 64 ;; esac
+private_path "${ORIGINS_PACKAGE_DIR:?owner recipe directory required}"
+private_path "${WRKDIR:?owner work directory required}"
+directory "$WRKDIR"
+source=$WRKDIR/source
+build=$WRKDIR/build
+directory "$source"
+cd "$source"
+test "$1" != patch || exit 0
+
+if test "$1" = stage-install; then
+    private_path "${ROOT:?owner root required}"
+    directory "$ROOT"
+    test "${STAGEDIR:?owner stage required}" = "$ROOT/stage/bash" || exit 64
+    test ! -L "$ROOT/stage" || exit 64
+    fresh "$STAGEDIR"
+fi
+
+# This original is 5.3 patch level zero. Recheck before building and staging.
+regular_file patchlevel.h
+awk '$1 == "#define" && $2 == "PATCHLEVEL" {
+         count++
+         if (NF != 3 || $3 !~ /^0$/) bad=1
+     }
+     END { if (bad || count != 1) exit 1 }' patchlevel.h || exit 64
+
+# The shell and its generators must all run on the build machine.
+export CC="${CC_FOR_BUILD:?}" AR="${AR_FOR_BUILD:?}" RANLIB="${RANLIB_FOR_BUILD:?}"
+check_config() {
+    directory "$build"
+    directory "$build/builtins"
+    regular_file "$build/config.h"
+    for file in Makefile builtins/Makefile; do
+        regular_file "$build/$file"
+        awk -v top="$file" '
+            $1 ~ /^(CC|CC_FOR_BUILD|AR|RANLIB)$/ {
+                seen[$1]++; count++
+                if ($0 != $1 " = " ENVIRON[$1]) bad=1
+            }
+            top == "Makefile" && $1 ~ /^(EXEEXT|READLINE_LIB|HISTORY_LIB|TERMCAP_LIB|Version)$/ {
+                seen[$1]++; count++
+                if ($1 == "Version" ? $0 != "Version = 5.3" : ($2 != "=" || NF != 2)) bad=1
+            }
+            END {
+                for (key in seen) if (seen[key] != 1) bad=1
+                if (bad || count != (top == "Makefile" ? 9 : 4)) exit 1
+            }
+        ' "$build/$file" || exit 64
+    done
+}
+
+case $1 in
+    configure|build)
+        for tool in "${BUILD_SHELL:?}" "$CC" "$AR" "$RANLIB"; do
+            bound_tool "$tool"
+            case $tool in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        done
+        case $WRKDIR in *[!a-zA-Z0-9_./-]*) exit 64 ;; esac
+        export CFLAGS="${CFLAGS_FOR_BUILD?}" CPPFLAGS="${CPPFLAGS_FOR_BUILD?}" LDFLAGS="${LDFLAGS_FOR_BUILD?}"
+        export CONFIG_SITE=/dev/null CONFIG_SHELL="$BUILD_SHELL" MAKEFLAGS='' MFLAGS='' LIBS='' LIBS_FOR_BUILD=''
+        unset MAKEFILES GNUMAKEFLAGS CROSS_COMPILE CPP
+        if test "$1" = configure; then
+            : "${BUILD_TRIPLE:?}"
+            directory builtins
+            for file in configure Makefile.in config.h.in builtins/Makefile.in shell.c y.tab.c; do
+                regular_file "$file"
+            done
+            fresh "$build"
+            mkdir "$build"
+            cd "$build"
+            "$BUILD_SHELL" "$source/configure" --prefix=/usr \
+                --build="$BUILD_TRIPLE" --host="$BUILD_TRIPLE" --disable-nls \
+                --disable-readline --disable-history --disable-bang-history \
+                --disable-progcomp --without-bash-malloc
+            check_config
+        else
+            bound_tool "${MAKE:?pinned Make required}"
+            check_config
+            cd "$build"
+            for file in bash shell.o bashversion buildversion.o builtins/mkbuiltins builtins/libbuiltins.a; do
+                fresh "$file"
+            done
+            "$MAKE" -j1 SHELL="$BUILD_SHELL" bash
+            check_config
+            regular_file bash
+            test -x bash || exit 64
+        fi ;;
+    stage-install)
+        check_config
+        regular_file "$build/bash"
+        test -x "$build/bash" || exit 64
+        regular_file COPYING
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            directory doc
+            regular_file doc/bash.1
+        fi
+        mkdir -p "$ROOT/stage"
+        mkdir "$STAGEDIR"
+        usr=$STAGEDIR/usr
+        licenses=$usr/share/licenses/bash
+        mkdir -p "$usr/bin" "$licenses"
+        cp "$build/bash" "$usr/bin/"
+        chmod 0755 "$usr/bin/bash"
+        cp COPYING "$licenses/"
+        chmod 0644 "$licenses/COPYING"
+        if test "${ORIGINS_DOCS-yes}" = yes; then
+            mkdir -p "$usr/share/man/man1"
+            cp doc/bash.1 "$usr/share/man/man1/"
+            chmod 0644 "$usr/share/man/man1/bash.1"
+        fi ;;
+esac

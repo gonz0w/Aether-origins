@@ -339,7 +339,7 @@ GO_SHELL_FILES = {
                'lib/http/templates/index.html', 'lib/http/templates/index.json',
                'lib/transform/transform.md', 'vfs/vfs.md'],
 }
-PACKAGES = {'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
+PACKAGES = {'bash': '5.3', 'coreutils': '9.12', 'logrotate': '3.22.0', **RUST_SEARCH_TOOLS, **GO_SHELL_TOOLS, 'rhash': '1.4.7', **PYTHON_INPUTS, **TIMEZONE_DATA, **HARDWARE_DATA, **ENCODING_LIBS, **STATIC_DEV, **SHELL_SCRIPTS, **CALCULATORS, **TERMINAL_DEPS, **FILE_ADMIN, **LOG_LIBS, **BSD_LIBS, **CLI_LIBS, **WEB_LIBS, **IDN_LIBS, **UNICODE_LIBS, **ARITHMETIC_LIBS, **PYTHON_LIBS, **DEV_LIBS, **HTTP_LIBS, **TERMINAL_TOOLS, **SHELL_TOOLS, **DATA_LIBS, **GENERATORS, **BUILD_TOOLS, **ARCHIVES, **TEXT_TOOLS, **SOURCE_TOOLS, **COMPRESSION, 'lz4': '1.11.1', 'xxhash': '0.8.4',
             'toybox-dev': '0.8.14', 'make': '4.4.1', 'dash': '0.5.13.5', 'toybox': '0.8.14', 'wc': '0.8.14'}
 BZIP2_UNITS = 'blocksort.c huffman.c crctable.c randtable.c compress.c decompress.c bzlib.c bzip2.c'.split()
 ZSTD_UNITS = '''
@@ -467,6 +467,8 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 paths = ['Makefile', 'autoconf.h', 'src/Makefile', 'src/gdbm.h']
             if name == 'libb2':
                 paths = ['Makefile', 'src/Makefile', 'src/config.h']
+            if name == 'bash':
+                paths += ['config.h', 'builtins/Makefile']
             if name == 'coreutils':
                 paths += ['lib/config.h']
                 (root / 'src').mkdir()
@@ -574,6 +576,14 @@ if os.environ.get('FIXTURE_BUILDER') and not os.environ.get('FIXTURE_EXIT'):
                 output.write_text(''.join('/* #undef ' + k + ' */\\n' for k in ('ENABLE_DC_BANG_SHELL', 'LIBEDIT', 'READLINE')))
             if name == 'bc' and path in ('bc', 'dc'):
                 output.chmod(0o755)
+            if name == 'bash':
+                if path in ('Makefile', 'builtins/Makefile'):
+                    lines = ''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'CC_FOR_BUILD', 'AR', 'RANLIB'))
+                    if path == 'Makefile':
+                        lines += 'Version = 5.3\\nEXEEXT = \\nREADLINE_LIB = \\nHISTORY_LIB = \\nTERMCAP_LIB = \\n'
+                    output.write_text(lines)
+                elif path == 'bash':
+                    output.chmod(0o755)
             if name == 'coreutils':
                 if path == 'Makefile':
                     output.write_text(''.join(k + ' = ' + os.environ[k] + '\\n' for k in ('CC', 'AR', 'RANLIB')) +
@@ -762,7 +772,7 @@ sys.exit(int(os.environ.get('FIXTURE_EXIT', '0')))
 
 class PhaseFixture:
     def __init__(self, package):
-        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
+        self.root = Path(tempfile.mkdtemp(prefix='origins-jq-' if package in ('jq', 'bash', 'logrotate', 'coreutils') or package in TERMINAL_TOOLS or package == 'acl' or package in TERMINAL_DEPS or package in CALCULATORS else 'origins recipe-')).resolve()
         self.package = package
         self.source = self.root / 'work/source'
         self.source.mkdir(parents=True)
@@ -1113,12 +1123,28 @@ def calculator_inputs(case):
         path.write_bytes(file.encode())
 
 
-def coreutils_inputs(case):
-    for key in ('CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'MAKE'):
+def recording_tools(case, *keys):
+    for key in keys:
         tool = case.root / key.lower()
         tool.write_bytes(case.tool.read_bytes())
         tool.chmod(0o700)
         case.env[key] = str(tool)
+
+
+def bash_inputs(case):
+    recording_tools(case, 'CC_FOR_BUILD', 'AR_FOR_BUILD', 'RANLIB_FOR_BUILD', 'BUILD_SHELL', 'MAKE')
+    case.env.update(FIXTURE_BUILDER='bash', FIXTURE_BUILD_FILES='bash',
+                    CFLAGS_FOR_BUILD='-O2', CPPFLAGS_FOR_BUILD='', LDFLAGS_FOR_BUILD='')
+    for name in ('configure', 'Makefile.in', 'config.h.in', 'builtins/Makefile.in',
+                 'shell.c', 'y.tab.c', 'doc/bash.1', 'COPYING'):
+        path = case.source / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(name.encode())
+    (case.source / 'patchlevel.h').write_text('#define PATCHLEVEL 0\n')
+
+
+def coreutils_inputs(case):
+    recording_tools(case, 'CC', 'AR', 'RANLIB', 'BUILD_SHELL', 'MAKE')
     case.env.update(FIXTURE_BUILDER='coreutils', FIXTURE_BUILD_FILES='src/tail src/sort',
                     CFLAGS='-O2', LDFLAGS='')
     for name in ('configure', 'Makefile.in', 'lib/config.hin', 'src/tail.c', 'src/sort.c',
@@ -2087,8 +2113,10 @@ class PackageDraftTests(unittest.TestCase):
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()
-                        if package in ('logrotate', 'coreutils'):
-                            (coreutils_inputs if package == 'coreutils' else logrotate_inputs)(case)
+                        if package in ('bash', 'logrotate', 'coreutils'):
+                            prepare = {'bash': bash_inputs, 'coreutils': coreutils_inputs,
+                                       'logrotate': logrotate_inputs}
+                            prepare[package](case)
                             if phase == 'build':
                                 self.assertEqual(case.run('configure').returncode, 0)
                                 case.log.unlink()

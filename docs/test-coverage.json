@@ -4,6 +4,30 @@
   "exceptions": [],
   "requirements": [
     {
+      "id": "BASH-164",
+      "owner": "Aether-origins",
+      "milestone": "#164",
+      "requirement": "Build only Bash 5.3 patch level zero for the Toybox build host. Keep COPYING and the optional manual.",
+      "forbidden": "Target tool fallback, sh alias, linked payloads, stale command or generators, changed patch level or wrong stage.",
+      "status": "covered-host",
+      "gap": "Recording tools only. Fix review, generator execution and Toybox compatibility remain open.",
+      "family": "Toybox build-host shell",
+      "layer": "host synthetic phases",
+      "stage": "local/before-merge",
+      "contract": "packages/base/bash/5.3/README.md",
+      "tests": [
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bash_profiles"
+        },
+        {
+          "path": "tests/test_choices.py",
+          "id": "ChoiceTests.test_bash_rejections"
+        }
+      ],
+      "evidence": "tests/test_choices.py"
+    },
+    {
       "id": "COREUTILS-162",
       "owner": "Aether-origins",
       "milestone": "#162",

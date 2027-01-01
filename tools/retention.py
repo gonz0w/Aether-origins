@@ -115,7 +115,7 @@ def inventory(root, state):
 
 
 @contextmanager
-def exclusive(path):
+def _locked_state(path):
     root = location(path)
     directory = private_directory(root)
     # The directory lock survives atomic replacement of the report file.
@@ -129,10 +129,55 @@ def exclusive(path):
         require(state['schema'] == 1 and packet['checksum'] == digest(state),
                 'invalid report checksum or schema')
         validate(state['policy'])
-        inventory(root, state)
         yield root, state
     finally:
         os.close(fd)
+
+
+@contextmanager
+def exclusive(path):
+    with _locked_state(path) as (root, state):
+        inventory(root, state)
+        yield root, state
+
+
+def rebind_device(path, group, policy, previous, current, expected):
+    """Verify one owner-approved device renumbering. Never retire a log."""
+    with _locked_state(path) as (root, state):
+        version = ledger_version(root)
+        packet = encode(dict(state=state, checksum=digest(state)))
+        require(hashlib.sha256(packet).hexdigest() == expected and
+                (root / 'cycles.json').read_bytes() == packet, 'stale recovery plan')
+        require(state['policy'] == policy, 'unexpected store limits')
+        capacity(root, policy)
+        require(previous != current and state['directory'][0] == previous and
+                private_directory(root).st_dev == current, 'unexpected device transition')
+        state['directory'][0] = current
+        for row in state['reports']:
+            require(all(row[key] == value for key, value in group.items()), 'wrong suite')
+            if not row['retired']:
+                require(row['file'][0] == previous, 'unexpected log device')
+                row['file'][0] = current
+        # With only device numbers translated in memory, require the full inventory.
+        inventory(root, state)
+        stamps = {}
+        for row in state['reports']:
+            if row['retired']:
+                continue
+            log = root / (row['id'] + '.log')
+            info = regular(log)
+            stamps[log] = info.st_ctime_ns
+            fd = os.open(log, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, 'rb') as stream:
+                require(identity(os.fstat(fd)) == row['file'] and
+                        log_sha256(stream) == row['sha256'], 'log content changed')
+        require(stamps and all(regular(p).st_ctime_ns == stamp for p, stamp in stamps.items()),
+                'missing or unstable evidence')
+        inventory(root, state)
+        require(ledger_version(root) == version, 'ledger changed during recovery')
+        save(root, state)
+        return dict(group, previous_device=previous, device=current, verified=len(stamps),
+                    previous_ledger_sha256=expected, plan=digest(state))
 
 
 def measure(root):

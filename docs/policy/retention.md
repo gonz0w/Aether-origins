@@ -51,3 +51,25 @@ state again. Stop on refusal, partial removal or an unexpected writer.
 Do not edit the ledger, switch stores to avoid a refusal or run an older
 three-cycle wrapper against a migrated group. Roll back unrelated changes
 separately. Retired log detail cannot be restored from a digest.
+
+## Device number recovery
+
+A changed device number stops normal admission and migration. Stop writers
+and preserve the refusal. Check the mounted volume and store history with
+the owner. Matching inode numbers and hashes alone cannot identify a volume.
+Only after explicit owner authorization for that store and transition,
+record the directory's old and current decimal device numbers and the
+SHA-256 of the complete cycles.json file. Under the normal account run
+
+```sh
+python3 -B tools/run_retained.py --rebind-device offline "$OLD" "$NEW" "$LEDGER_SHA256"
+```
+
+The command checks the ledger, policy, suite, directory and retained log
+inodes, sizes and digests under the store lock. It requires at least one
+retained log. It changes only the directory and retained file device
+numbers and refreshes the ledger checksum. Retired records and hold
+decisions remain intact. No logs are removed. Preserve the receipt, compare
+the ledger and files against the prior evidence, then rerun the failed gate.
+Stop on any mismatch or refusal. Never use this for a copied store or as
+an automatic retry. The #165 decision covers one Origins offline recovery.

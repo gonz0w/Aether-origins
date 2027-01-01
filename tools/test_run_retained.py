@@ -1,4 +1,6 @@
 """Exercise the real CLI with disposable copies, synthetic output and a private HOME."""
+import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -117,6 +119,81 @@ rt.retire(store, rt.inspect(store)['plan'])
         self.migrate(125)
         self.assertEqual(ledger.read_bytes(), before)
         self.assertTrue((self.store / (rows[3]["id"] + ".log")).exists())
+
+    def device_fixture(self):
+        self.seed_old_store()
+        self.migrate()
+        ledger = self.store / "cycles.json"
+        state = json.loads(ledger.read_bytes())["state"]
+        device = state["directory"][0]
+        state["directory"][0] = device + 1
+        for row in state["reports"]:
+            if not row["retired"]:
+                row["file"][0] = device + 1
+        return ledger, state, device
+
+    def device_command(self, ledger, state, device):
+        def encode(value):
+            return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+
+        packet = encode(dict(state=state, checksum=hashlib.sha256(encode(state)).hexdigest()))
+        ledger.write_bytes(packet)
+        return [sys.executable, "-B", str(self.script), "--rebind-device", "reader",
+                str(device + 1), str(device), hashlib.sha256(packet).hexdigest()]
+
+    def test_device_rebind_only_changes_live_devices(self):
+        ledger, state, device = self.device_fixture()
+        command = self.device_command(ledger, state, device)
+        self.check("open('started','w').close()", 125)
+        self.assertFalse((self.base / "started").exists())
+        self.migrate(125)
+        before = {p.name: (p.stat().st_ino, p.read_bytes()) for p in self.store.glob("*.log")}
+        result = subprocess.run(command, timeout=10, **self.options)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stderr.removeprefix(b"retention "))["verified"], len(before))
+        state["directory"][0] = device
+        for row in state["reports"]:
+            if not row["retired"]:
+                row["file"][0] = device
+        self.assertEqual(json.loads(ledger.read_bytes())["state"], state)
+        self.assertEqual(before, {p.name: (p.stat().st_ino, p.read_bytes()) for p in self.store.glob("*.log")})
+        self.assertEqual(subprocess.run(command, timeout=10, **self.options).returncode, 125)
+        self.check()
+
+    def test_device_rebind_refuses_drift(self):
+        ledger, state, device = self.device_fixture()
+        command = self.device_command(ledger, state, device)
+
+        def reject(args):
+            before = {p.name: p.read_bytes() for p in self.store.iterdir()}
+            result = subprocess.run(args, timeout=10, **self.options)
+            self.assertEqual(result.returncode, 125, result.stderr)
+            self.assertEqual(before, {p.name: p.read_bytes() for p in self.store.iterdir()})
+
+        reject(command[:-1] + ["0" * 64])
+        reject(command[:-2] + [str(device + 2), command[-1]])
+        reject(command[:-3] + [str(device + 2), *command[-2:]])
+        fd = os.open(self.store, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            reject(command)
+        finally:
+            os.close(fd)
+        extra = self.store / "unrecorded"
+        extra.touch()
+        reject(command)
+        extra.unlink()
+        row = next(r for r in state["reports"] if not r["retired"])
+        for obj, key, value in [(state["directory"], 1, 0), (row["file"], 1, 0),
+                                (row["file"], 0, device), (row, "suite", "other"),
+                                (state["policy"], "keep", 3)]:
+            old = obj[key]
+            obj[key] = value
+            reject(self.device_command(ledger, state, device))
+            obj[key] = old
+        command = self.device_command(ledger, state, device)
+        (self.store / (row["id"] + ".log")).write_bytes(b"EVIDENCE")
+        reject(command)
 
     def test_window_holds_and_cleanup(self):
         p = self.check("import os,sys; print(os.environ['FIXTURE']); "
