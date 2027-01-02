@@ -36,6 +36,7 @@
       ],
       "evidence": [
         "tests/check.py",
+        "tests/test_ci_integration.py",
         "tests/test_package_groups.py",
         "tests/test_markdown_links.py"
       ],

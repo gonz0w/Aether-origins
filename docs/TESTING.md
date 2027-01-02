@@ -29,10 +29,18 @@ link/inventory/manual checks; retain exact prior runtime evidence with an impact
 ## GitHub Actions
 
 [Origins CI](../.github/workflows/offline.yml) runs **Offline checks** on
-pushes to main and on opening, updating the head, reopening or marking a
+manual dispatch and on opening, updating the head, reopening or marking a
 pull request to main ready for review. Drafts are included. Check the
 logged checkout SHA against the proposed merge, especially after main moves.
 A missing or cancelled run gives no passing result.
+
+A main push starts a read-only audit without checkout. It checks the signed
+squash against the previous main revision, one merged PR and its successful
+offline job. The tested preview must have the expected base and head parents.
+Its tree, the reviewed head tree and the integrated tree must match. The audit
+can wait five and then fifteen seconds for GitHub to publish the evidence.
+Missing or different evidence triggers the full offline job. Verify the audit
+or fallback before recording integration. A skipped job alone is insufficient.
 
 The disposable Ubuntu 24.04 runner checks out with read-only access and
 leaves no Git credentials for the test step. It records the installed
